@@ -258,6 +258,7 @@ const GEO=[
   {g:[[rb(.05,.08,.34),S2,0,.05,-.1],prof([[-.01,.02],[.036,.02],[.068,-.078],[.024,-.086]],.036,WD2),prof([[.07,.075],[.14,.07],[.42,.045],[.425,-.09],[.41,-.092],[.24,-.03],[.1,.0]],.046),prof([[-.5,.016],[-.5,.062],[-.26,.074],[-.26,.014]],.058),tube(.012,.4,-.68,.062),tube(.009,.3,-.62,.036),[rb(.004,.025,.006),'#f4f0dc',0,.098,-.85],[rb(.007,.022,.01),S,-.011,.1,.04],[rb(.007,.022,.01),S,.011,.1,.04],[cyl(.006,.006,.26,6),S,-.03,-.03,-.8,1.2,0,-.15],[cyl(.006,.006,.26,6),S,.03,-.03,-.8,1.2,0,.15]],mag:[[rb(.026,.16,.075),S,0,-.06,-.14]],eye:.108,muz:-.9},
   {g:[[rb(.06,.09,.36),S2,0,.05,-.1],prof([[-.004,.02],[.04,.02],[.072,-.082],[.03,-.09]],.036,'~#4a4038'),prof([[.08,.085],[.14,.09],[.33,.1],[.34,-.055],[.32,-.06],[.16,.015],[.08,.02]],.05,'~#8d7763'),[rb(.055,.06,.56),S,0,.06,-.56],...[0,1,2,3,4,5].map(i=>[rb(.058,.024,.055),'#121312',0,.062,-.34-i*.085]),tube(.02,.1,-.89,.06),[rb(.08,.03,.12),S,0,.105,-.1],[rb(.004,.03,.006),'#f4f0dc',0,.115,-.8],[rb(.007,.024,.01),S,-.012,.13,.0],[rb(.007,.024,.01),S,.012,.13,.0],[cyl(.008,.008,.24,6),S,-.06,-.05,-.55,0,0,-.5],[cyl(.008,.008,.24,6),S,.06,-.05,-.55,0,0,.5]],mag:[...[0,1,2,3,4,5,6].map(i=>[rb(.014,.012,.07),'#b08a3e',-.05-i*.012,.055-i*.026,-.12])],eye:.137,muz:-.95}
 ];
+const BORE=[.077,.066,.066,.062,.06], muzzleOf=(o,i=gun.i,back=0)=>o.set(0,BORE[i],back||GEO[i].muz).applyQuaternion(gun.q).add(gun.pos);   // where the barrel actually ends
 const lockedMat=new T.MeshLambertMaterial({color:'#1d1b14'});
 const gunMesh=GEO.map(g=>{ const geo=model(g.g,.05,.34); g.mats=geo.groups.length?[MAT.steel,MAT.walnut]:MAT.steel; const m=new T.Mesh(geo,g.mats); m.castShadow=true; scene.add(m); m.frustumCulled=false; return m; });
 // where a fresh magazine goes, and the handle you rack: [magazine well], [handle], pull in metres. The Garand's clip goes in from the top and shuts its own bolt
@@ -485,7 +486,7 @@ function stepShots(dt){
     if(s1>=b.L){ if(b.hit!=='sky'&&b.L>1&&(b.s===b.L)) if(!(b.passed&&reach&&b.L===sc)) impact(b.o.clone().addScaledVector(b.d,b.L),b.hit,b.d); shots.splice(i,1); }
   }
   for(let i=trails.length-1;i>=0;i--){ const t=trails[i]; t.t+=dt; if(t.t>.75){ trails.splice(i,1); continue; } const k=t.t/.75; lines.put(t.o,t.d,t.a,t.b,.01+k*.04,'#dfe0d2',.42*t.k*(1-k)**1.4,1,t.seed); }
-  for(let i=outs.length-1;i>=0;i--){ const o=outs[i]; o.s+=(o.sp||420)*dt; const q=o.ric?1-o.s/o.L:1; lines.put(o.o,o.d,Math.max(o.ric?0:1.6,o.s-(o.ric?2.2:9)),Math.max(o.ric?0:1.6,Math.min(o.L,o.s)),o.ric?.012:.026,o.ric?'#ffcf85':'#ff9a4a',.95*Math.max(0,q)); if(o.s>=o.L){ o.end?.(); outs.splice(i,1); } }
+  for(let i=outs.length-1;i>=0;i--){ const o=outs[i]; o.s+=(o.sp||420)*dt; const q=o.ric?1-o.s/o.L:1; const n0=o.ric?0:o.near??1.6; lines.put(o.o,o.d,Math.max(n0,o.s-(o.ric?2.2:9)),Math.max(n0,Math.min(o.L,o.s)),o.ric?.012:.026,o.ric?'#ffcf85':'#ff9a4a',.95*Math.max(0,q)); if(o.s>=o.L){ o.end?.(); outs.splice(i,1); } }
 }
 const outs=[];
 function missPoint(skill){                           // a deliberate near miss: over you or either side, never through your chest
@@ -529,13 +530,13 @@ function kill(f,headshot,by){ if(f.st==='die') return; f.from=f.fm>.5?f.f1:f.f0;
 
 // ================= your shots =================
 function groundHit(o,d){ let y=o.y; if(o.z>-.87&&d.z<0){ const s=(-.87-o.z)/d.z; if(o.y+d.y*s<TOP-.025) return s; } for(let s=1.2;s<130;s+=.6){ const z=o.z+d.z*s,x=o.x+d.x*s; y=o.y+d.y*s; if(z>-1.2) continue; if(y<hgt(x,z)) return s; } return 130; }
-function strike(o,d,dmg,by){                          // ray against every soldier, then the ground
+function strike(o,d,dmg,by,from){                          // ray against every soldier, then the ground
   let g=groundHit(o,d), bestF=null, bs=g+.6, hs=false;
   g+=.9; bs=g; for(const f of foes){ if(!f.on||f.hp<=0||!SOL.ready) continue; for(let k=0;k<8;k++){ probe(f,k,A); const s=B.copy(A).sub(o).dot(d); if(s<=0||s>=bs) continue; const help=OPT.assist?Math.min(.22,s*(by?.002:.0036)):0; if(C.copy(o).addScaledVector(d,s).distanceTo(A)<PR[k]*f.look.h+help*(k?1:.45)){ bs=s; bestF=f; hs=k===0; if(hs) break; } } }
   const L=bestF?bs:g-.9, p=o.clone().addScaledVector(d,L), f=bestF;
-  const o1=o.clone(), d1=d.clone(), gi=gun.i;
-  ev(2,...vec(o),q3(d.x),q3(d.y),q3(d.z),q2(L),by?1:0,gi,f?1:0,by==='gunner'?1:0);
-  outs.push({o:o.clone(),d:d.clone(),L,s:0,end:()=>{ scare(o1,d1,L,by?FEAR[by==='gunner'?3:1]:FEAR[gi],by?.6:1); if(f&&f.on&&f.hp>0){ f.hp-=dmg*(hs?3:1); f.spook=.8; for(let i=0;i<4;i++) dust.add(p.x,p.y,p.z,rand(-.8,.8),rand(0,1),rand(-1.2,-.2),.12,.5,.5,'#8a836c',.7,3); spout(p,.35,.5,.3,'#5d5443',.8); play('dirt',{pos:p,gain:.8,rate:1.5,ref:6}); if(f.hp<=0) kill(f,hs,by); }
+  const o1=o.clone(), d1=d.clone(), gi=gun.i; const so=(from||o).clone(), sd=p.clone().sub(so), sL=sd.length(); sd.normalize();
+  ev(2,...vec(so),q3(sd.x),q3(sd.y),q3(sd.z),q2(sL),by?1:0,gi,f?1:0,by==='gunner'?1:0);
+  outs.push({o:so,d:sd,L:sL,s:0,near:from?.02:1.6,end:()=>{ scare(o1,d1,L,by?FEAR[by==='gunner'?3:1]:FEAR[gi],by?.6:1); if(f&&f.on&&f.hp>0){ f.hp-=dmg*(hs?3:1); f.spook=.8; for(let i=0;i<4;i++) dust.add(p.x,p.y,p.z,rand(-.8,.8),rand(0,1),rand(-1.2,-.2),.12,.5,.5,'#8a836c',.7,3); spout(p,.35,.5,.3,'#5d5443',.8); play('dirt',{pos:p,gain:.8,rate:1.5,ref:6}); if(f.hp<=0) kill(f,hs,by); }
     else if(!f&&L<120){ impact(p,p.z>-1.2?'bag':'mud',d); for(const e of foes) if(e.on&&e.hp>0&&Math.hypot(e.x-p.x,e.z-p.z)<1.6) e.spook=Math.max(e.spook,.5); } }});
 }
 // how much a passing round frightens people, and how wide. The MG42 is built for this
@@ -547,8 +548,8 @@ function fire(){
   const k=GUNS[gun.i]; if(gun.cool>0||gun.rl>0||gun.jam>0) return; if(byHand()&&(gun.mag[gun.i]<=0||work.stage[gun.i]!=='ready')){ if(!gun.held){ play('click',{gain:.9,to:near}); buzz(gun.hand,.3,25); gun.held=true; const st=work.stage[gun.i]; tell(st+(gun.mag[gun.i]?1:0),!GUNS[gun.i].price||run.spare[gun.i]>0?st==='rack'?'Rack it: grip the handle, pull back':st==='empty'?'Fresh ones are at your waist':'Empty. A drops it, or just swap in a fresh one':'Out of rounds. B for another weapon'); } return; }
   if(gun.mag[gun.i]<=0){ reload(); return; }
   gun.mag[gun.i]--; gun.cool=k.rate; const steady=!inVR()||gun.two||k.mount?1:gun.i===0?1:1.9, sp=k.spread*steady;
-  const d=aimD.clone(); d.x+=rand(-sp,sp); d.y+=rand(-sp,sp); d.normalize(); strike(aimO,d,k.dmg); G.rounds++;
-  gun.kick=Math.min(.22,gun.kick+k.kick*(steady>1?1.35:1)); A.set(0,GEO[gun.i].eye-.03,GEO[gun.i].muz-.05).applyQuaternion(gun.q).add(gun.pos); const mz=A.clone(); muzzle(mz,k.mount?.42:.32); flash.position.copy(mz); flash.intensity=3.2;
+  const d=aimD.clone(); d.x+=rand(-sp,sp); d.y+=rand(-sp,sp); d.normalize(); const mz=muzzleOf(v3()); strike(aimO,d,k.dmg,undefined,mz); G.rounds++;
+  gun.kick=Math.min(.22,gun.kick+k.kick*(steady>1?1.35:1)); muzzle(mz,k.mount?.42:.32); flash.position.copy(mz); flash.intensity=3.2;
   play(k.id,{gain:TUNE.own,rate:rand(.95,1.06),send:.22}); if(k.id==='garand'&&gun.mag[1]===0){ playPing(mz); if(byHand()){ work.stage[1]='empty'; drop(FRESHG(1),gp([0,.12,-.05],v3()),gun.q,v3(rand(.5,1),rand(2.4,3),.6).applyQuaternion(gun.q)); } }
   clods.add(gun.pos.x+.03,gun.pos.y+.06,gun.pos.z-.05,rand(1.2,2.2),rand(1.4,2.4),rand(-.3,.5),.011,'#e0ad4e',.9,2.4); buzz(gun.hand,k.mount?.7:.9,k.auto?35:70); if(gun.two||k.mount) buzz(1-gun.hand,.5,35);
   if(k.mount){ gun.heat+=.011; if(gun.heat>1){ gun.jam=3; say('Barrel too hot',2); } }
@@ -656,22 +657,23 @@ function holdFlat(dt){ // flat screen: the pointer aims
   aimO.copy(ray.ray.origin); aimD.copy(ray.ray.direction).applyQuaternion(tremble(1)); D.copy(aimO).addScaledVector(aimD,40).sub(gun.pos).normalize(); gun.q.setFromRotationMatrix(M.lookAt(O,D,UP)); gun.q.multiply(Q.setFromEuler(E.set(gun.kick*.7+(gun.rl>0?-.35:0),0,0)));
   m.visible=true; m.position.copy(gun.pos); m.quaternion.copy(gun.q); if(covered()) { gun.held=true; return; }
   if(down){ if(!gun.held||k.auto||gun.cool<=0){ fire(); } } else gun.held=false; }
+function point(armed){ if(!ui) return; let hot=-1; hands.forEach((h,i)=>{ if(!h.ok) return; const g=armed&&i===gun.hand&&!GUNS[gun.i].mount, q=g?gun.q:h.q; A.set(0,0,-1).applyQuaternion(q).normalize(); B.copy(h.pos); if(g) muzzleOf(B,gun.i,.001); ray.set(B,A);
+    const hit=ray.intersectObject(panelM)[0], end=hit?hit.distance:2.5, from=g?Math.min(-GEO[gun.i].muz,end-.02):0, L=end-from; beams[i].visible=true; beams[i].scale.z=L; beams[i].quaternion.copy(q); beams[i].position.copy(ray.ray.origin).addScaledVector(ray.ray.direction,from+L/2);
+    if(hit&&ui){ const y=(1-hit.uv.y)*1024, n=ui.items.findIndex(b=>y>=b.y&&y<=b.y+74); if(n>=0){ hot=n; if(h.trigD&&performance.now()-ui.t>400){ const b=ui.items[n]; if(!b.off){ buzz(i,.6,40); b.fn(); } } } } }); if(ui&&hot!==ui.hot){ ui.hot=hot; panel.draw(); } }
 function holdVR(dt){ // headset: real sights, real cover
   G.shake=0; hands.forEach((h,i)=>{ mits[i].visible=h.ok; mits[i].position.copy(h.pos); mits[i].quaternion.copy(h.q); beams[i].visible=false; }); const m=gunMesh[gun.i], k=GUNS[gun.i], g=GEO[gun.i];
-  if(ui){ let hot=-1; hands.forEach((h,i)=>{ if(!h.ok) return; A.set(0,0,-1).applyQuaternion(h.q); ray.set(h.pos,A.normalize()); const hit=ray.intersectObject(panelM)[0], L=hit?hit.distance:2; beams[i].visible=true; beams[i].scale.z=L; beams[i].quaternion.copy(h.q); beams[i].position.copy(h.pos).addScaledVector(ray.ray.direction,L/2);
-      if(hit){ const y=(1-hit.uv.y)*1024, n=ui.items.findIndex(b=>y>=b.y&&y<=b.y+74); if(n>=0){ hot=n; if(h.trigD&&performance.now()-ui.t>400){ const b=ui.items[n]; if(!b.off){ buzz(i,.6,40); b.fn(); } } } } }); if(ui&&hot!==ui.hot){ ui.hot=hot; panel.draw(); } }
-  if(G.state==='range'){ m.visible=false; ammoM.visible=false; return; }
+  if(G.state==='range'){ m.visible=false; ammoM.visible=false; point(false); return; }
   const near2=(h,i)=>i===4?h.pos.distanceTo(A.set(PIVOT.x,PIVOT.y,PIVOT.z+.55)):h.pos.distanceTo(A.set(...SLOT[i]));
   const busy=!ui&&byHand()&&handWork(hands[1-gun.hand],dt); if(ui||!byHand()) hintM.visible=false; if(busy) gun.two=false;
   hands.forEach((h,i)=>{ if(!h.ok) return; if(busy&&i!==gun.hand) return; if(h.bD&&!ui) cycle(); if(h.stD&&!ui){ menu(); return; } if(h.sqD){ let b=null,bd=.3; if(!(byHand()&&i!==gun.hand&&work.stage[gun.i]!=='ready')) for(const n of run.owned) if(n!==gun.i){ const d=near2(h,n)*(n===4?1:.9); if(d<bd){bd=d;b=n;} } const fore=k.fore&&i!==gun.hand&&h.pos.distanceTo(A.set(...k.fore).applyQuaternion(gun.q).add(gun.pos))<.24; if(fore) gun.two=true; else if(b!==null){ gun.hand=i; wield(b); buzz(i,.6,50); } else if(i!==gun.hand&&h.pos.distanceTo(gun.pos)<.16){ gun.hand=i; } } });
-  const h=hands[gun.hand], o=hands[1-gun.hand]; if(!h.ok) return; if(!o.ok||!o.sq) gun.two=false;
+  const h=hands[gun.hand], o=hands[1-gun.hand]; if(!h.ok){ point(false); return; } if(!o.ok||!o.sq) gun.two=false;
   if(k.mount){ A.copy(h.pos); if(o.ok&&o.sq&&!busy&&o.pos.distanceTo(h.pos)<.35) A.add(o.pos).multiplyScalar(.5); D.copy(PIVOT).sub(A); D.x=clamp(D.x,-.45,.45); D.y=clamp(D.y,-.16,.2); D.z=Math.min(D.z,-.35); D.normalize(); gun.q.setFromRotationMatrix(M.lookAt(O,D,UP)); gun.pos.copy(PIVOT).addScaledVector(D,-.55+gun.kick*.4); }
   else { if(gun.two){ D.copy(o.pos).sub(h.pos); if(D.lengthSq()>.01){ D.normalize(); C.set(0,1,0).applyQuaternion(h.q); gun.q.setFromRotationMatrix(M.lookAt(O,D,C)); gun.q.multiply(Q.setFromEuler(E.set(-Math.atan2(k.fore[1],-k.fore[2]),0,0))); } } else { gun.q.copy(h.q); if(gun.i===0) gun.q.multiply(Q.setFromEuler(E.set(-OPT.pistol*PI/180,0,0))); }
     gun.pos.copy(h.pos); C.set(0,0,gun.kick*.35).applyQuaternion(gun.q); gun.pos.add(C); gun.q.multiply(Q.setFromEuler(E.set(gun.kick*(gun.two?.35:1),0,0))); }
   gun.q.multiply(tremble(k.mount?.3:gun.two?.6:1.15)); m.visible=true; m.position.copy(gun.pos); m.quaternion.copy(gun.q); mits[gun.hand].visible=false;
   aimD.set(0,0,-1).applyQuaternion(gun.q); aimO.set(0,g.eye,.05).applyQuaternion(gun.q).add(gun.pos);
   ammoM.visible=!ui; ammoM.position.set(-.05,g.eye-.03,-.16).applyQuaternion(gun.q).add(gun.pos); ammoM.quaternion.copy(gun.q);
-  if(ui) return; if(h.aD) reload(); if(!h.trig) gun.held=false; else if(!gun.held||k.auto) fire(); }
+  if(ui){ point(true); gun.held=true; return; } if(h.aD) reload(); if(!h.trig) gun.held=false; else if(!gun.held||k.auto) fire(); }
 
 // ================= VR session =================
 let vrOK=false, centreIn=0;
@@ -718,8 +720,8 @@ const CAMS=['Auto','Shoulder','Eyes','No man\'s land','High'];
 const W={buf:[],off:null,seen:0,cam:0,shot:1,shotT:0,cp:v3(0,2.4,.8),ct:v3(0,1.4,-12),first:true,done:-1,take(m){ if(!m||typeof m.t!=='number'||!Array.isArray(m.men)) return; const now=performance.now(); if(this.buf.length&&m.t<this.buf.at(-1).t-500){ this.buf.length=0; this.off=null; this.done=-1; } this.off=this.off===null?now-m.t:Math.min(this.off+.4,now-m.t); this.seen=now; this.buf.push(m); if(this.buf.length>80) this.buf.shift(); }};
 const lookD={}, wA=v3(),wB=v3(),wQ=new T.Quaternion(),wQ2=new T.Quaternion(),fwd=v3();
 function replay(e){ const [k]=e; if(k===1){ const o=v3(e[1],e[2],e[3]); if(e[13]) muzzle(o,.6); shots.push({o,d:v3(e[4],e[5],e[6]).normalize(),L:e[7],hit:HITS[e[8]]||'sky',s:0,snd:false,passed:false,seed:rand(99),hot:!!e[9],c:e[10]?'#b9ff7a':'#ffe2a8',snd0:SNDS[e[11]]||'far',sub:!!e[12],dmg:0}); }
-  else if(k===2){ const o=v3(e[1],e[2],e[3]),d=v3(e[4],e[5],e[6]).normalize(),L=e[7],hit=e[10],p=o.clone().addScaledVector(d,L); if(e[8]){ muzzle(o,.4); play(e[11]?'bar':'garand',{pos:o,ref:1.6,rate:rand(.92,1.05),send:.15}); } else { const i=clamp(e[9]|0,0,4), mz=v3(0,GEO[i].eye-.03,GEO[i].muz-.05).applyQuaternion(gun.q).add(gun.pos); muzzle(mz,.42); flash.position.copy(mz); flash.intensity=5; gun.kick=Math.min(.2,gun.kick+GUNS[i].kick); play(GUNS[i].id,{pos:mz,gain:1.1,ref:2,rate:rand(.95,1.06),send:.2}); clods.add(gun.pos.x+.03,gun.pos.y+.06,gun.pos.z,rand(1.2,2.2),rand(1.4,2.4),rand(-.3,.5),.011,'#e0ad4e',.9,2.4); }
-    outs.push({o,d,L,s:0,end:()=>{ if(hit){ for(let i=0;i<4;i++) dust.add(p.x,p.y,p.z,rand(-.8,.8),rand(0,1),rand(-1.2,-.2),.12,.5,.5,'#8a836c',.7,3); spout(p,.35,.5,.3,'#5d5443',.8); play('dirt',{pos:p,gain:.8,rate:1.5,ref:6}); } else if(L<120) impact(p,p.z>-1.2?'bag':'mud',d); }}); }
+  else if(k===2){ const o=v3(e[1],e[2],e[3]),d=v3(e[4],e[5],e[6]).normalize(),L=e[7],hit=e[10],p=o.clone().addScaledVector(d,L); if(e[8]){ muzzle(o,.4); play(e[11]?'bar':'garand',{pos:o,ref:1.6,rate:rand(.92,1.05),send:.15}); } else { const i=clamp(e[9]|0,0,4), mz=muzzleOf(v3(),i); muzzle(mz,.42); flash.position.copy(mz); flash.intensity=5; gun.kick=Math.min(.2,gun.kick+GUNS[i].kick); play(GUNS[i].id,{pos:mz,gain:1.1,ref:2,rate:rand(.95,1.06),send:.2}); clods.add(gun.pos.x+.03,gun.pos.y+.06,gun.pos.z,rand(1.2,2.2),rand(1.4,2.4),rand(-.3,.5),.011,'#e0ad4e',.9,2.4); }
+    outs.push({o,d,L,s:0,near:e[8]?1.6:.02,end:()=>{ if(hit){ for(let i=0;i<4;i++) dust.add(p.x,p.y,p.z,rand(-.8,.8),rand(0,1),rand(-1.2,-.2),.12,.5,.5,'#8a836c',.7,3); spout(p,.35,.5,.3,'#5d5443',.8); play('dirt',{pos:p,gain:.8,rate:1.5,ref:6}); } else if(L<120) impact(p,p.z>-1.2?'bag':'mud',d); }}); }
   else if(k===3){ const p=v3(e[1],hgt(e[1],e[2]),e[2]); play('whistle',{pos:v3(e[1],14,e[2]),ref:5}); shells.push({p,t:1.5}); }
   else if(k===4){ if(e[1]===0) play('ping'+(e[2]|0),{pos:gun.pos.clone(),gain:1.6,ref:1.5}); else if(e[1]===1) play('pea',{pos:v3(rand(-30,30),4,-85),gain:3.2,ref:9,send:.9}); else { play('hurt',{pos:v3(...(W.buf.at(-1)?.hd||[0,1.6,0])),gain:1.2,ref:1.5}); G.red=.55; } } }
 function watchStep(now,dt){ const b0=W.buf, live=now-W.seen<4000&&b0.length>1; if(work.stage) gun.kick*=Math.exp(-dt*11); let S=null;
@@ -745,7 +747,7 @@ if(WATCH){ document.body.classList.add('watch'); document.title='Stand To, live'
   const go=()=>{ const c=tidy($('#wc').value); if(c.length!==8){ $('#wt').textContent='The code is eight letters and numbers.'; return; } wake(); keep(c); W.buf.length=0; join(); box(); setTimeout(box,400); }; $('#wgo').onclick=go; $('#wc').onkeydown=e=>{ if(e.key==='Enter') go(); }; $('#wsnd').onclick=()=>{ wake(); setTimeout(box,300); };
   CAMS.forEach((n,i)=>{ const e=document.createElement('button'); e.textContent=n; e.className=i?'':'on'; e.onclick=()=>{ W.cam=i; W.shotT=0; W.first=true; [...$('#wcam').children].forEach((c,j)=>c.className=j===i?'on':''); }; $('#wcam').append(e); }); { const e=document.createElement('button'); e.textContent='Change code'; e.onclick=()=>{ if(FRAMED) return parent.postMessage('change-code',location.origin); const w=link.ws; link.ws=null; w?.close(); keep(''); W.buf.length=0; box(); }; $('#wcam').append(e); } if(FRAMED){ wake(); setTimeout(box,700); } box(); }
 join();
-let last=0; const game={link,W,sendLive,watchStep,watchMenu,work,insert,eject,scare,pinned,strike,OPT,SOL,settings,probe,dress,bags,knock,impact,armoury,scene,sun,G,foes,gun,head,TUNE,step,shots,spawn,rig,camera,hands,begin,range,shop,menu,kill,burst,fire,wield,ptr,renderer,scene,get S0(){return S0;},set S0(v){S0=v;},get run(){return run;},get ui(){return ui;},get snd(){return SND;},get ac(){return ac;},press(v){down=v;},duck(v){duckBtn=v;},manual:false};
+let last=0; const game={beams,outs,muzzleOf,GEO,link,W,sendLive,watchStep,watchMenu,work,insert,eject,scare,pinned,strike,OPT,SOL,settings,probe,dress,bags,knock,impact,armoury,scene,sun,G,foes,gun,head,TUNE,step,shots,spawn,rig,camera,hands,begin,range,shop,menu,kill,burst,fire,wield,ptr,renderer,scene,get S0(){return S0;},set S0(v){S0=v;},get run(){return run;},get ui(){return ui;},get snd(){return SND;},get ac(){return ac;},press(v){down=v;},duck(v){duckBtn=v;},manual:false};
 window.standTo=game;
 const draw=()=>renderer.render(scene,camera); game.draw=draw;
 renderer.setAnimationLoop(now=>{ if(game.manual) return; const dt=clamp((now-last)/1000,.001,.05); last=now; if(WATCH) watchStep(now,dt); else { if(!G.paused) step(dt); sendLive(now); } draw(); });
