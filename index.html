@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Riposte</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A sword duelling trainer for VR headsets that runs in the browser. One opponent with a glowing blade attacks along six lines; the player blocks, then cuts back. The speed climbs as parries hold up. A flat preview works with a mouse or finger. An energy-sword fencing and martial arts practice game built with WebXR.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#15191d;--ink:#eef3f2;--dim:#a9b4b6;--me:#4dffc3;--them:#ff5a36}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:17px/1.45 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#menu{position:fixed;inset:auto 0 0;padding:20px 16px 22px;background:#15191dee;display:grid;gap:12px;justify-items:center;text-align:center;max-height:70%;overflow:auto}
+[hidden]{display:none!important}
+h1{margin:0;font-size:36px;line-height:1.05;font-weight:700}
+p{margin:0;max-width:58ch}
+#note{color:var(--dim);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button{font:600 17px/1 inherit;font-family:inherit;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:#39434a;color:var(--ink);cursor:pointer}
+button#vr{background:var(--me);color:#0c1a16;min-height:56px;padding:0 34px;font-size:20px}
+button:focus-visible{outline:3px solid var(--me);outline-offset:3px}
+a{color:var(--me)}
+#quit{position:fixed;top:12px;right:12px}
+#lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;font-size:15px;width:min(520px,100%);text-align:left}
+#lines b{float:right}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="A grey training room with one opponent holding a glowing sword"></canvas>
+<button id="quit" hidden>Stop</button>
+<section id="menu">
+  <h1 id="title">Riposte</h1>
+  <p id="lead">Six attacks, one opponent. Block with the lower part of your blade, then hit back while he is open.</p>
+  <div id="lines" hidden></div>
+  <button id="vr" hidden>Enter VR</button>
+  <div class="row"><button data-m="learn">Learn the guards</button><button data-m="drill">Drill</button><button data-m="duel">Duel to 5</button></div>
+  <p><a href="https://ruddler.uk/">All apps</a></p>
+  <p id="note">Checking for a headset…</p>
+</section>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

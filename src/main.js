@@ -1,0 +1,129 @@
+import * as T from 'three';
+import { Duel } from './engine.js';
+import { Pose, v3, segSeg, lerp, clamp } from './geom.js';
+import { LINES, guard, ready } from './lines.js';
+import { scene, room, Blade, Man, Sparks, ghost, place, canvasTex, FONT, ME, THEM } from './view.js';
+import { wake, ears, hum, play } from './audio.js';
+
+const $ = s => document.querySelector(s), MODES = [['learn', 'Learn', 'Slow, with guides'], ['drill', 'Drill', '30 attacks'], ['duel', 'Duel', 'First to 5']];
+const KEY = 'riposte-v1'; let save = { angle: 0, hand: 'right', runs: [] };
+try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { }
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { } };
+const past = () => LINES.map((_, i) => save.runs.slice(-5).reduce((s, r) => ({ n: s.n + r.lines[i][0], ok: s.ok + r.lines[i][1] }), { n: 0, ok: 0 }));
+
+const renderer = new T.WebGLRenderer({ canvas: $('#view'), antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = T.ACESFilmicToneMapping; renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor');
+const camera = new T.PerspectiveCamera(70, 1, .04, 40), rig = new T.Group(); rig.add(camera); scene.add(rig); room();
+const mine = new Blade(ME), theirs = new Blade(THEM), man = new Man(), sparks = new Sparks(), guide = ghost(ME, .3), hand = ghost('#ffffff', .12);
+const inVR = () => renderer.xr.isPresenting;
+
+// board behind the opponent
+const board = canvasTex(1024, 384, (x, big, msg, sub, tone) => { x.textAlign = 'center'; x.fillStyle = '#eef3f2'; x.font = `700 130px ${FONT}`; x.fillText(big, 512, 125); x.fillStyle = tone ?? '#eef3f2'; x.font = `600 74px ${FONT}`; x.fillText(msg, 512, 238); x.fillStyle = '#c3cdcf'; x.font = `500 50px ${FONT}`; x.fillText(sub, 512, 325); });
+const bm = new T.Mesh(new T.PlaneGeometry(4.2, 1.575), new T.MeshBasicMaterial({ map: board.t, transparent: true, fog: false, toneMapped: false })); bm.position.set(0, 3.05, -6.5); scene.add(bm);
+const results = canvasTex(1024, 640, (x, r) => {
+  x.fillStyle = '#15191df2'; x.fillRect(0, 0, 1024, 640); x.fillStyle = '#eef3f2'; x.textAlign = 'left'; x.font = `700 68px ${FONT}`; x.fillText(r.title, 48, 92); x.font = `500 38px ${FONT}`; x.fillStyle = '#c3cdcf'; r.lines.forEach((l, i) => x.fillText(l, 48, 155 + i * 50));
+  r.rows?.forEach(([n, ok, all], i) => { const y = 335 + i * 50; x.fillStyle = '#eef3f2'; x.fillText(n, 48, y); x.fillStyle = '#39434a'; x.fillRect(330, y - 27, 500, 28); x.fillStyle = ME; if (all) x.fillRect(330, y - 27, 500 * ok / all, 28); x.fillStyle = '#eef3f2'; x.fillText(all ? `${ok}/${all}` : 'none', 860, y); });
+});
+// posts: cut one to start
+const menu3d = new T.Group(); scene.add(menu3d); const rp = new T.Mesh(new T.PlaneGeometry(2, 1.25), new T.MeshBasicMaterial({ map: results.t, transparent: true, fog: false, toneMapped: false })); rp.position.set(0, 2.05, -2.4); menu3d.add(rp);
+const posts = MODES.map(([id, name, sub], i) => {
+  const x = (i - 1) * .5, m = new T.Mesh(new T.CylinderGeometry(.035, .035, .62, 14), new T.MeshStandardMaterial({ color: '#e8eeee', emissive: ME, emissiveIntensity: .25, roughness: .5 })); m.position.set(x, 1.05, -.95); menu3d.add(m);
+  const t = canvasTex(512, 200, c => { c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = `700 88px ${FONT}`; c.fillText(name, 256, 88); c.font = `500 46px ${FONT}`; c.fillText(sub, 256, 158); }); t.draw();
+  const l = new T.Mesh(new T.PlaneGeometry(.42, .164), new T.MeshBasicMaterial({ map: t.t, transparent: true, fog: false, toneMapped: false })); l.position.set(x, 1.47, -.95); menu3d.add(l); return { id, m, a: v3(x, .74, -.95), b: v3(x, 1.36, -.95) };
+});
+
+// ---------- game flow ----------
+let duel = null, idle = new Duel({ mode: 'drill' }), paused = false, menuFor = 0, msg = '', sub = '', tone = null, slow = 0; idle.next = 1e9;
+const head = v3(0, 1.62, 0), pose = new Pose(), fwd = v3(), A = v3(), B = v3(), C = v3(), hit = {}, stroke = { last: v3(), pose: null, mid: new Pose() };
+function start(mode) {
+  wake(); duel = new Duel({ mode, history: past() }); window.riposte.duel = duel; menu3d.visible = false; $('#menu').hidden = true; $('#quit').hidden = inVR(); flat.cut = 0; red.k = 0;
+  say('Get ready', mode === 'learn' ? 'Match the pale blade' : inVR() ? 'Block low on your blade' : 'Move to block, tap to cut'); play('bell', bm.position);
+}
+function say(m, s = '', t = null) { msg = m; sub = s; tone = t; paint(); }
+function paint() { if (!duel) return board.draw('', '', ''); const d = duel; board.draw(d.mode === 'duel' ? `${d.score[0]} – ${d.score[1]}` : `${d.lines.reduce((s, l) => s + l.ok, 0)} of ${d.lines.reduce((s, l) => s + l.n, 0)}`, msg, sub || `Speed ${Math.round(d.f.speed * 100)}%`, tone); }
+function showMenu(r) {
+  duel = null; window.riposte.duel = null; menuFor = 0; menu3d.visible = inVR(); $('#menu').hidden = inVR(); $('#quit').hidden = true; board.draw('', '', '');
+  const o = r ? { title: r.mode === 'duel' ? (r.score[0] > r.score[1] ? 'You won' : 'You lost') + ` ${r.score[0]} – ${r.score[1]}` : `${r.ok} of ${r.n} blocked`,
+    lines: [`Top speed ${Math.round(r.best * 100)}% of real`, r.ms === null ? 'No blocks to time' : `Blocks landed ${r.ms} ms ahead of the cut`, `${r.strong} strong blocks, blade shorted ${r.short} times`], rows: r.lines.map((l, i) => [LINES[i].name, l.ok, l.n]) }
+    : { title: 'Riposte', lines: ['Cut a post to start.', 'Block with the lower part of your blade.', 'Hit back while he is open.', 'Clear 2.5 metres all round.', '', `Thumbstick up or down: blade angle ${save.angle}°`, 'Trigger: swap sword hand'] };
+  results.draw(o); if (r) { $('#title').textContent = o.title; $('#lead').textContent = o.lines.join('. ') + '.'; const L = $('#lines'); L.hidden = false; L.replaceChildren(...o.rows.map(([n, k, a]) => { const e = document.createElement('span'), b = document.createElement('b'); b.textContent = a ? `${k}/${a}` : '–'; e.append(b, n); return e; })); }
+}
+function on(e) {
+  const at = e.at ?? head, L = LINES[e.line]?.name;
+  switch (e.type) {
+    case 'parry': play('clash', at, 1); sparks.burst(at, '#ffd9a0', 34, 1.2); buzz(e.strong ? 1 : .6, 70); say(e.strong ? 'Blocked' : 'Weak block', e.strong ? `${L}, ${e.ms} ms to spare` : 'Catch it lower on your blade', e.strong ? ME : '#ffd36b'); break;
+    case 'clash': play('clash', at, .4 + e.power * .6); sparks.burst(at, '#ffd9a0', 16, .5 + e.power * .6); buzz(.7, 45); break;
+    case 'blocked': say('He blocked it', 'Pull back, go to another line', '#ffd36b'); break;
+    case 'hurt': play('hurt', at); buzz(1, 220); red.k = 1; say(`Hit: ${L}`, e.zone === 'head' ? 'To the head' : 'To the body', '#ff8a6b'); break;
+    case 'miss': say('It missed', 'Good distance'); break;
+    case 'weak': buzz(.3, 30); say('No score', e.why, '#ffd36b'); break;
+    case 'score': play('score', at); sparks.burst(at, ME, 28, 1); man.hurt = 1; buzz(.8, 90); say(e.riposte ? 'Clean riposte' : 'Hit', `${e.thrust ? 'Thrust' : 'Cut'} to the ${e.zone}`, ME); break;
+    case 'short': play('short', at); sparks.burst(at, THEM, 40, 1.5); buzz(1, 300); say('Blade shorted', 'Don’t push through a block', '#ff8a6b'); break;
+    case 'ignite': play('ignite', mine.g.position); break;
+    case 'end': play('bell', bm.position); save.runs.push({ t: Date.now(), mode: e.mode, best: e.best, ms: e.ms, score: e.score, vr: inVR(), lines: e.lines.map(l => [l.n, l.ok, l.strong]) }); save.runs = save.runs.slice(-100); store(); showMenu(e); break;
+  }
+}
+// red edge when hit, fixed to the head
+const vig = canvasTex(256, 256, x => { const g = x.createRadialGradient(128, 128, 46, 128, 128, 128); g.addColorStop(0, '#ff4a2600'); g.addColorStop(1, '#ff4a26ff'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); }); vig.draw();
+const red = { k: 0, m: new T.Mesh(new T.PlaneGeometry(1.3, 1), new T.MeshBasicMaterial({ map: vig.t, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false })) }; red.m.position.z = -.25; red.m.renderOrder = 9; camera.add(red.m);
+
+// ---------- hands ----------
+const src = [0, 1].map(i => { const s = { grip: renderer.xr.getControllerGrip(i), info: null, trig: false }; s.grip.addEventListener('connected', e => s.info = e.data); s.grip.addEventListener('disconnected', () => s.info = null); rig.add(s.grip); return s; });
+const sword = () => src.find(s => s.info?.handedness === save.hand) ?? src.find(s => s.info?.gripSpace), tilt = new T.Quaternion(), X = v3(1, 0, 0), wq = new T.Quaternion(); let stick = false;
+function buzz(k, ms) { try { sword()?.info?.gamepad?.hapticActuators?.[0]?.pulse(k, ms)?.catch?.(() => { }); } catch { } }
+function buttons() {
+  for (const s of src) { const g = s.info?.gamepad; if (!g) continue; const t = !!g.buttons[0]?.pressed;
+    if (t && !s.trig && !duel && s.info.handedness !== save.hand && s.info.handedness !== 'none') { save.hand = s.info.handedness; mine.fresh = true; store(); buzz(.6, 60); } s.trig = t;
+    if (s.info.handedness === save.hand) { const y = g.axes[3] ?? 0; if (!duel && Math.abs(y) > .7 && !stick) { save.angle = clamp(save.angle - Math.sign(y) * 5, -60, 60); store(); showMenu(); buzz(.4, 30); } stick = Math.abs(y) > .4;
+      const b = !!(g.buttons[5]?.pressed || g.buttons[4]?.pressed); if (b && duel && !s.b) showMenu(); s.b = b; } }
+}
+const flat = { x: 0, y: 0, cut: 0, dir: 1, a: new Pose(), b: new Pose(), g: LINES.map(() => new Pose()), r: new Pose() }, SPOT = [[-.6, .25], [.6, .25], [-.6, -.45], [.6, -.45], [0, .75], [0, -.55]];
+function flatHand(dt) {                         // the pointer picks between the six guards; a tap swings from wherever you are
+  let w = .35; ready(head, flat.r); A.copy(flat.r.hilt).multiplyScalar(w); B.copy(flat.r.dir).multiplyScalar(w); let sum = w;
+  SPOT.forEach(([x, y], i) => { guard(i, head, flat.g[i]); const k = 1 / (.02 + ((flat.x - x) ** 2 + (flat.y - y) ** 2) * 3) ** 2 * .02; A.addScaledVector(flat.g[i].hilt, k); B.addScaledVector(flat.g[i].dir, k); sum += k; });
+  flat.a.hilt.copy(A.divideScalar(sum)); flat.a.dir.copy(B).normalize(); const e = 1 - Math.exp(-dt * 26);
+  if (flat.cut > 0) { flat.cut -= dt; const s = flat.dir, k = 1 - flat.cut / .42;       // wind up, cut through, return
+    if (k < .35) { flat.b.hilt.set(.22 * s, head.y - .15, -.35); flat.b.dir.set(.7 * s, 1, .55).normalize(); pose.mix(pose, flat.b, 1 - Math.exp(-dt * 30)); }
+    else { flat.b.hilt.set(-.12 * s, head.y - .4, -.85); flat.b.dir.set(-.55 * s, -.25, -1).normalize(); pose.mix(pose, flat.b, 1 - Math.exp(-dt * 20)); }
+  } else pose.mix(pose, flat.a, e);
+}
+function hands(dt) {
+  if (!inVR()) { head.set(0, 1.62, flat.cut > 0 ? -.35 : 0); return flatHand(dt); }
+  camera.getWorldPosition(head); const s = sword(); if (!s?.grip.visible) return;
+  s.grip.getWorldPosition(pose.hilt); s.grip.getWorldQuaternion(wq).multiply(tilt.setFromAxisAngle(X, save.angle * Math.PI / 180)); pose.dir.set(0, 0, -1).applyQuaternion(wq).normalize();
+}
+const pt = e => { flat.x = e.clientX / innerWidth * 2 - 1; flat.y = 1 - e.clientY / innerHeight * 2; };
+let down = 0; addEventListener('pointermove', pt); $('#view').addEventListener('pointerdown', e => { wake(); pt(e); down = e.timeStamp; if (e.pointerType === 'mouse') cut(); }); $('#view').addEventListener('pointerup', e => { if (e.pointerType !== 'mouse' && e.timeStamp - down < 180) cut(); });
+function cut() { if (duel && flat.cut <= 0) { flat.cut = .42; flat.dir = flat.x < 0 ? -1 : 1; } }
+
+// ---------- session ----------
+let centreIn = 0;
+function centre() { const e = new T.Euler().setFromQuaternion(camera.quaternion, 'YXZ'); rig.rotation.y = -e.y; rig.position.copy(camera.position).setY(0).applyAxisAngle(v3(0, 1, 0), -e.y).negate(); rig.updateMatrixWorld(true); mine.fresh = true; }
+async function enter() {
+  wake();
+  try {
+    const s = await navigator.xr.requestSession('immersive-vr', { requiredFeatures: ['local-floor'], optionalFeatures: ['bounded-floor'] });
+    s.addEventListener('visibilitychange', () => paused = s.visibilityState !== 'visible'); s.addEventListener('end', () => { paused = false; rig.position.set(0, 0, 0); rig.rotation.y = 0; size(); showMenu(); });
+    await renderer.xr.setSession(s); renderer.xr.setFoveation(.5); const hz = s.supportedFrameRates; if (hz?.length) s.updateTargetFrameRate?.(Math.max(...[...hz].filter(h => h <= 90))).catch(() => { });
+    renderer.xr.getReferenceSpace()?.addEventListener?.('reset', () => centreIn = .2); centreIn = .4; showMenu();
+  } catch (e) { $('#note').textContent = `VR would not open here (${e.name}). In a headset, open this page at its own web address.`; }
+}
+$('#vr').onclick = enter; $('#quit').onclick = () => showMenu(); document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => start(b.dataset.m));
+(async () => { let ok = false; try { ok = !!navigator.xr && await navigator.xr.isSessionSupported('immersive-vr'); } catch { } $('#vr').hidden = !ok; $('#note').textContent = ok ? 'Clear 2.5 metres all round, wrist straps on, boundary on.' : 'Flat preview: move the pointer or your finger to block, click or tap to cut. VR needs a headset browser.'; })();
+function size() { if (inVR()) return; const a = innerWidth / innerHeight; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = a; camera.position.set(0, 1.66, a < 1 ? .75 : .42); camera.rotation.set(a < 1 ? -.16 : -.08, 0, 0); camera.fov = a < 1 ? 74 : 62; camera.updateProjectionMatrix(); }
+addEventListener('resize', size);
+
+// ---------- frame ----------
+function frame(dt) {
+  if (centreIn > 0 && inVR() && (centreIn -= dt) <= 0) centre();
+  hands(dt); if (inVR()) buttons(); const d = duel ?? idle;
+  if (!paused) { const ev = [...d.step(dt, { head, pose })]; if (duel) for (const e of ev) on(e); }
+  const playing = !!duel, me = d.me; mine.draw(playing ? me.pose : pose, playing ? me.on : true, dt); theirs.draw(d.f.pose, true, dt); man.draw(d.body, d.f, head, dt);
+  man.g.visible = theirs.g.visible = playing || !inVR(); if (!man.g.visible) theirs.trail.visible = false;
+  hand.visible = playing && me.lag && me.on; if (hand.visible) place(hand, pose); guide.visible = !!d.ghost; if (d.ghost) place(guide, d.ghost);
+  if (!playing && inVR()) { menuFor += dt; const v = pose.tip(B).distanceTo(stroke.last) / dt, was = stroke.pose ??= pose.clone(); for (const p of posts) { let near = false; for (let i = 1; i <= 12 && !near; i++) { stroke.mid.mix(was, pose, i / 12); near = segSeg(stroke.mid.base(A), stroke.mid.tip(B), p.a, p.b, hit).d < .06; } p.m.material.emissiveIntensity = near ? 1 : .25; if (near && v > 1.5 && menuFor > 1) { sparks.burst(hit.at, ME, 30, 1); play('score', hit.at); buzz(1, 90); start(p.id); break; } } }
+  pose.tip(stroke.last); stroke.pose?.copy(pose); sparks.step(dt); red.k = Math.max(0, red.k - dt * 2.2); red.m.material.opacity = red.k * .7; red.m.visible = red.k > 0;
+  camera.getWorldDirection(fwd); ears(head, fwd); hum(0, mine.g.position, mine.speed, playing && me.on); hum(1, theirs.g.position, theirs.speed, playing);
+}
+let last = 0; const loop = now => { const dt = clamp((now - last) / 1000, .001, .05); last = now; frame(dt); renderer.render(scene, camera); };
+window.riposte = { start, frame, renderer, scene, camera, flat, pose, head, showMenu, loop, get idle() { return idle; }, posts, cut, save, render: () => renderer.render(scene, camera) };
+size(); showMenu(); menu3d.visible = false; renderer.setAnimationLoop(loop);
