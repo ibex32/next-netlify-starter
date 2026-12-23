@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Watch the game</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Saira+Stencil+One&display=swap">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:#1b2018;color:#f1efe4;font:500 22px/1.4 'Barlow Condensed',system-ui,sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+main{height:100%;overflow:auto;display:grid;place-content:center;gap:16px;padding:24px;width:min(100%,520px);margin:auto}
+h1{margin:0;font:400 44px/1.05 'Saira Stencil One','Barlow Condensed',sans-serif}p{margin:0}
+input{font:400 34px 'Saira Stencil One',sans-serif;text-align:center;text-transform:uppercase;background:#3a4233;color:inherit;border:0;border-radius:4px;padding:10px;width:100%}
+button{font:700 20px 'Barlow Condensed',system-ui,sans-serif;min-height:48px;border:0;border-radius:4px;padding:0 18px;background:#ff6b3d;color:#1b0906;cursor:pointer}
+button.quiet{background:#3a4233;color:inherit;justify-self:start}
+form{display:grid;gap:12px}:focus-visible{outline:3px solid #ff6b3d;outline-offset:3px}
+</style></head><body>
+<main id="ask" hidden><h1>Watch the game</h1><p id="say">Type your family code. This screen remembers it, then shows whichever game is being played.</p><form><input id="code" maxlength="9" autocomplete="off" aria-label="Family code" placeholder="ABCD-EFGH"><button>Watch</button></form></main>
+<main id="idle" hidden><h1>Waiting for a game</h1><p id="which"></p><button class="quiet" id="change">Change code</button></main>
+<script>
+// One screen, one code. Listens to every game on that code and shows the one that started most recently.
+const GAMES=[{id:'trench',name:'Stand To',src:c=>'/live#'+c},{id:'keeper',name:'Safe Hands',src:c=>'https://keeper.ruddler.uk/watch#'+c}];
+const QUIET=4000, LINGER=20000, KEY='family-code', $=s=>document.querySelector(s), tidy=t=>String(t||'').toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g,'').slice(0,8);
+let code='', on=null, frame=null;
+try{ code=tidy(localStorage.getItem(KEY)); }catch{} { const h=tidy(location.hash.slice(1)); if(h.length===8) code=h; } if(code.length!==8) code='';
+const save=()=>{ try{ code?localStorage.setItem(KEY,code):localStorage.removeItem(KEY); }catch{} };
+function listen(g){ if(!code||g.ws) return; const w=g.ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/api/'+code+'/live?as=peek&game='+g.id);
+  w.onopen=()=>{ g.tries=0; };
+  w.onmessage=e=>{ if(e.data==='pong') return; const t=performance.now(); if(t-g.last>QUIET) g.began=t; g.last=t; if(g!==on) pick(); };
+  w.onclose=()=>{ if(g.ws!==w) return; g.ws=null; setTimeout(()=>listen(g),Math.min(15e3,1500*2**g.tries++)); }; }
+function show(g){ if(on===g) return; on=g; frame?.remove(); frame=null; if(g){ frame=document.createElement('iframe'); frame.allow='autoplay; fullscreen'; frame.title=g.name; frame.src=g.src(code); document.body.append(frame); } draw(); }
+function pick(){ const t=performance.now(), live=GAMES.filter(g=>t-g.last<QUIET).sort((a,b)=>b.began-a.began)[0]; if(live) show(live); else if(on&&t-on.last>LINGER) show(null); }
+function draw(){ $('#ask').hidden=!!code; $('#idle').hidden=!code||!!on; $('#which').textContent='Start '+GAMES.map(g=>g.name).join(' or ')+' on the headset and it appears here by itself. Code '+code.slice(0,4)+'-'+code.slice(4)+'.'; document.title=on?on.name+', live':'Watch the game'; }
+function start(){ save(); for(const g of GAMES){ const w=g.ws; g.ws=null; w?.close(); g.last=g.began=-1e9; g.tries=0; } on=null; frame?.remove(); frame=null; draw(); GAMES.forEach(listen); if(!code) $('#code').focus(); }
+$('form').onsubmit=e=>{ e.preventDefault(); const c=tidy($('#code').value); if(c.length!==8){ $('#say').textContent='The code is eight letters and numbers, with no I, O, 0 or 1.'; return; } code=c; start(); };
+const forget=()=>{ code=''; start(); }; $('#change').onclick=forget; addEventListener('message',e=>{ if(e.origin===location.origin&&e.data==='change-code') forget(); });
+setInterval(pick,500); setInterval(()=>GAMES.forEach(g=>{ if(g.ws?.readyState===1) g.ws.send('ping'); }),25e3); start();
+</script></body></html>
