@@ -1,0 +1,36 @@
+line=lambda s:I[find(s)]
+sol=cut('// ================= soldiers','// ================= weapons'); sol='\n'.join(l for l in sol.split('\n') if not l.startswith('const CAP='))
+sol=rep(sol,('varying vec3 vR;\\nmat4 bm','varying vec3 vR;varying float vBd;\\nmat4 bm'),('vR=position;','vR=position;vBd=mod(floor(iF.w/32768.),2.);'),("s.fragmentShader='varying vec3 vC;","s.fragmentShader='varying float vBd;varying vec3 vC;"),('vec3 tn=vT.rgb;','if(vBd>.5&&vC.y<.5&&vR.y>.712&&vR.z>.0){float bq=smoothstep(.806,.782,vR.y+.35*max(0.,vR.z-.13)-.18*max(0.,abs(vR.x)-.035));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.045,.03,.02)*(.7+.9*h3(floor(vR*900.))),bq*.86);}vec3 tn=vT.rgb;'),('soldier.json?v=5','soldier.json?v=6'),("tx('soldier.jpg',true)","tx('soldier.jpg?v=2',true)"),("SOL.list.sort((p,q)=>q.z-p.z);","for(const f of SOL.list) f.dd=(f.x-head.x)**2+(f.z-head.z)**2; SOL.list.sort((p,q)=>p.dd-q.dd);"),("near=a<(WATCH?3:inVR()?4:7)&&f.z>(inVR()?-15:-24)","near=a<(inVR()?4:7)&&f.dd<(inVR()?120:500)"),("far:mk('i2',26)","far:mk('i2',52)"))
+wep=cut('// ================= weapons','// ================= particles'); wep='\n'.join(l for l in wep.split('\n') if not l.startswith('const SLOT=') and not l.startswith('const PIVOT='))
+wep=rep(wep,("if(o.m.position.y<.06&&o.v.y<0){ o.m.position.y=.06;","const fy=hgt(o.m.position.x,o.m.position.z)+.03; if(o.m.position.y<fy&&o.v.y<0){ o.m.position.y=fy;"),("()=>portrait(i)","()=>{}"),("portrait(i);","0;"))
+par=rep(cut('// ================= particles','// ================= sound'),("const fl=q.z<-1.25&&q.z>-14?hgt(q.x,q.z):q.z>-.75?.05:0; if(fl&&","const fl=q.vy<0?hgt(q.x,q.z):-99; if("))
+aud=rep(cut('// ================= sound','// ================= state'),("ag.gain.value=.16","ag.gain.value=.17"))
+heatc=rep(cut('// barrels heat up','// ================= grenades'),
+ ("const waist=p=>Math.hypot(p.x-head.x,p.z-head.z)<.42&&p.y<head.y-.4&&p.y>head.y-1.05&&p.z>head.z-.3;","const waist=p=>{ const l=local(p,D); return Math.hypot(l.x,l.z)<.42&&l.y<-.4&&l.y>-1.05&&l.z>-.28; };"),
+ ("A.set(head.x+(gun.hand?-.2:.2),head.y-.62,head.z-.12).clone()","onBody(gun.hand?-.19:.19,-.62,.12)"),
+ ("clods.add(gun.pos.x+.03,gun.pos.y+.06,gun.pos.z-.05,rand(1.2,2.2),rand(1.4,2.4),rand(-.3,.5)","clods.add(gun.pos.x,gun.pos.y+.06,gun.pos.z,you.right.x*rand(1.2,2.2)+rand(-.2,.2),rand(1.4,2.4),you.right.z*rand(1.2,2.2)+rand(-.2,.2)"),
+ ("if(strike(","if(strike(") if "if(strike(" in cut('// barrels heat up','// ================= grenades') else ("const byHand=","const byHand="),
+ ("Fresh ones are at your waist","Fresh ones are in your pouch, at the waist"),("Empty. A drops it, or just swap in a fresh one","Empty. A drops it, then take a fresh one from your pouch"),
+ ("L1&&run.ap","false&&run.ap"))
+nadel='\n'.join([line('const nadeMat='),line('const NG=')])
+car='\n'.join(line(s) for s in ('function carLook','function placeCar','function carHit'))
+inp=cut('// ================= input','function placeGuns')
+inp=rep(inp,("ptr=new T.Vector2(0,.05), keys={};","ptr=new T.Vector2(0,.0), keys={}; let hoverIn=false;"),
+ ("const setPtr=e=>{","const setPtr=e=>{ hoverIn=e.pointerType!=='touch';"),
+ ("$('#mor').onclick=mortars; ",""),("$('#quit').onclick=()=>menu();","$('#quit').onclick=()=>pause(); V.addEventListener('pointerleave',()=>hoverIn=false); $('#run').onclick=()=>runTo(target); $('#halt').onclick=challenge; $('#swapg').onclick=()=>cycle(); for(const [b,v] of [['#tl',-1],['#tr',1]]){ $(b).addEventListener('pointerdown',()=>turnBtn=v); for(const n of ['pointerup','pointercancel','pointerleave']) $(b).addEventListener(n,()=>turnBtn=0); }"),
+ ("$('#aid').onclick=()=>{ const m=mates.find(m=>m.on&&m.down&&!m.gone); if(m) patch(m); };","$('#aid').onclick=()=>{ const m=hurtNear(); if(m&&run.dress){ run.dress--; if(m.tend){ m.tend.job=null; m.tend=null; } patch(m); } };"),
+ ("if(e.code==='KeyM') mortars();","if(e.code==='KeyW') runTo(target); if(e.code==='KeyF') challenge(); if(e.code==='KeyE'){ const l=lootHere(); if(l!==null) takeGun(l); }"),
+ ("if(/^Digit[1-6]$/.test(e.code)) wield(+e.code[5]-1);",""),
+ ("if(e.code==='Escape'&&(G.state==='fight'||G.state==='range')) menu();","if(e.code==='Escape'&&G.state==='play') pause();"))
+hnd=cut('function point(armed)','// lay the barrel')+'\n'+cut('let busyHand=false;','function holdVR(dt)')
+hnd=rep(hnd,("vig,board.mesh,ammoM","vig,capM,ammoM"),("G.state==='fight'","G.state==='play'"),("&&!WATCH",""),("G.env==='night'","dark()"),("if(held.k===2&&held.hand===i){ g='knife'; at=knifeM; } else ",""))
+vr=cut('// ================= VR session','let hudT=0;')
+vr=rep(vr,("camera.getWorldPosition(A); if(!Number.isFinite(A.x+A.y+A.z))","A.copy(p).applyMatrix4(rig.matrix); if(!Number.isFinite(A.x+A.y+A.z))"),("const off=Math.abs(A.x)>2.3||A.z<-1.35||A.z>.93||A.y<.4||A.y>2.2;","const off=Math.hypot(A.x,A.z)>.95||A.y<.3||A.y>2.3;"),("rig.rotation.set(0,0,0); mits.forEach","rig.rotation.set(0,0,0); lineM.visible=false; capM.visible=false; mits.forEach"),("size(); menu(); document.fonts?.load('400 50px \"Saira Stencil One\"').then(()=>{ if(WATCH) return; hud(); if(ui) panel.draw(); })","size(); document.fonts?.load('400 50px \"Special Elite\"').then(()=>{ hud(); if(ui) panel.draw(); })"))
+vr='\n'.join(l for l in vr.split('\n') if not l.startswith('function hold()') and not l.startswith('function carryOn()') and not l.startswith('function heldStep'))
+import re as _r
+vr=_r.sub(r"\$\('#note'\)\.textContent=vrOK\?'[^']*':'[^']*'","$('#note').textContent=vrOK?'Stand up for this one, with a clear metre round you. You will turn right round, and duck for real.':'Headphones on. Mouse aims and turns, click fires, S ducks, W runs to the hole you look at, R reloads, G throws.'",vr)
+tune='\n'.join(I[find('const TUNE = {'):find('// mag, seconds per shot')]).replace('ally: 1.25,','').replace("const EYE=1.62, GROUND=1.0, TOP=1.36, PZ=-.95, BACK=1.0, BACKTOP=2.4, KEY='stand-to-v1';","const EYE=1.62;")
+guns=cut('const GUNS = [','const MATES')
+J=rep(R('j_loop.js'),('/*INPUT*/',inp),('/*HANDS*/',hnd),('/*VR*/',vr),('/*SIZE*/',''))
+code='\n'.join(['let game=null; const WATCH=false;',tune,guns,helpers,R('a_scene.js'),R('b_world.js'),R('c_forest.js'),R('d_holes.js'),sol,wep,par,aud,R('e_core.js'),heatc,R('f_foes.js').replace('/*CARPARTS*/',car),R('g_men.js').replace('/*NADELINES*/',nadel),R('h_day.js'),R('i_ui.js'),J])
+code=code.replace("fetch('art/say","fetch('art/say")

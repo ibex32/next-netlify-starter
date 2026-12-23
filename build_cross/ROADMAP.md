@@ -1,0 +1,34 @@
+# The Crossroads: overnight build (Matt, 23 Dec 23:17: "go deep on design, realism, immersion; replace the current campaign; reskin and redo navigation if needed; comprehensive roadmap and execute")
+
+## His feedback this answers
+1. Enemy shoots through terrain, we can't shoot back -> ONE RULE FOR BULLETS (same ray for both sides)
+2. Enemy not advancing, mission unwinnable -> squads that manoeuvre for the junction, stuck detection, attack breaks on morale
+3. Voices robotic -> Kokoro voices (~/dl/voice/kok). Quiet lines matter most. Matt has NOT yet said if the audition passes.
+4. Squad identical -> 5 men known by sight (build, headgear, scarf, beard, coat), others are voices in far holes
+5. Trench too well made -> scraped foxholes, frozen dirt, logs, no shelf/board
+6. Wave simulator -> defend a crossroads, 360 degrees, attacks by road and through woods
+7. Terrain flat -> low rise above the junction, real slopes, dead ground
+8. Trees cartoony -> bare trunks + thin dark pines, many, painted treelines behind
+9. Squad static, pouring fire -> move between holes, duck, save ammo, drag wounded
+10. Summary board breaks illusion -> nothing floating mid-fight; pouches, shouts, men tell you things
+
+## Shape
+- `/` = The Crossroads (cross.html). `/arcade` = Stand To as it was at commit 6aee1e8 minus campaign entry. `/watch` keeps working for arcade.
+- cross.html is generated: `python3 cx/build.py` = kept core from index.html (cx/core/*.js) + new code (cx/*.js).
+
+## Stages (tick when TESTED, note commit)
+- [ ] S0 split: core extracted, page boots with guns/hands in an empty snowfield
+- [ ] S1 the place: height field, rise, junction, 4 roads, wall/barn/shrine/signpost, forest near+mid+painted, foxholes, sky, snow, light by time of day
+- [ ] S2 bullets: single ray function (terrain, trunks, walls, men) for everyone; penetration none; impacts per material
+- [ ] S3 enemy: squads, cover nodes, bounding, suppress, flank, retreat, take junction; stuck watchdog
+- [ ] S4 you: foxhole stance, rest gun on rim, move hole to hole, ammo in pouches, wounds, death -> become another man
+- [ ] S5 men: five characters, looks, holes, moves, ammo, drag wounded, talk
+- [ ] S6 voices: script, Kokoro generation, processing, spatial playback, priority queue
+- [ ] S7 day one: pre-dawn, tree-burst barrage, fog probe, lull, main attack + car, dusk, night challenge, dawn
+- [ ] S8 honest bot + headset tests + performance; ship; Worker route; old campaign removed from arcade
+- [ ] S9 days two and three with their own set pieces
+- [ ] S10 polish: breath, frost, footprints, letters, music-free sound bed, menus/reskin
+## Rules
+- Never touch main of next-netlify-starter, other Workers, Safe Hands. No digits in art/ names.
+- Test bot must aim and fire real rounds. Never use kill() in a balance test.
+## Log

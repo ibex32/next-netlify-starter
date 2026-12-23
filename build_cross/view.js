@@ -1,0 +1,2 @@
+game={T,scene,camera,renderer,hgt,solid,sky,stepSky,HOLES,TREES,walls,swayU,sun,rig,flares};
+window.standTo=game; sky('noon'); game.shot=(p,t,f=70)=>{ camera.fov=f; camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight,false); camera.position.set(...p); camera.lookAt(...t); swayU.head.value.copy(camera.position); camera.updateMatrixWorld(true); stepSky(.001); renderer.render(scene,camera); return [renderer.info.render.triangles,renderer.info.render.calls,renderer.domElement.toDataURL('image/jpeg',.85)]; };
