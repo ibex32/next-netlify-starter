@@ -1,3 +1,5 @@
 # Stand To
 WW2 trench last-stand game for a VR headset's browser. Served at https://trench.ruddler.uk from a pinned commit of this branch.
-Textures (Poly Haven, ambientCG) and gun recordings (The Free Firearm Sound Library) are CC0.
+
+- Textures (Poly Haven, ambientCG), gun recordings (The Free Firearm Sound Library) and the body, skin and garment base (MakeHuman) are CC0.
+- Running and falling motion: the data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. BVH conversion by B. Hahne.
