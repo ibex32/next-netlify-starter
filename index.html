@@ -204,7 +204,7 @@ const SOL={ready:false,n:0,list:[]}, RUNLEN=18;
 // One skinned body for everyone. Bones for every frame of captured motion live in a texture, so a whole platoon is two draw calls.
 // Kit: 1 helmet 2 cap 3 M1 helmet 4 Kar98k 5 MP40 6 MG42 7 Garand 8 BAR 9 braces 10 belt kit 11 pack
 const bits=(...k)=>k.reduce((s,b)=>s+2**b,0);
-fetch('art/soldier.json').then(r=>r.json()).then(j=>{
+fetch('art/soldier.json?v=3').then(r=>r.json()).then(j=>{
   const raw=(k,A_)=>{ const t=atob(j[k]),u=new Uint8Array(t.length); for(let i=0;i<t.length;i++) u[i]=t.charCodeAt(i); return new A_(u.buffer); };
   { const src=raw('bones',Uint16Array),w=j.nb*3; SOL.tex=new T.DataTexture(src,w,j.nf,T.RGBAFormat,T.HalfFloatType); SOL.tex.needsUpdate=true; }
   const P=Float32Array.from(raw('p',Int16Array),v=>v/16000), at=(a,n,z=false)=>new T.BufferAttribute(a,n,z), U=raw('u',Uint16Array);
