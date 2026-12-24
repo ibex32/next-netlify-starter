@@ -2,6 +2,7 @@
    python3 voice3.py refs | work <part> <of> | pack"""
 import sys,os,json,base64,hashlib,re,glob,numpy as np,parselmouth
 from voice import *
+import script2; VO.update(getattr(script2,'VO',{}))
 import sherpa_onnx as so
 M='/home/claude/dl/pocket/m/'; D='/home/claude/dl/pocket/takes/'; os.makedirs(D,exist_ok=True)
 def eng(n=1): return so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(pocket=so.OfflineTtsPocketModelConfig(lm_flow=M+'lm_flow.onnx',lm_main=M+'lm_main.onnx',encoder=M+'encoder.onnx',decoder=M+'decoder.onnx',text_conditioner=M+'text_conditioner.onnx',vocab_json=M+'vocab.json',token_scores_json=M+'token_scores.json'),num_threads=n)))
@@ -46,6 +47,7 @@ if __name__=='__main__':
     if sys.argv[1]=='refs':
         E=eng(2); R_={}
         for who,(sid,pace) in VO.items():
+            if os.path.exists(D+who+'.npz'): continue
             a=trim(np.array(tts.generate(CALM,sid=sid,speed=pace).samples,np.float32)); b=feat(a); hop=[feat(a[i:i+48000]) for i in range(0,len(a)-48000,24000)]; sd=np.std([h['mf'] for h in hop if h],0)+4
             base=dict(med=b['med'],mf=b['mf'],sd=sd); best=None
             for j in range(8):
@@ -55,17 +57,19 @@ if __name__=='__main__':
                 if best is None or sc>best[0]: best=(sc,y,round(lift,1),round(g,2),round(like,2))
             np.savez(D+who+'.npz',calm=a,loud=best[1],med=b['med'],mf=b['mf'],sd=sd); print(who,round(b['med']),'Hz, shouting',best[2:],flush=True)
     elif sys.argv[1]=='work':
-        part,of=int(sys.argv[2]),int(sys.argv[3]); E=eng(1); RF={w:dict(np.load(D+w+'.npz')) for w in VO}
+        part,of=int(sys.argv[2]),int(sys.argv[3]); E=eng(1); RF={w:dict(np.load(D+w+'.npz')) for w in VO if os.path.exists(D+w+'.npz')}
         for i,(who,how,t) in enumerate(lines()):
             fn=D+key(who,how,t)+'.npz'
             if i%of!=part or os.path.exists(fn): continue
+            if who not in RF: continue
             r=RF[who]; base=dict(med=float(r['med']),mf=r['mf'],sd=r['sd']); ref=r['loud'] if how in'cs' else r['calm']; sid,pace=VO[who]; tx=spoken(t); tx=tx.replace('.','!') if how=='s' else tx
             dur=len(trim(np.array(tts.generate(tx,sid=sid,speed=pace*{'q':.95,'t':1,'c':1.05,'s':1.12}[how]).samples,np.float32)))/24000; best=(-99,None,None)
             for j in range(7):
                 y=trim(say(E,ref,tx,i*13+j+1,.7 if how in'qt' else .85)); s,inf=judge(y,t,how,base,dur)
                 if s>best[0]: best=(s,y,inf)
                 if best[2] and isinstance(best[2],dict) and (j>=1 and best[2]['core']>2.7 or j>=2 and best[2]['core']>2.35) or j>=4: break
-            np.savez(fn,y=best[1],s=best[0]); print(i,who,how,round(best[0],2),best[2],t[:44],flush=True)
+            np.savez(fn,y=best[1],s=best[0]); CNT=globals().get('CNT',0)+1; print(i,who,how,round(best[0],2),best[2],t[:44],flush=True)
+            if CNT>=14: sys.exit(3)
     else:
         FX={'q':'highpass=f=80,equalizer=f=250:t=q:w=1:g=1.2,acompressor=threshold=-24dB:ratio=2:attack=8:release=160:makeup=2','t':'highpass=f=90,equalizer=f=2600:t=q:w=1:g=1.5,acompressor=threshold=-22dB:ratio=2.3:attack=6:release=120:makeup=2',
             'c':'highpass=f=130,equalizer=f=2300:t=q:w=1:g=3,acompressor=threshold=-24dB:ratio=3:attack=4:release=100:makeup=3','s':'highpass=f=160,equalizer=f=1400:t=q:w=.9:g=2.5,equalizer=f=2900:t=q:w=1.1:g=3.5,acompressor=threshold=-26dB:ratio=4:attack=3:release=90:makeup=4'}
