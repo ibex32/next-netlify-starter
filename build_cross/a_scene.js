@@ -20,6 +20,7 @@ const skyM=new T.Mesh(new T.SphereGeometry(300,32,20),new T.ShaderMaterial({side
 const SKY={
   predawn:{b:'#0a0f18',a:'#18202b',g:'#1c2836',az:1.9,st:.9,sun:.20,sc:'#9fb6da',se:.9,hemi:.30,fill:.12,env:.10,near:14,far:120,fog:'#111821',lit:.12,back:.17,bc:'#8da4c4'},
   fog:{b:'#7c8791',a:'#99a2a9',g:'#5a5048',az:1.7,st:0,sun:.25,sc:'#e2e6ee',se:.35,hemi:1.35,fill:.3,env:.5,near:3,far:43,fog:'#99a2a9',lit:.8,back:.0,bc:'#99a2a9'},
+  haze:{b:'#7e8993',a:'#a9b0b6',g:'#6d5a46',az:1.55,st:0,sun:.6,sc:'#f2e6d4',se:.35,hemi:1.35,fill:.34,env:.54,near:6,far:74,fog:'#a2aab1',lit:.88,back:.30,bc:'#c9cfd4'},
   morning:{b:'#7a8794',a:'#b9bfc3',g:'#8a6a48',az:1.35,st:0,sun:1.15,sc:'#ffe3c0',se:.35,hemi:1.35,fill:.38,env:.58,near:14,far:135,fog:'#aab2b9',lit:.95,back:.80,bc:'#ffffff'},
   noon:{b:'#8f979e',a:'#bcc2c6',g:'#3c3a36',az:.2,st:0,sun:.7,sc:'#eef1f6',se:.9,hemi:1.6,fill:.42,env:.62,near:12,far:120,fog:'#afb6bc',lit:1,back:.82,bc:'#fbfdff'},
   snow:{b:'#878f97',a:'#a9b0b6',g:'#000000',az:.2,st:0,sun:.3,sc:'#eef1f6',se:.9,hemi:1.5,fill:.4,env:.6,near:4,far:66,fog:'#a4abb2',lit:.92,back:.35,bc:'#c9d0d6'},

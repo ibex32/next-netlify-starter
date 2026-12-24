@@ -18,9 +18,9 @@ car='\n'.join(line(s) for s in ('function carLook','function placeCar','function
 inp=cut('// ================= input','function placeGuns')
 inp=rep(inp,("ptr=new T.Vector2(0,.05), keys={};","ptr=new T.Vector2(0,.0), keys={}; let hoverIn=false;"),
  ("const setPtr=e=>{","const setPtr=e=>{ hoverIn=e.pointerType!=='touch';"),
- ("$('#mor').onclick=mortars; ",""),("$('#quit').onclick=()=>menu();","$('#quit').onclick=()=>pause(); V.addEventListener('pointerleave',()=>hoverIn=false); $('#run').onclick=()=>runTo(target); $('#halt').onclick=challenge; $('#swapg').onclick=()=>cycle(); for(const [b,v] of [['#tl',-1],['#tr',1]]){ $(b).addEventListener('pointerdown',()=>turnBtn=v); for(const n of ['pointerup','pointercancel','pointerleave']) $(b).addEventListener(n,()=>turnBtn=0); }"),
+ ("$('#mor').onclick=mortars; ",""),("$('#quit').onclick=()=>menu();","$('#quit').onclick=()=>pause(); V.addEventListener('pointerleave',()=>hoverIn=false); $('#run').onclick=()=>runTo(target); $('#halt').onclick=challenge; $('#grab').onclick=()=>G.grab?.(); $('#zook').onclick=()=>ZK.up?dropZook():takeZook(1); $('#swapg').onclick=()=>cycle(); for(const [b,v] of [['#tl',-1],['#tr',1]]){ $(b).addEventListener('pointerdown',()=>turnBtn=v); for(const n of ['pointerup','pointercancel','pointerleave']) $(b).addEventListener(n,()=>turnBtn=0); }"),
  ("$('#aid').onclick=()=>{ const m=mates.find(m=>m.on&&m.down&&!m.gone); if(m) patch(m); };","$('#aid').onclick=()=>{ const m=hurtNear(); if(m&&run.dress){ run.dress--; if(m.tend){ m.tend.job=null; m.tend=null; } patch(m); } };"),
- ("if(e.code==='KeyM') mortars();","if(e.code==='KeyW') runTo(target); if(e.code==='KeyF') challenge(); if(e.code==='KeyE'){ const l=lootHere(); if(l!==null) takeGun(l); }"),
+ ("if(e.code==='KeyM') mortars();","if(e.code==='KeyW') runTo(target); if(e.code==='KeyB') ZK.up?dropZook():takeZook(1); if(e.code==='KeyF') challenge(); if(e.code==='KeyE'){ if(G.grab){ G.grab(); return; } const l=lootHere(); if(l!==null) takeGun(l); }"),
  ("if(/^Digit[1-6]$/.test(e.code)) wield(+e.code[5]-1);",""),
  ("if(e.code==='Escape'&&(G.state==='fight'||G.state==='range')) menu();","if(e.code==='Escape'&&G.state==='play') pause();"))
 hnd=cut('function point(armed)','// lay the barrel')+'\n'+cut('let busyHand=false;','function holdVR(dt)')
@@ -34,9 +34,18 @@ vr=_r.sub(r"\$\('#note'\)\.textContent=vrOK\?'[^']*':'[^']*'","$('#note').textCo
 tune='\n'.join(I[find('const TUNE = {'):find('// mag, seconds per shot')]).replace('ally: 1.25,','').replace("const EYE=1.62, GROUND=1.0, TOP=1.36, PZ=-.95, BACK=1.0, BACKTOP=2.4, KEY='stand-to-v1';","const EYE=1.62;")
 guns=cut('const GUNS = [','const MATES')
 J=rep(R('j_loop.js'),('/*INPUT*/',inp),('/*HANDS*/',hnd),('/*VR*/',vr),('/*SIZE*/',''))
-code='\n'.join(['let game=null; const WATCH=false;',tune,guns,helpers,R('a_scene.js'),R('b_world.js'),R('c_forest.js').replace('/*RUINS*/',R('c_ruins.js')),R('d_holes.js'),sol,wep,R('l_para.js'),par,aud,R('e_core.js'),heatc,R('f_foes.js').replace('/*CARPARTS*/',car),R('g_men.js').replace('/*NADELINES*/',nadel),R('k_watch.js'),R('h_day.js'),R('i_ui.js'),J])
+code='\n'.join(['let game=null; const WATCH=false;',tune,guns,helpers,R('a_scene.js'),R('b_world.js'),R('c_forest.js').replace('/*RUINS*/',R('c_ruins.js')),R('d_holes.js'),sol,wep,R('l_para.js'),par,aud,R('e_core.js'),heatc,R('f_foes.js').replace('/*CARPARTS*/',car),R('g_men.js').replace('/*NADELINES*/',nadel),R('m_life.js'),R('n_zook.js'),R('k_watch.js'),R('h_day.js'),R('o_night.js'),R('i_ui.js'),J])
 code=code.replace("fetch('art/say","fetch('art/say")
 
 code=rep(code,('near?0:.8','near?0:SHARP.fov'),('Math.min(real,.05); last=now;','Math.min(real,.05); last=now; if(inVR()) SHARP.tick(real);'))
 
 code=rep(code,('m[0]+=n0.getX(t+k);m[1]+=n0.getY(t+k);m[2]+=n0.getZ(t+k); }','}{ const X=[0,1,2].map(k=>[p0.getX(t+k)*sx,p0.getY(t+k)*sy,p0.getZ(t+k)*sz]),a=[0,1,2].map(k=>X[1][k]-X[0][k]),b=[0,1,2].map(k=>X[2][k]-X[0][k]); m[0]=a[1]*b[2]-a[2]*b[1];m[1]=a[2]*b[0]-a[0]*b[2];m[2]=a[0]*b[1]-a[1]*b[0]; }'))
+
+code=rep(code,("if(!SOL.ready) return; let a=0,b=0;","if(!SOL.ready) return; let a=0,b=0; if(typeof bodies!=='undefined') for(const q of bodies) SOL.list.push(q);"),
+ ("const one=!both&&near&&AI.w>.35, L=one?(side>0?2:1):0; if(L+gun.i*4!==AI.L){ AI.L=L+gun.i*4; const put=o=>o.traverse(q=>q.layers.set(L)); gunMesh.forEach((m,i)=>m.traverse(q=>q.layers.set(i===gun.i?L:0))); [gripM,foreM,ammoM,lensM,beadM,hotM].forEach(put); renderer.xr.setFoveation?.(near?0:SHARP.fov); }",
+  "MONO.w=clamp(MONO.w+(near&&!both?dt*3.2:-dt*4),0,1); if(!MONO.set){ MONO.set=1; [...gunMesh,gripM,foreM,ammoM,lensM,beadM,hotM].forEach(o=>o.traverse(monoOn)); } const fk=near?1:0; if(AI.L!==fk){ AI.L=fk; renderer.xr.setFoveation?.(near?0:SHARP.fov); }"),
+ ("const bothEyes=()=>{ AI.on=false; AI.w=0; AI.L=-1; [...gunMesh,gripM,foreM,ammoM,lensM,beadM,hotM].forEach(o=>o.traverse(q=>q.layers.set(0)));","const bothEyes=()=>{ AI.on=false; AI.w=0; AI.L=-1; MONO.w=0;"),
+ ("function aimEye(dt,k){","""// A rifle at your cheek is so close that each eye gets a different picture of it, and two rifles is worse than none. So while you aim, the second eye is
+// shown the rifle from where the first eye sits: both see one rifle, sights in line, and it eases over as you bring it up
+const MONO={w:0,set:0,d:v3()}; function monoOn(o){ if(!o.isMesh||o.userData.mono) return; o.userData.mono=1; const keep=[0,0,0]; let moved=false; o.onBeforeRender=(r,s,cam)=>{ moved=false; if(!MONO.w||!inVR()) return; const xc=renderer.xr.getCamera().cameras; if(xc.length<2) return; const aim=xc[AI.side>0?1:0]; if(cam===aim||!xc.includes(cam)) return; const w=MONO.w*MONO.w*(3-2*MONO.w), e=o.matrixWorld.elements,a=cam.matrixWorld.elements,b=aim.matrixWorld.elements; moved=true; for(let k=0;k<3;k++){ keep[k]=e[12+k]; e[12+k]+=(a[12+k]-b[12+k])*w; } if(o===lensM){ o.material.uniforms.c.value.x+=e[12]-keep[0]; o.material.uniforms.c.value.y+=e[13]-keep[1]; o.material.uniforms.c.value.z+=e[14]-keep[2]; o.material.uniformsNeedUpdate=true; } }; o.onAfterRender=()=>{ if(!moved) return; const e=o.matrixWorld.elements; if(o===lensM){ o.material.uniforms.c.value.x-=e[12]-keep[0]; o.material.uniforms.c.value.y-=e[13]-keep[1]; o.material.uniforms.c.value.z-=e[14]-keep[2]; } for(let k=0;k<3;k++) e[12+k]=keep[k]; moved=false; }; }
+function aimEye(dt,k){"""))

@@ -38,6 +38,10 @@ def lines():
     S=[]
     for f in('say_one','say_two'):
         for v in json.load(open(f'../site/art/{f}.json')).values(): S+=[(l[0],l[1],l[2]) for l in v]
+    if os.environ.get('NEW'):
+        import script3 as Z; S=[]; L=[]
+        for d in(Z.ZOOK,Z.AMMO,Z.RUN_): S+=[x for v in d.values() for x in v]
+        for h,ls in Z.CALL.values(): S+=[(w,h,t) for w in Z.CALLERS for t in ls]
     out=[]; seen=set()
     for x in S+L:
         if x not in seen: seen.add(x); out.append(x)
@@ -95,4 +99,17 @@ if __name__=='__main__':
                     if r: l[4],l[3]=r
                     else: miss+=1
             json.dump(j,open(f'../site/art/{f}.json','w'))
+        import script3 as Z; cj={}; sc={}
+        for w in Z.CALLERS:
+            for k,(h,ls) in Z.CALL.items():
+                for t in ls:
+                    r=done(w,h,t)
+                    if r: cj.setdefault(w,{}).setdefault(k,[]).append([t,r[1],r[0]])
+                    else: miss+=1
+        for pre,d in(('zk_',Z.ZOOK),('am_',Z.AMMO),('rn_',Z.RUN_)):
+            for k,v in d.items():
+                sc[pre+k]=[]
+                for w,h,t in v:
+                    r=done(w,h,t); sc[pre+k].append([w,h,t,r[1] if r else 2,r[0] if r else '']); miss+=not r
+        json.dump(cj,open('../site/art/say_calls.json','w')); json.dump(sc,open('../site/art/say_new.json','w'))
         print('missing',miss,[os.path.getsize(f'../site/art/{f}.json')>>10 for f in('say_barks','say_one','say_two')])

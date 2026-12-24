@@ -1,5 +1,5 @@
 import sys,json,base64,time; from models import *; from axis import *; import mats; from mats import *; from PIL import Image
-g=sys.argv[1]; R=1024 if g in('kar','mpf','mgbig','colt','nade','kit','car') else 2048; t0=time.time()
+g=sys.argv[1]; R=1024 if g in('kar','mpf','zook','colt','nade','kit','car') else 2048; t0=time.time()
 reset(); OBJ.clear(); TEXT.clear(); sc=C.scene; sc['gun']=g; info=GUNS[g](); SCL=info.pop("scale",20000)
 for o in OBJ+TEXT:
     if 'bev' in o: solidify(o)
