@@ -29,7 +29,7 @@ const HOLES=[ // x, z, which way it looks (0 = north, clockwise), name
 const DEEP=1.14, RIM=.13; HOLES.forEach((h,i)=>{ h.i=i; h.r=h.cp?1.10:.80; h.y=bil(HG_,h.x,h.z)-DEEP+.05; h.top=h.y+DEEP+RIM; h.men=[]; h.hits=0; });
 // not a crater: a slot hacked out for two men shoulder to shoulder, 1.8 by 1.2 metres, with corners. Everything in it is in reach from the middle. How far the edge is from the middle, that way
 HOLES.forEach(h=>{ h.wx=h.r*1.15; h.wz=h.r*.725; h.cf=Math.cos(h.face); h.sf=Math.sin(h.face); });
-const hR=(h,dx,dz,d=Math.hypot(dx,dz)||1e-6)=>{ const u=Math.abs(dx*h.cf+dz*h.sf)/d/h.wx, v=Math.abs(dx*h.sf-dz*h.cf)/d/h.wz, a=(u*u*u)**2, b=(v*v*v)**2; return (a*a+b*b)**(-1/12); }, inSlot=(h,x,z,k=0)=>{ const dx=x-h.x,dz=z-h.z,d=Math.hypot(dx,dz); return d<h.r*1.42+k&&d<hR(h,dx,dz,d)+k; };
+const hR=(h,dx,dz,d=Math.hypot(dx,dz))=>{ d=d||1e-6; const u=Math.abs(dx*h.cf+dz*h.sf)/d/h.wx, v=Math.abs(dx*h.sf-dz*h.cf)/d/h.wz, a=(u*u*u)**2, b=(v*v*v)**2; return (a*a+b*b)**(-1/12); }, inSlot=(h,x,z,k=0)=>{ const dx=x-h.x,dz=z-h.z,d=Math.hypot(dx,dz); return d<h.r*1.42+k&&d<hR(h,dx,dz,d)+k; };
 const craters=[];
 function hgt(x,z){ let y=bil(HG_,x,z); for(const c of craters){ const d=Math.hypot(x-c[0],z-c[1])/c[2]; if(d<1.5) y+=d<1?-(1-d*d)*c[2]*.30:.10*c[2]*Math.max(0,1-Math.abs(d-1.1)*2.4); }
   if(x*x+z*z<900) for(const h of HOLES){ const dx=x-h.x,dz=z-h.z,d=Math.hypot(dx,dz); if(d>h.r*1.42+1.3) continue; const R_=hR(h,dx,dz,d); if(d<R_) return h.y; if(d>R_+1.3) continue; const f=.62+.38*(dx*Math.sin(h.face)-dz*Math.cos(h.face))/(d||1), e=(d-R_)/1.3; y=lerp(Math.max(y,h.y+DEEP-.05),y,ss(.4,1,e))+RIM*(.55+f)*Math.exp(-(((e-.16)/.26)**2)); } return y; }

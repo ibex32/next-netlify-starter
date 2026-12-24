@@ -18,9 +18,9 @@ car='\n'.join(line(s) for s in ('function carLook','function placeCar','function
 inp=cut('// ================= input','function placeGuns')
 inp=rep(inp,("ptr=new T.Vector2(0,.05), keys={};","ptr=new T.Vector2(0,.0), keys={}; let hoverIn=false;"),
  ("const setPtr=e=>{","const setPtr=e=>{ hoverIn=e.pointerType!=='touch';"),
- ("$('#mor').onclick=mortars; ",""),("$('#quit').onclick=()=>menu();","$('#quit').onclick=()=>pause(); V.addEventListener('pointerleave',()=>hoverIn=false); $('#run').onclick=()=>runTo(target); $('#halt').onclick=challenge; $('#grab').onclick=()=>G.grab?.(); $('#zook').onclick=()=>ZK.up?dropZook():takeZook(1); $('#swapg').onclick=()=>cycle(); for(const [b,v] of [['#tl',-1],['#tr',1]]){ $(b).addEventListener('pointerdown',()=>turnBtn=v); for(const n of ['pointerup','pointercancel','pointerleave']) $(b).addEventListener(n,()=>turnBtn=0); }"),
+ ("$('#mor').onclick=mortars; ",""),("$('#quit').onclick=()=>menu();","$('#quit').onclick=()=>pause(); V.addEventListener('pointerleave',()=>hoverIn=false); $('#run').onclick=()=>runTo(target); $('#halt').onclick=challenge; $('#grab').onclick=()=>G.grab?G.grab():useHandy(); $('#zook').onclick=()=>ZK.up?dropZook():takeZook(1); $('#swapg').onclick=()=>cycle(); for(const [b,v] of [['#tl',-1],['#tr',1]]){ $(b).addEventListener('pointerdown',()=>turnBtn=v); for(const n of ['pointerup','pointercancel','pointerleave']) $(b).addEventListener(n,()=>turnBtn=0); }"),
  ("$('#aid').onclick=()=>{ const m=mates.find(m=>m.on&&m.down&&!m.gone); if(m) patch(m); };","$('#aid').addEventListener('pointerdown',e=>{ aidOn=true; try{ e.target.setPointerCapture(e.pointerId); }catch{} }); for(const n of ['pointerup','pointercancel','lostpointercapture']) $('#aid').addEventListener(n,()=>aidOn=false);"),
- ("if(e.code==='KeyM') mortars();","if(e.code==='KeyW') runTo(target); if(e.code==='KeyB') ZK.up?dropZook():takeZook(1); if(e.code==='KeyF') challenge(); if(e.code==='KeyE'){ if(G.grab){ G.grab(); return; } const l=lootHere(); if(l!==null) takeGun(l); }"),
+ ("if(e.code==='KeyM') mortars();","if(e.code==='KeyW') runTo(target); if(e.code==='KeyB') ZK.up?dropZook():takeZook(1); if(e.code==='KeyF') challenge(); if(e.code==='KeyE'){ if(G.grab){ G.grab(); return; } if(handy()){ useHandy(); return; } const l=lootHere(); if(l!==null) takeGun(l); }"),
  ("if(/^Digit[1-6]$/.test(e.code)) wield(+e.code[5]-1);",""),
  ("if(e.code==='Escape'&&(G.state==='fight'||G.state==='range')) menu();","if(e.code==='Escape'&&G.state==='play') pause();"))
 hnd=cut('function point(armed)','// lay the barrel')+'\n'+cut('let busyHand=false;','function holdVR(dt)')
@@ -92,8 +92,38 @@ code=rep(code,("d=butt.distanceTo(seat), ahead=dir.dot(look), on=SH.on?d<.32&&ah
  ("if(sh&&AI.w) gun.pos.addScaledVector(off,smooth(AI.w));",""),
  ("MONO.w=clamp(MONO.w+(near&&!both?dt*3.2:-dt*4),0,1);","MONO.w=clamp(MONO.w+(near&&!both?dt*2:-dt*3),0,1);"))
 # hands and a short cuff. A headset knows where your hands are and nothing about your elbows
-code=rep(code,("h.setAttribute('aF',F); h.setIndex(I);","h.setAttribute('aF',F); h.setIndex(I); { const a=h.index.array,o=[]; for(let q=0;q<a.length;q+=3){ const c=[0,1,2].map(k=>U.getY(a[q+k])); if(!c.every(v=>v>.66&&v<.895)) o.push(a[q],a[q+1],a[q+2]); } h.setIndex(o); }"),
+code=rep(code,("h.setAttribute('aF',F); h.setIndex(I);","h.setAttribute('aF',F); h.setIndex(I); { const a=h.index.array,o=[]; for(let q=0;q<a.length;q+=3){ const c=[0,1,2].map(k=>U.getY(a[q+k])); if(!c.every(v=>v>.66&&v<.895)) o.push(a[q],a[q+1],a[q+2]); } h.setIndex(o); capCuff(h); }"),
  ("stepArms(); swapProps();","swapProps();"))
 
 # reach: the nearest thing within a comfortable stretch, not a pixel hunt
 code=rep(code,("h.pos.distanceTo(LOOT[L].p)<.42","h.pos.distanceTo(LOOT[L].p)<.55"),("h.pos.distanceTo(gun.pos)<.16) gun.hand=i;","h.pos.distanceTo(gun.pos)<.20) gun.hand=i;"))
+
+# ---- loading: replaced whole
+def swapfn(code,start,end,new=''):
+    a=code.index(start); b=code.index(end,a); return code[:a]+new+code[b:]
+code=swapfn(code,"function insert(){ const i=gun.i","function reload(){",R('w_load.js'))
+code=swapfn(code,"const ammo=canvasTex(192,144","// ---------- in flight ----------",'')
+code=rep(code,("if(i!==gun.hand){ if(held.k===0","if(i!==gun.hand){ if(work.held||LD.on||work.racking) g='nade'; else if(held.k===0"),
+ ("bead(); fistOf(0); fistOf(1); ammoM.visible=!ui&&(OPT.count||seized[gun.i]); ammoM.position.set(-.068,GEO[gun.i].eye+.004,-.16)","bead(); fistOf(0); fistOf(1); loadHand(); autoLoad(dt); ammoM.visible=!ui&&(OPT.pips!==false||!!seized[gun.i]); ammoM.position.set(-.074,GEO[gun.i].eye+.002,-.17)"),
+ ("else if(OPT.count||seized[gun.i]) ammo.draw();","else if(ammoM.visible) ammo.draw();"),
+ ("hud(); }\nconst cycle=","LD.on=false; hud(); }\nconst cycle="),
+ ("play('click',{gain:.7}); play('click',{gain:.7,delay:k.rl*.5}); play('click',{gain:.9,delay:k.rl*.92,rate:.8}); hud(); }","play('magout',{gain:.9,to:near}); hud(); }"),
+ ("Fresh ones are in your pouch, at the waist","Empty. Fresh ones are on your belt"),("Empty. A drops it, then take a fresh one from your pouch","Empty. Take a fresh one from your belt"),("Rack it: grip the handle, pull back","Now the bolt: grip the handle, pull it back"))
+
+code=rep(code,("if(zookFlat()) return; m.visible=true; m.position.copy(gun.pos); m.quaternion.copy(gun.q);","if(zookFlat()) return; m.visible=true; m.position.copy(gun.pos); m.quaternion.copy(gun.q); autoLoad(dt);"),
+ ("if(you.mode==='run') stepRun(dt); placeGuns();","stepBelt(); if(you.mode==='run') stepRun(dt); placeGuns();"),
+ ("game.dull=dull;","game.dull=dull; game.LD=LD; game.beltM=beltM; game.ammoM=ammoM; game.freshMesh=freshMesh;"))
+
+# the short cuff is closed off, so you never look down an empty sleeve
+code=rep(code,("const HG={}, HP=","""function capCuff(h){ const ix=[...h.index.array],P=h.attributes.position,N=h.attributes.normal,U=h.attributes.uv,F=h.attributes.aF,key=i=>Math.round(P.getX(i)*2e4)+','+Math.round(P.getY(i)*2e4)+','+Math.round(P.getZ(i)*2e4), E_=new Map(); for(let q=0;q<ix.length;q+=3) for(let k=0;k<3;k++){ const a=ix[q+k],b=ix[q+(k+1)%3],ka=key(a),kb=key(b),r=kb+'|'+ka; if(E_.has(r)) E_.delete(r); else E_.set(ka+'|'+kb,[a,b]); }
+  const L=[...E_.values()].filter(([a,b])=>[a,b].every(i=>U.getY(i)>.86&&U.getY(i)<.945)); if(L.length<6) return; const p=[...P.array.slice(0,P.count*3)],n=[],u=[],f=[]; for(let i=0;i<P.count;i++){ n.push(N.getX(i),N.getY(i),N.getZ(i)); u.push(U.getX(i),U.getY(i)); f.push(F.getX(i)); }
+  const c=v3(),w=v3(); for(const [a] of L) c.add(A.fromBufferAttribute(P,a)); c.divideScalar(L.length); for(const [a,b] of L) w.add(A.fromBufferAttribute(P,b).sub(c).cross(B.fromBufferAttribute(P,a).sub(c))); w.normalize(); const add=(v,k)=>{ p.push(v.x,v.y,v.z); C.copy(v).sub(c).normalize().multiplyScalar(k?.8:0).add(w).normalize(); n.push(C.x,C.y,C.z); u.push(.5+(v.x-c.x)*3,.93+(v.y-c.y)*.3); f.push(1); return p.length/3-1; }, o=add(c.clone().addScaledVector(w,.014),0); for(const [a,b] of L){ const i=add(v3().fromBufferAttribute(P,a),1),j=add(v3().fromBufferAttribute(P,b),1); ix.push(j,i,o); }
+  h.setAttribute('position',new T.Float32BufferAttribute(p,3)); h.setAttribute('normal',new T.Float32BufferAttribute(n,3)); h.setAttribute('uv',new T.Float32BufferAttribute(u,2)); h.setAttribute('aF',new T.Float32BufferAttribute(f,1)); h.setIndex(ix); }
+const HG={}, HP="""))
+
+code=rep(code,("if(k.id==='garand'&&gun.mag[1]===0){ playPing(mz);","if(k.id==='garand'&&gun.mag[1]===0){ playPing(mz); pingRush();"))
+
+# a hint is for somebody who does not know yet: each one is shown twice in a lifetime, not once a day
+code=rep(code,("const tell=(key,m,t=3)=>{ if((work.told[key]=(work.told[key]||0)+1)<=3) say(m,t); };","""const LRN=(()=>{ try{ return JSON.parse(localStorage.getItem('cross-learnt'))||{}; }catch{ return {}; } })(), learnt=(k,n=2)=>{ const c=(LRN[k]||0)+1; if(c>n) return false; LRN[k]=c; try{ localStorage.setItem('cross-learnt',JSON.stringify(LRN)); }catch{} return true; };
+const tell=(key,m,t=3)=>{ if(learnt('w_'+key,4)) say(m,t); };"""),
+ ("const off=Math.hypot(A.x,A.z)>.95||A.y<.3||A.y>2.3;","const off=A.y<.3||A.y>2.3; if(Math.hypot(A.x,A.z)>1.15&&!track.want){ if((track.far=(track.far||0)+dt)>.35){ track.far=0; G.blink=1; rig.position.x-=A.x; rig.position.z-=A.z; rig.updateMatrixWorld(true); } } else track.far=0;"))
