@@ -5,21 +5,22 @@
    "id": "fir-dark",
    "what": "living dark fir with drooping boughs, needle cards",
    "why": "Pine Road forest; the forest has only dead conifers so far. First of all: this gives the kit its needles",
-   "state": "taken",
-   "since": "2026-12-24T22:48Z"
+   "state": "done",
+   "note": "tree-fir-a to e. bare= sets how far up the living boughs start"
   },
   {
    "id": "oak-leafed",
    "what": "the existing oak recipe with living leaves: leaf cards from a CC0 leaf scan, thin and lit from behind, plus an autumn version",
    "why": "Matt’s green forest picture. Every tree is bare so far. Extend tree.py, do not start again",
-   "state": "taken",
-   "since": "2026-12-24T22:58Z"
+   "state": "done",
+   "note": "tree-oak-green-a to c and tree-oak-brown-a to c. Same letter, same tree"
   },
   {
    "id": "moss-hanging",
    "what": "curtains of hanging moss, soft",
    "why": "",
-   "state": "waiting"
+   "state": "taken",
+   "since": "2026-12-24T23:08Z"
   },
   {
    "id": "root-arch",
@@ -902,6 +903,128 @@
    "state": "done",
    "made": [
     "tree-mast-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-fir-b",
+   "seed": 15,
+   "options": {
+    "kind": "fir",
+    "bare": 0.38
+   },
+   "state": "done",
+   "made": [
+    "tree-fir-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-fir-c",
+   "seed": 29,
+   "options": {
+    "kind": "fir",
+    "bare": 0.08
+   },
+   "state": "done",
+   "made": [
+    "tree-fir-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-fir-d",
+   "seed": 46,
+   "options": {
+    "kind": "fir",
+    "bare": 0.55
+   },
+   "state": "done",
+   "made": [
+    "tree-fir-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-fir-e",
+   "seed": 62,
+   "options": {
+    "kind": "fir"
+   },
+   "state": "done",
+   "made": [
+    "tree-fir-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-oak-green-b",
+   "seed": 12,
+   "options": {
+    "kind": "oak",
+    "leaf": "oak"
+   },
+   "state": "done",
+   "made": [
+    "tree-oak-green-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-oak-green-c",
+   "seed": 27,
+   "options": {
+    "kind": "oak",
+    "leaf": "oak",
+    "full": 0.7
+   },
+   "state": "done",
+   "made": [
+    "tree-oak-green-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-oak-brown-b",
+   "seed": 12,
+   "options": {
+    "kind": "oak",
+    "leaf": "oak-brown",
+    "full": 0.55
+   },
+   "state": "done",
+   "made": [
+    "tree-oak-brown-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-oak-brown-c",
+   "seed": 27,
+   "options": {
+    "kind": "oak",
+    "leaf": "oak-brown",
+    "full": 0.3
+   },
+   "state": "done",
+   "made": [
+    "tree-oak-brown-c"
    ],
    "note": ""
   }

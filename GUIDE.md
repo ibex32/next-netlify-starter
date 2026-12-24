@@ -50,6 +50,7 @@ kit.ears(camera); rig.step(seconds);                   // every frame
 
 - Materials: `python3 recipes/materials.py`, after `recipes/oak.py` for the timber looks (it writes PNGs to `sheets/`, which are then saved as WebP).
 - The boat: `recipes/boat.py`, using Blender as a Python package (`pip install bpy`).
+- Leaves and needles: `recipes/leaves.py`. A look marked `cut` in `kit.json` is a sheet of four sprays with the gaps cut out. In a recipe, `s.spray(...)` hangs one; leaves bend, so they are never in the hit shape.
 - Sounds: `sound.js` holds the physical numbers for each matter. `recipes/recordings.py` fetches the real ones.
 - Voices: `recipes/voice.py`, with the cast in `kit.json`.
 - Check: `node test/sound.test.mjs && node test/mechanics.test.mjs`, then open `index.html` and look.
@@ -118,4 +119,4 @@ w.step(camera, seconds); w.draw(camera, seconds);
 
 ## Still to come in
 
-Tide and moon shade (The only shade), living faces and guns (Stand To), sword duels (Riposte). Clothes and bodies for Aschehafen do not exist yet. The trees are the weakest thing on the shelf: no living leaves or needles, and the pines are poles.
+Tide and moon shade (The only shade), living faces and guns (Stand To), sword duels (Riposte). Clothes and bodies for Aschehafen do not exist yet. The bare pines (`tree-mast`) are still poles: use `tree-fir` near the path.

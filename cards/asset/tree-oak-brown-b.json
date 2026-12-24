@@ -1,0 +1,32 @@
+{
+ "id": "asset/tree-oak-brown-b",
+ "level": "asset",
+ "name": "Oak in autumn B",
+ "aka": [
+  "autumn tree"
+ ],
+ "says": "ancient gnarled oak holding on to thin brown autumn leaves, thick mossy roots",
+ "tags": [
+  "forest",
+  "moss",
+  "autumn",
+  "leaves",
+  "tree"
+ ],
+ "files": "things/tree-oak-brown-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak",
+  "matter/leaf/oak-brown"
+ ],
+ "recipe": "forge/assets/tree.py",
+ "seed": 12,
+ "options": {
+  "kind": "oak",
+  "leaf": "oak-brown",
+  "full": 0.55
+ }
+}

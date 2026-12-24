@@ -1,0 +1,19 @@
+{
+ "id": "matter/leaf/oak",
+ "level": "matter",
+ "name": "Oak leaves",
+ "says": "twigs of green oak leaves, cut round",
+ "tags": [
+  "tree",
+  "forest",
+  "summer",
+  "cutout"
+ ],
+ "size": [
+  1,
+  1
+ ],
+ "files": "materials/leaf-oak_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

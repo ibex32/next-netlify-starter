@@ -1,0 +1,18 @@
+{
+ "id": "matter/bark/fir",
+ "level": "matter",
+ "name": "Fir bark",
+ "says": "thin scaly grey-brown fir bark with a little green",
+ "tags": [
+  "tree",
+  "forest",
+  "conifer"
+ ],
+ "size": [
+  1,
+  1
+ ],
+ "files": "materials/bark-fir_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

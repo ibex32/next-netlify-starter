@@ -1,0 +1,20 @@
+{
+ "id": "matter/leaf/fir",
+ "level": "matter",
+ "name": "Fir needles",
+ "says": "sprays of dark green fir needles, cut round",
+ "tags": [
+  "tree",
+  "forest",
+  "needles",
+  "conifer",
+  "cutout"
+ ],
+ "size": [
+  1.9,
+  1.9
+ ],
+ "files": "materials/leaf-fir_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

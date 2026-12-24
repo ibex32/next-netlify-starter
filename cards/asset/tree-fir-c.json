@@ -1,0 +1,36 @@
+{
+ "id": "asset/tree-fir-c",
+ "level": "asset",
+ "name": "Dark fir C",
+ "aka": [
+  "spruce",
+  "conifer",
+  "evergreen",
+  "pine"
+ ],
+ "says": "living dark fir with drooping boughs of green needles in tiers, bare lower trunk with dead snags",
+ "tags": [
+  "forest",
+  "needles",
+  "background",
+  "dark",
+  "pine road",
+  "aschehafen",
+  "tree"
+ ],
+ "files": "things/tree-fir-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/fir",
+  "matter/leaf/fir"
+ ],
+ "recipe": "forge/assets/tree.py",
+ "seed": 29,
+ "options": {
+  "kind": "fir",
+  "bare": 0.08
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "tree-oak-green-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "tree",
+ "seed": 12,
+ "options": {
+  "kind": "oak",
+  "leaf": "oak"
+ },
+ "size": [
+  10.23,
+  12.16,
+  7.45
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 87894,
+   "pieces": 3,
+   "mb": 2.57
+  },
+  "headset": {
+   "triangles": 19894,
+   "pieces": 3,
+   "mb": 0.67
+  },
+  "far": {
+   "triangles": 2586,
+   "pieces": 2,
+   "mb": 0.14
+  },
+  "hit": {
+   "triangles": 14000,
+   "pieces": 1,
+   "mb": 0.4
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.7,
+  "most": 17.2,
+  "worst": 78.2,
+  "false_most": 16.4
+ },
+ "matter": [
+  "bark/oak",
+  "bark/twig",
+  "leaf/oak"
+ ],
+ "lit": []
+}

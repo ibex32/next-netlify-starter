@@ -7,9 +7,22 @@ class S:
     """collects pieces by material. t is the tier being built; every piece gets its own random number so no two boards match"""
     def __init__(s,t,seed):
         # p decides what gets built, and is asked the same questions in every version. r is only for decoration
+        noise.seed_set(1)      # Blender seeds its noise from the clock when it starts: without this the same seed grew a different tree each time
         s.t=t; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
-    def add(s,m,V,F,U,rnd=None,moss=0,damp=0):
-        G=s.g.setdefault(m,dict(V=[],F=[],U=[],R=[],M=[],D=[])); b=len(G['V']); G['V']+=[tuple(v) for v in V]; G['F']+=[tuple(b+i for i in f) for f in F]; G['U']+=U; k=s.r.random() if rnd is None else rnd; G['R']+=[k]*len(V); G['M']+=[moss]*len(V) if np.isscalar(moss) else list(moss); G['D']+=[damp]*len(V) if np.isscalar(damp) else list(damp)
+    def add(s,m,V,F,U,rnd=None,moss=0,damp=0,sky=1.,N=None):
+        G=s.g.setdefault(m,dict(V=[],F=[],U=[],R=[],M=[],D=[],A=[],N=[])); b=len(G['V']); G['V']+=[tuple(v) for v in V]; G['F']+=[tuple(b+i for i in f) for f in F]; G['U']+=U; k=s.r.random() if rnd is None else rnd; G['R']+=[k]*len(V); G['M']+=[moss]*len(V) if np.isscalar(moss) else list(moss); G['D']+=[damp]*len(V) if np.isscalar(damp) else list(damp); G['A']+=[sky]*len(V) if np.isscalar(sky) else list(sky)
+        if N is not None: G['N']+=[tuple(n) for n in N]
+    def spray(s,m,a,d,up,L,cell,wide=1.,sag=0.,fold=.25,n=2,out=None,sky=1.,rnd=None):
+        """a cut-out spray of leaves (materials/leaf-*): grows from a towards d, its flat side facing up. cell: which of the four on the sheet.
+        out: the way the whole crown faces here, so a thousand flat cards light like one soft mass. sky: how much sky reaches it"""
+        a,d=V3(a),V3(d).normalized(); x=d.cross(V3(up)); x=x if x.length>1e-4 else d.orthogonal(); x.normalize(); u=x.cross(d); W=L*wide/2; u0,v0=(cell%2)*.5,.5-(cell//2)*.5; V=[];U=[];F=[];q=a.copy(); w=3 if fold else 2; e=d.copy()
+        for i in range(n+1):
+            t=i/n
+            if i: e=(e+V3((0,0,-sag/n))).normalized(); q=q+e*L/n
+            for j in range(w): k=j/(w-1)*2-1; V.append(q+x*W*k+(-u*W*fold*abs(k) if fold else V3())); U.append((u0+.5*j/(w-1),v0+.5*t))
+        for i in range(n):
+            for j in range(w-1): b=i*w+j; F.append((b,b+1,b+w+1,b+w))
+        o=(u*.8+V3(out)).normalized() if out is not None else u; s.add(m,V,F,[U[i] for f in F for i in f],rnd,sky=sky,N=[o]*len(V))
     def j(s,a): return (s.r.random()-.5)*2*a
     def strip(s,m):   # one board out of the picture
         n,o,sz=PLANKS[m]; k=s.r.integers(n); return 1-(o+(k+.10)/n),1-(o+(k+.90)/n),sz,s.r.random()
@@ -48,11 +61,13 @@ def split(L,step): n=max(1,round(L/step)); return [i/n*L for i in range(n+1)]
 def objects(s,tag=''):
     O={}
     for m,G in s.g.items():
-        me=bpy.data.meshes.new(tag+m); me.from_pydata(G['V'],[],G['F']); u=me.uv_layers.new(name='UVMap'); u.data.foreach_set('uv',np.array(G['U'],np.float32).ravel()); c=me.color_attributes.new('wear','FLOAT_COLOR','POINT'); c.data.foreach_set('color',np.stack([np.ones(len(G['V'])),G['R'],G['M'],G['D']],1).astype(np.float32).ravel())
+        me=bpy.data.meshes.new(tag+m); me.from_pydata(G['V'],[],G['F']); u=me.uv_layers.new(name='UVMap'); u.data.foreach_set('uv',np.array(G['U'],np.float32).ravel()); c=me.color_attributes.new('wear','FLOAT_COLOR','POINT'); c.data.foreach_set('color',np.stack([G['A'],G['R'],G['M'],G['D']],1).astype(np.float32).ravel())
         o=bpy.data.objects.new(tag+m,me); bpy.context.collection.objects.link(o); O[m]=o
+        if len(G['N'])==len(G['V']): [setattr(p,'use_smooth',True) for p in me.polygons]; me.normals_split_custom_set_from_vertices(G['N'])
     return O
 def smooth(O,ang=40):
     for m,o in O.items():
+        if m.startswith('leaf'): continue
         me=o.data; b=bmesh.new(); b.from_mesh(me); L=b.verts.layers.float_color['wear']; b.to_mesh(me); b.free()
         for p in me.polygons: p.use_smooth=m.startswith(('bark','ground','plaster','stone'))
         me.update()
@@ -60,11 +75,12 @@ def shade(O,rays=40,far=2.6,seed=3,ground=True):
     """how much sky each point can see: it darkens the corners. Worked out by looking out in many directions"""
     V=[];F=[]
     for m,o in O.items():
-        if m.startswith('glass'): continue
+        if m.startswith(('glass','leaf')): continue      # leaves let light by: a recipe says how much with sky
         b=len(V); V+=[v.co.copy() for v in o.data.vertices]; F+=[tuple(b+i for i in p.vertices) for p in o.data.polygons]
     if ground: b=len(V); V+=[V3((-90,-90,-.02)),V3((90,-90,-.02)),V3((90,90,-.02)),V3((-90,90,-.02))]; F.append((b,b+1,b+2,b+3))
     T=BVHTree.FromPolygons(V,F,epsilon=0); r=np.random.default_rng(seed); D=r.normal(size=(rays,3)); D/=np.linalg.norm(D,axis=1,keepdims=True); D=[V3(d) for d in D]
     for m,o in O.items():
+        if m.startswith('leaf'): continue
         me=o.data; N=[v.normal.copy() for v in me.vertices]; A=np.empty(len(me.vertices)); cache={}
         for i,v in enumerate(me.vertices):
             n=N[i]; key=(round(v.co.x,2),round(v.co.y,2),round(v.co.z,2),round(n.x,1),round(n.y,1),round(n.z,1)); a=cache.get(key)
@@ -77,7 +93,7 @@ def shade(O,rays=40,far=2.6,seed=3,ground=True):
                     if q is not None: h+=c*(1-(q/far)**.6)
                 a=cache[key]=1-h/max(t,1e-6)
             A[i]=a
-        c=me.color_attributes['wear']; w=np.empty(len(A)*4,np.float32); c.data.foreach_get('color',w); w=w.reshape(-1,4); w[:,0]=np.clip(A,.06,1); c.data.foreach_set('color',w.ravel())
+        c=me.color_attributes['wear']; w=np.empty(len(A)*4,np.float32); c.data.foreach_get('color',w); w=w.reshape(-1,4); w[:,0]=np.clip(A*w[:,0],.06,1); c.data.foreach_set('color',w.ravel())
 def tris(O): return {m:sum(len(p.vertices)-2 for p in o.data.polygons) for m,o in O.items()}
 def export(O,path):
     """our own plain writer: points, normals, picture coordinates in metres and the four wear values, one mesh per material"""
@@ -88,7 +104,7 @@ def export(O,path):
     return glb(path,M)
 def stray(A,B,n=6000,seed=1):
     """how far the hit shape strays from the real surface, both ways, in millimetres"""
-    def soup(O,skip=('glass','bark/twig','pc:glass','pc:bark/twig')):   # twigs bend out of the way: nothing under about 25 mm is solid
+    def soup(O,skip=('glass','bark/twig','leaf','pc:glass','pc:bark/twig','pc:leaf')):   # twigs bend out of the way: nothing under about 25 mm is solid
         V=[];F=[]
         for m,o in O.items():
             if m.startswith(skip): continue

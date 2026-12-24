@@ -1,0 +1,33 @@
+{
+ "id": "asset/tree-oak-green-c",
+ "level": "asset",
+ "name": "Oak in leaf C",
+ "aka": [
+  "leafy tree",
+  "green tree"
+ ],
+ "says": "ancient gnarled oak in full green summer leaf, thick mossy roots spreading over the ground",
+ "tags": [
+  "forest",
+  "moss",
+  "summer",
+  "leaves",
+  "tree"
+ ],
+ "files": "things/tree-oak-green-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak",
+  "matter/leaf/oak"
+ ],
+ "recipe": "forge/assets/tree.py",
+ "seed": 27,
+ "options": {
+  "kind": "oak",
+  "leaf": "oak",
+  "full": 0.7
+ }
+}

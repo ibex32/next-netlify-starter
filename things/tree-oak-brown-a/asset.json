@@ -1,0 +1,52 @@
+{
+ "id": "tree-oak-brown-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "tree",
+ "seed": 1,
+ "options": {
+  "kind": "oak",
+  "leaf": "oak-brown",
+  "full": 0.55
+ },
+ "size": [
+  10.22,
+  10.94,
+  9.07
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 78990,
+   "pieces": 3,
+   "mb": 2.14
+  },
+  "headset": {
+   "triangles": 18110,
+   "pieces": 3,
+   "mb": 0.56
+  },
+  "far": {
+   "triangles": 1998,
+   "pieces": 2,
+   "mb": 0.11
+  },
+  "hit": {
+   "triangles": 14000,
+   "pieces": 1,
+   "mb": 0.4
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.9,
+  "most": 14.5,
+  "worst": 100.0,
+  "false_most": 13.9
+ },
+ "matter": [
+  "bark/oak",
+  "bark/twig",
+  "leaf/oak-brown"
+ ],
+ "lit": []
+}

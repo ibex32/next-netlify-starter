@@ -242,6 +242,47 @@
       2
      ],
      "from": "Poly Haven"
+    },
+    "fir": {
+     "name": "Fir bark",
+     "size": [
+      1,
+      1
+     ],
+     "from": "Poly Haven"
+    }
+   }
+  },
+  "leaf": {
+   "name": "Leaves",
+   "sounds": "cloth",
+   "looks": {
+    "fir": {
+     "name": "Fir needles",
+     "size": [
+      1.9,
+      1.9
+     ],
+     "cut": true,
+     "from": "Poly Haven"
+    },
+    "oak": {
+     "name": "Oak leaves",
+     "size": [
+      1,
+      1
+     ],
+     "cut": true,
+     "from": "ambientCG"
+    },
+    "oak-brown": {
+     "name": "Brown oak leaves",
+     "size": [
+      1,
+      1
+     ],
+     "cut": true,
+     "from": "ambientCG"
     }
    }
   },

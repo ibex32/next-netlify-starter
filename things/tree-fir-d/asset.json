@@ -1,0 +1,51 @@
+{
+ "id": "tree-fir-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "tree",
+ "seed": 46,
+ "options": {
+  "kind": "fir",
+  "bare": 0.55
+ },
+ "size": [
+  5.2,
+  15.23,
+  4.58
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 27546,
+   "pieces": 3,
+   "mb": 0.78
+  },
+  "headset": {
+   "triangles": 5270,
+   "pieces": 3,
+   "mb": 0.18
+  },
+  "far": {
+   "triangles": 564,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "hit": {
+   "triangles": 8000,
+   "pieces": 1,
+   "mb": 0.22
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.0,
+  "most": 4.0,
+  "worst": 12.2,
+  "false_most": 3.9
+ },
+ "matter": [
+  "bark/fir",
+  "bark/twig",
+  "leaf/fir"
+ ],
+ "lit": []
+}

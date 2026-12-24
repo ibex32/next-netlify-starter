@@ -673,5 +673,53 @@
 "harbour",
 "coldfen"
 ]
+],
+"tree-fir": [
+"Dark fir",
+"living dark fir with drooping boughs of green needles in tiers, bare lower trunk with dead snags",
+[
+"spruce",
+"conifer",
+"evergreen",
+"pine"
+],
+[
+"forest",
+"needles",
+"background",
+"dark",
+"pine road",
+"aschehafen",
+"tree"
+]
+],
+"tree-oak-green": [
+"Oak in leaf",
+"ancient gnarled oak in full green summer leaf, thick mossy roots spreading over the ground",
+[
+"leafy tree",
+"green tree"
+],
+[
+"forest",
+"moss",
+"summer",
+"leaves",
+"tree"
+]
+],
+"tree-oak-brown": [
+"Oak in autumn",
+"ancient gnarled oak holding on to thin brown autumn leaves, thick mossy roots",
+[
+"autumn tree"
+],
+[
+"forest",
+"moss",
+"autumn",
+"leaves",
+"tree"
+]
 ]
 }

@@ -1,0 +1,19 @@
+{
+ "id": "matter/leaf/oak-brown",
+ "level": "matter",
+ "name": "Brown oak leaves",
+ "says": "twigs of brown autumn oak leaves, cut round",
+ "tags": [
+  "tree",
+  "forest",
+  "autumn",
+  "cutout"
+ ],
+ "size": [
+  1,
+  1
+ ],
+ "files": "materials/leaf-oak-brown_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}
