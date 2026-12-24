@@ -17,10 +17,10 @@ def rot(P,a,ax,c): from scipy.spatial.transform import Rotation as Ro; return Ro
 cloth=lambda P,F,base,s=0,k=1:dirt(P,nr(P,F),cavity(P,F,20)*1.6,base,k,s)
 weave=lambda P,a=900:.05*np.sign(np.sin(P[:,0]*a)*np.sin(P[:,1]*a)*np.cos(P[:,2]*a))
 # ---------------------------------------------------------------- helmet, net, scrim, straps
-C0=np.array([0,.862,.030]); A,Bz=.1215,.1435
+C0=np.array([0,.851,.041]); A,Bz=.1140,.1340
 def helm(u,v,off=0):
     """u round (0 front), v 0 crown to 1 rim"""
-    fr=np.cos(u); vv=np.clip(v/.90,0,1)*np.pi/2; r=np.sin(vv)**.90; y=.113*np.cos(vv)**.93; fl=np.clip((v-.90)/.10,0,1); r=r+.012*fl**1.5+fl**1.3*.13*np.clip(fr,0,1)**3+fl*.05*np.clip(-fr,0,1)**2; y=y-fl*(.026+.010*np.clip(np.abs(np.sin(u)),0,1)**2)+fl*.012*np.clip(fr,0,1)**2; P=np.stack([np.sin(u)*r*A,y,np.cos(u)*r*Bz],-1); return P
+    fr=np.cos(u); sn=np.abs(np.sin(u)); vv=np.clip(v/.82,0,1)*np.pi/2; r=np.sin(vv)**.90; y=.113*np.cos(vv)**.93; fl=np.clip((v-.82)/.18,0,1); br=np.clip((v-.92)/.08,0,1); r=r+.018*fl+.012*br**1.5+br**1.3*.115*np.clip(fr,0,1)**3+br*.035*np.clip(-fr,0,1)**2; y=y-fl*(.017*sn**1.5+.036*np.clip(-fr,0,1)**1.3-.003*np.clip(fr,0,1)); P=np.stack([np.sin(u)*r*A,y,np.cos(u)*r*Bz],-1); return P
 def shell(nu,nv): u,v=np.meshgrid(np.linspace(0,2*np.pi,nu,endpoint=False),np.linspace(.0008,1,nv)); P=helm(u.ravel(),v.ravel()); F=orient(P,grid(nu,nv)); return P,F,u.ravel(),v.ravel()
 P,F,u,v=shell(900,330); N=nr(P,F); q=np.stack([np.sin(u),np.cos(u)],1)*(np.arccos(np.clip(P[:,1]/.112,-1,1))**1.0*.122+np.maximum(0,-P[:,1])*1.0)[:,None]; q+=.0022*np.stack([vn(P,45,1),vn(P,45,2)],1); g=.0128; a=(q[:,0]+q[:,1])/g/1.414*2**.5/1.414; b=(q[:,0]-q[:,1])/g/1.414; da=np.abs(a-np.round(a))*g; db=np.abs(b-np.round(b))*g; st=np.maximum(np.sqrt(np.clip(1-(da/.00125)**2,0,1)),np.sqrt(np.clip(1-(db/.00125)**2,0,1))); kn=np.clip(1-(np.hypot(da,db)/.0027)**2,0,1)**.5; net=np.maximum(st*.0017,kn*.0029); tw=np.sin((q[:,0]*1.0+q[:,1]*.3)*5200)*.12
 scr=(fbm(P,34,3)>.16)&(st>.2)|(fbm(P,34,3)>.30)&(vn(P,190,2)>-.1); sc=scr*(.0016+.0014*vn(P,230,5)); H=np.maximum(net,sc)+.0004*vn(P,120,3)
@@ -63,8 +63,8 @@ def _rad():
     R=R.reshape(U.shape); ear=(np.abs(np.sin(U))>.8)&(V_>1.35); R=np.where(ear,np.minimum(R,.083),R); R[R==0]=np.nan; R=np.where(np.isnan(R),np.nanmedian(R),R); return nd.gaussian_filter(R,(2.2,2.2),mode=('nearest','wrap'))
 _R=_rad(); print('skull',_R.min().round(3),_R.max().round(3),_R[0].mean().round(3))
 def cap(nu,nv):
-    u,v=np.meshgrid(np.linspace(0,2*np.pi,nu,endpoint=False),np.linspace(.004,1,nv)); u,v=u.ravel(),v.ravel(); fr=np.cos(u); ph=np.clip(v/.8,0,1)*(1.66-.02*fr+.20*np.clip(-fr,0,1)-.05*np.abs(np.sin(u))**4); r=nd.map_coordinates(_R,[ph/2.1*47,u/(2*np.pi)*72],order=1,mode='grid-wrap'); r=r+.0075+.004*np.exp(-(ph/.5)**2)+.0045*S(.55,.74,v); D=np.stack([np.sin(u)*np.sin(ph),np.cos(ph),np.cos(u)*np.sin(ph)],1); P=D*r[:,None]; k=S(.80,1,v); P[:,1]+=k*.034; P+=D*(k**.4*.0085)[:,None]*[1,0,1]
-    return P,orient(P,grid(nu,nv)),u,v
+    u,v=np.meshgrid(np.linspace(0,2*np.pi,nu,endpoint=False),np.linspace(.004,1,nv)); u,v=u.ravel(),v.ravel(); fr=np.cos(u); ph=np.clip(v/.8,0,1)*(1.66-.02*fr+.20*np.clip(-fr,0,1)-.05*np.abs(np.sin(u))**4); r=nd.map_coordinates(_R,[ph/2.1*47,u/(2*np.pi)*72],order=1,mode='grid-wrap'); r=r+.0075+.004*np.exp(-(ph/.5)**2)+.0045*S(.55,.74,v); D=np.stack([np.sin(u)*np.sin(ph),np.cos(ph),np.cos(u)*np.sin(ph)],1); P=D*r[:,None]; k=np.clip((v-.8)/.2,0,1); p2=ph-k*.27; r2=nd.map_coordinates(_R,[p2/2.1*47,u/(2*np.pi)*72],order=1,mode='grid-wrap')+.0120+.0050*np.minimum(k*5,1)**.5; Q=np.stack([np.sin(u)*np.sin(p2),np.cos(p2),np.cos(u)*np.sin(p2)],1)*r2[:,None]; P=np.where((v>.8)[:,None],Q,P)
+    F=orient(P,grid(nu,nv)); m=v[F].min(1)>=.795; F=F.copy(); F[m]=F[m][:,::-1]; return P,F,u,v     # past the crease the wool shows its other side
 P,F,u,v=cap(700,240); N=nr(P,F); H=.0011*np.sin(u*88)*S(.1,.35,v)+.0005*np.sin(v*520)+.0030*fbm(P,24,3)*S(.75,.4,v)-.0022*bump(v-.735,.012); P=P+N*H[:,None]+_c0; L_,LF_,_,_=cap(34,13); L_=L_+_c0; add('knitcap',P,F,rgb(104,95,66)*(1+.12*np.sin(u*88)*S(.1,.35,v)+.14*fbm(P,30,2))[:,None],.97,0,L_,LF_,one('head',len(L_)),1)
 # ---------------------------------------------------------------- collar and scarf
 rn=lambda th,y:0

@@ -25,8 +25,8 @@ def judge(y,t,how,base,dur):
     s=x['st']; n=len(s); end=s[-min(9,n//4):].mean()-s[-min(38,n):-min(9,n//4)].mean(); rg=np.percentile(s,95)-np.percentile(s,5); lift=12*np.log2(x['med']/base['med'])
     tgt={'q':-.3,'t':.5,'c':4,'s':6.5}[how]; e=0
     e-=abs(lift-tgt)*(.10 if how in'qt' else .13); e-=max(0,(1.2 if shape(t)=='up' else 0)-end)*.28 if shape(t)=='up' else max(0,end+.6)*.30+max(0,-end-8)*.1
-    e-=max(0,5.5-rg)*.14 if n>25 else 0; e-=max(0,rg-15)*.08; r=x['sec']/dur; e-=max(0,.72-r)*2.2+max(0,r-1.35)*1.6; like=np.linalg.norm((x['mf']-base['mf'])/base['sd'])/3.5; e-=like*.35; e-=extra*.5
-    return g*3+e,dict(words=round(g,2),lift=round(lift,1),end=round(float(end),1),range=round(float(rg),1),ratio=round(r,2),like=round(float(like),2))
+    e-=max(0,5.5-rg)*.14 if n>25 else 0; e-=max(0,rg-15)*.08; r=x['sec']/dur; e-=max(0,.72-r)*2.2+max(0,r-1.35)*1.6; like=np.linalg.norm((x['mf']-base['mf'])/base['sd'])/3.5; e-=extra*.5; core=g*3+e; e-=like*.22
+    return g*3+e,dict(words=round(g,2),lift=round(lift,1),end=round(float(end),1),range=round(float(rg),1),ratio=round(r,2),like=round(float(like),2),core=round(float(core),2))
 CALM="I was down by the river when they called me up. I didn't think much of it. You know how it is. So I got my coat, and I went. What else was I going to do?"
 LOUD=["Get down! Get down! They're right in front of us! What are you waiting for? Shoot! Shoot!","Over here! Hurry up! They're coming through the trees! Move! Move!"]
 def key(who,how,t): return hashlib.md5(f'{who}|{how}|{t}'.encode()).hexdigest()[:14]
@@ -64,7 +64,7 @@ if __name__=='__main__':
             for j in range(7):
                 y=trim(say(E,ref,tx,i*13+j+1,.7 if how in'qt' else .85)); s,inf=judge(y,t,how,base,dur)
                 if s>best[0]: best=(s,y,inf)
-                if j>=2 and best[0]>2.4 or j>=4: break
+                if best[2] and isinstance(best[2],dict) and (j>=1 and best[2]['core']>2.7 or j>=2 and best[2]['core']>2.35) or j>=4: break
             np.savez(fn,y=best[1],s=best[0]); print(i,who,how,round(best[0],2),best[2],t[:44],flush=True)
     else:
         FX={'q':'highpass=f=80,equalizer=f=250:t=q:w=1:g=1.2,acompressor=threshold=-24dB:ratio=2:attack=8:release=160:makeup=2','t':'highpass=f=90,equalizer=f=2600:t=q:w=1:g=1.5,acompressor=threshold=-22dB:ratio=2.3:attack=6:release=120:makeup=2',

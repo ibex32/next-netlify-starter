@@ -19,7 +19,7 @@ for name,o in res.items():
     for a,h in zip(fr,up): 
         RR,PP,gR,gp=a; m=np.zeros((C,7)); 
         for i,x in enumerate(used): m[i,:4]=Ro.from_matrix(RR[x]).as_quat(); m[i,4:]=PP[x]-RR[x]@HEAD[x]+[0,h,0]
-        m[-1,:4]=Ro.from_matrix(gR).as_quat(); m[-1,4:]=gp+[0,max(h*.5,0),0]; T_.append(m); pel.append((PP[BI['root']]+[0,h,0]).tolist())
+        m[-1,:4]=Ro.from_matrix(gR).as_quat(); m[-1,4:]=gp+[0,max(h*.5,0),0]; T_.append(m); pel.append(np.r_[PP[BI['root']]+[0,h,0],(RR[BI['head']]@(np.array([0,.90,.03])-HEAD[BI['head']])+PP[BI['head']])[[0,2]],PP[BI['foot.L']][[0,2]],PP[BI['foot.R']][[0,2]]].tolist())
 T_=np.array(T_); key={}; col=[]; keep=[]
 for i in range(C):
     k=np.round(T_[:,i],3).tobytes(); 

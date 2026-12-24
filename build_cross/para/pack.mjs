@@ -2,6 +2,6 @@ import {MeshoptSimplifier as S} from 'meshoptimizer'; import fs from 'fs'; await
 const P=Float32Array.from(new Int16Array(new Uint8Array(R('pp')).buffer),v=>v/16000), U=Float32Array.from(new Uint16Array(new Uint8Array(R('pu')).buffer),v=>v/65535), K=new Uint8Array(R('pk')), j=JSON.parse(fs.readFileSync('/tmp/para_idx.json')); const e=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength).toString('base64');
 const at=new Float32Array(K.length*2); for(let i=0;i<K.length;i++){ at[2*i]=U[2*i]; at[2*i+1]=U[2*i+1]; }
 const lo=(I,n,err)=>{ I=Uint32Array.from(I); let [r]=S.simplifyWithAttributes(I,P,3,at,2,[.25,.25],null,n*3,err,['Permissive']); if(r.length>n*3*1.25) [r]=S.simplify(I,P,3,n*3,err*3,['Permissive']); return r; };
-const FACE=q=>K[q]>=3, out={p:e(R('pp')),n:e(R('pn')),u:e(R('pu')),b:e(R('pb')),w:e(R('pw')),k:e(R('pk')),men:{}}, LV=[[9999,9999],[6200,1250],[2100,420]], small=/snap/;
+const FACE=q=>K[q]>=3, out={p:e(R('pp')),n:e(R('pn')),u:e(R('pu')),b:e(R('pb')),w:e(R('pw')),k:e(R('pk')),men:{}}, LV=[[9999,9999],[6200,1250],[2100,420],[800,150]], small=/snap/;
 for(const m in j.men){ const w=j.men[m], body=w.wear.flatMap(n=>j.idx[n]), o=[]; for(const [a,b] of LV){ const x=a>9000?Uint32Array.from(body):lo(body,a,.05), y=b>9000?Uint32Array.from(w.head):lo(w.head,b,.05); o.push({i:e(Uint16Array.from([...x,...y])),b:x.length,h:y.length}); } out.men[m]=o; console.log(m,o.map(q=>`${q.b/3|0}+${q.h/3|0}`).join('  ')); }
 fs.writeFileSync('site/art/'+tag+'.json',JSON.stringify(out)); console.log('KB',fs.statSync('site/art/'+tag+'.json').size>>10);
