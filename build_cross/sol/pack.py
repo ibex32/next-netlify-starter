@@ -2,6 +2,7 @@ from anim import *
 import base64,cv2
 from scipy.ndimage import gaussian_filter as gf
 fall(C_+'090/90_18.bvh',90,166,22,'dieback'); fall(C_+'090/90_16.bvh',402,472,20,'dieface')
+dash(C_+'143/143_01.bvh','dash',8,86,24,27,.86,9); dash(C_+'127/127_08.bvh','scram',13,73,20,34,.95,10)
 used=sorted({i for p in PARTS for i in np.where(p['W'].max(0)>.02)[0]}); M_={b:i for i,b in enumerate(used)}; NB=len(used)+1; NF=len(frames)
 bt=np.zeros((NF,NB,3,4),np.float32)
 for f,(R,P_,Rg,G0) in enumerate(frames):
