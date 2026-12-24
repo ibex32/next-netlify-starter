@@ -1,0 +1,10 @@
+import { make, MATTER, SR, strike } from '../sound.js';
+const stat = x => { let e = 0, pk = 0; for (const v of x) { e += v * v; pk = Math.max(pk, Math.abs(v)); } let c = 0, a = 0; for (const v of x) { a += v * v; if (a > e * .95) break; c++; }
+  // brightness: how fast it crosses, from the slope energy
+  let d = 0; for (let i = 1; i < x.length; i++) d += (x[i] - x[i - 1]) ** 2; return { pk, t95: c / SR, bright: Math.sqrt(d / e) * SR / (2 * Math.PI), end: Math.abs(x[x.length - 1]) }; };
+let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('FAIL', m); } }; const T = {};
+for (const m in MATTER) for (const a of ['tap', 'hit', 'brush', 'scrape', 'step', 'creak']) { const s = T[m + a] = stat(make(m, a, { by: 'wood' })); ok(isFinite(s.pk) && s.pk > .05 && s.pk < 1, `${m} ${a} peak ${s.pk}`); ok(s.end < .002, `${m} ${a} ends with a click`); const b = make(m, a, { by: 'wood', seed: 2 }), c = make(m, a, { by: 'wood' }); let q = 0; for (let i = 0; i < Math.min(b.length, c.length); i++) q += Math.abs(b[i] - c[i]); ok(q > 1, `${m} ${a}: two takes are the same`); }
+ok(T.irontap.t95 > T.timbertap.t95 * 2, 'iron should ring longer than timber'); ok(T.timbertap.t95 > T.stonetap.t95 * .8, 'timber should not be shorter than stone'); ok(T.stonetap.bright > T.timbertap.bright, 'stone should be brighter than timber'); ok(T.clothtap.bright < T.timbertap.bright, 'cloth should be duller than timber'); ok(T.mudhit.bright < T.sandhit.bright, 'mud should be duller than sand');
+ok(stat(make('timber', 'tap', { by: 'iron' })).bright > stat(make('timber', 'tap', { by: 'hand' })).bright, 'an iron tap should be sharper than a knuckle'); ok(stat(make('timber', 'tap', { size: 4 })).bright < stat(make('timber', 'tap', { size: 1 })).bright, 'bigger should be lower'); ok(strike('iron', 'timber', .8).length === 2, 'strike');
+for (const k in T) if (process.argv[2]) console.log(k.padEnd(14), T[k].pk.toFixed(2), T[k].t95.toFixed(3) + 's', Math.round(T[k].bright) + 'Hz');
+console.log(bad ? bad + ' failed' : 'sound: all passed'); process.exit(bad ? 1 : 0);

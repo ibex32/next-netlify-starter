@@ -1,0 +1,31 @@
+{
+ "timber": {
+  "tap": 5,
+  "hit": 5,
+  "step": 5,
+  "creak": 3
+ },
+ "stone": {
+  "tap": 5,
+  "hit": 5,
+  "step": 5
+ },
+ "iron": {
+  "tap": 5,
+  "hit": 6,
+  "rattle": 1
+ },
+ "cloth": {
+  "brush": 4,
+  "tap": 5,
+  "hit": 5,
+  "step": 3
+ },
+ "snow": {
+  "step": 5
+ },
+ "bone": {
+  "rattle": 2,
+  "hit": 1
+ }
+}

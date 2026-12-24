@@ -1,0 +1,41 @@
+{
+ "about": "The Ruddler kit. Everything here can be used by name. GUIDE.md says how.",
+ "matter": {
+  "timber": {"name": "Timber", "looks": {"tarred": {"name": "Tarred oak", "size": [4, 1.2], "from": "made"}, "bare": {"name": "Bare oak", "size": [4, 1.2], "from": "made"}, "worn": {"name": "Worn oak", "size": [4, 1.2], "from": "made"}, "boards": {"name": "Sawn boards", "size": [1.4, 1.4], "from": "Stand To"}, "walnut": {"name": "Walnut", "size": [0.8, 0.8], "from": "Stand To"}}},
+  "stone": {"name": "Stone", "looks": {"granite": {"name": "Dressed granite", "size": [2, 2], "from": "made"}, "field": {"name": "Fieldstone", "size": [2.4, 2.4], "from": "Stand To"}}},
+  "iron": {"name": "Iron", "looks": {"forged": {"name": "Forged, rusting", "size": [0.5, 0.5], "from": "made"}, "steel": {"name": "Worn steel", "size": [0.6, 0.6], "from": "Stand To"}}},
+  "cloth": {"name": "Cloth", "looks": {"wool": {"name": "Wool coat", "size": [0.4, 0.4], "from": "made"}, "sail": {"name": "Sailcloth", "size": [1.2, 1.2], "from": "made"}, "sack": {"name": "Sacking", "size": [0.6, 0.6], "from": "Stand To"}}},
+  "rope": {"name": "Rope", "shape": "rope", "looks": {"hemp": {"name": "Hemp", "size": [1, 0.12], "from": "made"}}},
+  "mud": {"name": "Mud", "looks": {"peat": {"name": "Cut peat", "size": [1, 1], "from": "made"}, "trench": {"name": "Trench mud", "size": [1.6, 1.6], "from": "Stand To"}}},
+  "sand": {"name": "Sand", "looks": {"ripple": {"name": "Tide ripples", "size": [2, 2], "from": "made"}}},
+  "snow": {"name": "Snow", "looks": {"fresh": {"name": "Fresh snow", "size": [2, 2], "from": "made"}}},
+  "bone": {"name": "Bone", "looks": {"old": {"name": "Old bone", "size": [0.3, 0.3], "from": "made"}}}
+ },
+ "weather": {"wet": {"name": "Wet"}, "snow": {"name": "Snow"}, "ash": {"name": "Ash"}},
+ "light": {"moon": {"name": "Full moon"}, "candle": {"name": "Candle"}, "grey": {"name": "Grey day"}, "low": {"name": "Low sun"}, "fog": {"name": "Fog"}},
+ "things": {
+  "coldfen-boat": {"name": "Coldfen boat", "matter": "timber", "sheet": "oak", "ao": true, "made_of": ["Tarred oak", "Bare oak", "Worn oak", "Hemp rope", "Iron"], "triangles": 15560, "metres": [3.4, 3.3, 10.8], "from": "made"},
+  "wayside-cross": {"name": "Wayside cross", "matter": "stone", "maps": "wayside-cross", "made_of": ["Stone", "Timber"], "from": "Stand To"},
+  "crate": {"name": "Crate", "matter": "timber", "maps": "gear", "made_of": ["Timber"], "from": "Stand To"},
+  "spade": {"name": "Spade", "matter": "iron", "maps": "gear", "made_of": ["Iron", "Timber"], "from": "Stand To"},
+  "blanket": {"name": "Rolled blanket", "matter": "cloth", "maps": "gear", "made_of": ["Wool", "Webbing"], "from": "Stand To"},
+  "fir-bough": {"name": "Fir bough", "matter": "timber", "maps": "gear", "made_of": ["Fir"], "cutout": true, "from": "Stand To"}
+ },
+ "people": {"squad": {"men": ["Kowalski", "Tully", "Ames", "Brooks", "Haney", "Vance", "Doyle", "Petrov"], "from": "Stand To"}},
+ "moves": {
+  "Standing": {"ready": "Ready", "lean": "Leaning", "point": "Pointing", "hat": "Hand to hat", "smoke": "Smoking", "warm": "Warming hands", "crate": "Carrying a crate", "toss": "Throwing", "aim": "Aiming", "stab": "Lunging"},
+  "Low": {"kneel": "Kneeling", "sit": "Sitting", "sleep": "Asleep", "pinned": "Pinned down", "load": "Loading"},
+  "Moving": {"jog": "Jogging", "run": "Running", "dash": "Sprinting", "scram": "Scrambling"},
+  "Falling": {"aima": "Falls 1", "aimb": "Falls 2", "aimc": "Falls 3", "aimd": "Falls 4", "kneela": "From a knee 1", "kneelb": "From a knee 2", "kneelc": "From a knee 3", "runa": "Mid run 1", "runb": "Mid run 2", "runc": "Mid run 3", "rund": "Mid run 4", "blasta": "Blown over 1", "blastb": "Blown over 2", "slump": "Slumps", "dieback": "Backwards", "dieface": "Forwards"}
+ },
+ "voices": {"engine": "Kokoro 82M, runs offline. recipes/voice.py records lines.", "cast": {"grandmother": {"name": "Old woman, Coldfen", "voice": "bf_emma", "speed": 0.9, "pitch": 0.94, "from": "The only shade"}, "counting": {"name": "Whispered counting", "voice": "bf_lily", "speed": 1.05, "pitch": 1.13, "from": "The only shade"}}},
+ "mechanics": {
+  "cues": {"name": "Narration and cues", "file": "mechanics/cues.js", "what": "Plays spoken lines in order and fires events at a moment in a line.", "state": "ready", "from": "The only shade"},
+  "stillness": {"name": "Stillness", "file": "mechanics/stillness.js", "what": "Knows how much you are moving your head, so the world can notice.", "state": "ready", "from": "The only shade"},
+  "strike": {"name": "Strike", "file": "sound.js", "what": "Two materials meet at some force; works out what both should sound like.", "state": "ready", "from": "made"},
+  "tide": {"name": "Tide and moon shade", "what": "Water that rises on a clock, and the shadow the moon throws.", "state": "still in The only shade"},
+  "faces": {"name": "Living faces", "what": "Mouths that follow the voice, eyes that blink and look at you.", "state": "still in Stand To"},
+  "gunfire": {"name": "Guns and near misses", "what": "Weapons, reloading, bullets passing close.", "state": "still in Stand To"},
+  "duel": {"name": "Sword duels", "what": "Opponents who read you, feint and protect themselves.", "state": "still in Riposte"}
+ }
+}
