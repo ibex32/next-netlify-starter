@@ -9,7 +9,7 @@ function one(line, speed, head, pose, dt = DT, opp = 'falk') {
   for (let t = 0; t < 4 / speed && d.f.state !== 'ready'; t += dt) { out.push(...d.step(dt, { head, pose: pose(d) })); } return out;
 }
 const away = head => () => new Pose(v3(head.x + .9, .6, head.z + .5), v3(0, -1, 0));
-for (const opp of WHO) for (const h of [1.3, 1.5, 1.65, 1.8]) for (const speed of [.5, .7, 1, 1.25]) for (const x of [-.15, 0, .2]) test(`${opp}, eyes ${h}, speed ${speed}, x ${x}`, () => {
+for (const opp of WHO) for (const h of [1.3, 1.5, 1.65, 1.8]) for (const speed of [.5, .8, 1.1, 1.4]) for (const x of [-.15, 0, .2]) test(`${opp}, eyes ${h}, speed ${speed}, x ${x}`, () => {
   const head = v3(x, h, 0);
   LINES.forEach((L, i) => { if (!OPPONENTS[opp].moves.some(m => m.line === i)) return;
     let e = one(i, speed, head, away(head), DT, opp); assert(e.some(k => k.type === 'hurt'), `${L.name} should land undefended: ${e.map(k => k.type)}`);

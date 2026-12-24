@@ -37,6 +37,8 @@ const S = {
   ignite(p) { tone(p, 70, 260, .3, .4, 'sawtooth'); noise(p, .25, 1800, .4); },
   breath(p) { noise(p, .16, 1100, .22, 'bandpass', .8); },
   step(p) { noise(p, .09, 220, .5, 'lowpass'); },
+  down(p) { noise(p, .5, 180, 1.4, 'lowpass'); tone(p, 240, 38, .7, .6, 'sawtooth'); },
+  dead(p) { tone(p, 90, 30, 1.6, .9, 'sawtooth'); noise(p, .7, 300, 1.1, 'lowpass'); },
   bell(p) { tone(p, 660, 655, .9, .3); tone(p, 990, 985, .6, .15); }
 };
 export const play = (name, pos, k) => { if (ac) S[name](pos, k); };

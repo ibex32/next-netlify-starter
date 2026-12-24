@@ -24,7 +24,7 @@ class Stroke {
 }
 
 export class Duel {
-  constructor({ mode = 'drill', opp = 'falk', history = null, rand = Math.random, roam = false, at = null, plan = null } = {}) {
+  constructor({ mode = 'drill', opp = 'falk', history = null, rand = Math.random, roam = false, at = null, plan = null, to = RULES.duelTo } = {}) {
     this.mode = mode; this.rand = rand; this.who = typeof opp === 'string' ? OPPONENTS[opp] : opp; this.can = [...new Set(this.who.moves.map(m => m.line))].sort(); this.f = new Fighter(rand, this.who); this.body = new Body();
     this.skill = this.who.skill; this.f.varied = mode !== 'learn'; if (mode === 'learn') { this.f.loose = 0; this.f.slow = SPEED.learnCut; this.f.speed = SPEED.learn; } this.blow = 0; this.combo = null;
     this.eye = new Watch(this.can); this.plan = mode === 'coach' ? plan : null; this.run = 0; this.bestRun = 0; this.owed = false; this.baited = false; if (this.plan) this.f.speed = this.skill.speed * .75;
@@ -32,7 +32,7 @@ export class Duel {
     this.frame = new Roam(this.who, rand, at, roam && mode !== 'learn'); this.input = { head: v3(), pose: new Pose() }; this.slack = 0;
     this.me = { pose: new Pose(), want: new Pose(), on: true, live: true, lag: false, short: 0, stroke: new Stroke(), seen: false };
     this.lines = LINES.map(() => ({ n: 0, ok: 0, strong: 0, ms: 0, perfect: 0 })); this.history = history;
-    this.score = [0, 0]; this.thrown = 0; this.streak = 0; this.best = this.f.speed; this.t = 0; this.next = 1.8; this.touch = 0; this.immune = 0; this.inside = false;
+    this.score = [0, 0]; this.to = to; this.over = 0; this.poke = 0; this.thrown = 0; this.streak = 0; this.best = this.f.speed; this.t = 0; this.next = 1.8; this.touch = 0; this.immune = 0; this.inside = false;
     this.done = false; this.events = []; this.ghost = null; this.threatT = 0; this.short = 0; this.through = 0;
   }
   emit(type, o = {}) { this.events.push({ type, ...o }); }
@@ -69,6 +69,7 @@ export class Duel {
   }
   play(dt, input) {
     const { f, me } = this; this.t += dt; this.immune -= dt; this.touch -= dt; this.through -= dt;
+    if (this.over > 0) { f.step(dt, input.head); this.body.update(f, dt); f.pose.copy(f.want); this.me.pose.copy(input.pose); this.ghost = null; if ((this.over -= dt) <= 0) this.finish(); return this.events; }
     this.direct(dt, input);
     const before = f.state; f.step(dt, input.head); this.watch(before); this.body.update(f, dt); this.reach(input, dt); this.sweep(input, dt);
     f.pose.copy(this.oppNow); this.body.update(f, 0);
@@ -80,25 +81,35 @@ export class Duel {
     if (f.blow !== this.blow) { if (this.blow && !this.counted) this.emit('miss', { line: this.was }); this.blow = f.blow; this.thrown++; this.counted = false; this.emit('tell', { line: f.line, answer: f.answered?.name, name: f.move.name, link: f.scale !== 1, combo: this.combo?.name }); }
     if (f.state === 'strike' && before !== 'strike') this.emit('lunge', { at: f.root.clone(), line: f.line }); this.was = f.line; f.answered = null;
   }
+  // Self-preservation. Whatever he is doing, he sees a cut start, takes a moment to react, and judges each cut once. Good feints beat this.
+  guardSelf(dt, input) {
+    const { f, me } = this, S = this.skill, C = this.who.counters; if (this.mode === 'learn') return false;
+    const reach = Math.hypot(input.head.x - f.root.x, input.head.z - f.root.z);
+    // he won't stand at the end of your point, and he backs off while your blade is coming at him
+    const aimed = me.on && f.state === 'ready' && me.pose.tip(p).distanceTo(q.copy(f.eyes).setY(p.y < f.eyes.y - .3 ? f.eyes.y - .35 : f.eyes.y)) < .62; this.poke = aimed ? this.poke + dt : 0;
+    f.wary += ((f.state === 'ready' && (aimed || me.stroke.speed > 3.5) && reach < 2 ? .4 : 0) - f.wary) * Math.min(1, dt * 7);
+    if (this.poke > .25 + S.react && f.state === 'ready') { this.poke = 0; if (this.rand() < S.sense) { this.cover(input, this.rand() < S.counter ? C.parry : null); return true; } }
+    if (me.stroke.speed < 1.5) { this.judged = false; this.threatT = 0; }
+    if (this.judged || f.helpless || f.turning || f.state === 'slip' || f.state === 'parry' || f.state === 'feint') return false;
+    if (!(this.threatT > 0 || this.threatened(input))) return false;
+    if ((this.threatT += dt) < S.react * (f.state === 'ready' ? .55 : .8)) return false;
+    this.judged = true; this.threatT = 0; const busy = f.state === 'tell'; if (busy && this.mode !== 'duel') return false;
+    if (busy ? this.rand() > S.sense : this.rand() > S.defend) { if (!busy) this.next = Math.max(this.next, .4); return false; }
+    if (busy) { this.counted = true; this.combo = null; f.queue = []; this.emit('abort'); }
+    if (f.state !== 'open' && reach > 1.3 && this.rand() < S.counter * C.slips) { this.combo = null; f.slip(C.slip); }
+    else this.cover(input, this.rand() < S.counter ? C.parry : null);
+    return true;
+  }
+  cover(input, answer) { this.combo = null; this.fooled = false; this.cutPath = 0; this.f.spin = 0; this.f.turning = false; this.f.parry(this.readCut(input), answer); }
   // Decide what the opponent does next.
   direct(dt, input) {
     const { f, me } = this;
+    if (this.guardSelf(dt, input)) return;
     if (f.state === 'parry') {                    // he keeps his blade across yours, until you change direction and he fails to read it
       if (me.stroke.path < this.cutPath - .05 && !f.met) this.fooled ||= this.rand() > this.skill.defend * .6; this.cutPath = me.stroke.path; f.threat = this.fooled || f.met ? null : input.pose;
     }
     if (f.state === 'ready') {
-      // He sees the cut start, takes a moment to react, and judges each cut once. Good feints beat this.
-      if (me.stroke.speed < 1.5) this.judged = false;
-      if (this.mode === 'duel' && !this.judged && (this.threatT > 0 || this.threatened(input))) {
-        if ((this.threatT += dt) > this.skill.react * .55) {
-          this.threatT = 0; this.judged = true;
-          const S = this.skill, C = this.who.counters;
-          if (this.rand() < S.defend) { this.combo = null; if (Math.hypot(input.head.x - f.root.x, input.head.z - f.root.z) > 1.3 && this.rand() < S.counter * C.slips) f.slip(C.slip); else this.fooled = false, this.cutPath = 0, f.parry(this.readCut(input), this.rand() < S.counter ? C.parry : null); }
-          else this.next = Math.max(this.next, .4);
-        }
-        return;
-      }
-      this.threatT = 0; this.next -= dt; const R = this.frame.on ? this.who.roam : null; f.back = R && this.next > .35 ? R.out : 0;      // hangs back, then comes into range to attack
+      this.next -= dt; const R = this.frame.on ? this.who.roam : null; f.back = R && this.next > .35 ? R.out : 0;      // hangs back, then comes into range to attack
       const near = !R || Math.hypot(input.head.x - f.root.x, input.head.z - f.root.z) < this.who.dist + .22; if (this.next <= 0 && (near || (this.slack += dt) > 1.5)) {
         this.slack = 0;
         if (this.mode === 'learn' ? this.lesson >= this.lessons.length : (this.mode === 'drill' || this.mode === 'coach') && this.thrown >= (this.plan ? RULES.coach : RULES.drill)) return this.finish();
@@ -113,8 +124,8 @@ export class Duel {
     this.ghost = (this.mode === 'learn' || (this.plan?.kind === 'line' && f.line === this.plan.line && f.speed < this.skill.speed * .84)) && ['tell', 'strike'].includes(f.state) ? guard(f.line, input.head, this.ghost ?? new Pose()) : null;
   }
   threatened(input) {
-    const s = this.me.stroke; if (!this.me.on || s.speed < 2.2 || s.path < .12) return false;
-this.me.pose.tip(p); return p.distanceTo(this.f.eyes) < 1.45;
+    const s = this.me.stroke; if (!this.me.on || s.speed < 2.2 || s.path < .12 || (this.f.state === 'tell' && s.heading.z > -.25 && Math.hypot(this.me.want.hilt.x - input.head.x, this.me.want.hilt.z - input.head.z) < .48)) return false;        // he won't drop an attack just because you moved to a guard
+  this.me.pose.tip(p); return p.distanceTo(this.f.eyes) < 1.95;
   }
   readCut() {                                     // which way is it coming in, from the player's side
     const s = this.me.stroke; this.me.pose.tip(p).sub(this.f.eyes);
@@ -197,14 +208,15 @@ this.me.pose.tip(p); return p.distanceTo(this.f.eyes) < 1.45;
     const s = me.stroke, isThrust = s.along > .75, need = isThrust ? RULES.thrust : RULES.cut;
     if (s.path < need.path) return this.emit('weak', { why: isThrust ? 'Short thrust' : 'Too short, swing through', at: near.at.clone() });
     if (s.speed < need.speed) return this.emit('weak', { why: 'Too slow to count', at: near.at.clone() });
+    if (!isThrust && this.through <= 0 && s.heading.z > -RULES.aim && Math.hypot(me.want.hilt.x - this.input.head.x, me.want.hilt.z - this.input.head.z) < RULES.arm) return this.emit('weak', { why: 'Only a brush, reach into the cut', at: near.at.clone() });      // sweeping between guards does not count
     this.immune = .8; this.score[0]++; const riposte = f.open;
     this.emit('score', { zone: z.name, thrust: isThrust, riposte, speed: s.speed, at: near.at.clone() });
     if (!f.attacking) { this.counted = true; f.hit(); } this.next = Math.max(this.next, .5); this.checkWin();
   }
-  checkWin() { if (this.mode === 'duel' && Math.max(...this.score) >= RULES.duelTo) this.finish(); }
+  checkWin() { if (this.mode === 'duel' && !this.over && Math.max(...this.score) >= this.to) { const won = this.score[0] > this.score[1]; this.over = RULES.dying; this.killer = won ? null : { line: this.f.line, name: this.f.move.name }; if (won) this.f.die(); else { this.f.queue = []; } this.emit(won ? 'kill' : 'dead', { line: this.f.line, name: this.f.move.name }); } }
   finish() {
     this.done = true; const n = this.lines.reduce((s, l) => s + l.n, 0), ok = this.lines.reduce((s, l) => s + l.ok, 0), ms = this.lines.reduce((s, l) => s + l.ms, 0);
-    this.result = { mode: this.mode, who: this.who.id, perfect: this.lines.reduce((o, l) => o + l.perfect, 0), score: [...this.score], n, ok, strong: this.lines.reduce((s, l) => s + l.strong, 0), ms: ok ? Math.round(ms / ok) : null, best: this.best, speed: this.f.speed, lines: this.lines, short: this.short, seen: this.eye.sum(), plan: this.plan, fixed: !!this.fixed, bestRun: this.bestRun };
+    this.result = { mode: this.mode, who: this.who.id, perfect: this.lines.reduce((o, l) => o + l.perfect, 0), score: [...this.score], n, ok, strong: this.lines.reduce((s, l) => s + l.strong, 0), ms: ok ? Math.round(ms / ok) : null, best: this.best, speed: this.f.speed, lines: this.lines, short: this.short, time: this.t, killer: this.killer ?? null, seen: this.eye.sum(), plan: this.plan, fixed: !!this.fixed, bestRun: this.bestRun };
     this.emit('end', this.result);
   }
 }

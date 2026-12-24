@@ -93,7 +93,7 @@ export class Man {
     for (const [a, c, o] of this.limbs) { o.position.copy(b[a]).add(b[c]).multiplyScalar(.5); o.quaternion.setFromUnitVectors(Y, d.subVectors(b[c], b[a]).normalize()); }
     for (const [k, o] of this.hands) o.position.copy(b[k]); for (const [k, o] of this.feet) { o.position.copy(b[k]); const ft = b.feet[k === 'ftL' ? 'L' : 'R']; o.rotation.set(ft.t < 1 ? Math.sin(ft.t * Math.PI) * .35 : 0, ft.yaw, 0, 'YXZ'); }
     this.torso.position.copy(b.chest); this.torso.rotation.set(b.pitch, b.yaw, b.roll, 'YXZ'); this.pelvis.position.copy(b.pelvis); this.pelvis.rotation.set(b.pitch * .4, b.hipYaw, b.roll * .4, 'YXZ');
-    this.head.position.copy(b.head); this.head.lookAt(head); this.shade.position.set(b.pelvis.x, .008, b.pelvis.z);
+    this.head.position.copy(b.head); if (f.fall > .05) this.head.rotation.set(b.pitch, b.yaw, b.roll, 'YXZ'); else this.head.lookAt(head); this.shade.position.set(b.pelvis.x, .008, b.pelvis.z);
     this.hurt = Math.max(0, this.hurt - dt * 3); for (const m of this.flash) m.emissiveIntensity = this.hurt;
   }
 }

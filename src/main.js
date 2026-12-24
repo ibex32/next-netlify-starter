@@ -8,14 +8,15 @@ import { OPPONENTS } from './opponents.js';
 import { Frame } from './roam.js';
 import { advise } from './coach.js';
 
-const $ = s => document.querySelector(s), MODES = [['learn', 'Learn', 'Slow, with guides'], ['drill', 'Drill', '30 attacks'], ['coach', 'Coach', 'Fix your weak spot'], ['duel', 'Duel', 'First to 5']];
+const $ = s => document.querySelector(s), MODES = [['learn', 'Learn', 'Slow, with guides'], ['drill', 'Drill', '30 attacks'], ['coach', 'Coach', 'Fix your weak spot'], ['duel', 'Duel', 'One hit kills']];
 const KEY = 'riposte-v1'; let save = { angle: 0, hand: 'right', who: 'falk', beaten: [], runs: [] };
 try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { }
+if (save.rules !== 7) { save.rules = 7; save.beaten = []; save.streak = 0; save.bestStreak = 0; }          // beaten under the old, gentler rules does not count
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { } };
 const past = () => LINES.map((_, i) => save.runs.filter(r => (r.who ?? 'falk') === save.who).slice(-5).reduce((s, r) => ({ n: s.n + (r.lines[i]?.[0] ?? 0), ok: s.ok + (r.lines[i]?.[1] ?? 0) }), { n: 0, ok: 0 }));
 
 // what the coach would work on next, from your last few rounds against this fighter, or anyone if you are new to him
-const advice = () => { const seen = save.runs.filter(r => r.seen && r.mode !== 'learn'), his = seen.filter(r => r.who === save.who).slice(-4); let a = advise(his.map(r => r.seen), 70); if (!a.length && his.reduce((s, r) => s + r.seen.notes.length, 0) < 12) a = advise(seen.slice(-4).map(r => r.seen), 70); return a[0] ?? null; };
+const advice = () => { const seen = save.runs.filter(r => r.seen && r.mode !== 'learn'), his = seen.filter(r => r.who === save.who).slice(-12); let a = advise(his.map(r => r.seen), 70); if (!a.length && his.reduce((s, r) => s + r.seen.notes.length, 0) < 12) a = advise(seen.slice(-12).map(r => r.seen), 70); return a[0] ?? null; };
 
 const renderer = new T.WebGLRenderer({ canvas: $('#view'), antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = T.ACESFilmicToneMapping; renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor');
 const camera = new T.PerspectiveCamera(70, 1, .04, 40), rig = new T.Group(); rig.add(camera); scene.add(rig); room();
@@ -53,17 +54,17 @@ const UP = v3(0, 1, 0), PA = new Pose(), PB = new Pose(), PC = new Pose();
 const head = v3(0, 1.62, 0), pose = new Pose(), fwd = v3(), A = v3(), B = v3(), C = v3(), hit = {}, stroke = { last: v3(), pose: null, mid: new Pose() };
 function start(mode) {
   const plan = mode === 'coach' ? advice() : null, first = mode === 'coach' && !plan; if (first) mode = 'drill';
-  wake(); duel = new Duel({ plan, mode, opp: save.who, history: past(), roam: true, at: base }); window.riposte.duel = duel; theirs.fresh = true; menu3d.visible = false; $('#menu').hidden = true; $('#quit').hidden = inVR(); flat.cut = 0; red.k = 0;
+  wake(); duel = new Duel({ plan, mode, opp: save.who, history: past(), roam: true, at: base }); window.riposte.duel = duel; theirs.fresh = true; menu3d.visible = false; $('#menu').hidden = true; $('#quit').hidden = inVR(); flat.cut = 0; red.k = 0; dark.on = false; dark.k = 0;
   if (first) say('First, a drill', 'So the coach can see you'); else if (plan) say(plan.title, plan.fix); else say('Get ready', mode === 'learn' ? 'Match the pale blade' : inVR() ? 'Block low on your blade' : 'Move to block, tap to cut'); play('bell', boardAt);
 }
 function say(m, s = '', t = null) { msg = m; sub = s; tone = t; paint(); }
-function paint() { if (!duel) return board.draw('', '', ''); const d = duel; board.draw(d.plan ? `${d.run} of 5` : d.mode === 'duel' ? `${d.score[0]} – ${d.score[1]}` : `${d.lines.reduce((s, l) => s + l.ok, 0)} of ${d.lines.reduce((s, l) => s + l.n, 0)}`, msg, sub || `Speed ${Math.round(d.f.speed * 100)}%`, tone); }
+function paint() { if (!duel) return board.draw('', '', ''); const d = duel; board.draw(d.plan ? `${d.run} of 5` : d.mode === 'duel' ? `${d.lines.reduce((s, l) => s + l.ok, 0)} blocked` : `${d.lines.reduce((s, l) => s + l.ok, 0)} of ${d.lines.reduce((s, l) => s + l.n, 0)}`, msg, sub || `Speed ${Math.round(d.f.speed * 100)}%`, tone); }
 function showMenu(r, title) {
   if (duel) { if (inVR()) { camera.getWorldDirection(fwd); base.yaw = Math.atan2(-fwd.x, -fwd.z); base.x = clamp(head.x, -.5, .5); base.z = clamp(head.z, -.5, .5); } else base.yaw = 0; menu3d.position.set(base.x, 0, base.z); menu3d.rotation.y = base.yaw; if (idle) idle.frame.copy(base); }
-  duel = null; window.riposte.duel = null; menuFor = 0; menu3d.visible = inVR(); $('#menu').hidden = inVR(); $('#quit').hidden = true; board.draw('', '', '');
-  const o = r ? { title: title ?? (r.plan ? (r.fixed ? 'Fixed' : 'Not yet') : r.mode === 'duel' ? (r.score[0] > r.score[1] ? 'You won' : 'You lost') + ` ${r.score[0]} – ${r.score[1]}` : `${r.ok} of ${r.n} blocked`),
-    lines: [r.plan ? (r.fixed ? 'Five in a row at his full speed' : `Best run ${r.bestRun} of 5 at his full speed`) : `Top speed ${Math.round(r.best * 100)}% of real`, r.ms === null ? 'No blocks to time' : `Blocks landed ${r.ms} ms ahead of the cut`, `${r.strong} strong blocks, ${r.perfect} perfect counters`], tip: advice(), rows: r.lines.map((l, i) => [LINES[i].name, l.ok, l.n]) }
-    : { title: 'Riposte', tip: advice(), lines: ['Cut a post to start. Clear 2.5 metres all round.', 'Version 6: low attacks, and a coach', `Thumbstick up or down: blade angle ${save.angle}°`, 'Trigger: swap sword hand'] };
+  dark.on = false; duel = null; window.riposte.duel = null; menuFor = 0; menu3d.visible = inVR(); $('#menu').hidden = inVR(); $('#quit').hidden = true; board.draw('', '', '');
+  const o = r ? { title: title ?? (r.plan ? (r.fixed ? 'Fixed' : 'Not yet') : r.mode === 'duel' ? `Killed by ${OPPONENTS[r.who].name}` : `${r.ok} of ${r.n} blocked`),
+    lines: [r.mode === 'duel' ? (r.killer ? `${r.killer.name}, ${LINES[r.killer.line].name.toLowerCase()}, after ${Math.round(r.time)} seconds` : `One clean hit, after ${Math.round(r.time)} seconds`) : r.plan ? (r.fixed ? 'Five in a row at his full speed' : `Best run ${r.bestRun} of 5 at his full speed`) : `Top speed ${Math.round(r.best * 100)}% of real`, r.ms === null ? 'No blocks to time' : `Blocks landed ${r.ms} ms ahead of the cut`, r.mode === 'duel' ? `Unbeaten run ${save.streak}, best ${save.bestStreak}` : `${r.strong} strong blocks, ${r.perfect} perfect counters`], tip: advice(), rows: r.lines.map((l, i) => [LINES[i].name, l.ok, l.n]) }
+    : { title: 'Riposte', tip: advice(), lines: ['Cut a post to start. Clear 2.5 metres all round.', 'Version 7: one hit kills, and they want to live', `Thumbstick up or down: blade angle ${save.angle}°`, 'Trigger: swap sword hand'] };
   results.draw(o); if (r) { $('#title').textContent = o.title; $('#lead').textContent = o.lines.join('. ') + '.'; $('#tip').hidden = !o.tip; if (o.tip) { $('#tip b').textContent = o.tip.title + '. '; $('#tip span').textContent = o.tip.why + ' ' + o.tip.fix; } const L = $('#lines'); L.hidden = false; L.replaceChildren(...o.rows.map(([n, k, a]) => { const e = document.createElement('span'), b = document.createElement('b'); b.textContent = a ? `${k}/${a}` : '–'; e.append(b, n); return e; })); }
 }
 function on(e) {
@@ -72,6 +73,8 @@ function on(e) {
     case 'tell': if (e.answer) say(`${N} counters`, `He ${e.answer}`, '#ffd36b'); else if (duel.mode === 'learn' && !e.link) say(e.combo ?? e.name, e.combo ? 'A combination: follow the pale blade' : e.line > 5 ? 'Point your blade at the floor' : 'Match the pale blade'); break;
     case 'step': if (e.ok) { if (duel.run) play('score', at); say(duel.run ? 'Good' : 'Good, faster', duel.run ? `${duel.run} of 5 at full speed` : ''); } else say('Again', duel.plan.fix, '#ffd36b'); break;
     case 'parry': play('clash', at, 1); sparks.burst(at, '#ffd9a0', 34, 1.2); buzz(e.strong ? 1 : .6, 70); if (e.perfect) { play('score', at); say('Perfect counter', 'Straight through his cut', ME); break; } if (e.broke) { say(`${N} is open`, `You stopped all of ${e.broke}`, ME); break; } say(e.strong ? (e.more ? 'Blocked' : `${N} is open`) : 'Weak block', e.strong ? `${e.name}, ${e.ms} ms to spare` : 'Catch it lower on your blade', e.strong ? ME : '#ffd36b'); break;
+    case 'kill': play('down', at); buzz(1, 200); say(`${N} is dead`, '', ME); break;
+    case 'dead': play('dead', head); buzz(1, 500); dark.on = true; say('You are dead', `${e.name}, ${LINES[e.line].name.toLowerCase()}`, '#ff8a6b'); break;
     case 'lunge': play('step', at); play('breath', theirs.g.position); break;
     case 'clash': play('clash', at, .4 + e.power * .6); sparks.burst(at, '#ffd9a0', 16, .5 + e.power * .6); buzz(.7, 45); break;
     case 'blocked': say(`${N} blocked it`, 'Pull back, go to another line', '#ffd36b'); break;
@@ -81,12 +84,14 @@ function on(e) {
     case 'score': play('score', at); sparks.burst(at, ME, 28, 1); man.hurt = 1; buzz(.8, 90); say(e.riposte ? 'Clean riposte' : 'Hit', `${e.thrust ? 'Thrust' : 'Cut'} to the ${e.zone}`, ME); break;
     case 'short': play('short', at); sparks.burst(at, OPPONENTS[save.who].blade, 40, 1.5); buzz(1, 300); say('Blade shorted', 'Don’t push through a block', '#ff8a6b'); break;
     case 'ignite': play('ignite', mine.g.position); break;
-    case 'end': play('bell', boardAt); save.runs.push({ t: Date.now(), mode: e.mode, who: e.who, best: e.best, end: e.speed, ms: e.ms, score: e.score, vr: inVR(), lines: e.lines.map(l => [l.n, l.ok, l.strong]), seen: { ...e.seen, fixed: e.fixed ? { kind: e.plan.kind, line: e.plan.line } : undefined } }); for (const r of save.runs.slice(0, -24)) delete r.seen; save.runs = save.runs.slice(-100); { const w = OPPONENTS[e.who], won = e.mode === 'duel' && e.score[0] > e.score[1], next = Object.values(OPPONENTS)[w.rank]; if (won && !save.beaten.includes(e.who)) save.beaten.push(e.who); store(); showMenu(e, won ? (next ? `You beat ${w.name}. ${next.name} is next` : `You beat ${w.name}, the master`) : null); choose(won && next ? next.id : e.who); store(); } break;
+    case 'end': play('bell', boardAt); save.runs.push({ t: Date.now(), mode: e.mode, who: e.who, best: e.best, end: e.speed, ms: e.ms, score: e.score, vr: inVR(), lines: e.lines.map(l => [l.n, l.ok, l.strong]), seen: { ...e.seen, fixed: e.fixed ? { kind: e.plan.kind, line: e.plan.line } : undefined } }); for (const r of save.runs.slice(0, -24)) delete r.seen; save.runs = save.runs.slice(-100); { const w = OPPONENTS[e.who], won = e.mode === 'duel' && e.score[0] > e.score[1], next = Object.values(OPPONENTS)[w.rank]; if (e.mode === 'duel') { save.streak = won ? save.streak + 1 : 0; save.bestStreak = Math.max(save.bestStreak, save.streak); } dark.on = false; if (won && !save.beaten.includes(e.who)) save.beaten.push(e.who); store(); showMenu(e, won ? (next ? `You killed ${w.name}. ${next.name} is next` : `You killed ${w.name}, the master`) : null); choose(won && next ? next.id : e.who); store(); } break;
   }
 }
 // red edge when hit, fixed to the head
 const vig = canvasTex(256, 256, x => { const g = x.createRadialGradient(128, 128, 46, 128, 128, 128); g.addColorStop(0, '#ff4a2600'); g.addColorStop(1, '#ff4a26ff'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); }); vig.draw();
 const red = { k: 0, m: new T.Mesh(new T.PlaneGeometry(1.3, 1), new T.MeshBasicMaterial({ map: vig.t, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false })) }; red.m.position.z = -.25; red.m.renderOrder = 9; camera.add(red.m);
+
+const dark = { on: false, k: 0, m: new T.Mesh(new T.PlaneGeometry(3, 3), new T.MeshBasicMaterial({ color: '#1a0203', transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false })) }; dark.m.position.z = -.24; dark.m.renderOrder = 8; camera.add(dark.m);
 
 // ---------- hands ----------
 const src = [0, 1].map(i => { const s = { grip: renderer.xr.getControllerGrip(i), info: null, trig: false }; s.grip.addEventListener('connected', e => s.info = e.data); s.grip.addEventListener('disconnected', () => s.info = null); rig.add(s.grip); return s; });
@@ -141,11 +146,11 @@ function frame(dt) {
   if (centreIn > 0 && inVR() && (centreIn -= dt) <= 0) centre();
   hands(dt); if (inVR()) buttons(); const d = duel ?? idle;
   if (!paused) { const ev = [...d.step(dt, { head, pose })]; if (duel) for (const e of ev) on(e); }
-  const playing = !!duel, me = d.me, F = d.frame; mine.draw(playing ? F.poseOut(me.pose, PA) : pose, playing ? me.on : true, dt); theirs.draw(F.poseOut(d.f.pose, PB), true, dt); man.g.position.set(F.x, 0, F.z); man.g.rotation.y = F.yaw; man.g.updateMatrixWorld(true);
+  const playing = !!duel, me = d.me, F = d.frame; mine.draw(playing ? F.poseOut(me.pose, PA) : pose, playing ? me.on && !dark.on : true, dt); theirs.draw(F.poseOut(d.f.pose, PB), d.f.state !== 'fall', dt); man.g.position.set(F.x, 0, F.z); man.g.rotation.y = F.yaw; man.g.updateMatrixWorld(true);
   boardG.position.set(F.x, 0, F.z); boardG.rotation.y += Math.atan2(Math.sin(F.yaw - boardG.rotation.y), Math.cos(F.yaw - boardG.rotation.y)) * (1 - Math.exp(-dt * 4)); bm.getWorldPosition(boardAt); man.draw(d.body, d.f, head, dt);
   hand.visible = playing && me.lag && me.on; if (hand.visible) place(hand, pose); guide.visible = !!d.ghost; if (d.ghost) place(guide, F.poseOut(d.ghost, PC));
   if (!playing && inVR()) { menuFor += dt; const v = pose.tip(B).distanceTo(stroke.last) / dt, was = stroke.pose ??= pose.clone(); base.poseInto(was, PA); base.poseInto(pose, PB); for (const p of posts) { let near = false; for (let i = 1; i <= 12 && !near; i++) { stroke.mid.mix(PA, PB, i / 12); near = segSeg(stroke.mid.base(A), stroke.mid.tip(B), p.a, p.b, hit).d < .06; } p.m.material.emissiveIntensity = near ? 1 : .25; if (near && v > 1.5 && menuFor > 1) { base.out(hit.at); sparks.burst(hit.at, ME, 30, 1); play('score', hit.at); buzz(1, 90); start(p.id); break; } } }
-  pose.tip(stroke.last); stroke.pose?.copy(pose); sparks.step(dt); red.k = Math.max(0, red.k - dt * 2.2); red.m.material.opacity = red.k * .7; red.m.visible = red.k > 0;
+  pose.tip(stroke.last); stroke.pose?.copy(pose); sparks.step(dt); red.k = Math.max(0, red.k - dt * 2.2); red.m.material.opacity = red.k * .7; red.m.visible = red.k > 0; dark.k = clamp(dark.k + (dark.on ? dt / 1.3 : -dt * 3), 0, 1); dark.m.material.opacity = dark.k * .88; dark.m.visible = dark.k > 0;
   camera.getWorldDirection(fwd); ears(head, fwd); hum(0, mine.g.position, mine.speed, playing && me.on); hum(1, theirs.g.position, theirs.speed, playing);
 }
 let last = 0; const loop = now => { const dt = clamp((now - last) / 1000, .001, .05); last = now; frame(dt); renderer.render(scene, camera); };

@@ -15,7 +15,7 @@ export class Fighter {
     this.vel = v3(); this.omega = v3(); this.carryV = v3(); this.carryW = v3();               // momentum, carried from one movement into the next
     this.state = 'ready'; this.t = 0; this.clock = rand() * 90; this.move = who.moves[0]; this.queue = []; this.blow = 0; this.landed = false; this.ward = 0; this.varied = false; this.wardT = 1; this.flourish = 0;
     // the body: angles in radians except hip and twist, which are shares of a full turn into the cut
-    this.face = 0; this.spin = 0; this.hip = 0; this.twist = 0; this.pitch = who.pitch; this.roll = 0; this.sink = who.sink; this.reachOut = 0; this.lead = who.lead; this.way = this.vary(); this.lineX = 0; this.answer = null; this.met = 0;
+    this.face = 0; this.spin = 0; this.hip = 0; this.twist = 0; this.pitch = who.pitch; this.roll = 0; this.sink = who.sink; this.reachOut = 0; this.lead = who.lead; this.way = this.vary(); this.lineX = 0; this.answer = null; this.met = 0; this.fall = 0; this.wary = 0;
     this.setEyes(); hold(who.wards[0], this.eyes, 0, this.pose); this.want.copy(this.pose); this.last.copy(this.pose); this.rootFrom = this.root.z; this.rootX = 0; this.grab();
   }
   get line() { return this.move.line; }
@@ -34,6 +34,7 @@ export class Fighter {
     return TIME[k] * (k === 'tell' ? this.who.windup : 1) / this.speed;
   }
   get attacking() { return this.state === 'strike' || this.state === 'follow'; }
+  get helpless() { return ['recoil', 'stagger', 'fall', 'follow', 'strike'].includes(this.state) || (this.state === 'open' && this.t < this.skill.open + (this.perfect ? .35 : 0)); }       // cannot save himself yet
   get open() { return this.state === 'open' || this.state === 'recover' || this.state === 'stagger'; }
   vary() {                                         // no two attacks alike: tempo, size of wind-up, exact line, a hesitation now and then
     const r = () => (this.rand() * 2 - 1) * this.loose;
@@ -60,11 +61,12 @@ export class Fighter {
     const c = this.block, under = cut.hilt.y + cut.dir.y * 1.02 < this.eyes.y - .8, mid = spinV.copy(this.eyes).setY(this.eyes.y - (under ? .85 : .3)), along = clamp(was.subVectors(mid, cut.hilt).dot(cut.dir), .1, 1.02); was.copy(cut.hilt).addScaledVector(cut.dir, along).sub(mid);
     const far = was.length(); was.divideScalar(far || 1); if (was.z < .25) { was.z = .25; was.normalize(); }
     c.dir.crossVectors(cut.dir, was); if (c.dir.lengthSq() < .01) c.dir.set(.2, 1, .2); c.dir.normalize(); if (under ? c.dir.y > 0 : c.dir.y < -.25 || (Math.abs(c.dir.y) <= .25 && c.dir.x < 0)) c.dir.negate();
-    c.hilt.copy(mid).addScaledVector(was, clamp(far * .7, .3, .46)).addScaledVector(c.dir, -.42); mid.y = this.eyes.y - .35; was.subVectors(c.hilt, mid); const l = was.length(); if (l > .56) c.hilt.copy(mid).addScaledVector(was, .56 / l);
+    c.hilt.copy(mid).addScaledVector(was, clamp(far * .7, .3, .46)).addScaledVector(c.dir, -.42); mid.y = this.eyes.y - .35; was.subVectors(c.hilt, mid); const l = was.length(); if (l > .5) c.hilt.copy(mid).addScaledVector(was, .5 / l); this.low = under;
   }
   slip(answer) { this.answer = answer; this.away = this.rand() < .5 ? -1 : 1; this.queue = []; this.go('slip'); }          // let the cut go by, then answer it
   counter() { const a = this.answer; this.answer = null; this.queue = []; this.answered = a; this.begin(a.line, a.line === 5 ? TIME.point : TIME.link, a.spin); }
-  parried(strong, perfect = false) { this.strong = strong; this.perfect = perfect; if (perfect) { this.queue = []; this.rv.z = -.3; } this.go('recoil'); }
+  parried(strong, perfect = false) { this.strong = strong; this.perfect = perfect; if (perfect) { this.queue = []; this.rv.z = -.3; } else if (!this.queue.length) this.rv.z = -.9; this.go('recoil'); }
+  die() { this.queue = []; this.rv.set(0, 0, -.7); this.go('fall'); }
   hit() { this.rv.z = -1.8; this.go('stagger'); }
 
   get cutDir() { return this.move.cut ?? LINES[this.line].cut; }
@@ -111,7 +113,7 @@ export class Fighter {
     // resting rhythm: never still. Everything below adds to it.
     let hip = this.noise(2.5 * cad, 1) * .62 * W.hips, twist = this.noise(2.5 * cad, .45) * .5 * W.hips, pitch = W.pitch + this.noise(1.9 * cad, 3) * .07 * live, roll = this.noise(2.2 * cad, 2) * .07 * live, sink = W.sink + this.noise(3.1 * cad, 5) * .14 * live, reachOut = 0, rate = 13;
     const face = Math.atan2(head.x - this.root.x, head.z - this.root.z); this.face = lerp(this.face, face, 1 - Math.exp(-dt * 10)); this.toLand = null;
-    const homeX = clamp(head.x, -.4, .4) + this.noise(1.15 * cad, 9) * .24 * live, homeZ = clamp(head.z - W.dist, -this.home - .35, -this.home + .35) - (this.hang = lerp(this.hang, this.back, 1 - Math.exp(-dt * 4))) + this.noise(1.7 * cad, 7) * .17 * live;
+    const homeX = clamp(head.x, -.4, .4) + this.noise(1.15 * cad, 9) * .24 * live, homeZ = clamp(head.z - W.dist, -this.home - .35, -this.home + .35) - (this.hang = lerp(this.hang, this.back, 1 - Math.exp(-dt * 4))) - this.wary + this.noise(1.7 * cad, 7) * .17 * live;
     switch (this.state) {
       case 'ready': {
         this.glide(dt, homeX, homeZ);                                                        // prowling: in and out of range, round to one side
@@ -122,14 +124,14 @@ export class Fighter {
         break;
       }
       case 'tell': {                                 // the feet and hips load first, the shoulders follow, the blade goes last
-        const d = Math.max(.21, this.dur('tell') * this.scale * this.way.tempo * (this.turning ? 1.35 : 1)), k = clamp(T / d, 0, 1), up = smooth(k * 1.06), late = Math.max(0, T - d), first = this.scale === 1;
-        if (T <= dt * 1.5) this.lineX = this.root.x; this.aim(head); const load = smooth(k * 1.8); this.toLand = d + this.way.hold - T + this.dur('strike');
+        const d = Math.max(.21, this.need ?? 0, this.dur('tell') * this.scale * this.way.tempo * (this.turning ? 1.35 : 1)), k = clamp(T / d, 0, 1), up = smooth(k * 1.06), late = Math.max(0, T - d), first = this.scale === 1;
+        if (T <= dt * 1.5) this.lineX = this.root.x; this.aim(head); if (T <= dt * 1.5) this.need = Math.hypot(this.rootTo - this.root.z, this.rootToX - this.root.x) / 2.5 - this.dur('strike'); const load = smooth(k * 1.8); this.toLand = d + this.way.hold - T + this.dur('strike');
         if (first && k < W.load) this.glide(dt, this.lineX, this.rootFrom - .06); else this.arrive(dt, this.rootToX, this.rootTo, this.toLand, .7); this.setEyes();
         if (!this.passed && this.toLand < .34 && ['pass', 'slope', 'change'].includes(this.move.step)) { this.passed = true; this.lead = this.lead === 'L' ? 'R' : 'L'; }      // the back foot comes through
         this.swing(-(W.coil - .3 + this.way.coil + .3 * k + late * 1.2), -.12 * k - late * .3, this.root.z, w); this.blend(w, up); this.carry(w);
         hip = lerp(hip, side * .95, load); twist = lerp(twist, side * 1.15, smooth(k * 1.4)); pitch = lerp(pitch, W.pitch - .16 * (.4 + W.bend) * down, load); roll = lerp(roll, -side * .22 * (.4 + W.bend), load); sink = lerp(sink, W.sink + .45 * (.3 + W.bend), load);
         if (this.turning) { this.spin = Math.PI * 2 * smooth(k) * -Math.sign(side || 1); was.subVectors(w.hilt, this.root).setY(0).applyAxisAngle(Y, this.spin); w.hilt.x = this.root.x + was.x; w.hilt.z = this.root.z + was.z; w.dir.applyAxisAngle(Y, this.spin); }
-        const caught = T >= d + this.way.hold && !this.turning && this.pose.dir.angleTo(w.dir) > .5;                // your blade is in the way of his wind-up: he frees it first, or gives up
+        const caught = T >= d + this.way.hold && this.pose.dir.angleTo(w.dir) > .5;                // your blade is in the way of his wind-up: he frees it first, or gives up
         if (caught && T > d + this.way.hold + .22) { this.spin = 0; this.go('recover'); } else if (T >= d + this.way.hold && !caught) { this.spin = 0; this.turning = false; this.go(this.feinting ? 'feint' : 'strike'); } break;
       }
       case 'feint': {                                // start one line, throw another
@@ -159,8 +161,9 @@ export class Fighter {
         if (k >= 1) { if (more) this.link(); else this.go('open'); } break;
       }
       case 'open': {                                 // off balance: this is the player's moment
-        w.copy(this.from); w.hilt.y -= .1 * smooth(T * 3); w.hilt.x += side * .06 * Math.sin(T * 5); this.glide(dt, this.rootX, this.rootFrom - .06, .6); this.blend(w, 0); this.carry(w); twist = side * .9 + Math.sin(T * 7) * .2; hip = side * .5 - Math.sin(T * 6) * .35; pitch = -.04 + .14 * Math.sin(T * 6); roll = side * -.16 + .08 * Math.sin(T * 5); sink = W.sink + .3; rate = 18;
-        if (T >= (this.strong ? this.skill.open * (this.perfect ? 1.5 : 1) : this.dur('openWeak'))) this.go('recover'); break;
+        w.copy(this.from); w.hilt.y -= .1 * smooth(T * 3); w.hilt.x += side * .06 * Math.sin(T * 5); this.glide(dt, this.rootX, this.rootFrom - .5, 2.2, 16);      // springs back out of reach while he sorts himself out
+        this.blend(w, 0); this.carry(w); twist = side * .9 + Math.sin(T * 7) * .2; hip = side * .5 - Math.sin(T * 6) * .35; pitch = -.04 + .14 * Math.sin(T * 6); roll = side * -.16 + .08 * Math.sin(T * 5); sink = W.sink + .3; rate = 18;
+        if (T >= (this.strong ? this.skill.open + (this.perfect ? .55 : .3) : this.dur('openWeak'))) this.go('recover'); break;
       }
       case 'recover': case 'stagger': {
         const hurt = this.state === 'stagger', k = clamp(T / this.dur(this.state), 0, 1);
@@ -171,8 +174,12 @@ export class Fighter {
       }
       case 'parry': {
         const d = this.dur('parry'), k = clamp(T / d, 0, 1), s = MIRROR[this.guardLine] % 2 ? 1 : -1;
-        this.glide(dt, this.rootX - s * .08, this.rootFrom - .1); this.setEyes(); if (this.threat) this.cross(this.threat); w.copy(this.block); this.blend(w, smooth(k)); twist = s * .7 * smooth(k * 2); hip = s * .8 * smooth(k * 2.5); pitch = W.pitch - .08; roll = s * .1; sink = W.sink + .4; rate = 26;
+        this.glide(dt, this.rootX - s * .08, this.rootFrom - .1); this.setEyes(); if (this.threat) this.cross(this.threat); w.copy(this.block); this.blend(w, smooth(k)); twist = s * .7 * smooth(k * 2); hip = s * .8 * smooth(k * 2.5); pitch = W.pitch - .08; roll = s * .1; sink = W.sink + (this.low ? 1.1 : .4); if (this.low) pitch += .25; rate = 26;
         if (this.met && T > this.met + .07 && this.answer) this.counter(); else if (T > d + .32) this.go('ready'); break;
+      }
+      case 'fall': {                                 // knees go, then the rest of him
+        const k = clamp(T / .5, 0, 1), k2 = clamp((T - .3) / .6, 0, 1); this.fall = smooth(k) * .72 + smooth(k2) * .28; this.glide(dt, this.root.x, this.root.z, .05, 3); this.setEyes();
+        w.hilt.set(this.root.x - .3, lerp(this.from.hilt.y, .06, smooth(k * 1.1)), this.root.z + .35 + .25 * k2); w.dir.set(-.75, .03, .65).normalize(); this.blend(w, smooth(k)); pitch = -.12 * k + 1.5 * smooth(k2); roll = .3 * k2; twist = .3 * k; hip = 0; sink = W.sink; rate = 14; break;
       }
       case 'slip': {
         const d = TIME.slip, k = clamp(T / d, 0, 1); this.glide(dt, this.rootX + this.away * .24, this.rootFrom - .42, 2.6, 26); this.setEyes(); hold(W.wards[0], this.eyes, this.face, w); w.hilt.z -= .1; this.blend(w, smooth(k * 1.3)); this.carry(w);
@@ -180,6 +187,7 @@ export class Fighter {
         if (k >= 1) this.counter(); break;
       }
     }
+    if (['ready', 'parry', 'recover', 'slip', 'open'].includes(this.state)) { was.copy(this.eyes); was.y -= .32; const l = spinV.subVectors(w.hilt, was).length(); if (l > .6) w.hilt.copy(was).addScaledVector(spinV, .6 / l); }      // arms are only so long
     if (!this.attacking) { const a = Math.acos(clamp(this.pose.dir.dot(w.dir), -1, 1)), most = 34 * dt; if (a > most) slerpDir(this.pose.dir, w.dir, most / a, w.dir); const h = this.pose.hilt.distanceTo(w.hilt), far = 11 * dt; if (h > far) w.hilt.lerpVectors(this.pose.hilt, w.hilt, far / h); }   // wrists have limits
     sink += low; pitch += low * .3;
     const e = r => 1 - Math.exp(-dt * r); this.hip = lerp(this.hip, hip, e(rate * 1.4)); this.twist = lerp(this.twist, twist, e(rate)); this.pitch = lerp(this.pitch, pitch, e(rate * .9)); this.roll = lerp(this.roll, roll, e(rate * .8)); this.sink = lerp(this.sink, sink, e(rate)); this.reachOut = lerp(this.reachOut, reachOut, e(rate));

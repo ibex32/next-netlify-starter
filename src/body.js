@@ -43,9 +43,9 @@ export class Body {
     const r = f.root, base = f.face + f.spin, hp = base + f.who.side * .85 + f.hip * .62, tw = base + f.who.side + f.twist * .78; this.yaw = tw; this.hipYaw = hp; this.pitch = f.pitch; this.roll = f.roll;
     this.walk(f, dt, base); this.first = false;
     // weight rides between the feet, and the hips drop as far as a long step needs
-    const L = this.feet.L, R = this.feet.R; this.pelvis.set(r.x, .955 - f.sink * .12 + this.bob, r.z); tmp.addVectors(L.p, R.p).multiplyScalar(.5); this.pelvis.x += clamp(tmp.x - r.x, -.12, .12) * .5; this.pelvis.z += clamp(tmp.z - r.z, -.16, .16) * .4;
+    const L = this.feet.L, R = this.feet.R; this.pelvis.set(r.x, .955 - f.sink * .12 + this.bob, r.z); if (f.fall) this.pelvis.y += (.17 - this.pelvis.y) * f.fall; tmp.addVectors(L.p, R.p).multiplyScalar(.5); this.pelvis.x += clamp(tmp.x - r.x, -.12, .12) * .5; this.pelvis.z += clamp(tmp.z - r.z, -.16, .16) * .4;
     const hipAt = (o, s) => o.set(s * .1, 0, 0).applyAxisAngle(Z, f.roll * .4).applyAxisAngle(Y, hp).add(this.pelvis);
-    for (const [ft, s] of [[L, 1], [R, -1]]) { hipAt(tmp, s); const h = Math.hypot(tmp.x - ft.p.x, tmp.z - ft.p.z), top = Math.sqrt(Math.max(.2, (LEG * .985) ** 2 - h * h)) + ANKLE + ft.p.y; if (tmp.y > top) this.pelvis.y -= Math.min(.3, tmp.y - top); }
+    for (const [ft, s] of [[L, 1], [R, -1]]) { hipAt(tmp, s); const h = Math.hypot(tmp.x - ft.p.x, tmp.z - ft.p.z), top = Math.sqrt(Math.max(.2, (LEG * .985) ** 2 - h * h)) + ANKLE + ft.p.y; if (tmp.y > top) this.pelvis.y -= Math.min(.42, tmp.y - top); }
     hipAt(this.hipL, 1); hipAt(this.hipR, -1);
     this.tilt(u.set(0, 1, 0), base); this.chest.copy(this.pelvis).addScaledVector(u, .40); this.neck.copy(this.pelvis).addScaledVector(u, .56); this.head.copy(this.neck).addScaledVector(u, .06).add(tmp.set(0, .09, 0)).add(tmp.set(0, 0, .03).applyAxisAngle(Y, base));
     this.tilt(this.shL.set(.19, .07, 0).applyAxisAngle(Y, tw - base), base).add(this.chest); this.tilt(this.shR.set(-.19, .07, 0).applyAxisAngle(Y, tw - base), base).add(this.chest);

@@ -3,13 +3,13 @@ import { v3 } from './geom.js';
 export const RANKS = [
   // speed: wind-ups and pace, 1 = real. cut: the swing itself. defend: chance of reading your cut. react: seconds before moving to stop it.
   // counter: chance of turning a defence into an attack. combo: chance of a combination, longest: its most blows. feint: chance of a false start.
-  // open: seconds you get after a strong final block. rest: how long between attacks, 1 = normal.
+  // open: seconds after a strong final block before he can cover himself. sense: chance of dropping his own attack to save his skin. rest: how long between attacks, 1 = normal.
   // circle: metres a second round you. chase: metres a second after you. arc: how far round he will go, in degrees either side of the front.
-  { speed: .70, cut: .82, defend: .35, react: .24, counter: .20, combo: .25, longest: 2, feint: .04, open: .95, rest: 1.25, circle: .35, chase: 1.0, arc: 25 },
-  { speed: .80, cut: .88, defend: .39, react: .21, counter: .33, combo: .38, longest: 3, feint: .10, open: .85, rest: 1.10, circle: .50, chase: 1.3, arc: 40 },
-  { speed: .90, cut: .95, defend: .64, react: .18, counter: .45, combo: .50, longest: 3, feint: .17, open: .75, rest: .95, circle: .65, chase: 1.6, arc: 55 },
-  { speed: 1.0, cut: 1.02, defend: .77, react: .155, counter: .60, combo: .63, longest: 4, feint: .25, open: .65, rest: .80, circle: .90, chase: 1.9, arc: 80 },
-  { speed: 1.09, cut: 1.09, defend: .88, react: .11, counter: .75, combo: .75, longest: 4, feint: .33, open: .55, rest: .65, circle: 1.1, chase: 2.2, arc: 105 }
+  { speed: .82, cut: .95, defend: .55, react: .17, counter: .30, combo: .35, longest: 2, feint: .08, open: .16, sense: .15, rest: 1.05, circle: .35, chase: 1.0, arc: 25 },
+  { speed: .95, cut: 1.04, defend: .64, react: .14, counter: .42, combo: .48, longest: 3, feint: .15, open: .12, sense: .30, rest: .90, circle: .50, chase: 1.3, arc: 40 },
+  { speed: 1.08, cut: 1.13, defend: .74, react: .11, counter: .54, combo: .60, longest: 3, feint: .22, open: .08, sense: .45, rest: .76, circle: .65, chase: 1.6, arc: 55 },
+  { speed: 1.21, cut: 1.22, defend: .84, react: .08, counter: .67, combo: .72, longest: 4, feint: .30, open: .05, sense: .60, rest: .63, circle: .90, chase: 1.9, arc: 80 },
+  { speed: 1.35, cut: 1.32, defend: .93, react: .05, counter: .80, combo: .82, longest: 4, feint: .38, open: .02, sense: .78, rest: .50, circle: 1.1, chase: 2.2, arc: 105 }
 ];
 // Guards: metres from the eyes, x to the fighter's right, y up, z forwards. Cuts are as the PLAYER sees them: [right, up].
 // Lines: 0 high left, 1 high right, 2 mid left, 3 mid right, 4 overhead, 5 thrust, 6 low left, 7 low right.
