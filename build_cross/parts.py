@@ -57,3 +57,11 @@ code=rep(code,("const REC={colt:2,","const REC={snap:6,slam:5,colt:2,"),
  ("play(k.snd||k.id,{gain:TUNE.own,","play(k.snd||k.id,{gain:TUNE.own*.95,to:near,"))
 
 code=rep(code,("fetch(`snd/${k}${i}.wav`).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); })","(async()=>{ for(let q=0;;q++){ const r=await fetch(`snd/${k}${i}.wav${q?'?try='+q:''}`).catch(()=>null); if(r?.ok) return r.arrayBuffer(); if(q>7) throw 0; await new Promise(z=>setTimeout(z,600+q*500)); } })()"))
+
+# ---- 24 Dec: new gloves and sleeves
+code=code.replace('guns.json?v=3','guns.json?v=4'); code=re.sub(r'(gun_hand(?:_[no])?\.webp)\?v=2',r'\1?v=3',code)
+code=rep(code,("diffuseColor.a=vF;if(vF<.02)discard;","if(!gl_FrontFacing)diffuseColor.rgb*=.10;"),("handMat.alphaToCoverage=true;",""),
+ ("h.setAttribute('aF',F); h.setIndex(I);","h.setAttribute('aF',F); h.setIndex(I); { const q=h.attributes.position,e=v3(),L=[]; for(let i=0;i<F.count;i++) if(F.getX(i)<.5) L.push(v3().fromBufferAttribute(q,i)); L.forEach(o=>e.addScaledVector(o,1/L.length)); h.userData.elb=e; h.userData.er=L.reduce((a,o)=>a+o.distanceTo(e)/L.length,0); }"),
+ ("const draw=()=>{","const draw=()=>{ stepArms();"),
+ ("function showHands(grip,fore){","/*ARMS*/\nfunction showHands(grip,fore){"))
+code=code.replace('/*ARMS*/',R('p_arms.js'),1)

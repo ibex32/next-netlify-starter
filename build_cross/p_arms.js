@@ -1,0 +1,11 @@
+// your own arms: from each elbow up to where your shoulder is, so a sleeve never just stops
+const armG=(()=>{ const N=22,P=[],U=[],I=[],rows=[]; for(let i=0;i<5;i++){ const a=(1-i/5)*PI/2; rows.push([-Math.sin(a)*.056,Math.cos(a)]); } for(let i=0;i<=20;i++) rows.push([.30*i/20,1]);
+  rows.forEach(([z,k],j)=>{ for(let i=0;i<=N;i++){ const a=i%N/N*2*PI, t=Math.max(0,z)/.30, f=z<0?0:Math.sin(t*23+Math.sin(a*2+1)*1.3)*.0045*(1-t*.5)+Math.sin(t*41+Math.sin(a*3)*1.1+a)*.0025, r=(lerp(.0605,.074,t)+f)*k; P.push(Math.cos(a)*r,Math.sin(a)*r*1.06,z); U.push(i/N,.69+.21*(1-Math.abs((z+.05)/.115%2-1))); if(j<rows.length-1&&i<N){ const u=j*(N+1)+i; I.push(u,u+1,u+N+1,u+1,u+N+2,u+N+1); } } });
+  const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(P,3)); g.setAttribute('uv',new T.Float32BufferAttribute(U,2)); g.setIndex(I); g.computeVertexNormals(); const n=g.attributes.normal; rows.forEach((_,j)=>{ const a=j*(N+1),b=a+N; A.fromBufferAttribute(n,a).add(B.fromBufferAttribute(n,b)).normalize(); n.setXYZ(a,A.x,A.y,A.z); n.setXYZ(b,A.x,A.y,A.z); }); const F=new Float32Array(P.length/3).fill(1); g.setAttribute('aF',new T.BufferAttribute(F,1)); return g; })();
+const arms=[0,1].map(()=>{ const m=new T.Mesh(armG,handMat); m.visible=false; m.frustumCulled=false; scene.add(m); return m; }), Zp=v3(0,0,1);
+function stepArms(){ if(!arms[0].userData.set&&typeof MONO!=='undefined'){ arms.forEach(a=>{ a.userData.set=1; monoOn(a); }); }
+  arms[0].visible=arms[1].visible=false; if(HILLV||ui&&!inVR()) return;
+  for(const m of [mits[0],mits[1],gripM,foreM]){ if(!m.visible||!m.geometry.userData.elb) continue; const s=m===mits[0]?0:m===mits[1]?1:m===gripM?gun.hand:1-gun.hand, a=arms[s]; if(a.visible) continue; const u=m.geometry.userData; a.userData.free=m===mits[0]||m===mits[1];
+    A.copy(u.elb); A.x*=m.scale.x; A.applyQuaternion(m.quaternion).add(m.position); const d=s?1:-1;
+    if(inVR()) B.copy(head).addScaledVector(you.right,.17*d).addScaledVector(you.fwd,-.05).setY(head.y-.23); else { camera.getWorldQuaternion(Q2); B.set(.21*d,-.27,.06).applyQuaternion(Q2).add(head); }
+    B.sub(A); const l=Math.max(.12,B.length()); a.position.copy(A); a.quaternion.setFromUnitVectors(Zp,B.normalize()); const k=clamp(u.er/.052,.85,1.25); a.scale.set(k,k,l/.30); a.visible=true; } }
