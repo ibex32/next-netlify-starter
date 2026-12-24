@@ -1,0 +1,20 @@
+{
+ "id": "matter/mud/stony",
+ "level": "matter",
+ "name": "Stony track",
+ "says": "earth track with stones pressed into it",
+ "aka": [],
+ "tags": [
+  "road",
+  "ground",
+  "forest"
+ ],
+ "size": [
+  2.4,
+  2.4
+ ],
+ "source": "polyhaven/rocky_trail",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

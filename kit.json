@@ -197,6 +197,22 @@
       1.6
      ],
      "from": "Stand To"
+    },
+    "churned": {
+     "name": "Churned mud",
+     "size": [
+      2.0,
+      2.0
+     ],
+     "from": "Poly Haven"
+    },
+    "stony": {
+     "name": "Stony track",
+     "size": [
+      2.4,
+      2.4
+     ],
+     "from": "Poly Haven"
     }
    }
   },

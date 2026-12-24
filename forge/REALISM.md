@@ -7,7 +7,7 @@ Worked from the top by each shift. Add to it whenever something in a still gives
 - [x] Bare trees. Firs and leafed oaks.
 - [x] Windows like stickers. Rooms with depth behind the glass.
 - [x] No smoke, nothing left lying about.
-- [ ] Lanes look like dried mud flats. Want churned mud with ruts, hoof and boot marks, standing water in the ruts, stones pressed in, and cobbles in the square.
+- [ ] Lanes: now churned mud and stones, but the ruts, the water in them and the cobbles in the square barely show. Add hoof and boot marks too.
 - [ ] Banks are plain earth. Want roots, turf lips hanging over the edge, dry stone retaining walls and a few steps cut in.
 - [ ] Yards are thin. Paths worn from door to lane, kitchen beds, middens, straw, puddles under the eaves.
 - [ ] House walls meet the ground on a clean line. Want splash marks, weeds, leaning stones.

@@ -18,3 +18,5 @@
 | Every asset whose card says `from: polyhaven/…` | Poly Haven | CC0 |
 | Houses, walls, gatehouse, trees, field car | Made here (`forge/assets/`). The field car is our own design, not a copy of any maker's | Matt's |
 | Search | bge-small-en-v1.5 (MIT) for meaning, CLIP ViT-B/32 (MIT) for pictures | Used to search only |
+| Churned mud, stony track | Poly Haven, brown_mud_03 and rocky_trail | CC0 |
+| Reed thatch, stone slates, limewash | Poly Haven, reed_roof_04, roof_slates_03, painted_plaster_wall | CC0 |
