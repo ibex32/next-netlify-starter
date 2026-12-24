@@ -47,7 +47,7 @@ def dirt(P,N,H,base,k=1,s=0):
     c=np.tile(np.asarray(base),(len(P),1)); v=1+.10*fbm(P,9,s)+.05*vn(P,60,s+3)+.05*vn(P,240,s+5); cav=np.clip(H/.004,-1,1); c=c*(v*(1+.16*cav*k))[:,None]; mud=np.clip(.45*fbm(P,14,s+9)+.55*S(-.35,-.62,P[:,1])+.35*bump(P[:,1]+.33,.09)-.30,0,1)*k; c=c*(1-mud[:,None]*.75)+rgb(74,60,45)*mud[:,None]*.75; return c
 def cavity(P,F,it=14): Q=lap(P,F,it); N=nr(P,F); return ((P-Q)*N).sum(1)
 # ---------------------------------------------------------------- jacket
-OD=rgb(86,88,60); OD2=rgb(83,81,56); WEB=rgb(110,104,70); WEB2=rgb(86,88,60); LEA=rgb(82,55,35); 
+OD=rgb(86,88,60); OD2=rgb(83,81,56); WEB=rgb(110,104,70); WEB2=rgb(86,88,60); LEA=rgb(56,39,28); 
 def armt(P):
     out=np.full(len(P),-1.); an=np.zeros(len(P))
     for s,sg in(('.L',1),('.R',-1)):

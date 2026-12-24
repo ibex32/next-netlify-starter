@@ -14,11 +14,28 @@ b=trimesh.creation.box((.018,.0018,.0018)); app(b.vertices+(e[0][0]+e[1][0])/2+[
 def lean(P):
     P=P.copy(); 
     for s in('.L','.R'):
-        sg=1 if s=='.L' else -1; a,k,f=(HEAD[BI[n+s]] for n in('upperleg01','lowerleg01','foot')); y=P[:,1]; ax=np.where((y>k[1])[:,None],a+(k-a)*((y-a[1])/(k[1]-a[1]))[:,None],k+(f-k)*((y-k[1])/(f[1]-k[1]))[:,None]); m=(P[:,0]*sg>0)*S(.06,-.10,y); q=(1-.13*m*S(-.52,-.40,y)); P[:,0]=ax[:,0]+(P[:,0]-ax[:,0])*q; P[:,2]=ax[:,2]+(P[:,2]-ax[:,2])*q
+        sg=1 if s=='.L' else -1; a,k,f=(HEAD[BI[n+s]] for n in('upperleg01','lowerleg01','foot')); y=P[:,1]; ax=np.where((y>k[1])[:,None],a+(k-a)*((y-a[1])/(k[1]-a[1]))[:,None],k+(f-k)*((y-k[1])/(f[1]-k[1]))[:,None]); m=(P[:,0]*sg>0)*S(.06,-.10,y); q=(1-.18*m*S(-.42,-.22,y)-(.04 if US else 0)*m); P[:,0]=ax[:,0]+(P[:,0]-ax[:,0])*q; P[:,2]=ax[:,2]+(P[:,2]-ax[:,2])*q
     return P
-by={p['name']:p for p in PC}; T_=by['trousers']; T_['HP']=lean(T_['HP'].astype(float)).astype(np.float32); T_['LP']=lean(T_['LP'].astype(float))
+by={p['name']:p for p in PC}; US='helmetw' not in by
+def longer(P):   # jump trousers hang to just above the ankle before they are tucked away
+    P=P.copy().astype(float); cuff=P[:,1].min()
+    for s,sg in(('.L',1),('.R',-1)):
+        k,f=(HEAD[BI[n+s]] for n in('lowerleg01','foot')); m=(P[:,0]*sg>0)&(P[:,1]<k[1]); y=P[m,1]; y2=k[1]+(y-k[1])*(-.640-k[1])/(cuff-k[1]); ax=(f-k)/(f[1]-k[1]); P[m,0]+=ax[0]*(y2-y); P[m,2]+=ax[2]*(y2-y); P[m,1]=y2
+    return P
+def skirt(P,k): P=P.copy().astype(float); m=(P[:,1]<.17)&(np.abs(P[:,0])<.30); P[m,1]=.17+(P[m,1]-.17)*k; g=1+.05*S(.17,-.05,P[:,1])*m; P[:,0]*=g; P[:,2]=.012+(P[:,2]-.012)*g; return P
+def stout(P,s):   # army boots are not ballet shoes
+    P=P.copy().astype(float); k,f=(HEAD[BI[n+s]] for n in('lowerleg01','foot')); t=np.clip((P[:,1]-f[1])/(k[1]-f[1]),0,1); c=f+(k-f)*t[:,None]; g=1.24-(.62*S(-.635,-.60,P[:,1]) if US else .06*S(-.70,-.55,P[:,1])); P[:,0]=c[:,0]+(P[:,0]-c[:,0])*g; dz=P[:,2]-c[:,2]; P[:,2]=c[:,2]+dz*np.where(dz>.06,1.06,g-.02)+np.where(dz>.06,.012,0); return P
+HS=lambda P:(lambda k:np.array([0,.715,.02])+(P-np.array([0,.715,.02]))*(1+.065*k)[:,None])(S(.70,.76,P[:,1]))
+for n in('helmet','helmetw','scrim','chinstrap','chincup','knitcap','fieldcap','specs'):
+    if n in by: p=by[n]; p['HP']=HS(p['HP'].astype(float)).astype(np.float32); p['LP']=HS(p['LP'].astype(float))
+for n in HD:
+    if n!='geo': HD[n]['P']=HS(HD[n]['P'].astype(float)); HD[n]['eyes']=[(HS(np.asarray(c,float)[None])[0],r*1.065) for c,r in HD[n]['eyes']]
+for n in('jacket',): p=by[n]; p['HP']=skirt(p['HP'],1.20 if US else 1.10).astype(np.float32); p['LP']=skirt(p['LP'],1.20 if US else 1.10)
+for n,s in(('bootL','.L'),('bootR','.R')): p=by[n]; p['HP']=stout(p['HP'],s).astype(np.float32); p['LP']=stout(p['LP'],s)
+if US: p=by['trousers']; p['HP']=longer(p['HP']).astype(np.float32); p['LP']=longer(p['LP']); p['W']=skin(p['LP'],8,3,p['LF'])
+T_=by['trousers']; T_['HP']=lean(T_['HP'].astype(float)).astype(np.float32); T_['LP']=lean(T_['LP'].astype(float))
 for n in('jacket','knife','holster','canteen'):
-    p=by[n]; y=p['LP'][:,1] if n=='jacket' else np.full(len(p['LP']),{'knife':-.4,'holster':.0,'canteen':.10}[n]); d,i=cKDTree(T_['LP']).query(p['LP'] if n=='jacket' else np.tile(p['LP'].mean(0),(len(p['LP']),1)),k=10); w=1/(d+.004); w/=w.sum(1,keepdims=True); W2=(T_['W'][i]*w[...,None]).sum(1); m=S(.17,.10,y)[:,None]*({'canteen':.6}.get(n,1)); p['W']=p['W']*(1-m)+W2*m
+    p=by[n]; y=p['LP'][:,1] if n=='jacket' else np.full(len(p['LP']),{'knife':-.4,'holster':.0,'canteen':.10}[n]); d,i=cKDTree(T_['LP']).query(p['LP'] if n=='jacket' else np.tile(p['LP'].mean(0),(len(p['LP']),1)),k=10); w=1/(d+.004); w/=w.sum(1,keepdims=True); W2=(T_['W'][i]*w[...,None]).sum(1); m=S(.17,.08,y)[:,None]*({'canteen':.6}.get(n,1)); p['W']=p['W']*(1-m)+W2*m
 by['knife']['HP']=by['knife']['HP']+np.float32([.014,0,0]); by['knife']['LP']=by['knife']['LP']+[.014,0,0]
 at=xatlas.Atlas()
 for p in PC: at.add_mesh((p['LP']*p['dens']).astype(np.float32),p['LF'].astype(np.uint32),nr(p['LP'],p['LF']).astype(np.float32))

@@ -17,13 +17,13 @@ def rot(P,a,ax,c): from scipy.spatial.transform import Rotation as Ro; return Ro
 cloth=lambda P,F,base,s=0,k=1:dirt(P,nr(P,F),cavity(P,F,20)*1.6,base,k,s)
 weave=lambda P,a=900:.05*np.sign(np.sin(P[:,0]*a)*np.sin(P[:,1]*a)*np.cos(P[:,2]*a))
 # ---------------------------------------------------------------- helmet, net, scrim, straps
-C0=np.array([0,.851,.041]); A,Bz=.1140,.1340
+C0=np.array([0,.851,.041]); A,Bz=.1180,.1380
 def helm(u,v,off=0):
     """u round (0 front), v 0 crown to 1 rim"""
     fr=np.cos(u); sn=np.abs(np.sin(u)); vv=np.clip(v/.82,0,1)*np.pi/2; r=np.sin(vv)**.90; y=.113*np.cos(vv)**.93; fl=np.clip((v-.82)/.18,0,1); br=np.clip((v-.92)/.08,0,1); r=r+.018*fl+.012*br**1.5+br**1.3*.115*np.clip(fr,0,1)**3+br*.035*np.clip(-fr,0,1)**2; y=y-fl*(.017*sn**1.5+.036*np.clip(-fr,0,1)**1.3-.003*np.clip(fr,0,1)); P=np.stack([np.sin(u)*r*A,y,np.cos(u)*r*Bz],-1); return P
 def shell(nu,nv): u,v=np.meshgrid(np.linspace(0,2*np.pi,nu,endpoint=False),np.linspace(.0008,1,nv)); P=helm(u.ravel(),v.ravel()); F=orient(P,grid(nu,nv)); return P,F,u.ravel(),v.ravel()
 P,F,u,v=shell(900,330); N=nr(P,F); q=np.stack([np.sin(u),np.cos(u)],1)*(np.arccos(np.clip(P[:,1]/.112,-1,1))**1.0*.122+np.maximum(0,-P[:,1])*1.0)[:,None]; q+=.0022*np.stack([vn(P,45,1),vn(P,45,2)],1); g=.0128; a=(q[:,0]+q[:,1])/g/1.414*2**.5/1.414; b=(q[:,0]-q[:,1])/g/1.414; da=np.abs(a-np.round(a))*g; db=np.abs(b-np.round(b))*g; st=np.maximum(np.sqrt(np.clip(1-(da/.00125)**2,0,1)),np.sqrt(np.clip(1-(db/.00125)**2,0,1))); kn=np.clip(1-(np.hypot(da,db)/.0027)**2,0,1)**.5; net=np.maximum(st*.0017,kn*.0029); tw=np.sin((q[:,0]*1.0+q[:,1]*.3)*5200)*.12
-scr=(fbm(P,34,3)>.16)&(st>.2)|(fbm(P,34,3)>.30)&(vn(P,190,2)>-.1); sc=scr*(.0016+.0014*vn(P,230,5)); H=np.maximum(net,sc)+.0004*vn(P,120,3)
+scr=(fbm(P,34,3)>.02)&(st>.2)|(fbm(P,34,3)>.16)&(vn(P,190,2)>-.1); sc=scr*(.0016+.0014*vn(P,230,5)); H=np.maximum(net,sc)+.0004*vn(P,120,3)
 band=S(.9,.8,np.abs(P[:,1]+.0-.006)/.0085); H=np.where(band>.02,H*(1-band*.75)+band*.0042,H)                 # elastic band holding the net down
 paint=rgb(64,67,46)*(1+.16*fbm(P,18,4)+.10*vn(P,260,5))[:,None]; chip=(fbm(P,60,8)>.42)&(v>.9); paint=np.where(chip[:,None],rgb(74,60,48),paint); nc=rgb(98,92,62)*(1+.18*vn(P,60,3)+tw)[:,None]; sk=np.where((vn(P,26,9)>0)[:,None],rgb(104,86,54),rgb(76,84,48))*(1+.25*vn(P,240,1))[:,None]; col=paint*(1-.35*np.clip(lap((net>.0004).astype(float)[:,None],F,4)[:,0],0,1))[:,None]; t=S(.0003,.0008,net)[:,None]; col=col*(1-t)+nc*t; col=np.where(scr[:,None],sk,col); col=col*(1-band[:,None])+rgb(74,74,50)*(1+.1*np.sin(P[:,1:2]*4200))*band[:,None]; rg=np.where((net<.0004)&~scr,.62,.95)
 ph=np.hypot(u-np.pi*2*(u>np.pi),0)  # the spade the regiment painted on the side
@@ -36,9 +36,9 @@ def rim(P,F,u,nu,nv):
 HP_,HF_=rim(P+N*H[:,None],F,u,900,330); LP_,LF_=rim(LPh,LFh,lu,44,15); ex=len(HP_)-len(P); add('helmet',HP_+C0,HF_,np.r_[col,np.tile(rgb(58,54,42),(ex,1))],np.r_[rg,np.full(ex,.8)],0,LP_+C0,LF_,np.tile(W1,(len(LP_),1)),0,1.25)
 # loose ends of scrim standing off the net, so the outline is not a clean dome
 Q=[];FQ=[];CQ=[]; r2=np.random.default_rng(4)
-for i in range(46):
-    uu=r2.uniform(0,2*np.pi); vv=r2.uniform(.25,.92); p=helm(np.array([uu]),np.array([vv]))[0]; n=p/np.linalg.norm(p); d=np.cross(n,r2.normal(size=3)); d/=np.linalg.norm(d); s=np.cross(n,d); L=r2.uniform(.018,.040); w=r2.uniform(.004,.008); b0=len(Q)*0+sum(len(x) for x in Q); pts=[]
-    for k in range(4): t=k/3; c=p+n*(.003+.010*np.sin(t*2.6)*r2.uniform(.4,1.2))+d*L*(t-.5); pts+=[c-s*w/2*(1-.4*t),c+s*w/2*(1-.4*t)]
+for i in range(120):
+    uu=r2.uniform(0,2*np.pi); vv=r2.uniform(.25,.92); p=helm(np.array([uu]),np.array([vv]))[0]; n=p/np.linalg.norm(p); d=np.cross(n,r2.normal(size=3)); d/=np.linalg.norm(d); s=np.cross(n,d); L=r2.uniform(.022,.052); w=r2.uniform(.006,.012); b0=len(Q)*0+sum(len(x) for x in Q); pts=[]
+    for k in range(4): t=k/3; c=p+n*(.004+.015*np.sin(t*2.6)*r2.uniform(.4,1.3))+d*L*(t-.5); pts+=[c-s*w/2*(1-.4*t),c+s*w/2*(1-.4*t)]
     Q.append(np.array(pts)); FQ+= [[b0+a for a in f] for k in range(3) for f in((2*k,2*k+1,2*k+3),(2*k,2*k+3,2*k+2))]; CQ.append(np.tile(rgb(*[(104,86,54),(78,86,50),(92,88,60)][i%3])*r2.uniform(.75,1.1),(8,1)))
 P=np.concatenate(Q); F=np.array(FQ); F2=np.r_[F,F[:,::-1]+len(P)]; P2=np.r_[P,P-P/np.linalg.norm(P,axis=1,keepdims=True)*.0006]; hp,hf=trimesh.remesh.subdivide(P2,F2); hp,hf=trimesh.remesh.subdivide(hp,hf); c=np.concatenate(CQ+CQ); ci=cKDTree(P2).query(hp)[1]; add('scrim',hp+C0,hf,c[ci]*(1+.25*vn(hp,300,2))[:,None],.96,0,P2+C0,F2,np.tile(W1,(len(P2),1)),0,.8)
 BMf=tri(QUADS['body']); BM=trimesh.Trimesh(V,BMf,process=False)

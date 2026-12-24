@@ -8,7 +8,7 @@ def rp(s,*prs):
     return s
 for f in('jacket','trousers'): shutil.copy(S+f'w/{f}.npz',D+f'w/{f}.npz')
 wr('common.py',rp(rd('common.py'),("/para/w/","/ger/w/"))); wr('triras.py',rd('triras.py')); 
-COL=("OD=rgb(86,88,60); OD2=rgb(83,81,56); WEB=rgb(110,104,70); WEB2=rgb(86,88,60); LEA=rgb(82,55,35);","OD=rgb(88,93,80); OD2=rgb(80,82,75); WEB=rgb(38,34,30); WEB2=rgb(42,38,33); LEA=rgb(36,32,29);")
+COL=("OD=rgb(86,88,60); OD2=rgb(83,81,56); WEB=rgb(110,104,70); WEB2=rgb(86,88,60); LEA=rgb(56,39,28);","OD=rgb(88,93,80); OD2=rgb(80,82,75); WEB=rgb(38,34,30); WEB2=rgb(42,38,33); LEA=rgb(36,32,29);")
 b=rd('base.py'); wr('base.py',b.replace(*COL))
 p=rd('pieces.py'); p=rp(p,COL,("(.092,.468,.126,.150,.052,.010,1)","(.090,.470,.116,.138,.046,.007,1)"),
  ("for yy in(.62,.53,.43,.33,.13): b=S(.0095,.0080,np.hypot(x-.024,y-yy)); H+=np.where(fr,b*.0016,0)","for yy in(.615,.530,.445,.360,.275,.125): b=S(.0095,.0080,np.hypot(x-.024,y-yy)); H+=np.where(fr,b*.0026,0); btn=np.maximum(btn,np.where(fr,b,0))"),
@@ -35,7 +35,7 @@ q1,f1=peak(160,50); q2,f2=peak(12,4); dn=[0,-.0032,0]; HPc=np.r_[P,q1,q1+dn]; HF
 wr('kit.py',k_)
 t=rd('kit2.py'); 
 i=t.index("    # the laces"); j=t.index("    # sole and heel"); t=t[:i]+"    LPx,LFx=np.zeros((0,3)),np.zeros((0,3),int)\n"+t[j:]     # marching boots have none
-t=rp(t,("ra=np.interp(yy,[.05,.09,.14,.20,.26,.34],[.036,.037,.039,.046,.054,.057])","ra=np.interp(yy,[.05,.09,.14,.20,.26,.37],[.040,.043,.047,.055,.062,.066])"),("sh=np.maximum(sh,yy-.322)","sh=np.maximum(sh,yy-.362)"),("FL+.34,an[2]+.27","FL+.38,an[2]+.27"),("top=q[:,1]-.322","top=q[:,1]-.362"),("H-=tongue*.0030; H-=np.where(throat,.0010*bump(np.abs(fx)-.026,.001),0)","H+=.0016*fbm(P,26,7)*S(.10,.2,q[:,1])"),("cap_=S(.2105,.2125","cap_=0*S(.2105,.2125"),("rgb(136,96,64)","rgb(74,66,58)"),("c=rgb(82,80,56)*(1+.10*np.sin(tt*2600)","c=rgb(92,94,88)*(1+.10*np.sin(tt*2600)"))
+t=rp(t,("ra=np.interp(yy,[.05,.09,.14,.20,.26,.34],[.036,.037,.039,.046,.054,.057])","ra=np.interp(yy,[.05,.09,.14,.20,.26,.37],[.040,.043,.047,.055,.062,.066])"),("sh=np.maximum(sh,yy-.322)","sh=np.maximum(sh,yy-.362)"),("FL+.34,an[2]+.27","FL+.38,an[2]+.27"),("top=q[:,1]-.322","top=q[:,1]-.362"),("H-=tongue*.0030; H-=np.where(throat,.0010*bump(np.abs(fx)-.026,.001),0)","H+=.0016*fbm(P,26,7)*S(.10,.2,q[:,1])"),("cap_=S(.2105,.2125","cap_=0*S(.2105,.2125"),("rgb(92,68,48)","rgb(74,66,58)"),("c=rgb(82,80,56)*(1+.10*np.sin(tt*2600)","c=rgb(92,94,88)*(1+.10*np.sin(tt*2600)"))
 # keep: boots, gloves, helpers, spade, holster. Then what a landser hangs on himself
 i=t.index("r_=bp(np.pi+.52,.012,BY-.10); item('musette'"); j=t.index("\ndef can(P)"); t=t[:i]+t[j+1:]
 i=t.index("item('aid'"); j=t.index("def hol(P)"); t=t[:i]+t[j:]
@@ -67,7 +67,7 @@ B=rd('bake.py'); i=B.index("# the doctor's spectacles"); j=B.index("# legs a lit
 B=B[:i]+"USE=set(' '.join(['jacket trousers collar bootL bootR gloveL gloveR belt suspL suspR buckle pouchL pouchR magL magR helmet helmetw fieldcap chinstrap scarf gascan breadbag bottle zelt spade spadeshaft holster']).split()); PC=[p for p in PC if p['name'] in USE]\n"+B[j:]
 B=rp(B,("for n in('jacket','knife','holster','canteen')","for n in('jacket','holster')"),("by['knife']['HP']=by['knife']['HP']+np.float32([.014,0,0]); by['knife']['LP']=by['knife']['LP']+[.014,0,0]\n",""),("'para.webp'","'heer.webp'"),("'para_n.webp'","'heer_n.webp'"),("'para_o.webp'","'heer_o.webp'"),("'para_h.webp'","'heer_h.webp'"),("'para_hn.webp'","'heer_hn.webp'"),("/tmp/para_geo.npz","/tmp/heer_geo.npz"),("/tmp/para_idx.json","/tmp/heer_idx.json"),("(['pouches'] if nm not in('Vance','Brooks') else [])+wear","['buckle']+wear"),("('helmet','knitcap','scarf')","('helmet','helmetw','fieldcap','scarf')"),("'helmet' in wear else .885","('helmet' in wear or 'helmetw' in wear) else .885"))
 # trousers go inside the boots
-B=B.replace("q=(1-.13*m*S(-.52,-.40,y))","q=(1-.13*m*S(-.52,-.40,y))*(1-m*.55*S(-.455,-.50,y))")
+B=B.replace("q=(1-.18*m*S(-.42,-.22,y)-(.04 if US else 0)*m)","q=(1-.15*m*S(-.42,-.22,y))*(1-m*.55*S(-.455,-.50,y))")
 i=B.index("OUTFIT={"); j=B.index("\n",i); O="OUTFIT={'Mann':'helmetw chinstrap pouchL pouchR gascan breadbag bottle','Vogt':'fieldcap scarf pouchL pouchR breadbag bottle zelt','Krause':'helmet chinstrap pouchL pouchR gascan spade spadeshaft','Lenz':'helmet scarf magL magR gascan breadbag bottle','Brandt':'fieldcap holster magL breadbag','Weiss':'helmetw scarf pouchL pouchR zelt gascan bottle','Rehn':'helmet chinstrap holster gascan breadbag spade spadeshaft','Falk':'helmetw scarf magL magR zelt breadbag bottle'}"
 B=B[:i]+O+B[j:]; wr('bake.py',B)
 r=rd('run.sh') ; r=r.replace('trench/para','trench/ger').replace('/tmp/para_geo','/tmp/heer_geo').replace("cp para/pack.mjs _packp.mjs && node _packp.mjs","sed 's#/tmp/para_idx#/tmp/heer_idx#' para/pack.mjs > _packp.mjs && node _packp.mjs heer"); wr('run.sh',r)
