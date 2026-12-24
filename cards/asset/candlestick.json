@@ -2,9 +2,14 @@
  "id": "asset/candlestick",
  "level": "asset",
  "name": "Candlestick",
- "aka": [],
- "says": "",
- "tags": [],
+ "aka": [
+  "candle"
+ ],
+ "says": "turned wooden candlestick with a candle",
+ "tags": [
+  "village",
+  "light"
+ ],
  "files": "things/candlestick/",
  "grade": "pc",
  "state": "new",

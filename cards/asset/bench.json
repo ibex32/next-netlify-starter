@@ -1,0 +1,18 @@
+{
+ "id": "asset/bench",
+ "level": "asset",
+ "name": "Bench",
+ "aka": [
+  "seat"
+ ],
+ "says": "old painted wooden bench",
+ "tags": [
+  "village",
+  "furniture"
+ ],
+ "files": "things/bench/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/painted_wooden_bench"
+}

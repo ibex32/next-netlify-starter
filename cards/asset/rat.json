@@ -1,0 +1,16 @@
+{
+ "id": "asset/rat",
+ "level": "asset",
+ "name": "Rat",
+ "aka": [],
+ "says": "street rat",
+ "tags": [
+  "village",
+  "animal"
+ ],
+ "files": "things/rat/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/street_rat"
+}

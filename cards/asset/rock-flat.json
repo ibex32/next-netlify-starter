@@ -1,0 +1,18 @@
+{
+ "id": "asset/rock-flat",
+ "level": "asset",
+ "name": "Flat rock",
+ "aka": [
+  "stone"
+ ],
+ "says": "flat weathered rock",
+ "tags": [
+  "forest",
+  "rock"
+ ],
+ "files": "things/rock-flat/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/rock_09"
+}

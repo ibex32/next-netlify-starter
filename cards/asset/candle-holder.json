@@ -1,10 +1,15 @@
 {
  "id": "asset/candle-holder",
  "level": "asset",
- "name": "Candle holder",
- "aka": [],
- "says": "",
- "tags": [],
+ "name": "Candle holders",
+ "aka": [
+  "candelabra"
+ ],
+ "says": "brass candle holders with candles",
+ "tags": [
+  "village",
+  "light"
+ ],
  "files": "things/candle-holder/",
  "grade": "pc",
  "state": "new",

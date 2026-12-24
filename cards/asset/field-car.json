@@ -15,27 +15,9 @@
   "army",
   "ardennes"
  ],
- "uses": [
-  "finish/olive",
-  "finish/canvas",
-  "finish/rubber",
-  "finish/steel",
-  "finish/rusted",
-  "finish/wood",
-  "part/wheel",
-  "part/seat",
-  "part/headlamp",
-  "part/steering-wheel",
-  "part/leaf-spring",
-  "part/shovel",
-  "part/rolled-canvas",
-  "part/jerrycan",
-  "matter/rope/hemp"
- ],
- "recipe": "forge/assets/field_car.py",
- "files": "things/field-car.game.*",
- "grade": "master",
+ "files": "things/field-car/",
+ "grade": "pc",
  "state": "new",
- "licence": "ours",
+ "licence": "CC0",
  "from": "made"
 }

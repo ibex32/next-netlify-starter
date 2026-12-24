@@ -1,0 +1,55 @@
+{
+ "id": "pier-b",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "pier",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  },
+  "m1": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  2.21,
+  3.85,
+  3.08
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2460,
+   "pieces": 1,
+   "mb": 0.05
+  },
+  "headset": {
+   "triangles": 1800,
+   "pieces": 1,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 180,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 2250,
+   "pieces": 1,
+   "mb": 0.05
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.2,
+  "worst": 0.6,
+  "false_most": 0.2
+ },
+ "source": "polyhaven/modular_wooden_pier"
+}

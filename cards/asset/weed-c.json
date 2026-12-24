@@ -1,0 +1,17 @@
+{
+ "id": "asset/weed-c",
+ "level": "asset",
+ "name": "Weed C",
+ "aka": [],
+ "says": "broad-leaved weed",
+ "tags": [
+  "forest",
+  "plant",
+  "undergrowth"
+ ],
+ "files": "things/weed-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/weed_plant_02"
+}

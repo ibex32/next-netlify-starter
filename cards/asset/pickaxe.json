@@ -1,0 +1,17 @@
+{
+ "id": "asset/pickaxe",
+ "level": "asset",
+ "name": "Pickaxe",
+ "aka": [
+  "pick"
+ ],
+ "says": "dirty pickaxe",
+ "tags": [
+  "tool"
+ ],
+ "files": "things/pickaxe/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/picke_dirty_01"
+}

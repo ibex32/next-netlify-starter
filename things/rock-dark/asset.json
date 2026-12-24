@@ -1,0 +1,50 @@
+{
+ "id": "rock-dark",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "stone",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.17,
+  0.14,
+  0.32
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 7999,
+   "pieces": 1,
+   "mb": 0.16
+  },
+  "headset": {
+   "triangles": 1600,
+   "pieces": 1,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 160,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 2000,
+   "pieces": 1,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.2,
+  "most": 0.7,
+  "worst": 1.9,
+  "false_most": 0.7
+ },
+ "source": "polyhaven/rock_07"
+}

@@ -2,9 +2,16 @@
  "id": "asset/chest",
  "level": "asset",
  "name": "Chest",
- "aka": [],
- "says": "",
- "tags": [],
+ "aka": [
+  "trunk",
+  "box"
+ ],
+ "says": "iron-bound wooden chest",
+ "tags": [
+  "village",
+  "store",
+  "furniture"
+ ],
  "files": "things/chest/",
  "grade": "pc",
  "state": "new",

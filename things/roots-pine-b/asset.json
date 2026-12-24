@@ -1,0 +1,55 @@
+{
+ "id": "roots-pine-b",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "roots-pine",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  },
+  "m1": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  1.63,
+  0.15,
+  0.99
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 15999,
+   "pieces": 1,
+   "mb": 0.33
+  },
+  "headset": {
+   "triangles": 3200,
+   "pieces": 1,
+   "mb": 0.08
+  },
+  "far": {
+   "triangles": 320,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 3999,
+   "pieces": 1,
+   "mb": 0.09
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.5,
+  "most": 2.1,
+  "worst": 5.8,
+  "false_most": 2.0
+ },
+ "source": "polyhaven/pine_roots"
+}

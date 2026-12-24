@@ -1,0 +1,18 @@
+{
+ "id": "asset/roots-broken-a",
+ "level": "asset",
+ "name": "Broken roots A",
+ "aka": [
+  "roots"
+ ],
+ "says": "broken bank of earth and roots",
+ "tags": [
+  "forest",
+  "wood"
+ ],
+ "files": "things/roots-broken-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/root_cluster_02"
+}

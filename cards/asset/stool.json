@@ -1,0 +1,18 @@
+{
+ "id": "asset/stool",
+ "level": "asset",
+ "name": "Stool",
+ "aka": [
+  "seat"
+ ],
+ "says": "plain wooden stool",
+ "tags": [
+  "village",
+  "furniture"
+ ],
+ "files": "things/stool/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wooden_stool_01"
+}

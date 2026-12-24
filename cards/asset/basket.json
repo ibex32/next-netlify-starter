@@ -1,0 +1,18 @@
+{
+ "id": "asset/basket",
+ "level": "asset",
+ "name": "Basket",
+ "aka": [
+  "wicker"
+ ],
+ "says": "woven wicker basket",
+ "tags": [
+  "village",
+  "store"
+ ],
+ "files": "things/basket/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wicker_basket_01"
+}

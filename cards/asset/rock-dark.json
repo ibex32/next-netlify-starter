@@ -1,0 +1,18 @@
+{
+ "id": "asset/rock-dark",
+ "level": "asset",
+ "name": "Dark rock",
+ "aka": [
+  "stone"
+ ],
+ "says": "dark broken rock",
+ "tags": [
+  "forest",
+  "rock"
+ ],
+ "files": "things/rock-dark/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/rock_07"
+}

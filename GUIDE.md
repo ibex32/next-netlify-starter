@@ -37,7 +37,7 @@ kit.ears(camera); rig.step(seconds);                   // every frame
 
 ## Rules
 
-1. **Nothing is made until a story or game needs it.** No stocking up.
+1. **Nothing is made until a scene needs it.** The worklist names its scene. No stocking up.
 2. **Reuse, then recolour, then make.** A new look on an old matter is cheaper than a new matter.
 3. **What you make goes back in**, with its recipe in `recipes/`, a line in `kit.json`, and where it came from in `CREDITS.md`. CC0 or made here, unless Matt agrees otherwise.
 4. **Everything is in metres**, stands on y = 0, and faces +z.
@@ -54,6 +54,68 @@ kit.ears(camera); rig.step(seconds);                   // every frame
 - Voices: `recipes/voice.py`, with the cast in `kit.json`.
 - Check: `node test/sound.test.mjs && node test/mechanics.test.mjs`, then open `index.html` and look.
 
+## The forge: how new things get made
+
+The library is a pyramid. Each level is built from the one below, and every item has a card in `cards/`.
+
+| Level | What it is | Example |
+|---|---|---|
+| Matter | A scanned surface and its sounds | black timber, oak bark |
+| Finish | Matter plus what has happened to it | chipped army paint over steel |
+| Part | A piece that goes into bigger things | wheel, seat, shovel |
+| Asset | A finished thing | field car, fen house |
+| Scene | A place | `village.html` |
+
+**Asked for something new:**
+
+1. List what it needs. `python3 forge/find.py --plan needs.json` says *have*, *fetch* or *make* for each.
+2. Search by meaning (`find.py "something to dig with"`) and by picture (`--look`). Labels lie: the best word match for khaki canvas was highlighter yellow.
+3. Two shelves are indexed: ours, and 5,143 free (CC0) items on Poly Haven and ambientCG. Fetch one with `forge/bring.py`.
+4. Make only the gap, and add it to the library with a card.
+5. Look at it. `forge/picture.py` takes its picture.
+
+**Three ways to make a thing**
+
+- **Shared materials** (`forge/structure.py`): houses, walls, trees. They use the kit's materials and store only their wear, so a village costs no more pictures than a hut.
+- **Its own pictures** (`forge/make.py` for a path-traced master, `forge/step.py` to step it down): vehicles, props, anything seen close.
+- **A scan off the shelf** (`forge/bring.py`).
+
+**Versions.** One recipe builds them all, so they always match.
+
+| Version | For |
+|---|---|
+| master | Stills and film. Near-photographic, minutes a frame |
+| pc | Up close on a PC |
+| headset | Quest, or a PC in the middle distance |
+| far | The background |
+| hit | Exact touch. Each triangle knows its matter. The distance from the real surface is measured and stored |
+
+For a story where you sit still, light can be baked in too (`step.py --light`): the path-traced look at almost no cost. For a game with moving light, don't.
+
+**Decisions and decoration use separate dice.** In a recipe, anything that changes *what is there* comes from `s.p`, asked in the same order in every version. Otherwise the hit shape's chimney ends up on the other side of the house. It did.
+
+**Names:** `kind-variety-letter`, plain English, noun first: `house-fen-a`, `tree-oak-b`.
+
+**Grades:** a card's grade is the closest it can be seen: master, pc or headset. Never put a lower grade in a higher one.
+
+## Whole places
+
+`world.js` draws crowds of assets at the right detail, with fog that glows round lamps, wet ground, moonlight and exact touch. `village.html` is the worked example. It is for a PC.
+
+```js
+const w = await openWorld(THREE, kit, scene, renderer);
+w.hour('night');                                             // night, fen, deep
+await w.place('house-fen-a', [{ x: 0, z: 0, turn: 1.6 }]);
+w.lamp(3, 2.5, 0);
+const hit = w.touch.ray([0, 1.6, 9], [0, 0, -1]);            // { t, point, normal, matter, thing }
+const step = w.touch.walk(feet, [0, 0, -.05], { ground: w.height });
+w.step(camera, seconds); w.draw(camera, seconds);
+```
+
+## Overnight
+
+`forge/queue.json` is the worklist and `forge/SHIFT.md` says how to work a shift. `forge/night.py` does scans and variants by itself. New recipes need a mind on them.
+
 ## Still to come in
 
-Tide and moon shade (The only shade), living faces and guns (Stand To), sword duels (Riposte). Clothes and bodies for Aschehafen do not exist yet.
+Tide and moon shade (The only shade), living faces and guns (Stand To), sword duels (Riposte). Clothes and bodies for Aschehafen do not exist yet. The trees are the weakest thing on the shelf: no living leaves or needles, and the pines are poles.

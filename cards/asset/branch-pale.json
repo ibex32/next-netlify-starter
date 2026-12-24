@@ -1,0 +1,19 @@
+{
+ "id": "asset/branch-pale",
+ "level": "asset",
+ "name": "Pale branch",
+ "aka": [
+  "stick",
+  "driftwood"
+ ],
+ "says": "pale dead branch",
+ "tags": [
+  "forest",
+  "wood"
+ ],
+ "files": "things/branch-pale/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/dead_quiver_branch_01"
+}

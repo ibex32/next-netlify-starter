@@ -1,0 +1,30 @@
+{
+ "id": "asset/tree-fen-e",
+ "level": "asset",
+ "name": "Drowned alder E",
+ "aka": [
+  "swamp tree",
+  "mangrove"
+ ],
+ "says": "thin leaning swamp tree with several stems, standing on its roots in water, bare twigs",
+ "tags": [
+  "fen",
+  "marsh",
+  "water",
+  "tree",
+  "coldfen"
+ ],
+ "files": "things/tree-fen-e/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak"
+ ],
+ "recipe": "forge/assets/tree.py",
+ "seed": 52,
+ "options": {
+  "kind": "fen"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "asset/axe",
+ "level": "asset",
+ "name": "Axe",
+ "aka": [
+  "hatchet"
+ ],
+ "says": "wood axe with a long handle",
+ "tags": [
+  "tool",
+  "weapon"
+ ],
+ "files": "things/axe/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wooden_axe_02"
+}

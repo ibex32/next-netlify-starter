@@ -1,0 +1,50 @@
+{
+ "id": "pickaxe",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "iron",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.55,
+  1.12,
+  0.07
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 4000,
+   "pieces": 1,
+   "mb": 0.08
+  },
+  "headset": {
+   "triangles": 799,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 80,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 1000,
+   "pieces": 1,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.2,
+  "most": 0.5,
+  "worst": 1.7,
+  "false_most": 0.5
+ },
+ "source": "polyhaven/picke_dirty_01"
+}

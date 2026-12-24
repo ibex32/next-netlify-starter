@@ -1,0 +1,18 @@
+{
+ "id": "asset/root-single",
+ "level": "asset",
+ "name": "Root",
+ "aka": [
+  "roots"
+ ],
+ "says": "single tree root in earth",
+ "tags": [
+  "forest",
+  "wood"
+ ],
+ "files": "things/root-single/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/single_root"
+}

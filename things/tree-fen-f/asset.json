@@ -1,0 +1,49 @@
+{
+ "id": "tree-fen-f",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "tree",
+ "seed": 71,
+ "options": {
+  "kind": "fen"
+ },
+ "size": [
+  6.52,
+  7.82,
+  6.84
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 72356,
+   "pieces": 2,
+   "mb": 1.72
+  },
+  "headset": {
+   "triangles": 16488,
+   "pieces": 2,
+   "mb": 0.42
+  },
+  "far": {
+   "triangles": 700,
+   "pieces": 1,
+   "mb": 0.04
+  },
+  "hit": {
+   "triangles": 8000,
+   "pieces": 1,
+   "mb": 0.24
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.0,
+  "most": 3.6,
+  "worst": 10.5,
+  "false_most": 3.6
+ },
+ "matter": [
+  "bark/oak",
+  "bark/twig"
+ ],
+ "lit": []
+}

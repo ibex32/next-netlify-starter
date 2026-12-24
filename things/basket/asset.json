@@ -1,0 +1,50 @@
+{
+ "id": "basket",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.38,
+  0.12,
+  0.3
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 9000,
+   "pieces": 1,
+   "mb": 0.24
+  },
+  "headset": {
+   "triangles": 1800,
+   "pieces": 1,
+   "mb": 0.08
+  },
+  "far": {
+   "triangles": 319,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 2249,
+   "pieces": 1,
+   "mb": 0.09
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.8,
+  "most": 12.5,
+  "worst": 43.4,
+  "false_most": 1.5
+ },
+ "source": "polyhaven/wicker_basket_01"
+}

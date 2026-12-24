@@ -1,11 +1,11 @@
 {
  "id": "asset/lantern-wood",
  "level": "asset",
- "name": "Lantern WOOD",
+ "name": "Wooden lantern",
  "aka": [
   "lamp"
  ],
- "says": "iron oil lantern with glass",
+ "says": "wooden box lantern",
  "tags": [
   "village",
   "light"

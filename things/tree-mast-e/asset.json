@@ -1,0 +1,49 @@
+{
+ "id": "tree-mast-e",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "tree",
+ "seed": 63,
+ "options": {
+  "kind": "mast"
+ },
+ "size": [
+  5.77,
+  21.47,
+  5.3
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 38456,
+   "pieces": 2,
+   "mb": 0.92
+  },
+  "headset": {
+   "triangles": 8648,
+   "pieces": 2,
+   "mb": 0.23
+  },
+  "far": {
+   "triangles": 498,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 6500,
+   "pieces": 1,
+   "mb": 0.19
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.1,
+  "most": 4.8,
+  "worst": 41.3,
+  "false_most": 4.4
+ },
+ "matter": [
+  "bark/oak",
+  "bark/twig"
+ ],
+ "lit": []
+}

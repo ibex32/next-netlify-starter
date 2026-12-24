@@ -1,0 +1,18 @@
+{
+ "id": "asset/roots-bank",
+ "level": "asset",
+ "name": "Bank of roots",
+ "aka": [
+  "roots"
+ ],
+ "says": "earth bank with exposed tree roots",
+ "tags": [
+  "forest",
+  "wood"
+ ],
+ "files": "things/roots-bank/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/root_cluster_01"
+}

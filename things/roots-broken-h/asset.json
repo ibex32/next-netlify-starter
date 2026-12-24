@@ -1,0 +1,50 @@
+{
+ "id": "roots-broken-h",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "roots-broken",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.27,
+  0.09,
+  0.45
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 8999,
+   "pieces": 1,
+   "mb": 0.17
+  },
+  "headset": {
+   "triangles": 1799,
+   "pieces": 1,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 180,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 2250,
+   "pieces": 1,
+   "mb": 0.05
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.1,
+  "most": 0.5,
+  "worst": 1.8,
+  "false_most": 0.5
+ },
+ "source": "polyhaven/root_cluster_02"
+}

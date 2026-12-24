@@ -14,7 +14,8 @@ def embed(L,q=False):
     v=np.array(list(_m.query_embed(L) if q else _m.embed(L,batch_size=64)),np.float32); return v/np.linalg.norm(v,axis=1,keepdims=True)
 def ours(): return [json.load(open(f)) for f in sorted(glob.glob(ROOT+'/cards/**/*.json',recursive=True))]
 def outside():
-    p=IX+'shelf-outside.json'; return json.load(open(p)) if os.path.exists(p) else []
+    p=IX+'shelf-outside.json'; no=json.load(open(ROOT+'/forge/rejects.json')) if os.path.exists(ROOT+'/forge/rejects.json') else {}      # looked at and turned down
+    return [c for c in json.load(open(p)) if c['id'] not in no] if os.path.exists(p) else []
 def build(only_ours=False):
     for n,L in(('ours',ours()),('outside',outside())):
         if not L or (only_ours and n!='ours'): continue

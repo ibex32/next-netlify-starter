@@ -1,0 +1,18 @@
+{
+ "id": "asset/statue-weathered",
+ "level": "asset",
+ "name": "Weathered statue",
+ "aka": [
+  "figure"
+ ],
+ "says": "weathered gothic stone statue",
+ "tags": [
+  "rock",
+  "aschehafen"
+ ],
+ "files": "things/statue-weathered/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/gothic_statue"
+}

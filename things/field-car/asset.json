@@ -1,0 +1,50 @@
+{
+ "id": "field-car",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "iron",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  1.66,
+  1.55,
+  3.49
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 21635,
+   "pieces": 1,
+   "mb": 0.72
+  },
+  "headset": {
+   "triangles": 9735,
+   "pieces": 1,
+   "mb": 0.4
+  },
+  "far": {
+   "triangles": 1400,
+   "pieces": 1,
+   "mb": 0.06
+  },
+  "hit": {
+   "triangles": 9000,
+   "pieces": 1,
+   "mb": 0.37
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 7.7,
+  "worst": 173.3,
+  "false_most": 8.5
+ },
+ "source": "made"
+}

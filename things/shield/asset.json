@@ -1,0 +1,55 @@
+{
+ "id": "shield",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  },
+  "m1": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.54,
+  1.39,
+  0.13
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 4996,
+   "pieces": 2,
+   "mb": 0.13
+  },
+  "headset": {
+   "triangles": 999,
+   "pieces": 2,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 102,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1248,
+   "pieces": 2,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.7,
+  "most": 2.2,
+  "worst": 6.5,
+  "false_most": 2.4
+ },
+ "source": "polyhaven/kite_shield"
+}

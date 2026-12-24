@@ -1,0 +1,50 @@
+{
+ "id": "fire-pit",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "stone",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  1.45,
+  0.39,
+  1.43
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 3887,
+   "pieces": 1,
+   "mb": 0.08
+  },
+  "headset": {
+   "triangles": 1800,
+   "pieces": 1,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 179,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 2250,
+   "pieces": 1,
+   "mb": 0.05
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.4,
+  "most": 1.9,
+  "worst": 4.7,
+  "false_most": 1.9
+ },
+ "source": "polyhaven/stone_fire_pit"
+}

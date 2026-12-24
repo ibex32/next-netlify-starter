@@ -1,0 +1,39 @@
+{
+ "id": "shrub-thin-c",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "ground",
+ "soft": true,
+ "pictures": "shrub-thin",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.1,
+  0.3,
+  0.11
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1790,
+   "pieces": 1,
+   "mb": 0.04
+  },
+  "headset": {
+   "triangles": 499,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "source": "polyhaven/shrub_03"
+}

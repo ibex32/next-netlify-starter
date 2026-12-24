@@ -1,0 +1,50 @@
+{
+ "id": "statue-weathered",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "stone",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  1.48,
+  1.74,
+  1.56
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 22000,
+   "pieces": 1,
+   "mb": 0.61
+  },
+  "headset": {
+   "triangles": 4399,
+   "pieces": 1,
+   "mb": 0.17
+  },
+  "far": {
+   "triangles": 439,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 5500,
+   "pieces": 1,
+   "mb": 0.21
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.2,
+  "most": 8.4,
+  "worst": 18.6,
+  "false_most": 8.1
+ },
+ "source": "polyhaven/gothic_statue"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "asset/shrub-thin-b",
+ "level": "asset",
+ "name": "Thin shrub B",
+ "aka": [
+  "bush"
+ ],
+ "says": "thin tall stems with small leaves",
+ "tags": [
+  "forest",
+  "plant",
+  "undergrowth"
+ ],
+ "files": "things/shrub-thin-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/shrub_03"
+}

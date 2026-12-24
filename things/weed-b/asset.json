@@ -1,0 +1,44 @@
+{
+ "id": "weed-b",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "ground",
+ "soft": true,
+ "pictures": "weed",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  },
+  "m1": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.19,
+  0.07,
+  0.2
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2273,
+   "pieces": 1,
+   "mb": 0.05
+  },
+  "headset": {
+   "triangles": 600,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 108,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "source": "polyhaven/weed_plant_02"
+}

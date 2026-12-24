@@ -1,0 +1,20 @@
+{
+ "id": "asset/pier-g",
+ "level": "asset",
+ "name": "Pier G",
+ "aka": [
+  "jetty",
+  "dock"
+ ],
+ "says": "weathered wooden pier section",
+ "tags": [
+  "fen",
+  "harbour",
+  "coldfen"
+ ],
+ "files": "things/pier-g/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/modular_wooden_pier"
+}

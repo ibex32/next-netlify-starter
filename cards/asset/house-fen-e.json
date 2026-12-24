@@ -1,0 +1,39 @@
+{
+ "id": "asset/house-fen-e",
+ "level": "asset",
+ "name": "Fen house E",
+ "aka": [
+  "stilt house",
+  "fisher house"
+ ],
+ "says": "boarded timber house standing on tarred piles over wet ground, steps and a landing, steep shingle roof, where a fisherman or peat cutter would live",
+ "tags": [
+  "village",
+  "fen",
+  "marsh",
+  "coldfen",
+  "aschehafen",
+  "building"
+ ],
+ "files": "things/house-fen-e/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/stone/slates",
+  "matter/timber/brown",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/house.py",
+ "seed": 149,
+ "options": {
+  "style": "fen",
+  "W": 5.6,
+  "D": 8.6,
+  "rise": 4.7,
+  "storeys": 1.0,
+  "lit": 2.0
+ }
+}

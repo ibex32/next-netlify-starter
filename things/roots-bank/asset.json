@@ -1,0 +1,50 @@
+{
+ "id": "roots-bank",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  4.12,
+  1.51,
+  2.68
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 22000,
+   "pieces": 1,
+   "mb": 0.45
+  },
+  "headset": {
+   "triangles": 4400,
+   "pieces": 1,
+   "mb": 0.1
+  },
+  "far": {
+   "triangles": 440,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 5500,
+   "pieces": 1,
+   "mb": 0.12
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.5,
+  "most": 9.7,
+  "worst": 44.7,
+  "false_most": 8.0
+ },
+ "source": "polyhaven/root_cluster_01"
+}

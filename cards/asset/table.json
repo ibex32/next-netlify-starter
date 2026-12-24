@@ -3,8 +3,11 @@
  "level": "asset",
  "name": "Table",
  "aka": [],
- "says": "",
- "tags": [],
+ "says": "worn wooden table",
+ "tags": [
+  "village",
+  "furniture"
+ ],
  "files": "things/table/",
  "grade": "pc",
  "state": "new",

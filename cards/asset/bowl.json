@@ -1,0 +1,18 @@
+{
+ "id": "asset/bowl",
+ "level": "asset",
+ "name": "Bowl",
+ "aka": [
+  "dish"
+ ],
+ "says": "turned wooden bowl",
+ "tags": [
+  "village",
+  "kitchen"
+ ],
+ "files": "things/bowl/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wooden_bowl_01"
+}

@@ -1,0 +1,65 @@
+{
+ "id": "house-fen-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "house",
+ "seed": 131,
+ "options": {
+  "style": "fen",
+  "W": 4.2,
+  "D": 5.6,
+  "rise": 3.6,
+  "storeys": 1.0,
+  "lit": 1.0,
+  "sag": 0.3
+ },
+ "size": [
+  5.49,
+  8.94,
+  8.6
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 24378,
+   "pieces": 6,
+   "mb": 1.38
+  },
+  "headset": {
+   "triangles": 4702,
+   "pieces": 7,
+   "mb": 0.3
+  },
+  "far": {
+   "triangles": 1338,
+   "pieces": 6,
+   "mb": 0.09
+  },
+  "hit": {
+   "triangles": 2906,
+   "pieces": 6,
+   "mb": 0.19
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.0,
+  "most": 20.3,
+  "worst": 876.4,
+  "false_most": 15.4
+ },
+ "matter": [
+  "glass/dark",
+  "glass/lit",
+  "iron/forged",
+  "stone/slates",
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "lit": [
+  [
+   0.85,
+   2.45,
+   2.92
+  ]
+ ]
+}

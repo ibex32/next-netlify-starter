@@ -1,0 +1,18 @@
+{
+ "id": "asset/crate-plain",
+ "level": "asset",
+ "name": "Crate",
+ "aka": [
+  "box"
+ ],
+ "says": "plain wooden crate",
+ "tags": [
+  "village",
+  "store"
+ ],
+ "files": "things/crate-plain/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wooden_crate_01"
+}

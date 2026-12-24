@@ -13,7 +13,9 @@ for part in('scans','variants'):
         t=time.time(); had=set(glob.glob('things/*/asset.json'))
         if J['do']=='bring': c=['python3','forge/bring.py',J['asset'],J['id'],'--pc',str(J.get('pc',9000)),'--matter',J.get('matter','timber')]+(['--split'] if J.get('split') else [])+(['--soft'] if J.get('soft') else [])
         else: c=['python3','forge/structure.py',J['recipe'],J['id'],str(J['seed'])]+[f'{x}={y}' for x,y in J['options'].items()]
-        rc,L=sh(c,900); new=sorted(x.split('/')[1] for x in set(glob.glob('things/*/asset.json'))-had); ok=rc==0 and new
+        rc,L=sh(c,900); new=sorted(x.split('/')[1] for x in set(glob.glob('things/*/asset.json'))-had); 
+        if rc==0 and not new and os.path.exists(f"things/{J['id']}/asset.json"): new=[J['id']]      # built before, but never finished off
+        ok=rc==0 and new
         if ok:
             rc2,L2=sh(['python3','forge/picture.py']+new,900); bad=[f"{i}: {json.load(open(f'things/{i}/asset.json')).get('faults')}" for i in new if json.load(open(f'things/{i}/asset.json')).get('faults')]; nop=[i for i in new if not os.path.exists(f'cards/pics/asset-{i}.jpg')]; J['state']='done'; J['made']=new; J['note']='; '.join(bad+[f'no picture of {i}' for i in nop])
         else: J['state']='failed'; J['note']=(L or ['nothing said'])[-1][:200]

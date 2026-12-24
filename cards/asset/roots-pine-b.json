@@ -1,0 +1,18 @@
+{
+ "id": "asset/roots-pine-b",
+ "level": "asset",
+ "name": "Pine roots B",
+ "aka": [
+  "roots"
+ ],
+ "says": "spreading pine roots over earth",
+ "tags": [
+  "forest",
+  "wood"
+ ],
+ "files": "things/roots-pine-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/pine_roots"
+}

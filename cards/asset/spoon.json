@@ -1,0 +1,16 @@
+{
+ "id": "asset/spoon",
+ "level": "asset",
+ "name": "Spoon",
+ "aka": [],
+ "says": "wooden spoon",
+ "tags": [
+  "village",
+  "kitchen"
+ ],
+ "files": "things/spoon/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wooden_spoon"
+}

@@ -1,0 +1,50 @@
+{
+ "id": "rat",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "cloth",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.03,
+  0.03,
+  0.15
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 6000,
+   "pieces": 1,
+   "mb": 0.14
+  },
+  "headset": {
+   "triangles": 1200,
+   "pieces": 1,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 120,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1500,
+   "pieces": 1,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.1,
+  "most": 0.2,
+  "worst": 0.5,
+  "false_most": 0.2
+ },
+ "source": "polyhaven/street_rat"
+}

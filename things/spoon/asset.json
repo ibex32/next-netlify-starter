@@ -1,0 +1,50 @@
+{
+ "id": "spoon",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.09,
+  0.03,
+  0.28
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1500,
+   "pieces": 1,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 300,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 59,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 400,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.1,
+  "most": 0.4,
+  "worst": 0.8,
+  "false_most": 0.4
+ },
+ "source": "polyhaven/wooden_spoon"
+}

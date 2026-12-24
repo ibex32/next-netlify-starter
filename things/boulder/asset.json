@@ -1,0 +1,50 @@
+{
+ "id": "boulder",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "stone",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  1.27,
+  1.0,
+  1.83
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 26611,
+   "pieces": 1,
+   "mb": 1.53
+  },
+  "headset": {
+   "triangles": 26611,
+   "pieces": 1,
+   "mb": 1.53
+  },
+  "far": {
+   "triangles": 26611,
+   "pieces": 1,
+   "mb": 1.53
+  },
+  "hit": {
+   "triangles": 26611,
+   "pieces": 1,
+   "mb": 1.53
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.0,
+  "worst": 0.0,
+  "false_most": 0.0
+ },
+ "source": "polyhaven/boulder_01"
+}

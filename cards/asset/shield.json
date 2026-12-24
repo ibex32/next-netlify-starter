@@ -1,0 +1,16 @@
+{
+ "id": "asset/shield",
+ "level": "asset",
+ "name": "Kite shield",
+ "aka": [],
+ "says": "painted wooden kite shield",
+ "tags": [
+  "weapon",
+  "defence"
+ ],
+ "files": "things/shield/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/kite_shield"
+}

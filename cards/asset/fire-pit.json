@@ -1,0 +1,20 @@
+{
+ "id": "asset/fire-pit",
+ "level": "asset",
+ "name": "Fire pit",
+ "aka": [
+  "campfire",
+  "hearth"
+ ],
+ "says": "ring of stones with a burnt-out fire",
+ "tags": [
+  "village",
+  "light",
+  "rock"
+ ],
+ "files": "things/fire-pit/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/stone_fire_pit"
+}

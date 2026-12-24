@@ -1,0 +1,30 @@
+{
+ "id": "asset/tree-oak-f",
+ "level": "asset",
+ "name": "Old oak F",
+ "aka": [
+  "gnarled tree",
+  "old tree"
+ ],
+ "says": "ancient leaning gnarled oak, frightening bare branches, thick mossy roots spreading over the ground",
+ "tags": [
+  "forest",
+  "moss",
+  "dead",
+  "winter",
+  "tree"
+ ],
+ "files": "things/tree-oak-f/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak"
+ ],
+ "recipe": "forge/assets/tree.py",
+ "seed": 77,
+ "options": {
+  "kind": "oak"
+ }
+}

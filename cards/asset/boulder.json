@@ -1,0 +1,18 @@
+{
+ "id": "asset/boulder",
+ "level": "asset",
+ "name": "Boulder",
+ "aka": [
+  "rock"
+ ],
+ "says": "big rounded boulder",
+ "tags": [
+  "forest",
+  "rock"
+ ],
+ "files": "things/boulder/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/boulder_01"
+}

@@ -249,262 +249,391 @@
    "do": "bring",
    "asset": "round_wooden_table_01",
    "id": "table-round",
-   "state": "done",
+   "state": "rejected",
    "pc": 6000,
-   "made": [
-    "table-round"
-   ],
-   "note": ""
+   "made": [],
+   "note": "Victorian mahogany"
   },
   {
    "do": "bring",
    "asset": "wooden_stool_01",
    "id": "stool",
-   "state": "waiting",
-   "pc": 5000
+   "state": "done",
+   "pc": 5000,
+   "note": "",
+   "made": [
+    "stool"
+   ]
   },
   {
    "do": "bring",
    "asset": "painted_wooden_bench",
    "id": "bench",
-   "state": "waiting",
-   "pc": 5000
+   "state": "done",
+   "pc": 5000,
+   "made": [
+    "bench"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "wooden_ladder_02",
    "id": "ladder",
-   "state": "waiting",
-   "pc": 5000
+   "state": "rejected",
+   "pc": 5000,
+   "made": [],
+   "note": "a modern stepladder"
   },
   {
    "do": "bring",
    "asset": "kite_shield",
    "id": "shield",
-   "state": "waiting",
-   "pc": 5000
+   "state": "done",
+   "pc": 5000,
+   "made": [
+    "shield"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "wooden_axe_02",
    "id": "axe",
-   "state": "waiting",
-   "pc": 5000
+   "state": "done",
+   "pc": 5000,
+   "made": [
+    "axe"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "sledgehammer_01",
    "id": "hammer-great",
-   "state": "waiting",
+   "state": "rejected",
    "pc": 4000,
-   "matter": "iron"
+   "matter": "iron",
+   "made": [],
+   "note": "yellow fibreglass handle"
   },
   {
    "do": "bring",
    "asset": "picke_dirty_01",
    "id": "pickaxe",
-   "state": "waiting",
+   "state": "done",
    "pc": 4000,
-   "matter": "iron"
+   "matter": "iron",
+   "made": [
+    "pickaxe"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "brass_pot_01",
    "id": "pot-brass",
-   "state": "waiting",
+   "state": "rejected",
    "pc": 5000,
-   "matter": "iron"
+   "matter": "iron",
+   "made": [],
+   "note": "modern glazed casserole"
   },
   {
    "do": "bring",
    "asset": "jug_01",
    "id": "jug",
-   "state": "waiting",
+   "state": "rejected",
    "pc": 4000,
-   "matter": "stone"
+   "matter": "stone",
+   "made": [],
+   "note": "porcelain with printed tulips"
   },
   {
    "do": "bring",
    "asset": "ceramic_vase_04",
    "id": "jar-clay",
-   "state": "waiting",
+   "state": "rejected",
    "pc": 4000,
-   "matter": "stone"
+   "matter": "stone",
+   "made": [],
+   "note": "modern white glaze"
   },
   {
    "do": "bring",
    "asset": "wooden_bowl_01",
    "id": "bowl",
-   "state": "waiting",
-   "pc": 3000
+   "state": "done",
+   "pc": 3000,
+   "made": [
+    "bowl"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "wooden_spoon",
    "id": "spoon",
-   "state": "waiting",
-   "pc": 1500
+   "state": "done",
+   "pc": 1500,
+   "made": [
+    "spoon"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "wicker_basket_01",
    "id": "basket",
-   "state": "waiting",
-   "pc": 9000
+   "state": "done",
+   "pc": 9000,
+   "made": [
+    "basket"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "wooden_crate_01",
    "id": "crate-plain",
-   "state": "waiting",
-   "pc": 4000
+   "state": "done",
+   "pc": 4000,
+   "made": [
+    "crate-plain"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "wooden_broom",
    "id": "broom",
-   "state": "waiting",
-   "pc": 4000
+   "state": "rejected",
+   "pc": 4000,
+   "made": [],
+   "note": "modern, blue plastic tip"
   },
   {
    "do": "bring",
    "asset": "barrel_stove",
    "id": "stove",
-   "state": "waiting",
+   "state": "rejected",
    "pc": 8000,
-   "matter": "iron"
+   "matter": "iron",
+   "made": [],
+   "note": "an oil drum"
   },
   {
    "do": "bring",
    "asset": "stone_fire_pit",
    "id": "fire-pit",
-   "state": "waiting",
+   "state": "done",
    "pc": 9000,
-   "matter": "stone"
+   "matter": "stone",
+   "made": [
+    "fire-pit"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "gothic_statue",
    "id": "statue-weathered",
-   "state": "waiting",
+   "state": "done",
    "pc": 22000,
-   "matter": "stone"
+   "matter": "stone",
+   "made": [
+    "statue-weathered"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "street_rat",
    "id": "rat",
-   "state": "waiting",
+   "state": "done",
    "pc": 6000,
-   "matter": "cloth"
+   "matter": "cloth",
+   "made": [
+    "rat"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "bull_head",
    "id": "bull-skull",
-   "state": "waiting",
+   "state": "rejected",
    "pc": 9000,
-   "matter": "bone"
+   "matter": "bone",
+   "made": [],
+   "note": "a polished ornament"
   },
   {
    "do": "bring",
    "asset": "boulder_01",
    "id": "boulder",
-   "state": "waiting",
+   "state": "done",
    "pc": 12000,
-   "matter": "stone"
+   "matter": "stone",
+   "made": [
+    "boulder"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "rock_07",
    "id": "rock-dark",
-   "state": "waiting",
+   "state": "done",
    "pc": 8000,
-   "matter": "stone"
+   "matter": "stone",
+   "made": [
+    "rock-dark"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "rock_09",
    "id": "rock-flat",
-   "state": "waiting",
+   "state": "done",
    "pc": 8000,
-   "matter": "stone"
+   "matter": "stone",
+   "made": [
+    "rock-flat"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "root_cluster_01",
    "id": "roots-bank",
-   "state": "waiting",
-   "pc": 22000
+   "state": "done",
+   "pc": 22000,
+   "made": [
+    "roots-bank"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "root_cluster_02",
    "id": "roots-broken",
-   "state": "waiting",
+   "state": "done",
    "pc": 9000,
-   "split": true
+   "split": true,
+   "made": [
+    "roots-broken-a",
+    "roots-broken-b",
+    "roots-broken-c",
+    "roots-broken-d",
+    "roots-broken-e",
+    "roots-broken-f",
+    "roots-broken-g",
+    "roots-broken-h"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "pine_roots",
    "id": "roots-pine",
-   "state": "waiting",
+   "state": "done",
    "pc": 16000,
-   "split": true
+   "split": true,
+   "made": [
+    "roots-pine-a",
+    "roots-pine-b"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "single_root",
    "id": "root-single",
-   "state": "waiting",
-   "pc": 9000
+   "state": "done",
+   "pc": 9000,
+   "made": [
+    "root-single"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "shrub_01",
    "id": "shrub",
-   "state": "waiting",
+   "state": "rejected",
    "pc": 9000,
    "split": true,
    "soft": true,
-   "matter": "ground"
+   "matter": "ground",
+   "made": [],
+   "note": "eight plants in a row, needs splitting first"
   },
   {
    "do": "bring",
    "asset": "shrub_03",
    "id": "shrub-thin",
-   "state": "waiting",
+   "state": "done",
    "pc": 2500,
    "split": true,
    "soft": true,
-   "matter": "ground"
+   "matter": "ground",
+   "made": [
+    "shrub-thin-a",
+    "shrub-thin-b",
+    "shrub-thin-c",
+    "shrub-thin-d"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "weed_plant_02",
    "id": "weed",
-   "state": "waiting",
+   "state": "done",
    "pc": 3000,
    "split": true,
    "soft": true,
-   "matter": "ground"
+   "matter": "ground",
+   "made": [
+    "weed-a",
+    "weed-b",
+    "weed-c",
+    "weed-d",
+    "weed-e"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "dead_quiver_branch_01",
    "id": "branch-pale",
-   "state": "waiting",
+   "state": "done",
    "pc": 6000,
-   "split": true
+   "split": true,
+   "made": [
+    "branch-pale"
+   ],
+   "note": ""
   },
   {
    "do": "bring",
    "asset": "modular_wooden_pier",
    "id": "pier",
-   "state": "waiting",
+   "state": "done",
    "pc": 9000,
-   "split": true
+   "split": true,
+   "made": [
+    "pier-a",
+    "pier-b",
+    "pier-c",
+    "pier-d",
+    "pier-e",
+    "pier-f",
+    "pier-g"
+   ],
+   "note": ""
   }
  ],
  "variants": [
@@ -519,7 +648,11 @@
     "rise": 4.4,
     "lit": 1
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "house-forest-f"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -534,7 +667,11 @@
     "lit": 0,
     "sag": 0.28
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "house-forest-g"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -548,7 +685,11 @@
     "lit": 3,
     "sag": 0.24
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "house-forest-h"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -562,7 +703,11 @@
     "lit": 2,
     "jet": 0.42
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "house-forest-i"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -576,7 +721,11 @@
     "lit": 1,
     "sag": 0.3
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "house-forest-j"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -592,7 +741,11 @@
     "lit": 1,
     "sag": 0.3
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "house-fen-d"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -607,7 +760,11 @@
     "storeys": 1,
     "lit": 2
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "house-fen-e"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -622,7 +779,11 @@
     "lit": 0,
     "sag": 0.26
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "house-fen-f"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -632,7 +793,11 @@
    "options": {
     "kind": "oak"
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "tree-oak-d"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -642,7 +807,11 @@
    "options": {
     "kind": "oak"
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "tree-oak-e"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -652,7 +821,11 @@
    "options": {
     "kind": "oak"
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "tree-oak-f"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -662,7 +835,11 @@
    "options": {
     "kind": "fen"
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "tree-fen-d"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -672,7 +849,11 @@
    "options": {
     "kind": "fen"
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "tree-fen-e"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -682,7 +863,11 @@
    "options": {
     "kind": "fen"
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "tree-fen-f"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -692,7 +877,11 @@
    "options": {
     "kind": "mast"
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "tree-mast-d"
+   ],
+   "note": ""
   },
   {
    "do": "structure",
@@ -702,7 +891,11 @@
    "options": {
     "kind": "mast"
    },
-   "state": "waiting"
+   "state": "done",
+   "made": [
+    "tree-mast-e"
+   ],
+   "note": ""
   }
  ]
 }
