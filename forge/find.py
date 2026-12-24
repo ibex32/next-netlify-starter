@@ -57,6 +57,7 @@ class Finder:
         if level: sc=np.where([c['level'] in level.split(',') for c in s.C],sc,-1)
         return [(round(float(sc[i]),3),s.C[i]) for i in np.argsort(-sc)[:n] if sc[i]>0]
 def plan(needs,F=None):
+    needs=[{'need':x} if isinstance(x,str) else x for x in needs]
     """needs: [{need, level, how: note for making it}]. Says where each will come from."""
     F=F or Finder(); Q=embed([x['need'] for x in needs],True); R=[]
     for x,v in zip(needs,Q):
