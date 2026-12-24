@@ -90,4 +90,4 @@ def can(x,y,z,r): n0=len(OBJ); box(.16,.44,.34,0,.22,0,O,bev=.035); [box(.018,.0
 can(-.95,.62,.66,.02); can(.95,.62,.0,0)
 # ---- one wheel, the game sets out ten
 lathe([(-.075,.27),(-.10,.33),(-.105,.42),(-.085,.458),(-.045,.468),(.045,.468),(.085,.458),(.105,.42),(.10,.33),(.075,.27)],'rubber','wheel',axis='x',n=40,cap=False); lathe([(.085,.012),(.085,.055),(.05,.075),(.045,.12),(.060,.17),(.045,.225),(.070,.262),(.085,.275),(.078,.283),(-.078,.283),(-.085,.275),(-.070,.258),(.020,.225),(.030,.17),(.018,.11),(.018,.02)],O,'wheel',axis='x',n=30); [pin(.045,.066,.10*math.cos(a),.10*math.sin(a),.012,S,'wheel',6) for a in np.linspace(0,2*math.pi,7)[:-1]]
-print('pieces',len(OBJ)); finish('truck',['od','steel','black','glass','canvas','plank','seat','dial','rubber','lamp','crate'],2048,aodist=.7,rays=36,ground=0.0,margin=.0016,keep=('canvas',),dens=dict(wheel=1.6,steel=.55,crate=1.25,rubber=.9))
+print('pieces',len(OBJ)); finish('truck',['od','steel','black','glass','canvas','plank','seat','dial','rubber','lamp','crate'],2048,aodist=.7,rays=36,ground=0.0,margin=.0016,keep=('canvas','rubber'),estep=.010,dens=dict(wheel=1.6,steel=.55,crate=1.25,rubber=.9))

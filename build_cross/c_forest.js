@@ -1,7 +1,7 @@
 // ================= the forest =================
 const paint=(w,h,f)=>{ const c=canvasTex(w,h,f); c.draw(); return c.t; };
 const RND=seeded(4411), HILL=(x,z)=>Math.hypot(x/1.12,(z-4));
-const treeT=texL.load('art/trees.webp',()=>game&&(game.trees=true)); treeT.colorSpace=T.SRGBColorSpace; treeT.anisotropy=4;
+const treeT=texL.load('art/trees.webp?v=3',()=>game&&(game.trees=true)); treeT.colorSpace=T.SRGBColorSpace; treeT.anisotropy=4;
 // kind: cell, width, height, trunk radius at the foot, bare trunk height
 const TK=[[0,0,8,16,.17,7],[1,0,8,16,.19,5],[2,0,8,16,.16,9],[3,0,6.5,13,.2,3.9],[0,1,6.5,13,.15,3.4],[1,1,4,8,.09,.4],[2,1,4,8,.19,7]];
 const TREES=[];
@@ -18,9 +18,10 @@ const treeMat=new T.MeshLambertMaterial({map:treeT,alphaTest:.42,side:T.DoubleSi
 treeMat.onBeforeCompile=s=>{ s.uniforms.tT=swayU.t; s.uniforms.tK=swayU.k; s.uniforms.hd=swayU.head; s.vertexShader='attribute vec4 aI,aJ;uniform float tT,tK;uniform vec3 hd;\n'+s.vertexShader.replace('#include <uv_vertex>','vMapUv=vec2((aJ.x+uv.x)*.25,1.-(aJ.y+1.-uv.y)*.5);').replace('#include <beginnormal_vertex>','vec3 objectNormal=vec3(0.,1.,0.);')
    .replace('#include <begin_vertex>',`vec3 rt;if(aJ.z<-50.){vec2 q=normalize(aI.xz-hd.xz);rt=vec3(-q.y,0.,q.x);}else rt=vec3(cos(aJ.z),0.,sin(aJ.z));float hh=position.y*aI.w*aJ.w;vec3 transformed=aI.xyz+rt*position.x*aI.w*aJ.w*.5+vec3(0.,hh,0.);float sw=hh*hh*.00055*tK;transformed.x+=sw*(sin(tT*.9+aI.x*.7)+.5*sin(tT*2.3+aI.z));transformed.z+=sw*.6*sin(tT*.7+aI.z*.9);`); };
 let treeM, trunkM, treeH;
-function plant(){ const L=[]; for(const t of TREES){ if(t.gone) continue; const k=TK[t.k], near=HILL(t.x,t.z)<38, h=k[3]; if(near) for(let i=0;i<(t.k===3||t.k===4?2:3);i++) L.push([t.x,t.y,t.z,t.s,k[0],k[1],t.a+i*PI/(t.k===3||t.k===4?2:3),h]); else L.push([t.x,t.y,t.z,t.s,k[0],k[1],-99,h]); }
+/*FIRS*/
+function plant(){ const L=[]; for(const t of TREES){ if(t.gone) continue; const k=TK[t.k], near=HILL(t.x,t.z)<38, h=k[3]; if(near) for(let i=0;i<(t.k===3||t.k===4?2:3);i++) L.push([t.x,t.y,t.z,t.s,k[0],k[1],t.a+i*PI/(t.k===3||t.k===4?2:3),h,t]); else L.push([t.x,t.y,t.z,t.s,k[0],k[1],-99,h,t]); }
   const g=new T.InstancedBufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute([-.5,0,0,.5,0,0,.5,1,0,-.5,1,0],3)); g.setAttribute('normal',new T.Float32BufferAttribute([0,1,0,0,1,0,0,1,0,0,1,0],3)); g.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,1,1,0,1],2)); g.setIndex([0,1,2,0,2,3]); L.sort((a,b)=>Math.hypot(a[0],a[2])-Math.hypot(b[0],b[2]));
-  g.setAttribute('aI',new T.InstancedBufferAttribute(new Float32Array(L.flatMap(q=>q.slice(0,4))),4)); g.setAttribute('aJ',new T.InstancedBufferAttribute(new Float32Array(L.flatMap(q=>q.slice(4))),4)); g.instanceCount=L.length; if(treeM){ treeM.geometry.dispose(); treeM.geometry=g; } else { treeM=new T.Mesh(g,treeMat); treeM.frustumCulled=false; scene.add(treeM); }
+  g.setAttribute('aI',new T.InstancedBufferAttribute(new Float32Array(L.flatMap(q=>q.slice(0,4))),4)); g.setAttribute('aJ',new T.InstancedBufferAttribute(new Float32Array(L.flatMap(q=>q.slice(4,8))),4)); g.instanceCount=L.length; if(treeM){ treeM.geometry.dispose(); treeM.geometry=g; } else { treeM=new T.Mesh(g,treeMat); treeM.frustumCulled=false; scene.add(treeM); } treeM.userData.own=L.map(q=>q[8]); firOn.clear(); if(firM) firM.forEach(m=>m.count=0); firT=0;
   const N=TREES.filter(t=>!t.gone&&HILL(t.x,t.z)<46&&t.k!==5&&t.k!==4), c=new T.CylinderGeometry(.62,1.22,1,7,1,true).translate(0,.5,0); if(trunkM){ scene.remove(trunkM); trunkM.dispose(); } trunkM=new T.InstancedMesh(c,trunkMat,N.length); trunkM.castShadow=true; trunkM.receiveShadow=true; trunkM.frustumCulled=false; N.forEach((t,i)=>{ trunkM.setColorAt(i,col.set(t.k===3?'#8f8a86':'#ffffff')); trunkM.setMatrixAt(i,M.compose(A.set(t.x,t.y,t.z),Q.setFromAxisAngle(UP,t.a),B.set(t.r,TK[t.k][5]*t.s+.4,t.r))); }); scene.add(trunkM); }
 const trunkMat=new T.MeshLambertMaterial({map:paint(128,256,x=>{ x.fillStyle='#4b433b'; x.fillRect(0,0,128,256); const r=seeded(7); for(let i=0;i<1500;i++){ x.fillStyle=pick(['#5e554b','#3a332c','#69625a','#2f2a25','#7b766d']); x.globalAlpha=.55; x.fillRect(r(128),r(256),r(1,4),r(4,20)); } x.globalAlpha=.75; for(let i=0;i<420;i++){ x.fillStyle='#ccd3dc'; x.fillRect(r(8,42),r(256),r(1,5),r(2,9)); } x.globalAlpha=1; })}); 
 // ---------- the painted distance: three ranks of forest and the ridge beyond them, all round ----------
@@ -39,7 +40,7 @@ const slab=(P,x,z,w,h,d,ry=0,o={})=>{ const y=hgt(x,z)-.35; const [g1,g2]=wallG(
   // field walls, broken where the shells found them
   const run_=(x0,z0,x1,z1,h=.95)=>{ const L=Math.hypot(x1-x0,z1-z0),n=Math.round(L/3.1),ry=-Math.atan2(z1-z0,x1-x0); for(let i=0;i<n;i++){ if(RND()<.2) continue; const t=(i+.5)/n; slab(P,lerp(x0,x1,t),lerp(z0,z1,t),L/n/2+.05,h*RND(.6,1.05),.24,ry); } }; run_(-6,-51,-28,-48); run_(10,-52,30,-52); run_(12,-38,26,-32); run_(-8,-34,-26,-30,.85); run_(9,-62,7,-78); run_(-7,-66,-6,-80);
   // a wayside cross, a signpost and what is left of a truck that tried
-  { const x=8.4,z=-39.6,y=hgt(x,z); slab(P,x,z,.55,.7,.55); P.push([rbox(.24,2.4,.24,.03),st(),x,y+1.7,z],[rbox(1.15,.22,.22,.03),st(),x,y+2.4,z],[rbox(1.2,.09,.28,.04),SNOWC,x,y+2.54,z]); }
+  { const x=8.4,z=-39.6,y=hgt(x,z); stain(x,z,.06,.62,.62,.7,.4); addProp('cross',propMat('cross',{mat:{metalness:.6},detail:9,tone:.45,bump:.3}),G_=>{ G_.position.set(x,y+.03,z); G_.rotation.set(.012,.06,-.03); },16); addWall(x,z,.42,1.1,.42,.06,{kind:'stone'}); }
   { const x=-1.6,z=-40.2,y=hgt(x,z); P.push([cyl(.06,.07,2.7,14),wd(),x,y+1.35,z]); [[.4,2.45,'~#d8d2c0'],[2.0,2.2,'~#d8d2c0'],[-1.2,1.95,'~#d8d2c0']].forEach(([a,h,c])=>P.push([box(1.05,.2,.04),c,x+Math.cos(a)*.5,y+h,z-Math.sin(a)*.5,0,a,0])); }
   { const x=22,z=-45.4,y=hgt(x,z)+.1,a=.35; truck(x,y,z,a); addWall(x,z,2.9,1.7,1,a,{kind:'metal'}); }
   for(let i=0;i<5;i++) for(let k=0;k<4-Math.floor(i/2);k++){ const x=-30+k*.36+(i%2)*.18,z=-15,y=hgt(-29.5,z)+.17+i*.3; P.push([cyl(.17,.17,3.4,9),wd(),x,y,z,PI/2,0,0]); if(i===4) P.push([box(.22,.05,3.3),SNOWC,x,y+.18,z]); } addWall(-29.4,-15,.8,1.3,1.7,0,{kind:'wood'});

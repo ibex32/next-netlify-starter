@@ -4,17 +4,17 @@ import numpy as np,cv2; from PIL import Image,ImageDraw,ImageFont; from scipy.nd
 from cnoise import fbm as fb,cells; from triras import raster
 A_='/home/claude/trench/site/art/'
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(np.clip((x-a)/(b-a),0,1)); mixc=lambda c,d,k:c*(1-k[...,None])+np.asarray(d)*k[...,None]
-def finish(name,mats,R=2048,aodist=.5,rays=40,ground=None,margin=.0022,dens={},cull=90,shape='CONCAVE',keep=()):
+def finish(name,mats,R=2048,aodist=.5,rays=40,ground=None,margin=.0022,dens={},cull=90,shape='CONCAVE',keep=(),estep=.006,partn=('body','wheel','fresh')):
     """join what the kit has built, unwrap it, and record what every texel is"""
     import bpy; from kit import OBJ,solidify,C
-    parts=['body','wheel','fresh']; V=[];F=[];N=[];MI=[];PI=[];nv=0
+    parts=partn; V=[];F=[];N=[];MI=[];PI=[];nv=0
     for o in OBJ:
         solidify(o); m=o.modifiers.new('t','TRIANGULATE'); from kit import apply; apply(o); me=o.data
         for p in me.polygons: p.use_smooth=True
-        me.set_sharp_from_angle(angle=math.radians(o['ang'] if 'ang' in o else 35)); o['mi']=mats.index(o['mat']); o['pi']=parts.index(o['part'])
+        me.set_sharp_from_angle(angle=math.radians(o['ang'] if 'ang' in o else 35)); o['mi']=mats.index(o['mat']); o['pi']=list(parts).index(o['part'])
     for o in OBJ:
         for k in('mi','pi'): a=o.data.attributes.new(k,'INT','FACE'); a.data.foreach_set('value',[o[k]]*len(o.data.polygons))
-        if o['part']!='body': o.data.transform(__import__('mathutils').Matrix.Translation((40.*parts.index(o['part']),3.,0)))
+        if list(parts).index(o['part'])>0: o.data.transform(__import__('mathutils').Matrix.Translation((40.*list(parts).index(o['part']),3.,0)))
     bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in OBJ]; C.view_layer.objects.active=OBJ[0]; bpy.ops.object.join(); o=C.view_layer.objects.active; me=o.data
     # throw away every face that nobody outside could ever see
     import trimesh,bmesh; from trimesh.ray.ray_pyembree import RayMeshIntersector; nf=len(me.polygons); vi=np.empty(nf*3,np.int32); me.loops.foreach_get('vertex_index',vi); X=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',X); T_=X.reshape(-1,3)[vi].reshape(-1,3,3); fn=np.cross(T_[:,1]-T_[:,0],T_[:,2]-T_[:,0]); ar=np.linalg.norm(fn,axis=1); fn/=np.maximum(ar,1e-12)[:,None]; tm=trimesh.Trimesh(T_.reshape(-1,3),np.arange(nf*3).reshape(-1,3),process=False)
@@ -54,7 +54,7 @@ def finish(name,mats,R=2048,aodist=.5,rays=40,ground=None,margin=.0022,dens={},c
     bm=__import__('bmesh').new(); bm.from_mesh(me); E=[]
     for e in bm.edges:
         if len(e.link_faces)==2 and e.is_convex and e.calc_face_angle(0)>.30:
-            a,b=e.verts[0].co,e.verts[1].co; k=max(2,int((b-a).length/.02)+1); E+=[tuple(a.lerp(b,t)) for t in np.linspace(0,1,k)]
+            a,b=e.verts[0].co,e.verts[1].co; k=max(2,int((b-a).length/estep)+1); E+=[tuple(a.lerp(b,t)) for t in np.linspace(0,1,k)]
     bm.free(); q=B[...,:3].copy(); q[...,0]+=40.*np.round(B[...,7]); q[...,1]+=3.*(B[...,7]>.5); d=np.full(M.shape,9.,np.float32); d[M]=cKDTree(np.array(E)).query(q[M],workers=-1)[0] if E else 9
     np.savez(f'/tmp/prop_{name}.npz',P=B[...,:3],N=n,mi=np.round(B[...,6]).astype(np.int8),pi=np.round(B[...,7]).astype(np.int8),M=M,ao=ao,edge=d,Q=Q,NL=N,U=U,lp=lp,fm=mi)
 def load(name): z=np.load(f'/tmp/prop_{name}.npz'); return {k:z[k] for k in z.files}
@@ -65,11 +65,11 @@ def put(st,u,v):
     a,h,w=st; return cv2.remap(a,((u/w+.5)*a.shape[1]).astype(np.float32),((.5-v/h)*a.shape[0]).astype(np.float32),cv2.INTER_LINEAR,borderValue=0)
 def star(u,v,r):
     q=np.zeros(u.shape,bool); pts=[(r*(1 if k%2==0 else .382)*math.sin(k*math.pi/5),r*(1 if k%2==0 else .382)*math.cos(k*math.pi/5)) for k in range(10)]; S=256; im=Image.new('L',(S,S),0); ImageDraw.Draw(im).polygon([((x/r*.5+.5)*S,(.5-y/r*.5)*S) for x,y in pts],fill=255); return cv2.remap(np.asarray(im).astype(np.float32)/255,((u/r*.5+.5)*S).astype(np.float32),((.5-v/r*.5)*S).astype(np.float32),cv2.INTER_LINEAR,borderValue=0)
-def save(name,D,C,H,Rr,Me,q=(86,86,82),osize=2,ydown=False):
+def save(name,D,C,H,Rr,Me,q=(86,86,82),osize=2,alpha=None):
     M,P=D['M'],D['P']; R=M.shape[0]; dl=lambda ax:np.linalg.norm(np.stack([np.gradient(P[...,k],axis=ax) for k in range(3)],-1),axis=2); du,dv=dl(1),dl(0); md=np.median(du[M]); inn=cv2.erode(M.astype(np.uint8),np.ones((3,3)))>0
     hx=np.where(inn,np.clip(np.gradient(H,axis=1)/np.clip(du,md*.3,md*4),-1.5,1.5),0); hy=np.where(inn,np.clip(np.gradient(H,axis=0)/np.clip(dv,md*.3,md*4),-1.5,1.5),0); nz=1/np.sqrt(1+hx**2+hy**2); print(name,'mm per texel',round(float(md*1000),2))
     out=lambda a,f,qq:Image.fromarray((np.clip(a[::-1],0,1)*255+.5).astype(np.uint8)).save(A_+f,quality=qq,method=6); srgb=np.where(C<=.0031308,C*12.92,1.055*np.clip(C,0,1)**(1/2.4)-.055)
-    out(srgb,f'prop_{name}.webp',q[0]); out(np.stack([-hx*nz*.5+.5,-hy*nz*.5+.5,nz*.5+.5],-1),f'prop_{name}_n.webp',q[1]); o=np.stack([D['ao'],Rr,Me],-1).astype(np.float32); out(cv2.resize(o,(R//osize,R//osize),interpolation=cv2.INTER_AREA),f'prop_{name}_o.webp',q[2])
+    out(srgb if alpha is None else np.dstack([srgb,alpha]),f'prop_{name}.webp',q[0]); out(np.stack([-hx*nz*.5+.5,-hy*nz*.5+.5,nz*.5+.5],-1),f'prop_{name}_n.webp',q[1]); o=np.stack([D['ao'],Rr,Me],-1).astype(np.float32); out(cv2.resize(o,(R//osize,R//osize),interpolation=cv2.INTER_AREA),f'prop_{name}_o.webp',q[2])
 def mesh(name,D,scale,lods=((1,0),),out=None):
     Q,N,U,lp=D['Q'],D['NL'],D['U'],D['lp']; key=np.c_[np.round(Q*scale),np.round(N*100),np.round(U*8192),lp].astype(np.int64); _,ix,inv=np.unique(key,axis=0,return_index=True,return_inverse=True); inv=inv.reshape(-1,3); pv=lp[::3]; b=lambda a,t:base64.b64encode(np.ascontiguousarray(a).astype(t).tobytes()).decode()
     assert np.abs(Q*scale).max()<32767,(np.abs(Q).max(),scale); g=dict(scale=scale,p=b(np.round(Q[ix]*scale),'<i2'),n=b(np.round(N[ix]*127),'i1'),u=b(np.round(np.clip(U[ix],0,1)*65535),'<u2'),parts=[b(inv[pv==k],'<u4') for k in range(int(pv.max())+1)]); print(name,'verts',len(ix),'tris',len(inv)); return g
