@@ -33,6 +33,7 @@ def refs(who):
     if not os.path.exists(f):
         a=CAST[who]; r=dict(calm=ref(a,['NEU','SAD']),live=ref(a,['HAP','NEU']),ang=ref(a,['ANG']),fea=ref(a,['FEA'])); np.savez(f,**r)
     r=dict(np.load(f)); m={}
+    if 'sad' not in r: r['sad']=ref(CAST[who],['SAD']); np.savez(f,**r)
     for k,y in r.items(): x=feat(y); hop=[feat(y[i:i+48000]) for i in range(0,len(y)-48000,24000)]; m[k]=dict(med=x['med'],mf=x['mf'],sd=np.std([h['mf'] for h in hop if h],0)+4,rg=float(np.percentile(x['st'],95)-np.percentile(x['st'],5)))
     _R[who]=(r,m); return _R[who]
 AFRAID=re.compile(r"stop!|hit!|on top of us|can't|pinned|behind us|get out|medic|help|please|don't leave|got me|get down|incoming|in your holes|God|low here|dead|gone|where'?s",re.I)
