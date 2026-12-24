@@ -85,5 +85,5 @@ async function playLine(l,m,delay=0){ if(!ac||!OPT.voices) return; if(link.n>0) 
 const line=(who,how,text)=>{ subt(who,`${who}: ${text}`,1.8); };
 const warm=k=>{ for(const l of VS?.[k]||[]) if(typeof l[5]==='string'&&ac){ const b=l[5]; l[5]=ac.decodeAudioData(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer).then(d=>l[5]=[d]).catch(()=>l[5]=null); } };
 // a scene is a list of lines. A dead man's lines are simply not there
-function* talk(k,o={}){ const L=VS?.[k]; if(!L||G.skipTalk&&!o.must) return; G.scene=o.over?0:1; for(const l of L){ const m=l[0]==='Haney'?null:up(l[0]); if(l[0]!=='Haney'&&!m) continue; if(l[0]==='Haney'&&you.name!=='Haney') continue; playLine(l,m); subt(l[0],`${l[0]}: ${l[2]}`,l[3]+.5); yield l[3]+(o.gap??(l[1]==='s'?.15:.55)); if(G.skipNow){ G.skipNow=0; break; } } G.scene=0; }
+function* talk(k,o={}){ const L=VS?.[k]; if(!L||G.skipTalk&&!o.must) return; G.scene=o.over?0:1; for(const l of L){ const m=l[0]==='Haney'?null:up(l[0]); if(l[0]!=='Haney'&&!m) continue; if(l[0]==='Haney'&&you.name!=='Haney'||you.name!=='Haney'&&k!=='take'&&/Haney/.test(l[2])) continue; playLine(l,m); subt(l[0],`${l[0]}: ${l[2]}`,l[3]+.5); yield l[3]+(o.gap??(l[1]==='s'?.15:.55)); if(G.skipNow){ G.skipNow=0; break; } } G.scene=0; }
 const clearNades=()=>{ for(const n of nades){ n.on=false; n.m.visible=false; } drop1(); ringM.visible=false; };
