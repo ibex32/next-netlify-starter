@@ -12,7 +12,8 @@
    "id": "oak-leafed",
    "what": "the existing oak recipe with living leaves: leaf cards from a CC0 leaf scan, thin and lit from behind, plus an autumn version",
    "why": "Matt’s green forest picture. Every tree is bare so far. Extend tree.py, do not start again",
-   "state": "waiting"
+   "state": "taken",
+   "since": "2026-12-24T22:58Z"
   },
   {
    "id": "moss-hanging",
