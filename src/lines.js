@@ -27,6 +27,4 @@ const make = ([h, d], head, flip, out = new Pose()) => {
 export const guard = (i, head, out) => make(G[i], head, false, out);
 export const ready = (head, out) => make(READY, head, false, out);
 export const theirGuard = (i, head, out) => make(G[i], head, true, out);   // same guards, facing the player
-// After line i, where the blade's own momentum can take it next.
-export const FLOWS = [[1, 3, 5, 4], [0, 2, 5, 4], [3, 1, 4], [2, 0, 4], [2, 3, 5], [4, 0, 1]];
 export const MIRROR = [1, 0, 3, 2, 4, 5];     // the player's left is the opponent's right

@@ -7,13 +7,10 @@ import { wake, ears, hum, play } from './audio.js';
 import { OPPONENTS } from './opponents.js';
 
 const $ = s => document.querySelector(s), MODES = [['learn', 'Learn', 'Slow, with guides'], ['drill', 'Drill', '30 attacks'], ['duel', 'Duel', 'First to 5']];
-const KEY = 'riposte-v1'; let save = { angle: 0, hand: 'right', who: 'falk', runs: [] };
+const KEY = 'riposte-v1'; let save = { angle: 0, hand: 'right', who: 'falk', beaten: [], runs: [] };
 try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { }
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { } };
 const past = () => LINES.map((_, i) => save.runs.filter(r => (r.who ?? 'falk') === save.who).slice(-5).reduce((s, r) => ({ n: s.n + r.lines[i][0], ok: s.ok + r.lines[i][1] }), { n: 0, ok: 0 }));
-
-// pick up a little below where you left off
-const warm = () => { const r = save.runs.filter(r => r.mode !== 'learn' && r.end && (r.who ?? 'falk') === save.who).slice(-3); return r.length ? Math.max(...r.map(x => x.end)) * .92 : null; };
 
 const renderer = new T.WebGLRenderer({ canvas: $('#view'), antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = T.ACESFilmicToneMapping; renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor');
 const camera = new T.PerspectiveCamera(70, 1, .04, 40), rig = new T.Group(); rig.add(camera); scene.add(rig); room();
@@ -30,11 +27,11 @@ const results = canvasTex(1024, 640, (x, r) => {
 // posts: cut one to start
 const menu3d = new T.Group(); scene.add(menu3d); const rp = new T.Mesh(new T.PlaneGeometry(2, 1.25), new T.MeshBasicMaterial({ map: results.t, transparent: true, fog: false, toneMapped: false })); rp.position.set(-2.05, 1.6, -1.45); rp.rotation.y = .95; rp.scale.setScalar(.85); menu3d.add(rp);
 // who you are about to fight
-const plateT = canvasTex(1024, 300, (x, w) => { x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = `700 120px ${FONT}`; x.fillText(w.name + ', ' + w.style.toLowerCase(), 512, 118); x.font = `500 52px ${FONT}`; x.fillStyle = '#d5dddf'; x.fillText(w.line, 512, 192); x.fillText('Thumbstick left or right to change', 512, 262); });
+const plateT = canvasTex(1024, 300, (x, w) => { x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = `700 120px ${FONT}`; x.fillText(`${w.rank}. ${w.name}, ${w.style.toLowerCase()}`, 512, 118); x.font = `500 52px ${FONT}`; x.fillStyle = '#d5dddf'; x.fillText(w.about, 512, 192); x.fillText(save.beaten.includes(w.id) ? 'Beaten. Thumbstick left or right to change' : 'Thumbstick left or right to change', 512, 262); });
 const np = new T.Mesh(new T.PlaneGeometry(1.9, .557), new T.MeshBasicMaterial({ map: plateT.t, transparent: true, fog: false, toneMapped: false })); np.position.set(0, 2.35, -3); menu3d.add(np);
 function choose(id) {
   save.who = OPPONENTS[id] ? id : 'falk'; const w = OPPONENTS[save.who]; idle = new Duel({ mode: 'duel', opp: w }); idle.next = 1e9; idle.f.home = 3.1; man.look(w); theirs.color(w.blade); theirs.fresh = true; plateT.draw(w);
-  document.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === save.who)); $('#about').textContent = w.style + '. ' + w.line + '.';
+  document.querySelectorAll('[data-w]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.w === save.who); const o = OPPONENTS[b.dataset.w]; b.textContent = `${o.rank}. ${o.name}${save.beaten.includes(o.id) ? ' ✓' : ''}`; }); $('#about').textContent = `${w.style}, ${Math.round(w.skill.speed * 100)}% speed. ${w.about}.`;
 }
 const cycle = d => { const k = Object.keys(OPPONENTS); choose(k[(k.indexOf(save.who) + d + k.length) % k.length]); store(); };
 const posts = MODES.map(([id, name, sub], i) => {
@@ -47,22 +44,23 @@ const posts = MODES.map(([id, name, sub], i) => {
 let duel = null, idle = null, paused = false, menuFor = 0, msg = '', sub = '', tone = null, slow = 0;
 const head = v3(0, 1.62, 0), pose = new Pose(), fwd = v3(), A = v3(), B = v3(), C = v3(), hit = {}, stroke = { last: v3(), pose: null, mid: new Pose() };
 function start(mode) {
-  wake(); duel = new Duel({ mode, opp: save.who, history: past(), speed: warm() }); window.riposte.duel = duel; theirs.fresh = true; menu3d.visible = false; $('#menu').hidden = true; $('#quit').hidden = inVR(); flat.cut = 0; red.k = 0;
+  wake(); duel = new Duel({ mode, opp: save.who, history: past() }); window.riposte.duel = duel; theirs.fresh = true; menu3d.visible = false; $('#menu').hidden = true; $('#quit').hidden = inVR(); flat.cut = 0; red.k = 0;
   say('Get ready', mode === 'learn' ? 'Match the pale blade' : inVR() ? 'Block low on your blade' : 'Move to block, tap to cut'); play('bell', bm.position);
 }
 function say(m, s = '', t = null) { msg = m; sub = s; tone = t; paint(); }
 function paint() { if (!duel) return board.draw('', '', ''); const d = duel; board.draw(d.mode === 'duel' ? `${d.score[0]} – ${d.score[1]}` : `${d.lines.reduce((s, l) => s + l.ok, 0)} of ${d.lines.reduce((s, l) => s + l.n, 0)}`, msg, sub || `Speed ${Math.round(d.f.speed * 100)}%`, tone); }
-function showMenu(r) {
+function showMenu(r, title) {
   duel = null; window.riposte.duel = null; menuFor = 0; menu3d.visible = inVR(); $('#menu').hidden = inVR(); $('#quit').hidden = true; board.draw('', '', '');
-  const o = r ? { title: r.mode === 'duel' ? (r.score[0] > r.score[1] ? 'You won' : 'You lost') + ` ${r.score[0]} – ${r.score[1]}` : `${r.ok} of ${r.n} blocked`,
-    lines: [`Top speed ${Math.round(r.best * 100)}% of real`, r.ms === null ? 'No blocks to time' : `Blocks landed ${r.ms} ms ahead of the cut`, `${r.strong} strong blocks, blade shorted ${r.short} times`], rows: r.lines.map((l, i) => [LINES[i].name, l.ok, l.n]) }
-    : { title: 'Riposte', lines: ['Cut a post to start.', 'Block with the lower part of your blade.', 'Hit back when they stagger.', 'Clear 2.5 metres all round.', 'Version 3: new bodies, three opponents', `Thumbstick up or down: blade angle ${save.angle}°`, 'Trigger: swap sword hand'] };
+  const o = r ? { title: title ?? (r.mode === 'duel' ? (r.score[0] > r.score[1] ? 'You won' : 'You lost') + ` ${r.score[0]} – ${r.score[1]}` : `${r.ok} of ${r.n} blocked`),
+    lines: [`Top speed ${Math.round(r.best * 100)}% of real`, r.ms === null ? 'No blocks to time' : `Blocks landed ${r.ms} ms ahead of the cut`, `${r.strong} strong blocks, ${r.perfect} perfect counters`], rows: r.lines.map((l, i) => [LINES[i].name, l.ok, l.n]) }
+    : { title: 'Riposte', lines: ['Cut a post to start.', 'Block with the lower part of your blade.', 'Hit back when they stagger.', 'Clear 2.5 metres all round.', 'Version 4: five fighters, each harder than the last', `Thumbstick up or down: blade angle ${save.angle}°`, 'Trigger: swap sword hand'] };
   results.draw(o); if (r) { $('#title').textContent = o.title; $('#lead').textContent = o.lines.join('. ') + '.'; const L = $('#lines'); L.hidden = false; L.replaceChildren(...o.rows.map(([n, k, a]) => { const e = document.createElement('span'), b = document.createElement('b'); b.textContent = a ? `${k}/${a}` : '–'; e.append(b, n); return e; })); }
 }
 function on(e) {
   const at = e.at ?? head, L = LINES[e.line]?.name, N = OPPONENTS[save.who].name;
   switch (e.type) {
-    case 'parry': play('clash', at, 1); sparks.burst(at, '#ffd9a0', 34, 1.2); buzz(e.strong ? 1 : .6, 70); say(e.strong ? (e.more ? 'Blocked' : `${N} is open`) : 'Weak block', e.strong ? `${e.name}, ${e.ms} ms to spare` : 'Catch it lower on your blade', e.strong ? ME : '#ffd36b'); break;
+    case 'tell': if (e.answer) say(`${N} counters`, `He ${e.answer}`, '#ffd36b'); else if (duel.mode === 'learn' && !e.link) say(e.combo ?? e.name, e.combo ? 'A combination: follow the pale blade' : 'Match the pale blade'); break;
+    case 'parry': play('clash', at, 1); sparks.burst(at, '#ffd9a0', 34, 1.2); buzz(e.strong ? 1 : .6, 70); if (e.perfect) { play('score', at); say('Perfect counter', 'Straight through his cut', ME); break; } if (e.broke) { say(`${N} is open`, `You stopped all of ${e.broke}`, ME); break; } say(e.strong ? (e.more ? 'Blocked' : `${N} is open`) : 'Weak block', e.strong ? `${e.name}, ${e.ms} ms to spare` : 'Catch it lower on your blade', e.strong ? ME : '#ffd36b'); break;
     case 'lunge': play('step', at); play('breath', theirs.g.position); break;
     case 'clash': play('clash', at, .4 + e.power * .6); sparks.burst(at, '#ffd9a0', 16, .5 + e.power * .6); buzz(.7, 45); break;
     case 'blocked': say(`${N} blocked it`, 'Pull back, go to another line', '#ffd36b'); break;
@@ -72,7 +70,7 @@ function on(e) {
     case 'score': play('score', at); sparks.burst(at, ME, 28, 1); man.hurt = 1; buzz(.8, 90); say(e.riposte ? 'Clean riposte' : 'Hit', `${e.thrust ? 'Thrust' : 'Cut'} to the ${e.zone}`, ME); break;
     case 'short': play('short', at); sparks.burst(at, OPPONENTS[save.who].blade, 40, 1.5); buzz(1, 300); say('Blade shorted', 'Don’t push through a block', '#ff8a6b'); break;
     case 'ignite': play('ignite', mine.g.position); break;
-    case 'end': play('bell', bm.position); save.runs.push({ t: Date.now(), mode: e.mode, who: e.who, best: e.best, end: e.speed, ms: e.ms, score: e.score, vr: inVR(), lines: e.lines.map(l => [l.n, l.ok, l.strong]) }); save.runs = save.runs.slice(-100); store(); showMenu(e); break;
+    case 'end': play('bell', bm.position); save.runs.push({ t: Date.now(), mode: e.mode, who: e.who, best: e.best, end: e.speed, ms: e.ms, score: e.score, vr: inVR(), lines: e.lines.map(l => [l.n, l.ok, l.strong]) }); save.runs = save.runs.slice(-100); { const w = OPPONENTS[e.who], won = e.mode === 'duel' && e.score[0] > e.score[1], next = Object.values(OPPONENTS)[w.rank]; if (won && !save.beaten.includes(e.who)) save.beaten.push(e.who); store(); showMenu(e, won ? (next ? `You beat ${w.name}. ${next.name} is next` : `You beat ${w.name}, the master`) : null); choose(won && next ? next.id : e.who); store(); } break;
   }
 }
 // red edge when hit, fixed to the head

@@ -9,7 +9,7 @@ function one(line, speed, head, pose, dt = DT, opp = 'falk') {
   for (let t = 0; t < 4 / speed && d.f.state !== 'ready'; t += dt) { out.push(...d.step(dt, { head, pose: pose(d) })); } return out;
 }
 const away = head => () => new Pose(v3(head.x + .9, .6, head.z + .5), v3(0, -1, 0));
-for (const opp of WHO) for (const h of [1.3, 1.5, 1.65, 1.8]) for (const speed of [.5, .7, 1, 1.4]) for (const x of [-.15, 0, .2]) test(`${opp}, eyes ${h}, speed ${speed}, x ${x}`, () => {
+for (const opp of WHO) for (const h of [1.3, 1.5, 1.65, 1.8]) for (const speed of [.5, .7, 1, 1.25]) for (const x of [-.15, 0, .2]) test(`${opp}, eyes ${h}, speed ${speed}, x ${x}`, () => {
   const head = v3(x, h, 0);
   LINES.forEach((L, i) => { if (!OPPONENTS[opp].moves.some(m => m.line === i)) return;
     let e = one(i, speed, head, away(head), DT, opp); assert(e.some(k => k.type === 'hurt'), `${L.name} should land undefended: ${e.map(k => k.type)}`);
@@ -39,7 +39,7 @@ test('full cut scores, flick does not, block stops it', () => {
 });
 test('opponent defends and pushing through shorts the blade', () => {
   let blocked = 0, shorts = 0, scored = 0;
-  for (let i = 0; i < 200; i++) { const d = new Duel({ mode: 'duel', opp: WHO[i % 3] }), head = v3(0, 1.65, -.95), side = i % 2 ? 1 : -1; d.f.home = 1.95; d.f.speed = .9; d.next = 99; d.f.ward = i >> 1 & 3; d.f.wardT = 9;
+  for (let i = 0; i < 200; i++) { const d = new Duel({ mode: 'duel', opp: WHO[i % 5] }), head = v3(0, 1.65, -.95), side = i % 2 ? 1 : -1; d.f.home = 1.95; d.f.speed = .9; d.next = 99; d.f.ward = (i >> 1) % 4; d.f.wardT = 9;
     const A = new Pose(v3(.2 * side, 1.5, -1.2), v3(.6 * side, 1, .5).normalize()), B = new Pose(v3(0, 1.3, -1.5), v3(-.25 * side, -.3, -1).normalize());
     for (let k = 0; k < 90; k++) { const t = Math.max(0, k - 30) * DT; for (const e of d.step(DT, { head, pose: new Pose().mix(A, B, Math.min(1, t / .3)) })) { if (e.type === 'blocked') blocked++; if (e.type === 'short') shorts++; if (e.type === 'score') scored++; } } }
   console.log({ blocked, shorts, scored }); assert(blocked > 15); assert(shorts > 8); assert(scored > 40);
@@ -55,5 +55,5 @@ for (const opp of WHO) test(`${opp}: combinations flow, hands stay on the sword,
     const tip = f.pose.tip(v3()); if (last) { const v = tip.distanceTo(last) / DT; if (v > 48) jump++; if (f.state === 'strike') top = Math.max(top, v); } last = tip; right = Math.max(right, b.haR.distanceTo(f.pose.hilt)); left = Math.max(left, b.haL.distanceTo(f.pose.hilt) - .1);
     for (const k of ['L', 'R']) { foot = Math.max(foot, b['ft' + k].distanceTo(b.feet[k].p) - .07); if (lf && b.feet[k].t >= 1 && lf[k].t >= 1) slide = Math.max(slide, lf[k].p.distanceTo(b.feet[k].p)); } lf = { L: { t: b.feet.L.t, p: b.feet.L.p.clone() }, R: { t: b.feet.R.t, p: b.feet.R.p.clone() } };
     if (lp) { frames++; if (lp.distanceTo(b.chest) / DT < .04) still++; } lp = b.chest.clone(); }
-  console.log(opp, { blows, links, right: +right.toFixed(3), left: +left.toFixed(3), foot: +foot.toFixed(3), slide: +slide.toFixed(3), topTip: +top.toFixed(1), jump, still: (100 * still / frames).toFixed(0) + '%', steps: d.body.steps }); assert(right < .06, 'right hand'); assert(left < .09, 'left hand'); assert(foot < .05, 'foot'); assert(slide < .001); assert.equal(jump, 0); assert(still / frames < .1, 'he stands still');
+  console.log(opp, { blows, links, right: +right.toFixed(3), left: +left.toFixed(3), foot: +foot.toFixed(3), slide: +slide.toFixed(3), topTip: +top.toFixed(1), jump, still: (100 * still / frames).toFixed(0) + '%', steps: d.body.steps }); assert(right < .06, 'right hand'); assert(OPPONENTS[opp].hands === 1 || left < .09, 'left hand'); assert(foot < .05, 'foot'); assert(slide < .001); assert.equal(jump, 0); assert(still / frames < .1, 'he stands still');
 });

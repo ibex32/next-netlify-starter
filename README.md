@@ -5,8 +5,8 @@ Open `index.html` over HTTPS in the Quest browser and press Enter VR. No build s
 | File | Job |
 |---|---|
 | `src/tuning.js` | Speeds, timings, distances, scoring rules. Change these first. |
-| `src/opponents.js` | The three opponents: guards, attacks, steps, rhythm, temper and colours. Add one here. |
-| `src/styles.js` | The wider style library, for future opponents. Data only. |
+| `src/opponents.js` | The ladder: one skill table, then five fighters with their guards, attacks, combinations and counters. |
+| `src/steps.js` | Footwork averaged from motion capture. |
 | `src/lines.js` | The six lines you defend and the guard that stops each. |
 | `src/fighter.js` | How an opponent thinks and moves: wind-up, feint, strike, recover, parry, stagger, and how the body carries it. |
 | `src/engine.js` | The duel: blade collision, parry strength, cut scoring, adaptive speed. |
@@ -21,5 +21,10 @@ The engine has no graphics or browser code, so fights can be simulated: `npm ins
 - Push half a metre through a block and your blade shorts out for 0.45 s.
 - Block with the lower 72% of the blade for a strong parry, which leaves him open. The outer part gives a weak one.
 - A cut must travel 55 cm and land at 3 m/s. Thrusts need 22 cm at 1.2 m/s.
-- Two blocks in a row: 5% faster. A hit on you: 5% slower. Speed shortens the wind-up; the cut itself never drops below 85% of real speed (55% in Learn).
-- He strings up to four cuts together. Only a strong block on the last one leaves him open. Feints begin at 80% speed.
+- Five fighters in order: Falk (longsword), Hale (sabre), Ren (kendo), Nova (sport saber), Orin (all four). Each is faster and smarter on every measure; `test/ladder.test.js` enforces it.
+- Speed moves only inside a fighter's own band, and the bands never overlap.
+- Every fighter has three named combinations, two counters and feints. Only a strong block on the last blow of a combination leaves him open.
+- Perfect counter: meet his cut in its last 150 ms with a cut of your own. You go straight through.
+
+## Credit
+Motion capture data from the ACCAD Open Motion Project, The Ohio State University (CC BY 3.0), via github.com/fr4j4/pixel-series-mocap. Reduced here to average step timing and shape.
