@@ -1,0 +1,1572 @@
+sandbox image: sherpa_onnx has loaded rewritten copies of tiny.en-encoder.int8.onnx and tiny.en-decoder.int8.onnx. They gave the same results as the originals on a test clip in this sandbox, and should use less CPU. No action is needed. To turn this off, set SANDBOX_SHERPA_ONNX_WHISPER_FILES=0 in the environment before sherpa_onnx is imported.
+unknown words set() lines 150
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (8 tokens for 1.34 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (5 tokens for 0.88 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (7 tokens for 1.24 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (6 tokens for 1.16 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (9 tokens for 1.66 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+Vance
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (5 tokens for 0.95 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (7 tokens for 1.31 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (7 tokens for 1.28 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+Doyle
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (15 tokens for 2.64 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+Petrov
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (7 tokens for 1.26 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (8 tokens for 1.35 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (10 tokens for 1.73 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (17 tokens for 2.91 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-whisper-greedy-search-decoder.cc:Decode:307 Warning: the decode stopped at the token limit (15 tokens for 2.61 s of audio, max_tokens_per_second=6, max_context_tokens=224) rather than at an end-of-text token. The text may be truncated. Set the per-stream options 'max_tokens_per_second' and/or 'max_context_tokens' to allow more tokens.
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+/project/sherpa-onnx/csrc/offline-stream.cc:AcceptWaveformImpl:170 Creating a resampler:
+   in_sample_rate: 24000
+   output_sample_rate: 16000
+
+DONE 12 [('Vance', 'Armored car! North road!', 0.25), ('Doyle', 'Shells! Get in your holes!', 0.4), ('Doyle', 'Armored car! North road!', 0.5), ('Petrov', 'Okay. Okay. Okay.', 0.0), ('Kowalski', 'Doc!', 0.0), ('Kowalski', 'Ames! Ames!', 0.0), ('Brooks', 'Boots.', 0.0), ('Kowalski', 'Cease fire! Cease fire!', 0.5), ('Haney', 'Halt! Maple!', 0.5), ('Tully', 'Halt! Maple!', 0.5), ('Brooks', 'Halt! Maple!', 0.5), ('Vance', 'Halt! Maple!', 0.5)]

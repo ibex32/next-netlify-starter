@@ -3,7 +3,7 @@ const paint=(w,h,f)=>{ const c=canvasTex(w,h,f); c.draw(); return c.t; };
 const RND=seeded(4411), HILL=(x,z)=>Math.hypot(x/1.12,(z-4));
 const treeT=texL.load('art/trees.webp',()=>game&&(game.trees=true)); treeT.colorSpace=T.SRGBColorSpace; treeT.anisotropy=4;
 // kind: cell, width, height, trunk radius at the foot, bare trunk height
-const TK=[[0,0,8,16,.17,7],[1,0,8,16,.19,5],[2,0,8,16,.16,9],[3,0,6.5,13,.17,4],[0,1,6.5,13,.15,3.4],[1,1,4,8,.09,.4],[2,1,4,8,.19,7]];
+const TK=[[0,0,8,16,.17,7],[1,0,8,16,.19,5],[2,0,8,16,.16,9],[3,0,6.5,13,.23,4.4],[0,1,6.5,13,.15,3.4],[1,1,4,8,.09,.4],[2,1,4,8,.19,7]];
 const TREES=[];
 { const near=(x,z,m)=>TREES.some(t=>Math.abs(t.x-x)<m&&Math.abs(t.z-z)<m&&Math.hypot(t.x-x,t.z-z)<m), dens=(x,z)=>{ // how thick the wood is here
     const h=HILL(x,z), jd=Math.hypot((x-JX)/1.35,z-JZ+3); if(h<19) return 0; if(jd<23) return 0; if(bil(RD_,x,z)>0) return 0; let k=.25;
@@ -12,7 +12,7 @@ const TREES=[];
   // a few of our own on the hill: enough to hide behind, enough for a shell to burst in
   for(const [x,z,k] of [[-6,-13,6],[6,1.5,2],[-12,-1,0],[13,-1,2],[-5,11,1],[10,12,6],[-19,1,2],[2,23,1],[20,2,3],[-12,12,2],[14,-11,6],[-14,-14,4],[-1,-17,3]]) TREES.push({x,z,k,s:1,a:RND(6.28),own:1});
   for(let i=0;i<330;i++){ const x=RND(-75,75),z=RND(-85,75); if(HILL(x,z)<17||bil(RD_,x,z)>0||Math.hypot(x-JX,z-JZ)<15||near(x,z,1.6)||segD(x,z,ROADS[1])[0]<5) continue; TREES.push({x,z,k:5,s:RND(.25,.62),a:RND(6.28),low:1}); } }
-for(const t of TREES){ const k=TK[t.k]; t.y=hgt(t.x,t.z)-.12; t.r=k[4]*t.s; if(!t.low&&t.k!==5) t.w=addTrunk(t.x,t.z,t.r*1.05,k[3]*t.s*.9); }
+for(const t of TREES){ if(t.k===4&&HILL(t.x,t.z)<46) t.k=3; const k=TK[t.k]; t.y=hgt(t.x,t.z)-.12; t.r=k[4]*t.s; if(!t.low&&t.k!==5) t.w=addTrunk(t.x,t.z,t.r*1.05,k[3]*t.s*.9); }
 const swayU={t:{value:0},k:{value:.4},head:{value:v3()}};
 const treeMat=new T.MeshLambertMaterial({map:treeT,alphaTest:.42,side:T.DoubleSide}); treeMat.alphaToCoverage=true;
 treeMat.onBeforeCompile=s=>{ s.uniforms.tT=swayU.t; s.uniforms.tK=swayU.k; s.uniforms.hd=swayU.head; s.vertexShader='attribute vec4 aI,aJ;uniform float tT,tK;uniform vec3 hd;\n'+s.vertexShader.replace('#include <uv_vertex>','vMapUv=vec2((aJ.x+uv.x)*.25,1.-(aJ.y+1.-uv.y)*.5);').replace('#include <beginnormal_vertex>','vec3 objectNormal=vec3(0.,1.,0.);')
@@ -27,9 +27,11 @@ const trunkMat=new T.MeshLambertMaterial({map:paint(128,256,x=>{ x.fillStyle='#4
 const backT=texL.load('art/treeline.webp'); backT.colorSpace=T.SRGBColorSpace; backT.wrapS=T.RepeatWrapping; backT.repeat.set(3,1); backT.anisotropy=4;
 const backM=new T.Mesh(new T.CylinderGeometry(127,127,32,48,1,true),new T.ShaderMaterial({side:T.BackSide,transparent:true,uniforms:{map:{value:backT},c:backU,f:{value:scene.fog.color},k:{value:.25}},vertexShader:'varying vec2 u;void main(){u=vec2(uv.x*3.,uv.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D map;uniform vec3 c,f;uniform float k;varying vec2 u;void main(){vec4 t=texture2D(map,u);if(t.a<.02)discard;gl_FragColor=vec4(mix(t.rgb*c,f,k),t.a);\n#include <colorspace_fragment>\n}'})); backM.position.y=19; backM.renderOrder=-9; scene.add(backM);
 // ================= built things =================
-const PM=[MAT.earth,MAT.timber], PG=new T.Group(); scene.add(PG); const solids=[]; const put=(parts,g=PG)=>{ const geo=model(parts,.12,1); const m=new T.Mesh(geo,geo.groups.length?[stoneMat,MAT.timber]:stoneMat); m.castShadow=m.receiveShadow=true; g.add(m); return m; };
+const SNOWC='#e8eef6';
+const PM=[MAT.earth,MAT.timber], PG=new T.Group(); scene.add(PG); const solids=[]; const snowMat=new T.MeshStandardMaterial({color:'#dfe6ee',normalMap:MAT.earth.normalMap,normalScale:nv(.35),roughness:.93,metalness:0,envMapIntensity:.6}); const caps=(parts,g)=>{ const S_=parts.filter(p=>p[1]===SNOWC); if(S_.length){ const m=new T.Mesh(model(S_,0,1),snowMat); m.receiveShadow=true; g.add(m); } return parts.filter(p=>p[1]!==SNOWC); };
+const put=(parts0,g=PG)=>{ const parts=caps(parts0,g), geo=model(parts,.12,1); const m=new T.Mesh(geo,geo.groups.length?[stoneMat,MAT.timber]:stoneMat); m.castShadow=m.receiveShadow=true; g.add(m); return m; };
 const stoneMat=new T.MeshStandardMaterial({vertexColors:true,map:paint(256,256,x=>{ x.fillStyle='#8a857c'; x.fillRect(0,0,256,256); const r=seeded(3); let y=0; while(y<256){ const h=r(18,34)|0; let q=-r(30); while(q<256){ const w=r(24,60)|0; const v=r(118,168)|0; x.fillStyle=`rgb(${v},${v*.96|0},${v*.89|0})`; x.fillRect(q+2,y+2,w-3,h-3); for(let i=0;i<14;i++){ x.fillStyle=`rgba(${r()<.5?30:220},${r()<.5?30:215},${r()<.5?30:200},.10)`; x.fillRect(q+r(w),y+r(h),r(2,9),r(2,6)); } q+=w; } y+=h; } }),roughness:.95,metalness:0,envMapIntensity:.5}); stoneMat.map.rotation=PI/2; stoneMat.map.repeat.set(.42,.42); stoneMat.color.set('#e9e4da').multiplyScalar(1.5); stoneMat.map.wrapS=stoneMat.map.wrapT=T.RepeatWrapping;
-const SNOWC='#e8eef6', st=()=>pick(['#cfc8ba','#b9b2a5','#a9a398']), wd=()=>pick(['~#8d7f6a','~#7a6d5a','~#998a74']);
+const  st=()=>pick(['#cfc8ba','#b9b2a5','#a9a398']), wd=()=>pick(['~#8d7f6a','~#7a6d5a','~#998a74']);
 const slab=(P,x,z,w,h,d,ry=0,o={})=>{ const y=hgt(x,z)-.35; P.push([box(w*2,h+.35,d*2),o.c||st(),x,y+(h+.35)/2,z,0,ry,0]); if(!o.bare) P.push([box(w*2+.06,.09,d*2+.08),SNOWC,x,y+h+.38,z,0,ry,0]); addWall(x,z,w,h+.2,d,ry,{kind:o.kind||'stone'}); };
 { const P=[]; // the barn: north of the crossroads, three walls and half a roof
   const bx=-13,bz=-59,by=hgt(bx,bz); slab(P,bx,bz-4.2,5.4,4.2,.28); slab(P,bx-5.2,bz,.28,3.6,4.2); slab(P,bx+5.2,bz-2.6,.28,2.6,1.7); slab(P,bx+5.2,bz+2.9,.28,1.2,1.1); slab(P,bx-3.6,bz+4.2,1.7,2.9,.28); slab(P,bx+3.8,bz+4.2,1.3,1.1,.28);

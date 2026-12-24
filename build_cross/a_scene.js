@@ -23,6 +23,7 @@ const SKY={
   morning:{b:'#7a8794',a:'#b9bfc3',g:'#8a6a48',az:1.35,st:0,sun:1.15,sc:'#ffe3c0',se:.35,hemi:1.35,fill:.38,env:.58,near:14,far:135,fog:'#aab2b9',lit:.95,back:.80,bc:'#ffffff'},
   noon:{b:'#8f979e',a:'#bcc2c6',g:'#3c3a36',az:.2,st:0,sun:.7,sc:'#eef1f6',se:.9,hemi:1.6,fill:.42,env:.62,near:12,far:120,fog:'#afb6bc',lit:1,back:.82,bc:'#fbfdff'},
   snow:{b:'#878f97',a:'#a9b0b6',g:'#000000',az:.2,st:0,sun:.3,sc:'#eef1f6',se:.9,hemi:1.5,fill:.4,env:.6,near:4,far:66,fog:'#a4abb2',lit:.92,back:.35,bc:'#c9d0d6'},
+  clear:{b:'#4f7fb4',a:'#c3d2de',g:'#7a6038',az:1.9,st:0,sun:2.5,sc:'#fff0d6',se:.42,hemi:1.25,fill:.35,env:.62,near:20,far:190,fog:'#b9c7d4',lit:1,back:.95,bc:'#ffffff'},
   dusk:{b:'#2a3040',a:'#6d6263',g:'#a5532a',az:-1.75,st:.15,sun:.75,sc:'#ff9e63',se:.16,hemi:.55,fill:.2,env:.26,near:12,far:120,fog:'#4d4b52',lit:.42,back:.40,bc:'#c0a498'},
   night:{b:'#060910',a:'#0d121a',g:'#0c1420',az:2.4,st:.8,sun:.26,sc:'#8fa9d8',se:.85,hemi:.23,fill:.10,env:.075,near:10,far:100,fog:'#0a0e14',lit:.08,back:.105,bc:'#8da4c4'}};
 const NOW={}, KEYC=['a','b','g','sc','fog','bc']; let skyT=null;

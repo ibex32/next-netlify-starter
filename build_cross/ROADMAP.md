@@ -17,18 +17,21 @@
 - cross.html is generated: `python3 cx/build.py` = kept core from index.html (cx/core/*.js) + new code (cx/*.js).
 
 ## Stages (tick when TESTED, note commit)
-- [ ] S0 split: core extracted, page boots with guns/hands in an empty snowfield
-- [ ] S1 the place: height field, rise, junction, 4 roads, wall/barn/shrine/signpost, forest near+mid+painted, foxholes, sky, snow, light by time of day
-- [ ] S2 bullets: single ray function (terrain, trunks, walls, men) for everyone; penetration none; impacts per material
-- [ ] S3 enemy: squads, cover nodes, bounding, suppress, flank, retreat, take junction; stuck watchdog
-- [ ] S4 you: foxhole stance, rest gun on rim, move hole to hole, ammo in pouches, wounds, death -> become another man
-- [ ] S5 men: five characters, looks, holes, moves, ammo, drag wounded, talk
-- [ ] S6 voices: script, Kokoro generation, processing, spatial playback, priority queue
-- [ ] S7 day one: pre-dawn, tree-burst barrage, fog probe, lull, main attack + car, dusk, night challenge, dawn
-- [ ] S8 honest bot + headset tests + performance; ship; Worker route; old campaign removed from arcade
+- [x] S0 split: core extracted, page boots with guns/hands in an empty snowfield
+- [x] S1 the place: height field, rise, junction, 4 roads, wall/barn/shrine/signpost, forest near+mid+painted, foxholes, sky, snow, light by time of day
+- [x] S2 bullets: single ray function (terrain, trunks, walls, men) for everyone; penetration none; impacts per material
+- [x] S3 enemy: squads, cover nodes, bounding, suppress, flank, retreat, take junction; stuck watchdog
+- [x] S4 you: foxhole stance, rest gun on rim, move hole to hole, ammo in pouches, wounds, death -> become another man
+- [x] S5 men: five characters, looks, holes, moves, ammo, drag wounded, talk
+- [x] S6 voices: script, Kokoro generation, processing, spatial playback, priority queue
+- [x] S7 day one: pre-dawn, tree-burst barrage, fog probe, lull, main attack + car, dusk, night challenge, dawn
+- [x] S8 honest bot + headset tests + performance; ship; Worker route; old campaign removed from arcade
 - [ ] S9 days two and three with their own set pieces
 - [ ] S10 polish: breath, frost, footprints, letters, music-free sound bed, menus/reskin
 ## Rules
 - Never touch main of next-netlify-starter, other Workers, Safe Hands. No digits in art/ names.
 - Test bot must aim and fire real rounds. Never use kill() in a balance test.
 ## Log
+
+- 23 Dec 23:58: day one SHIPPED live at / (commit 95aa0d4), old game at /arcade. Built from cx/*.js by `python3 cx/build.py`; check with cx/chk.sh. Honest bot: bot.js + `Q=1 node pl.mjs pre 1200 1` (phase, seconds, difficulty 0-2). Headset test vx.mjs, voices vo.mjs, line-up lu.mjs, land photos vw.mjs (needs `build.py view`).
+- NEXT: days two and three (S9), then S10: hands-on polish, triangle/perf check in headset, watch page for the new game, night darkness, more bodies/sound.
