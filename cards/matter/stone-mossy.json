@@ -1,0 +1,17 @@
+{
+ "id": "matter/stone/mossy",
+ "level": "matter",
+ "name": "Mossy wall",
+ "says": "old mossy stone wall",
+ "tags": [
+  "wall",
+  "ruin"
+ ],
+ "size": [
+  2,
+  2
+ ],
+ "files": "materials/stone-mossy_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

@@ -1,0 +1,48 @@
+{
+ "id": "bucket",
+ "kind": "scan",
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.37,
+  0.55,
+  0.34
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 5116,
+   "pieces": 1,
+   "mb": 0.13
+  },
+  "headset": {
+   "triangles": 1398,
+   "pieces": 1,
+   "mb": 0.05
+  },
+  "far": {
+   "triangles": 138,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1748,
+   "pieces": 1,
+   "mb": 0.06
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.6,
+  "most": 1.9,
+  "worst": 3.9,
+  "false_most": 1.9
+ },
+ "source": "polyhaven/wooden_bucket_01"
+}

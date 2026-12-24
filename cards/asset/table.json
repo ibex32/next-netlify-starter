@@ -1,0 +1,13 @@
+{
+ "id": "asset/table",
+ "level": "asset",
+ "name": "Table",
+ "aka": [],
+ "says": "",
+ "tags": [],
+ "files": "things/table/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/WoodenTable_01"
+}

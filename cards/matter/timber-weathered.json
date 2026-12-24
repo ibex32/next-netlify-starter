@@ -1,0 +1,18 @@
+{
+ "id": "matter/timber/weathered",
+ "level": "matter",
+ "name": "Black timber",
+ "says": "dark weathered timber boards",
+ "tags": [
+  "beam",
+  "roof",
+  "house"
+ ],
+ "size": [
+  2,
+  2
+ ],
+ "files": "materials/timber-weathered_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

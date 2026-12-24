@@ -1,0 +1,17 @@
+{
+ "id": "matter/timber/brown",
+ "level": "matter",
+ "name": "Brown boards",
+ "says": "narrow brown weathered boards",
+ "tags": [
+  "wall",
+  "house"
+ ],
+ "size": [
+  1.8,
+  1.8
+ ],
+ "files": "materials/timber-brown_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

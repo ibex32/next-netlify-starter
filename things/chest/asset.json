@@ -1,0 +1,50 @@
+{
+ "id": "chest",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.96,
+  0.62,
+  0.52
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 8995,
+   "pieces": 1,
+   "mb": 0.28
+  },
+  "headset": {
+   "triangles": 1797,
+   "pieces": 1,
+   "mb": 0.07
+  },
+  "far": {
+   "triangles": 676,
+   "pieces": 1,
+   "mb": 0.04
+  },
+  "hit": {
+   "triangles": 2246,
+   "pieces": 1,
+   "mb": 0.08
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 6.6,
+  "worst": 15.1,
+  "false_most": 6.4
+ },
+ "source": "polyhaven/treasure_chest"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "matter/timber/boards",
+ "level": "matter",
+ "name": "Sawn boards",
+ "aka": [
+  "timber"
+ ],
+ "says": "brown sawn floorboards",
+ "tags": [
+  "floor",
+  "door",
+  "shed",
+  "timber"
+ ],
+ "size": [
+  1.4,
+  1.4
+ ],
+ "files": "materials/timber-boards_*.webp",
+ "from": "Stand To"
+}

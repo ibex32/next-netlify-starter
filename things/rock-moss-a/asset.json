@@ -1,0 +1,48 @@
+{
+ "id": "rock-moss-a",
+ "kind": "scan",
+ "matter": "stone",
+ "soft": false,
+ "pictures": "rock-moss",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  1.69,
+  0.74,
+  1.22
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 6000,
+   "pieces": 1,
+   "mb": 0.12
+  },
+  "headset": {
+   "triangles": 1199,
+   "pieces": 1,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 119,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 1499,
+   "pieces": 1,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.1,
+  "most": 3.8,
+  "worst": 8.7,
+  "false_most": 3.7
+ },
+ "source": "polyhaven/rock_moss_set_02"
+}

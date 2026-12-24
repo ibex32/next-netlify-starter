@@ -1,0 +1,13 @@
+{
+ "id": "asset/chest",
+ "level": "asset",
+ "name": "Chest",
+ "aka": [],
+ "says": "",
+ "tags": [],
+ "files": "things/chest/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/treasure_chest"
+}

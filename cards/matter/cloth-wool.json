@@ -1,0 +1,21 @@
+{
+ "id": "matter/cloth/wool",
+ "level": "matter",
+ "name": "Wool coat",
+ "aka": [
+  "cloth"
+ ],
+ "says": "dark heavy wool twill",
+ "tags": [
+  "coat",
+  "blanket",
+  "cloak",
+  "cloth"
+ ],
+ "size": [
+  0.4,
+  0.4
+ ],
+ "files": "materials/cloth-wool_*.webp",
+ "from": "made"
+}

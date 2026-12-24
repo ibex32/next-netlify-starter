@@ -1,0 +1,17 @@
+{
+ "id": "matter/stone/slates",
+ "level": "matter",
+ "name": "Split stone",
+ "says": "rough split stone walling",
+ "tags": [
+  "wall",
+  "chimney"
+ ],
+ "size": [
+  2.5,
+  2.5
+ ],
+ "files": "materials/stone-slates_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "fern-c",
+ "kind": "scan",
+ "matter": "ground",
+ "soft": true,
+ "pictures": "fern",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.87,
+  0.35,
+  0.77
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2248,
+   "pieces": 1,
+   "mb": 0.05
+  },
+  "headset": {
+   "triangles": 500,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "source": "polyhaven/fern_02"
+}

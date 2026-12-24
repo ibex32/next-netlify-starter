@@ -1,0 +1,20 @@
+{
+ "id": "asset/door-great",
+ "level": "asset",
+ "name": "Great doors",
+ "aka": [
+  "gate",
+  "double door"
+ ],
+ "says": "pair of heavy planked castle doors with iron",
+ "tags": [
+  "wall",
+  "defence",
+  "settlement"
+ ],
+ "files": "things/door-great/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/large_castle_door"
+}

@@ -1,0 +1,17 @@
+{
+ "id": "asset/wayside-cross",
+ "level": "asset",
+ "name": "Wayside cross",
+ "aka": [
+  "crucifix",
+  "shrine"
+ ],
+ "says": "stone roadside crucifix on steps, German inscription 1871",
+ "tags": [
+  "1944",
+  "ardennes",
+  "grave"
+ ],
+ "files": "things/wayside-cross.glb",
+ "from": "Stand To"
+}

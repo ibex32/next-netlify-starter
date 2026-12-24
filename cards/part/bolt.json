@@ -1,0 +1,19 @@
+{
+ "id": "part/bolt",
+ "level": "part",
+ "name": "Hexagon bolt",
+ "aka": [
+  "nut",
+  "fastener"
+ ],
+ "says": "hexagon bolt head on a washer",
+ "tags": [
+  "vehicle",
+  "1940s"
+ ],
+ "recipe": "forge/parts.py",
+ "grade": "master",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

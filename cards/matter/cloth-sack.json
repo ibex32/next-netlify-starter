@@ -1,0 +1,21 @@
+{
+ "id": "matter/cloth/sack",
+ "level": "matter",
+ "name": "Sacking",
+ "aka": [
+  "cloth"
+ ],
+ "says": "coarse brown sacking, stained",
+ "tags": [
+  "sandbag",
+  "sack",
+  "hessian",
+  "cloth"
+ ],
+ "size": [
+  0.6,
+  0.6
+ ],
+ "files": "materials/cloth-sack_*.webp",
+ "from": "Stand To"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "matter/mud/trench",
+ "level": "matter",
+ "name": "Trench mud",
+ "aka": [
+  "mud"
+ ],
+ "says": "churned brown mud",
+ "tags": [
+  "ground",
+  "trench",
+  "field",
+  "mud"
+ ],
+ "size": [
+  1.6,
+  1.6
+ ],
+ "files": "materials/mud-trench_*.webp",
+ "from": "Stand To"
+}

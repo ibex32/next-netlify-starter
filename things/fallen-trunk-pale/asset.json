@@ -1,0 +1,48 @@
+{
+ "id": "fallen-trunk-pale",
+ "kind": "scan",
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  4.05,
+  1.06,
+  1.06
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 15999,
+   "pieces": 1,
+   "mb": 0.36
+  },
+  "headset": {
+   "triangles": 3199,
+   "pieces": 1,
+   "mb": 0.08
+  },
+  "far": {
+   "triangles": 319,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 4000,
+   "pieces": 1,
+   "mb": 0.1
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.2,
+  "most": 7.3,
+  "worst": 18.0,
+  "false_most": 6.9
+ },
+ "source": "polyhaven/dead_tree_trunk_02"
+}

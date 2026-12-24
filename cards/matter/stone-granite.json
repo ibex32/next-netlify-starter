@@ -1,0 +1,21 @@
+{
+ "id": "matter/stone/granite",
+ "level": "matter",
+ "name": "Dressed granite",
+ "aka": [
+  "stone"
+ ],
+ "says": "grey dressed granite blocks laid in courses",
+ "tags": [
+  "wall",
+  "quay",
+  "harbour",
+  "stone"
+ ],
+ "size": [
+  2,
+  2
+ ],
+ "files": "materials/stone-granite_*.webp",
+ "from": "made"
+}

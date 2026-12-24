@@ -1,0 +1,18 @@
+{
+ "id": "asset/lantern-wood",
+ "level": "asset",
+ "name": "Lantern WOOD",
+ "aka": [
+  "lamp"
+ ],
+ "says": "iron oil lantern with glass",
+ "tags": [
+  "village",
+  "light"
+ ],
+ "files": "things/lantern-wood/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wooden_lantern_01"
+}

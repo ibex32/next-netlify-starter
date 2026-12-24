@@ -1,0 +1,20 @@
+{
+ "id": "matter/snow/fresh",
+ "level": "matter",
+ "name": "Fresh snow",
+ "aka": [
+  "snow"
+ ],
+ "says": "fresh soft snow",
+ "tags": [
+  "ground",
+  "winter",
+  "snow"
+ ],
+ "size": [
+  2,
+  2
+ ],
+ "files": "materials/snow-fresh_*.webp",
+ "from": "made"
+}

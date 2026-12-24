@@ -1,0 +1,19 @@
+{
+ "id": "asset/rock-moss-tall-e",
+ "level": "asset",
+ "name": "Standing stone E",
+ "aka": [
+  "boulder"
+ ],
+ "says": "upright mossy stone",
+ "tags": [
+  "forest",
+  "rock",
+  "moss"
+ ],
+ "files": "things/rock-moss-tall-e/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/rock_moss_set_01"
+}

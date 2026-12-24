@@ -1,0 +1,50 @@
+{
+ "id": "stool",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.43,
+  0.44,
+  0.44
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 4999,
+   "pieces": 1,
+   "mb": 0.12
+  },
+  "headset": {
+   "triangles": 1000,
+   "pieces": 1,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 99,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1250,
+   "pieces": 1,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.6,
+  "most": 2.7,
+  "worst": 5.8,
+  "false_most": 2.5
+ },
+ "source": "polyhaven/wooden_stool_01"
+}

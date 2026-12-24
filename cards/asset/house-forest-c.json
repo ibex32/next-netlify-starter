@@ -1,0 +1,41 @@
+{
+ "id": "asset/house-forest-c",
+ "level": "asset",
+ "name": "Timber house C",
+ "aka": [
+  "cottage",
+  "dwelling",
+  "half-timbered"
+ ],
+ "says": "two-storey timber-framed house, daub walls on a stone foot, steep sagging shingle roof with moss, stone chimney",
+ "tags": [
+  "village",
+  "street",
+  "forest",
+  "aschehafen",
+  "medieval",
+  "building"
+ ],
+ "files": "things/house-forest-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/plaster/rough",
+  "matter/stone/slates",
+  "matter/timber/brown",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/house.py",
+ "seed": 23,
+ "options": {
+  "W": 4.4,
+  "D": 6.0,
+  "rise": 3.9,
+  "storeys": 1.0,
+  "lit": 1.0,
+  "sag": 0.24
+ }
+}

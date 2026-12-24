@@ -1,0 +1,13 @@
+{
+ "id": "person/haney",
+ "level": "person",
+ "name": "Haney",
+ "says": "American paratrooper, 1944, winter uniform",
+ "tags": [
+  "soldier",
+  "1944",
+  "man"
+ ],
+ "files": "people/squad.glb",
+ "from": "Stand To"
+}

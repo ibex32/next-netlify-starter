@@ -1,0 +1,19 @@
+{
+ "id": "asset/branch-dry-a",
+ "level": "asset",
+ "name": "Dead branch A",
+ "aka": [
+  "stick",
+  "driftwood"
+ ],
+ "says": "dead fallen branch",
+ "tags": [
+  "forest",
+  "wood"
+ ],
+ "files": "things/branch-dry-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/dry_branches_medium_01"
+}

@@ -1,0 +1,17 @@
+{
+ "id": "matter/ground/forest",
+ "level": "matter",
+ "name": "Forest earth",
+ "says": "dark forest soil with bits of leaf",
+ "tags": [
+  "ground",
+  "forest"
+ ],
+ "size": [
+  2.35,
+  2.35
+ ],
+ "files": "materials/ground-forest_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

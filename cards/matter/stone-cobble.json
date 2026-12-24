@@ -1,0 +1,17 @@
+{
+ "id": "matter/stone/cobble",
+ "level": "matter",
+ "name": "Cobbles",
+ "says": "round cobblestone street",
+ "tags": [
+  "street",
+  "floor"
+ ],
+ "size": [
+  1.5,
+  1.5
+ ],
+ "files": "materials/stone-cobble_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

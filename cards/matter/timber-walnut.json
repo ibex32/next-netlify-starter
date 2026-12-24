@@ -1,0 +1,20 @@
+{
+ "id": "matter/timber/walnut",
+ "level": "matter",
+ "name": "Walnut",
+ "aka": [
+  "timber"
+ ],
+ "says": "dark polished walnut",
+ "tags": [
+  "gunstock",
+  "furniture",
+  "timber"
+ ],
+ "size": [
+  0.8,
+  0.8
+ ],
+ "files": "materials/timber-walnut_*.webp",
+ "from": "Stand To"
+}

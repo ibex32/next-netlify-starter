@@ -1,0 +1,48 @@
+{
+ "id": "door-great",
+ "kind": "scan",
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  2.01,
+  2.96,
+  0.3
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 11996,
+   "pieces": 1,
+   "mb": 0.32
+  },
+  "headset": {
+   "triangles": 2399,
+   "pieces": 1,
+   "mb": 0.1
+  },
+  "far": {
+   "triangles": 239,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 2996,
+   "pieces": 1,
+   "mb": 0.12
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.3,
+  "worst": 18.5,
+  "false_most": 0.3
+ },
+ "source": "polyhaven/large_castle_door"
+}

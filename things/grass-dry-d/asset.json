@@ -1,0 +1,37 @@
+{
+ "id": "grass-dry-d",
+ "kind": "scan",
+ "matter": "ground",
+ "soft": true,
+ "pictures": "grass-dry",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.32,
+  0.26,
+  0.36
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2489,
+   "pieces": 1,
+   "mb": 0.07
+  },
+  "headset": {
+   "triangles": 1800,
+   "pieces": 1,
+   "mb": 0.05
+  },
+  "far": {
+   "triangles": 179,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "source": "polyhaven/grass_medium_02"
+}

@@ -1,0 +1,48 @@
+{
+ "id": "rock-moss-tall-b",
+ "kind": "scan",
+ "matter": "stone",
+ "soft": false,
+ "pictures": "rock-moss-tall",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  2.66,
+  1.26,
+  3.26
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 5999,
+   "pieces": 1,
+   "mb": 0.13
+  },
+  "headset": {
+   "triangles": 1200,
+   "pieces": 1,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 120,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1500,
+   "pieces": 1,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.6,
+  "most": 12.2,
+  "worst": 26.5,
+  "false_most": 12.0
+ },
+ "source": "polyhaven/rock_moss_set_01"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "asset/crate",
+ "level": "asset",
+ "name": "Crate",
+ "aka": [
+  "box"
+ ],
+ "says": "broken wooden ration crate, US Army stencil",
+ "tags": [
+  "1944",
+  "supplies"
+ ],
+ "files": "things/crate.glb",
+ "from": "Stand To"
+}

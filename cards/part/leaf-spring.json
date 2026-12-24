@@ -1,0 +1,18 @@
+{
+ "id": "part/leaf-spring",
+ "level": "part",
+ "name": "Leaf spring",
+ "aka": [
+  "suspension"
+ ],
+ "says": "rusty stacked leaf spring",
+ "tags": [
+  "vehicle",
+  "1940s"
+ ],
+ "recipe": "forge/parts.py",
+ "grade": "master",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

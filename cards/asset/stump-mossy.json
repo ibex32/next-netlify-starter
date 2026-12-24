@@ -1,0 +1,19 @@
+{
+ "id": "asset/stump-mossy",
+ "level": "asset",
+ "name": "Mossy stump",
+ "aka": [
+  "tree stump"
+ ],
+ "says": "old tree stump with roots and moss",
+ "tags": [
+  "forest",
+  "wood",
+  "moss"
+ ],
+ "files": "things/stump-mossy/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/tree_stump_01"
+}

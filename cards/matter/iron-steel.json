@@ -1,0 +1,21 @@
+{
+ "id": "matter/iron/steel",
+ "level": "matter",
+ "name": "Worn steel",
+ "aka": [
+  "iron"
+ ],
+ "says": "grey scratched steel",
+ "tags": [
+  "tool",
+  "gun",
+  "blade",
+  "iron"
+ ],
+ "size": [
+  0.6,
+  0.6
+ ],
+ "files": "materials/iron-steel_*.webp",
+ "from": "Stand To"
+}

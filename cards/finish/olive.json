@@ -1,0 +1,15 @@
+{
+ "id": "finish/olive",
+ "level": "finish",
+ "name": "Olive finish",
+ "says": "olive drab army paint over steel, chipped, scratched, dusty and muddy",
+ "tags": [
+  "vehicle",
+  "army"
+ ],
+ "recipe": "forge/finish.py",
+ "grade": "master",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

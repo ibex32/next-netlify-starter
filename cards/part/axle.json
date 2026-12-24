@@ -1,0 +1,16 @@
+{
+ "id": "part/axle",
+ "level": "part",
+ "name": "Axle",
+ "aka": [],
+ "says": "rusty live axle with differential",
+ "tags": [
+  "vehicle",
+  "1940s"
+ ],
+ "recipe": "forge/parts.py",
+ "grade": "master",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

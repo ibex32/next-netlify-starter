@@ -1,0 +1,50 @@
+{
+ "id": "candlestick",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.1,
+  0.22,
+  0.1
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 5000,
+   "pieces": 1,
+   "mb": 0.13
+  },
+  "headset": {
+   "triangles": 1246,
+   "pieces": 1,
+   "mb": 0.05
+  },
+  "far": {
+   "triangles": 1246,
+   "pieces": 1,
+   "mb": 0.05
+  },
+  "hit": {
+   "triangles": 1250,
+   "pieces": 1,
+   "mb": 0.05
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.8,
+  "most": 5.2,
+  "worst": 8.0,
+  "false_most": 5.3
+ },
+ "source": "polyhaven/wooden_candlestick"
+}

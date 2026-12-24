@@ -1,0 +1,18 @@
+{
+ "id": "part/seat",
+ "level": "part",
+ "name": "Canvas seat",
+ "aka": [
+  "chair"
+ ],
+ "says": "tube-framed vehicle seat with khaki canvas cushions and piping",
+ "tags": [
+  "vehicle",
+  "1940s"
+ ],
+ "recipe": "forge/parts.py",
+ "grade": "master",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

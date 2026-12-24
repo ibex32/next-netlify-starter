@@ -1,0 +1,50 @@
+{
+ "id": "lantern-wood",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.22,
+  0.53,
+  0.23
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 7998,
+   "pieces": 1,
+   "mb": 0.21
+  },
+  "headset": {
+   "triangles": 1597,
+   "pieces": 1,
+   "mb": 0.06
+  },
+  "far": {
+   "triangles": 158,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1998,
+   "pieces": 1,
+   "mb": 0.07
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.1,
+  "most": 1.3,
+  "worst": 2.9,
+  "false_most": 1.3
+ },
+ "source": "polyhaven/wooden_lantern_01"
+}

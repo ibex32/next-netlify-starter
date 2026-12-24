@@ -1,0 +1,21 @@
+{
+ "id": "matter/bone/old",
+ "level": "matter",
+ "name": "Old bone",
+ "aka": [
+  "bone"
+ ],
+ "says": "old yellow bone, pitted and cracked",
+ "tags": [
+  "skull",
+  "undead",
+  "skeleton",
+  "bone"
+ ],
+ "size": [
+  0.3,
+  0.3
+ ],
+ "files": "materials/bone-old_*.webp",
+ "from": "made"
+}

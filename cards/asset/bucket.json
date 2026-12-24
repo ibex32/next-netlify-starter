@@ -1,0 +1,18 @@
+{
+ "id": "asset/bucket",
+ "level": "asset",
+ "name": "Bucket",
+ "aka": [
+  "pail"
+ ],
+ "says": "wooden bucket with rope handle",
+ "tags": [
+  "village",
+  "well"
+ ],
+ "files": "things/bucket/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wooden_bucket_01"
+}

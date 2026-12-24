@@ -1,0 +1,13 @@
+{
+ "id": "asset/candle-holder",
+ "level": "asset",
+ "name": "Candle holder",
+ "aka": [],
+ "says": "",
+ "tags": [],
+ "files": "things/candle-holder/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/brass_candleholders"
+}

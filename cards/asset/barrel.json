@@ -1,0 +1,20 @@
+{
+ "id": "asset/barrel",
+ "level": "asset",
+ "name": "Barrel",
+ "aka": [
+  "cask",
+  "keg"
+ ],
+ "says": "oak barrel with iron hoops",
+ "tags": [
+  "village",
+  "store",
+  "harbour"
+ ],
+ "files": "things/barrel/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wine_barrel_01"
+}

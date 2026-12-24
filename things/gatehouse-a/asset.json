@@ -1,0 +1,48 @@
+{
+ "id": "gatehouse-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "gatehouse",
+ "seed": 6,
+ "options": {},
+ "size": [
+  9.67,
+  11.24,
+  3.31
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 18140,
+   "pieces": 3,
+   "mb": 1.05
+  },
+  "headset": {
+   "triangles": 4432,
+   "pieces": 4,
+   "mb": 0.27
+  },
+  "far": {
+   "triangles": 1252,
+   "pieces": 3,
+   "mb": 0.08
+  },
+  "hit": {
+   "triangles": 2496,
+   "pieces": 3,
+   "mb": 0.15
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.8,
+  "most": 14.5,
+  "worst": 58.0,
+  "false_most": 6.2
+ },
+ "matter": [
+  "iron/forged",
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "lit": []
+}

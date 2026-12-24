@@ -1,0 +1,17 @@
+{
+ "id": "matter/moss/cushion",
+ "level": "matter",
+ "name": "Cushion moss",
+ "says": "deep green cushion moss",
+ "tags": [
+  "forest",
+  "damp"
+ ],
+ "size": [
+  1.2,
+  1.2
+ ],
+ "files": "materials/moss-cushion_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

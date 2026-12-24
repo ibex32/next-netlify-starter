@@ -1,0 +1,20 @@
+{
+ "id": "asset/rock-moss-e",
+ "level": "asset",
+ "name": "Mossy boulder E",
+ "aka": [
+  "rock",
+  "stone"
+ ],
+ "says": "mossy boulder",
+ "tags": [
+  "forest",
+  "rock",
+  "moss"
+ ],
+ "files": "things/rock-moss-e/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/rock_moss_set_02"
+}

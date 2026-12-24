@@ -1,0 +1,17 @@
+{
+ "id": "matter/ground/leaves",
+ "level": "matter",
+ "name": "Fallen leaves",
+ "says": "brown fallen leaves and moss",
+ "tags": [
+  "ground",
+  "forest"
+ ],
+ "size": [
+  3,
+  3
+ ],
+ "files": "materials/ground-leaves_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

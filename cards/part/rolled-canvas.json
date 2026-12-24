@@ -1,0 +1,19 @@
+{
+ "id": "part/rolled-canvas",
+ "level": "part",
+ "name": "Rolled canvas",
+ "aka": [
+  "tarp",
+  "bedroll"
+ ],
+ "says": "canvas hood or tarpaulin rolled and strapped",
+ "tags": [
+  "vehicle",
+  "1940s"
+ ],
+ "recipe": "forge/parts.py",
+ "grade": "master",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

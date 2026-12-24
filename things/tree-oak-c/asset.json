@@ -1,0 +1,46 @@
+{
+ "id": "tree-oak-c",
+ "kind": "structure",
+ "recipe": "tree",
+ "seed": 27,
+ "options": {
+  "kind": "oak"
+ },
+ "size": [
+  6.52,
+  9.82,
+  8.5
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 98974,
+   "pieces": 2,
+   "mb": 2.36
+  },
+  "headset": {
+   "triangles": 16000,
+   "pieces": 2,
+   "mb": 0.43
+  },
+  "far": {
+   "triangles": 1300,
+   "pieces": 1,
+   "mb": 0.06
+  },
+  "hit": {
+   "triangles": 14000,
+   "pieces": 1,
+   "mb": 0.4
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.5,
+  "most": 14.1,
+  "worst": 55.2,
+  "false_most": 14.3
+ },
+ "matter": [
+  "bark/oak",
+  "bark/twig"
+ ]
+}

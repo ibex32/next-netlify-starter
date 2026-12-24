@@ -1,0 +1,18 @@
+{
+ "id": "asset/lantern",
+ "level": "asset",
+ "name": "Lantern",
+ "aka": [
+  "lamp"
+ ],
+ "says": "iron oil lantern with glass",
+ "tags": [
+  "village",
+  "light"
+ ],
+ "files": "things/lantern/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/Lantern_01"
+}

@@ -1,0 +1,28 @@
+{
+ "id": "asset/tree-mast-a",
+ "level": "asset",
+ "name": "Dead mast pine A",
+ "aka": [
+  "pine",
+  "spruce"
+ ],
+ "says": "tall straight dead conifer with broken snags, for filling deep forest",
+ "tags": [
+  "forest",
+  "background",
+  "tree"
+ ],
+ "files": "things/tree-mast-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak"
+ ],
+ "recipe": "forge/assets/tree.py",
+ "seed": 3,
+ "options": {
+  "kind": "mast"
+ }
+}

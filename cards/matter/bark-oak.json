@@ -1,0 +1,17 @@
+{
+ "id": "matter/bark/oak",
+ "level": "matter",
+ "name": "Old oak bark",
+ "says": "deeply cracked oak bark with lichen and moss",
+ "tags": [
+  "tree",
+  "forest"
+ ],
+ "size": [
+  1,
+  2
+ ],
+ "files": "materials/bark-oak_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

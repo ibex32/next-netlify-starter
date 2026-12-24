@@ -1,0 +1,37 @@
+{
+ "id": "nettle-d",
+ "kind": "scan",
+ "matter": "ground",
+ "soft": true,
+ "pictures": "nettle",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.06,
+  0.02,
+  0.04
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1088,
+   "pieces": 1,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 600,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "source": "polyhaven/nettle_plant"
+}

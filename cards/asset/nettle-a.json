@@ -1,0 +1,18 @@
+{
+ "id": "asset/nettle-a",
+ "level": "asset",
+ "name": "Nettle A",
+ "aka": [
+  "weed"
+ ],
+ "says": "tall nettle",
+ "tags": [
+  "plant",
+  "undergrowth"
+ ],
+ "files": "things/nettle-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/nettle_plant"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "part/jerrycan",
+ "level": "part",
+ "name": "Jerrycan",
+ "aka": [
+  "petrol can"
+ ],
+ "says": "green steel fuel can",
+ "tags": [
+  "vehicle",
+  "1940s"
+ ],
+ "recipe": "forge/parts.py",
+ "grade": "master",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/metal_jerrycan_green"
+}

@@ -1,0 +1,60 @@
+{
+ "id": "candle-holder",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "iron",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  },
+  "m1": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  },
+  "m2": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  1.05,
+  0.84,
+  0.36
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 8996,
+   "pieces": 3,
+   "mb": 0.26
+  },
+  "headset": {
+   "triangles": 1798,
+   "pieces": 3,
+   "mb": 0.08
+  },
+  "far": {
+   "triangles": 209,
+   "pieces": 3,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 2248,
+   "pieces": 3,
+   "mb": 0.09
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.2,
+  "most": 5.2,
+  "worst": 13.0,
+  "false_most": 4.3
+ },
+ "source": "polyhaven/brass_candleholders"
+}

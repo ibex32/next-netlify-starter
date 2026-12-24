@@ -1,0 +1,29 @@
+{
+ "id": "asset/gatehouse-a",
+ "level": "asset",
+ "name": "Gatehouse A",
+ "aka": [
+  "gate",
+  "watchtower"
+ ],
+ "says": "two boarded timber towers with shingle caps and a guard walk over a wide gate",
+ "tags": [
+  "wall",
+  "defence",
+  "settlement",
+  "aschehafen"
+ ],
+ "files": "things/gatehouse-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/timber/brown",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/gatehouse.py",
+ "seed": 6,
+ "options": {}
+}

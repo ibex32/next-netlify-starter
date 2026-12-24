@@ -1,0 +1,15 @@
+{
+ "id": "asset/blanket",
+ "level": "asset",
+ "name": "Rolled blanket",
+ "aka": [
+  "bedroll"
+ ],
+ "says": "rolled wool blanket with webbing straps",
+ "tags": [
+  "1944",
+  "kit"
+ ],
+ "files": "things/blanket.glb",
+ "from": "Stand To"
+}

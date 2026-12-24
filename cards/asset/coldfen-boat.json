@@ -1,0 +1,18 @@
+{
+ "id": "asset/coldfen-boat",
+ "level": "asset",
+ "name": "Coldfen boat",
+ "aka": [
+  "rowing boat",
+  "skiff"
+ ],
+ "says": "clinker built fishing boat with oars, rope and bucket",
+ "tags": [
+  "boat",
+  "sea",
+  "harbour",
+  "aschehafen"
+ ],
+ "files": "things/coldfen-boat.glb",
+ "from": "made"
+}

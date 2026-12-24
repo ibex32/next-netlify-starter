@@ -1,0 +1,15 @@
+{
+ "id": "finish/canvas",
+ "level": "finish",
+ "name": "Canvas finish",
+ "says": "khaki canvas fabric for seats and hoods, stained and dusty",
+ "tags": [
+  "vehicle",
+  "army"
+ ],
+ "recipe": "forge/finish.py",
+ "grade": "master",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

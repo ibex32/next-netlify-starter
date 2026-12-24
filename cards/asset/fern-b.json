@@ -1,0 +1,19 @@
+{
+ "id": "asset/fern-b",
+ "level": "asset",
+ "name": "Fern B",
+ "aka": [
+  "undergrowth"
+ ],
+ "says": "broad green fern",
+ "tags": [
+  "forest",
+  "plant",
+  "undergrowth"
+ ],
+ "files": "things/fern-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/fern_02"
+}

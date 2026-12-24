@@ -1,0 +1,16 @@
+{
+ "id": "asset/fir-bough",
+ "level": "asset",
+ "name": "Fir bough",
+ "aka": [
+  "branch",
+  "camouflage"
+ ],
+ "says": "cut fir branch",
+ "tags": [
+  "forest",
+  "winter"
+ ],
+ "files": "things/fir-bough.glb",
+ "from": "Stand To"
+}

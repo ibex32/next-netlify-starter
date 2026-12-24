@@ -1,0 +1,58 @@
+{
+ "id": "house-forest-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "house",
+ "seed": 3,
+ "options": {},
+ "size": [
+  6.65,
+  10.82,
+  8.75
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 35176,
+   "pieces": 7,
+   "mb": 1.92
+  },
+  "headset": {
+   "triangles": 4992,
+   "pieces": 8,
+   "mb": 0.31
+  },
+  "far": {
+   "triangles": 1664,
+   "pieces": 7,
+   "mb": 0.11
+  },
+  "hit": {
+   "triangles": 3424,
+   "pieces": 7,
+   "mb": 0.21
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 4.2,
+  "most": 21.0,
+  "worst": 382.2,
+  "false_most": 14.8
+ },
+ "matter": [
+  "glass/dark",
+  "glass/lit",
+  "iron/forged",
+  "plaster/rough",
+  "stone/slates",
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "lit": [
+  [
+   1.25,
+   1.95,
+   3.72
+  ]
+ ]
+}

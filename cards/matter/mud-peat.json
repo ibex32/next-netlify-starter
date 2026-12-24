@@ -1,0 +1,21 @@
+{
+ "id": "matter/mud/peat",
+ "level": "matter",
+ "name": "Cut peat",
+ "aka": [
+  "mud"
+ ],
+ "says": "wet black cut peat full of roots",
+ "tags": [
+  "ground",
+  "bog",
+  "moor",
+  "mud"
+ ],
+ "size": [
+  1,
+  1
+ ],
+ "files": "materials/mud-peat_*.webp",
+ "from": "made"
+}

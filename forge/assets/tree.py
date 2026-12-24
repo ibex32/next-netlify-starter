@@ -1,0 +1,69 @@
+"""Trees that grew somewhere hard. The limbs are grown first, then fused into one skin, so a branch leaves the trunk as a branch does.
+kind=oak: old, leaning, roots like hands. kind=fen: thin drowned alder, several stems, standing on its roots. kind=mast: straight dead conifer for the deep wood"""
+from forge.structure import *
+KIND=dict(oak=dict(h=7.5,r=.62,stems=1,lean=.30,roots=10,rl=3.4,forks=4,limb=5.2,twigs=3,curl=.55,flute=.17,moss=.95),
+ fen=dict(h=6.5,r=.17,stems=3,lean=.38,roots=9,rl=1.3,forks=5,limb=2.5,twigs=3,curl=.35,flute=.06,moss=.35),
+ mast=dict(h=19.,r=.34,stems=1,lean=.06,roots=6,rl=1.2,forks=16,limb=2.3,twigs=1,curl=.10,flute=.07,moss=.45))
+def grow(p,k,seed):
+    """a skeleton: limbs as lists of (point, radius)"""
+    r=np.random.default_rng(seed); L=[]; T=[]
+    def limb(a,d,l,r0,r1,curl,up,n,depth,wob=1.):
+        P=[(V3(a),r0)]; d=V3(d).normalized(); st=l/n; ph=r.random()*9
+        for i in range(1,n+1):
+            t=i/n; w=noise.noise_vector(V3((ph+t*2.2*wob,depth*3.7+ph,seed*1.3)))*curl; d=(d+w*.62+V3((0,0,up*.13))).normalized(); q=P[-1][0]+d*st
+            if q.z<.05 and depth>0: q.z=.05
+            P.append((q,(r0+(r1-r0)*t**.85)*(1+.10*noise.noise(V3((t*7+ph,1,2)))))) 
+        return P
+    def branch(P,depth,l):   # smaller limbs off a bigger one
+        n=dict(oak=(0,5,4),fen=(0,4,3),mast=(0,2,2))[p][depth] if depth<3 else 0
+        for i in range(n):
+            t=.28+.70*(i+r.random()*.8)/n; j=min(len(P)-2,int(t*(len(P)-1))); a,ra=P[j]; d=(P[j+1][0]-a).normalized(); s_=d.orthogonal().normalized(); s_=Matrix.Rotation(r.random()*6.28,3,d)@s_; ll=l*(.35+.5*r.random())*(1-.45*t); rr=ra*(.42+.22*r.random()); Q=limb(a,d*.55+s_*.95+V3((0,0,.15)),ll,rr,max(.006,rr*.22),k['curl']*1.25,.5 if p!='mast' else -.4,7,depth+1,1.5); (L if rr>.028 else T).append(Q); branch(Q,depth+1,ll)
+    for s_ in range(k['stems']):
+        a=s_*2.4+r.random(); o=V3((math.cos(a),math.sin(a),0))*(.0 if k['stems']==1 else .16+.12*r.random()); ld=V3((math.cos(a),math.sin(a),0))*k['lean']*(.6+.8*r.random()); h=k['h']*(.85+.3*r.random()); n=18; tr=limb(o+V3((0,0,-.35)),ld*.25+V3((0,0,1)),h,k['r']*(1 if s_==0 else .8),k['r']*(.40 if p!='mast' else .16),k['curl']*.42,.55,n,0,.8)
+        tr=[(q+ld*(i/n)**2*h*.55,rr*(1+(1.15 if p=='oak' else .8)*math.exp(-max(0,q.z)/(.45 if p=='oak' else .22)))) for i,(q,rr) in enumerate(tr)]; L.append(tr)
+        for i in range(k['forks']):
+            t=(.42+.56*(i+.5*r.random())/k['forks']) if p!='mast' else .16+.82*(i+r.random()*.6)/k['forks']; j=min(n-1,int(t*n)); b,rb=tr[j]; an=i*2.4+r.random()*1.1; d=V3((math.cos(an),math.sin(an),(.55 if p!='mast' else -.12)+.5*r.random()*(p!='mast'))); ll=k['limb']*(.7+.6*r.random())*(1-.35*t if p!='mast' else 1.15-.85*t); rr=rb*(.62 if p=='oak' else .5 if p=='fen' else .17)*(.8+.35*r.random()); Q=limb(b,d,ll,rr,max(.010,rr*.25),k['curl'],.75 if p!='mast' else -.25,11,1); L.append(Q); branch(Q,1,ll)
+    for i in range(k['roots']):      # roots: over the ground, in and out of it
+        a=(i+.7*r.random())/k['roots']*6.283; d=V3((math.cos(a),math.sin(a),0)); l=k['rl']*(.55+.75*r.random()); r0=k['r']*(.40 if p=='oak' else .5)*(.75+.5*r.random()); z0=(.62 if p=='oak' else .75 if p=='fen' else .28)*(.7+.6*r.random()); n=14; P=[]; ph=r.random()*20
+        for q in range(n+1):
+            t=q/n; o=d*(k['r']*.55+l*t); sd=V3((-d.y,d.x,0))*(noise.noise(V3((ph,t*2.3,1)))*l*.42*t); z=z0*(1-t)**(3.2 if p!='fen' else 2.2)+.055*math.sin(t*9+ph)*(t>.25)-.16*t+.02; P.append((o+sd+V3((0,0,z)),r0*(1-.86*t**.8)))
+        L.append(P)
+        if p=='oak' and r.random()<.75: b,rb=P[6]; a2=a+(.6 if r.random()<.5 else -.6); L.append([(b+V3((math.cos(a2),math.sin(a2),0))*l*.42*t+V3((0,0,-.14*t+.03*math.sin(t*8+ph))),rb*.8*(1-.85*t)) for t in np.linspace(0,1,8)])
+    return L,T
+def skin(P,sides,flute,seed,fl=1):   # rings round a limb, with cords running up it
+    V=[];F=[]; pr=None
+    for i,(q,r) in enumerate(P):
+        d=(P[min(len(P)-1,i+1)][0]-P[max(0,i-1)][0]).normalized(); x=(pr-d*pr.dot(d)) if pr else d.orthogonal(); x.normalize(); pr=x; y=d.cross(x)
+        for j in range(sides): a=6.2832*j/sides; c=1+flute*fl*(1.6*abs(noise.noise(V3((math.cos(a)*2.6,math.sin(a)*2.6,i*.13+seed))))-.35+.5*noise.noise(V3((math.cos(a)*6,math.sin(a)*6,i*.10+seed)))); V.append(q+(x*math.cos(a)+y*math.sin(a))*max(.004,r*c))
+    n=len(P)
+    for i in range(n-1):
+        for j in range(sides): F.append((i*sides+j,i*sides+(j+1)%sides,(i+1)*sides+(j+1)%sides,(i+1)*sides+j))
+    F+=[tuple(range(sides))[::-1],tuple((n-1)*sides+j for j in range(sides))]; return V,F
+def dense(P,k): return [(P[i][0].lerp(P[i+1][0],t),P[i][1]+(P[i+1][1]-P[i][1])*t) for i in range(len(P)-1) for t in[q/k for q in range(k)]]+[P[-1]]
+def build(s,kind='oak',size=1.,seedling=0):
+    k=KIND[kind]; seed=int(s.p.integers(1,9999)); L,T=grow(kind,k,seed); V=[];F=[]; big=max(P[0][1] for P in L); q=dict(master=1,pc=1,headset=.6,far=.4,hit=.7)[s.t]
+    for i,P in enumerate(L): D=dense(P,3 if P[0][1]>big*.3 else 2); v,f=skin(D,max(6,int((40 if P[0][1]>big*.3 else 14)*q)),k['flute'],seed+i*3.1,min(1,P[0][1]/big*1.5)); b=len(V); V+=v; F+=[tuple(b+a for a in g) for g in f]
+    me=bpy.data.meshes.new('t'); me.from_pydata([tuple(v) for v in V],[],F); o=bpy.data.objects.new('t',me); bpy.context.collection.objects.link(o); m=o.modifiers.new('r','REMESH'); m.mode='VOXEL'; vx=dict(oak=.030,fen=.014,mast=.026)[kind]; m.voxel_size=vx*dict(master=.8,pc=1,headset=1.5,far=2.2,hit=1.1)[s.t]; sm=o.modifiers.new('s','SMOOTH'); sm.factor=.45; sm.iterations=2
+    dg=bpy.context.evaluated_depsgraph_get(); n0=sum(len(p.vertices)-2 for p in o.evaluated_get(dg).to_mesh().polygons); want_=dict(oak=dict(master=200000,pc=46000,headset=9000,far=1300,hit=14000),fen=dict(master=80000,pc=20000,headset=4500,far=700,hit=8000),mast=dict(master=80000,pc=16000,headset=3600,far=500,hit=6500))[kind][s.t]
+    d=o.modifiers.new('d','DECIMATE'); d.ratio=min(1,want_/n0); dg=bpy.context.evaluated_depsgraph_get(); m2=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); bpy.data.objects.remove(o,do_unlink=True)
+    # lay the bark along each limb: find which limb each face belongs to
+    A=[];B=[];R=[];S0=[];X=[]
+    for P in L:
+        run=0; pr=None
+        for (a,ra),(b,rb) in zip(P,P[1:]): d_=(b-a).normalized(); x=(pr-d_*pr.dot(d_)) if pr else d_.orthogonal(); x.normalize(); pr=x; A.append(a);B.append(b);R.append((ra,rb));S0.append(run);X.append(x.copy()); run+=(b-a).length
+    A,B,R,S0,X=[np.array([tuple(v) if hasattr(v,'x') else v for v in q_],np.float32) for q_ in(A,B,R,S0,X)]; AB=B-A; L2=(AB**2).sum(1); C=np.array([tuple(p.center) for p in m2.polygons],np.float32); best=np.empty(len(C),np.int32)
+    for i in range(0,len(C),4000): c=C[i:i+4000,None]-A[None]; t=np.clip((c*AB[None]).sum(2)/L2,0,1); dd=np.linalg.norm(c-t[...,None]*AB[None],axis=2)-(R[:,0]+(R[:,1]-R[:,0])*t); best[i:i+4000]=dd.argmin(1)
+    Vv=np.array([tuple(v.co) for v in m2.vertices],np.float32); Nn=np.array([tuple(v.normal) for v in m2.vertices],np.float32); ax=AB/np.sqrt(L2)[:,None]; Yy=np.cross(ax,X); FF=[tuple(p.vertices) for p in m2.polygons]; U=[]
+    for f,b in zip(FF,best): p=Vv[list(f)]-A[b]; al=p@ax[b]; th=np.abs(np.arctan2(p@Yy[b],p@X[b])); rm=float(R[b].mean()); u=th*max(rm,.03); v=S0[b]+al; U+=[(float(a_)/1.0,float(b_)/2.0) for a_,b_ in zip(u,v)]
+    z=Vv[:,2]; nz=np.array([noise.noise(V3((*(p*1.3),))) + .5*noise.noise(V3((*(p*4.1),))) for p in Vv]); ms=np.clip((np.clip(Nn[:,2]*.75+.22,0,1)*1.25+.45*np.exp(-np.maximum(z,0)/1.6)+nz*.75-.42)*k['moss']*1.35,0,1); s.add('bark/oak',[V3(p) for p in Vv.tolist()],FF,U,.5,list(ms),list(np.clip(np.exp(-np.maximum(z,0)/.7)*.8,0,1)))
+    if s.t in('master','pc','headset'):    # twigs: too thin to fuse, too many to touch
+        r=np.random.default_rng(seed+5); tw=list(T) if s.t!='headset' else T[::2]; ends=[P for P in L if P[-1][0].z>1.6]
+        for P in ends+T:
+            for i in range(dict(master=9,pc=7 if kind=='oak' else 3,headset=2 if kind=='oak' else 1)[s.t]):
+                j=int(r.integers(len(P)//2,len(P))); a,ra=P[j]; d_=(P[j][0]-P[j-1][0]).normalized(); w=V3(r.normal(size=3)); d_=(d_*.8+w*.42+V3((0,0,.12 if kind!='mast' else -.25))).normalized(); l=.35+.75*r.random(); Q=[(a.copy(),min(ra*.5,.010))]
+                for h in range(4): d_=(d_+V3(r.normal(size=3))*.22).normalized(); Q.append((Q[-1][0]+d_*l/4,.010*(1-.2*h)*.62)); 
+                tw.append(Q)
+                if s.t!='headset':
+                    for h in((1,2,3) if kind=='oak' else (1,3)): e=(d_+V3(r.normal(size=3))*.65).normalized(); q0=Q[h][0]; tw.append([(q0,.0045),(q0+e*l*.22,.0032),(q0+(e+V3(r.normal(size=3))*.25).normalized()*l*.42,.0014)])
+        for Q in tw:
+            v,f=skin(Q,3 if s.t!='master' else 5,0,1); s.add('bark/twig',v,f,[(.2+.01*(i%4),i*.03) for g in f for i in g],r.random(),[max(0,min(1,.18*k['moss']+.2*(r.random()-.5)))]*len(v))

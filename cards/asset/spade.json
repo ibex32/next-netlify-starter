@@ -1,0 +1,16 @@
+{
+ "id": "asset/spade",
+ "level": "asset",
+ "name": "Spade",
+ "aka": [
+  "shovel"
+ ],
+ "says": "folding entrenching spade",
+ "tags": [
+  "tool",
+  "1944",
+  "digging"
+ ],
+ "files": "things/spade.glb",
+ "from": "Stand To"
+}

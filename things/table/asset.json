@@ -1,0 +1,50 @@
+{
+ "id": "table",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  1.8,
+  0.55,
+  0.66
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 952,
+   "pieces": 1,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 952,
+   "pieces": 1,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 100,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 952,
+   "pieces": 1,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.0,
+  "worst": 0.2,
+  "false_most": 0.0
+ },
+ "source": "polyhaven/WoodenTable_01"
+}

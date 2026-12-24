@@ -1,0 +1,21 @@
+{
+ "id": "matter/rope/hemp",
+ "level": "matter",
+ "name": "Hemp",
+ "aka": [
+  "rope"
+ ],
+ "says": "three strand laid hemp rope",
+ "tags": [
+  "rope",
+  "rigging",
+  "cord",
+  "rope"
+ ],
+ "size": [
+  1,
+  0.12
+ ],
+ "files": "materials/rope-hemp_*.webp",
+ "from": "made"
+}

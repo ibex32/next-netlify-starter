@@ -1,0 +1,22 @@
+{
+ "id": "matter/iron/forged",
+ "level": "matter",
+ "name": "Forged, rusting",
+ "aka": [
+  "iron"
+ ],
+ "says": "hammered black iron with patches of rust",
+ "tags": [
+  "anchor",
+  "hinge",
+  "nail",
+  "grille",
+  "iron"
+ ],
+ "size": [
+  0.5,
+  0.5
+ ],
+ "files": "materials/iron-forged_*.webp",
+ "from": "made"
+}

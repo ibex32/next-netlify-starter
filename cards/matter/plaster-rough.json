@@ -1,0 +1,17 @@
+{
+ "id": "matter/plaster/rough",
+ "level": "matter",
+ "name": "Rough daub",
+ "says": "dirty rough lime daub",
+ "tags": [
+  "wall",
+  "house"
+ ],
+ "size": [
+  2,
+  2
+ ],
+ "files": "materials/plaster-rough_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

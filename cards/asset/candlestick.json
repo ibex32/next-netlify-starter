@@ -1,0 +1,13 @@
+{
+ "id": "asset/candlestick",
+ "level": "asset",
+ "name": "Candlestick",
+ "aka": [],
+ "says": "",
+ "tags": [],
+ "files": "things/candlestick/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wooden_candlestick"
+}

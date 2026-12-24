@@ -1,0 +1,41 @@
+{
+ "id": "asset/field-car",
+ "level": "asset",
+ "name": "Field car",
+ "aka": [
+  "jeep",
+  "quarter-ton",
+  "military car",
+  "4x4"
+ ],
+ "says": "a jeep: open 1940s four-wheel-drive army car, olive drab, canvas seats, spare wheel and jerrycan on the back",
+ "tags": [
+  "vehicle",
+  "1944",
+  "army",
+  "ardennes"
+ ],
+ "uses": [
+  "finish/olive",
+  "finish/canvas",
+  "finish/rubber",
+  "finish/steel",
+  "finish/rusted",
+  "finish/wood",
+  "part/wheel",
+  "part/seat",
+  "part/headlamp",
+  "part/steering-wheel",
+  "part/leaf-spring",
+  "part/shovel",
+  "part/rolled-canvas",
+  "part/jerrycan",
+  "matter/rope/hemp"
+ ],
+ "recipe": "forge/assets/field_car.py",
+ "files": "things/field-car.game.*",
+ "grade": "master",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

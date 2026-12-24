@@ -1,0 +1,21 @@
+{
+ "id": "matter/timber/worn",
+ "level": "matter",
+ "name": "Worn oak",
+ "aka": [
+  "timber"
+ ],
+ "says": "pale oak rubbed smooth by hands",
+ "tags": [
+  "rail",
+  "handle",
+  "bench",
+  "timber"
+ ],
+ "size": [
+  4,
+  1.2
+ ],
+ "files": "materials/timber-worn_*.webp",
+ "from": "made"
+}

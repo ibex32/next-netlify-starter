@@ -1,0 +1,21 @@
+{
+ "id": "matter/sand/ripple",
+ "level": "matter",
+ "name": "Tide ripples",
+ "aka": [
+  "sand"
+ ],
+ "says": "tide rippled sand",
+ "tags": [
+  "ground",
+  "beach",
+  "shore",
+  "sand"
+ ],
+ "size": [
+  2,
+  2
+ ],
+ "files": "materials/sand-ripple_*.webp",
+ "from": "made"
+}

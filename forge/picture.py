@@ -1,0 +1,27 @@
+"""Takes one honest picture of each asset under a grey sky, for the shelf and for searching by look. python3 forge/picture.py [id ...] (none: every asset without one)"""
+import sys,json,glob; from forge_boot import *; from forge import finish as FN
+def look(m,A):
+    n=m.split('.')[0]; g=FN.G(n+A['id']); s=(1,1)
+    if A['kind']=='structure':
+        if n.startswith('glass'): return g.done(FN.lin('#ffb45a' if 'lit' in n else '#0b0d0f'),.2,0.,[],0,**({'Emission_Strength':2.5,'Emission_Color':FN.lin('#ff9a40')} if 'lit' in n else {}))
+        f=ROOT+'materials/'+('bark-oak' if n=='bark/twig' else n.replace('/','-')); c=g.tex(f+'_c.webp',s,uv=True); a=g.N('ShaderNodeAttribute',attribute_name='Color'); q=g.N('ShaderNodeSeparateColor'); g.L(a.outputs[0],q.inputs[0]); c=g.mix(c,g.tex(ROOT+'materials/moss-cushion_c.webp',1.2),g.ss(.40,.62,g.m_('ADD',g.m_('MULTIPLY',q.outputs[2],1.25),g.m_('MULTIPLY',g.m_('SUBTRACT',g.noise(4),.5),.75)))) if n!='bark/twig' else c; v=g.lerp(.65,1.3,q.outputs[1]); k=g.N('ShaderNodeVectorMath',operation='SCALE'); g.L(c,k.inputs[0]); g.L(v,k.inputs['Scale']); b=g.done(k.outputs[0],.85,0.,[(g.grey(g.tex(f+'_c.webp',s,uv=True)),.004,.5)],0)
+        for nd in g.t.nodes:
+            if nd.type=='MAPPING' and nd.inputs[0].links and nd.inputs[0].links[0].from_node.type=='UVMAP': nd.inputs['Scale'].default_value=(1,-1,1); nd.inputs['Location'].default_value=(0,1,0)
+        return b
+    f=f"{ROOT}things/{A['pictures'] or A['id']}/{n}"; M=A['materials'][n]; b=FN.pictured(n+A['id'],f+'_c.webp',f+'_n.webp' if M['n'] else None,f+'_orm.webp' if M['orm'] else None)
+    if M['cut']: t=[x for x in g.t.nodes]; im=[x for x in b.node_tree.nodes if x.type=='TEX_IMAGE' and x.image.filepath.endswith('_c.webp')][0]; b.node_tree.links.new(im.outputs[1],b.node_tree.nodes['BSDF'].inputs['Alpha'])
+    return b
+def take(id_,out=None,w=420,h=315,spp=20,turn=-32):
+    A=json.load(open(f'{ROOT}things/{id_}/asset.json')); sc=fresh(); bpy.ops.import_scene.gltf(filepath=f'{ROOT}things/{id_}/pc.glb'); O=[o for o in bpy.data.objects if o.type=='MESH']; 
+    for o in O:
+        o.data.uv_layers[0].name='UVMap'; m=look(o.name,A); o.data.materials.clear(); o.data.materials.append(m)
+    P=np.array([tuple(o.matrix_world@Vector(c)) for o in O for c in o.bound_box]); lo,hi=P.min(0),P.max(0); lo[2]=max(lo[2],-.05*(hi[2]-lo[2])); c=(lo+hi)/2; r=np.linalg.norm(hi-lo)/2
+    wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; T=wd.node_tree; e=T.nodes.new('ShaderNodeTexGradient'); t=T.nodes.new('ShaderNodeTexCoord'); mp=T.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,math.radians(90),0); rp=T.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].color=(.42,.46,.50,1); rp.color_ramp.elements[1].color=(.10,.11,.12,1); T.links.new(t.outputs['Generated'],mp.inputs[0]); T.links.new(mp.outputs[0],e.inputs[0]); T.links.new(e.outputs[0],rp.inputs[0]); T.links.new(rp.outputs[0],T.nodes['Background'].inputs[0]); T.nodes['Background'].inputs[1].default_value=1.1
+    L=bpy.data.lights.new('s','SUN'); L.energy=3.4; L.angle=.09; s=bpy.data.objects.new('s',L); s.rotation_euler=(math.radians(52),0,math.radians(turn-38)); bpy.context.collection.objects.link(s); g=FN.G('floor'); g.done(FN.lin('#5d5f5e'),.9,0.,[],0); bpy.ops.mesh.primitive_plane_add(size=r*60,location=(c[0],c[1],max(lo[2],0 if A['kind']=='structure' else lo[2]))); bpy.context.object.data.materials.append(g.m)
+    a=math.radians(turn); d=Vector((math.sin(a)*.93,-math.cos(a)*.93,.36)).normalized(); camera(sc,Vector(c)+d*r*3.15,c,52,64); sc.camera.data.dof.use_dof=False; sc.camera.data.clip_end=1e4; f=out or f'{ROOT}cards/pics/asset-{id_}.png'; shot(sc,f,w,h,spp)
+    if not out: import cv2; cv2.imwrite(f[:-4]+'.jpg',cv2.imread(f),[1,88]); os.remove(f)
+if __name__=='__main__':
+    os.makedirs(ROOT+'cards/pics',exist_ok=True); ids=sys.argv[1:] or [d.split('/')[-2] for d in sorted(glob.glob(ROOT+'things/*/asset.json')) if not os.path.exists(f"{ROOT}cards/pics/asset-{d.split('/')[-2]}.jpg")]
+    for i in ids:
+        try: take(i)
+        except Exception as e: print('NO PICTURE',i,type(e).__name__,e,flush=True)

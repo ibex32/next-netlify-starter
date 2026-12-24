@@ -1,0 +1,708 @@
+{
+ "scene": "A walled fen village and the dark forest beyond it. See village.html.",
+ "recipes": [
+  {
+   "id": "caravan-wagon",
+   "what": "heavy covered trade wagon, high wheels, iron tyres, canvas tilt, lantern hook",
+   "why": "Canon: caravans are the lifeline; the prologue needs one. Parts to reuse: rolled-canvas, lantern, bolt",
+   "state": "waiting"
+  },
+  {
+   "id": "pyre",
+   "what": "ash-burner pyre platform: stacked cordwood on a stone hearth, iron grate, ash apron",
+   "why": "Canon: only burning to ash ends the dead",
+   "state": "waiting"
+  },
+  {
+   "id": "peat-stack",
+   "what": "cut peat stacked to dry in a herringbone, with a thatch or board cap",
+   "why": "Fen country fuel. Moorrand refuses it on doctrine, so keep it to the fen side",
+   "state": "waiting"
+  },
+  {
+   "id": "well",
+   "what": "covered village well, windlass, bucket on a rope, worn stone kerb",
+   "why": "Everything must be inside the walls",
+   "state": "waiting"
+  },
+  {
+   "id": "handcart",
+   "what": "two-wheeled handcart with stakes",
+   "why": "",
+   "state": "waiting"
+  },
+  {
+   "id": "jetty",
+   "what": "plank jetty on tarred piles, four metres, joins end to end",
+   "why": "Coldfen fishes by day. Shallows are deadly at sunset",
+   "state": "waiting"
+  },
+  {
+   "id": "fish-rack",
+   "what": "drying rack for fish, poles and lines",
+   "why": "Coldfen",
+   "state": "waiting"
+  },
+  {
+   "id": "boat-shed",
+   "what": "open boat shed over a slip, takes the Coldfen boat",
+   "why": "Coldfen",
+   "state": "waiting"
+  },
+  {
+   "id": "ash-chapel",
+   "what": "ash-burner chapel: stone, narrow lancet windows, a tall thin smoke tower instead of a steeple",
+   "why": "Canon: the order rules from the capital and reaches outward, weaker with distance",
+   "state": "waiting"
+  },
+  {
+   "id": "forge-smithy",
+   "what": "open-fronted smithy with hearth, hood and anvil block",
+   "why": "",
+   "state": "waiting"
+  },
+  {
+   "id": "barn",
+   "what": "big boarded barn with double doors, deeply sagging roof",
+   "why": "Canon: all farming is inside the walls",
+   "state": "waiting"
+  },
+  {
+   "id": "granary",
+   "what": "small granary on staddle stones",
+   "why": "",
+   "state": "waiting"
+  },
+  {
+   "id": "inn",
+   "what": "long two-storey inn with a gallery and a sign bracket",
+   "why": "Caravaneers need somewhere behind walls every night",
+   "state": "waiting"
+  },
+  {
+   "id": "market-stall",
+   "what": "timber stall with a sailcloth awning",
+   "why": "",
+   "state": "waiting"
+  },
+  {
+   "id": "watch-brazier",
+   "what": "iron fire basket on a pole, for the wall walk",
+   "why": "",
+   "state": "waiting"
+  },
+  {
+   "id": "wall-stair",
+   "what": "steep timber stair up to the wall walk",
+   "why": "Fits palisade",
+   "state": "waiting"
+  },
+  {
+   "id": "wall-corner",
+   "what": "palisade corner tower, open sided",
+   "why": "Fits palisade",
+   "state": "waiting"
+  },
+  {
+   "id": "fence-wattle",
+   "what": "two metres of woven wattle fence",
+   "why": "",
+   "state": "waiting"
+  },
+  {
+   "id": "wall-drystone",
+   "what": "two metres of dry-stone wall, mossy",
+   "why": "",
+   "state": "waiting"
+  },
+  {
+   "id": "log-pile",
+   "what": "stacked split logs under a lean-to",
+   "why": "",
+   "state": "waiting"
+  },
+  {
+   "id": "goose-pen",
+   "what": "low pen with a hurdle gate",
+   "why": "Coldfen",
+   "state": "waiting"
+  },
+  {
+   "id": "boardwalk",
+   "what": "two metres of boards on low piles over wet ground",
+   "why": "Coldfen streets",
+   "state": "waiting"
+  },
+  {
+   "id": "reed-bed",
+   "what": "clump of tall reeds, three kinds, soft",
+   "why": "Fen edge",
+   "state": "waiting"
+  },
+  {
+   "id": "willow-pollard",
+   "what": "pollarded willow by water",
+   "why": "Fen edge; new kind in tree.py",
+   "state": "waiting"
+  },
+  {
+   "id": "fir-dark",
+   "what": "living dark fir with drooping boughs, needle cards",
+   "why": "Pine Road forest; the forest has only dead conifers so far",
+   "state": "waiting"
+  },
+  {
+   "id": "root-arch",
+   "what": "two oaks grown into an arch over a path",
+   "why": "Matt’s forest picture",
+   "state": "waiting"
+  },
+  {
+   "id": "moss-hanging",
+   "what": "curtains of hanging moss, soft",
+   "why": "",
+   "state": "waiting"
+  },
+  {
+   "id": "fungus",
+   "what": "bracket fungus and a cluster of small orange mushrooms",
+   "why": "Matt’s forest picture",
+   "state": "waiting"
+  },
+  {
+   "id": "bed",
+   "what": "rope-strung bed with a straw mattress and wool blanket",
+   "why": "Inside of a house",
+   "state": "waiting"
+  },
+  {
+   "id": "hearth",
+   "what": "stone hearth with an iron crane and pot",
+   "why": "Inside of a house",
+   "state": "waiting"
+  },
+  {
+   "id": "loom",
+   "what": "upright loom with cloth begun",
+   "why": "Inside of a house",
+   "state": "waiting"
+  }
+ ],
+ "scans": [
+  {
+   "do": "bring",
+   "asset": "treasure_chest",
+   "id": "chest",
+   "state": "done",
+   "pc": 9000,
+   "made": [
+    "chest"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_candlestick",
+   "id": "candlestick",
+   "state": "done",
+   "pc": 5000,
+   "made": [
+    "candlestick"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "brass_candleholders",
+   "id": "candle-holder",
+   "state": "done",
+   "pc": 9000,
+   "matter": "iron",
+   "made": [
+    "candle-holder"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_lantern_01",
+   "id": "lantern-wood",
+   "state": "done",
+   "pc": 8000,
+   "made": [
+    "lantern-wood"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "WoodenTable_01",
+   "id": "table",
+   "state": "done",
+   "pc": 5000,
+   "made": [
+    "table"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "round_wooden_table_01",
+   "id": "table-round",
+   "state": "done",
+   "pc": 6000,
+   "made": [
+    "table-round"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_stool_01",
+   "id": "stool",
+   "state": "waiting",
+   "pc": 5000
+  },
+  {
+   "do": "bring",
+   "asset": "painted_wooden_bench",
+   "id": "bench",
+   "state": "waiting",
+   "pc": 5000
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_ladder_02",
+   "id": "ladder",
+   "state": "waiting",
+   "pc": 5000
+  },
+  {
+   "do": "bring",
+   "asset": "kite_shield",
+   "id": "shield",
+   "state": "waiting",
+   "pc": 5000
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_axe_02",
+   "id": "axe",
+   "state": "waiting",
+   "pc": 5000
+  },
+  {
+   "do": "bring",
+   "asset": "sledgehammer_01",
+   "id": "hammer-great",
+   "state": "waiting",
+   "pc": 4000,
+   "matter": "iron"
+  },
+  {
+   "do": "bring",
+   "asset": "picke_dirty_01",
+   "id": "pickaxe",
+   "state": "waiting",
+   "pc": 4000,
+   "matter": "iron"
+  },
+  {
+   "do": "bring",
+   "asset": "brass_pot_01",
+   "id": "pot-brass",
+   "state": "waiting",
+   "pc": 5000,
+   "matter": "iron"
+  },
+  {
+   "do": "bring",
+   "asset": "jug_01",
+   "id": "jug",
+   "state": "waiting",
+   "pc": 4000,
+   "matter": "stone"
+  },
+  {
+   "do": "bring",
+   "asset": "ceramic_vase_04",
+   "id": "jar-clay",
+   "state": "waiting",
+   "pc": 4000,
+   "matter": "stone"
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_bowl_01",
+   "id": "bowl",
+   "state": "waiting",
+   "pc": 3000
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_spoon",
+   "id": "spoon",
+   "state": "waiting",
+   "pc": 1500
+  },
+  {
+   "do": "bring",
+   "asset": "wicker_basket_01",
+   "id": "basket",
+   "state": "waiting",
+   "pc": 9000
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_crate_01",
+   "id": "crate-plain",
+   "state": "waiting",
+   "pc": 4000
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_broom",
+   "id": "broom",
+   "state": "waiting",
+   "pc": 4000
+  },
+  {
+   "do": "bring",
+   "asset": "barrel_stove",
+   "id": "stove",
+   "state": "waiting",
+   "pc": 8000,
+   "matter": "iron"
+  },
+  {
+   "do": "bring",
+   "asset": "stone_fire_pit",
+   "id": "fire-pit",
+   "state": "waiting",
+   "pc": 9000,
+   "matter": "stone"
+  },
+  {
+   "do": "bring",
+   "asset": "gothic_statue",
+   "id": "statue-weathered",
+   "state": "waiting",
+   "pc": 22000,
+   "matter": "stone"
+  },
+  {
+   "do": "bring",
+   "asset": "street_rat",
+   "id": "rat",
+   "state": "waiting",
+   "pc": 6000,
+   "matter": "cloth"
+  },
+  {
+   "do": "bring",
+   "asset": "bull_head",
+   "id": "bull-skull",
+   "state": "waiting",
+   "pc": 9000,
+   "matter": "bone"
+  },
+  {
+   "do": "bring",
+   "asset": "boulder_01",
+   "id": "boulder",
+   "state": "waiting",
+   "pc": 12000,
+   "matter": "stone"
+  },
+  {
+   "do": "bring",
+   "asset": "rock_07",
+   "id": "rock-dark",
+   "state": "waiting",
+   "pc": 8000,
+   "matter": "stone"
+  },
+  {
+   "do": "bring",
+   "asset": "rock_09",
+   "id": "rock-flat",
+   "state": "waiting",
+   "pc": 8000,
+   "matter": "stone"
+  },
+  {
+   "do": "bring",
+   "asset": "root_cluster_01",
+   "id": "roots-bank",
+   "state": "waiting",
+   "pc": 22000
+  },
+  {
+   "do": "bring",
+   "asset": "root_cluster_02",
+   "id": "roots-broken",
+   "state": "waiting",
+   "pc": 9000,
+   "split": true
+  },
+  {
+   "do": "bring",
+   "asset": "pine_roots",
+   "id": "roots-pine",
+   "state": "waiting",
+   "pc": 16000,
+   "split": true
+  },
+  {
+   "do": "bring",
+   "asset": "single_root",
+   "id": "root-single",
+   "state": "waiting",
+   "pc": 9000
+  },
+  {
+   "do": "bring",
+   "asset": "shrub_01",
+   "id": "shrub",
+   "state": "waiting",
+   "pc": 9000,
+   "split": true,
+   "soft": true,
+   "matter": "ground"
+  },
+  {
+   "do": "bring",
+   "asset": "shrub_03",
+   "id": "shrub-thin",
+   "state": "waiting",
+   "pc": 2500,
+   "split": true,
+   "soft": true,
+   "matter": "ground"
+  },
+  {
+   "do": "bring",
+   "asset": "weed_plant_02",
+   "id": "weed",
+   "state": "waiting",
+   "pc": 3000,
+   "split": true,
+   "soft": true,
+   "matter": "ground"
+  },
+  {
+   "do": "bring",
+   "asset": "dead_quiver_branch_01",
+   "id": "branch-pale",
+   "state": "waiting",
+   "pc": 6000,
+   "split": true
+  },
+  {
+   "do": "bring",
+   "asset": "modular_wooden_pier",
+   "id": "pier",
+   "state": "waiting",
+   "pc": 9000,
+   "split": true
+  }
+ ],
+ "variants": [
+  {
+   "do": "structure",
+   "recipe": "house",
+   "id": "house-forest-f",
+   "seed": 61,
+   "options": {
+    "W": 5.4,
+    "D": 7.8,
+    "rise": 4.4,
+    "lit": 1
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "house",
+   "id": "house-forest-g",
+   "seed": 73,
+   "options": {
+    "W": 4.2,
+    "D": 5.6,
+    "rise": 3.6,
+    "storeys": 1,
+    "lit": 0,
+    "sag": 0.28
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "house",
+   "id": "house-forest-h",
+   "seed": 89,
+   "options": {
+    "W": 6.6,
+    "D": 9.6,
+    "rise": 5.6,
+    "lit": 3,
+    "sag": 0.24
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "house",
+   "id": "house-forest-i",
+   "seed": 97,
+   "options": {
+    "W": 5.0,
+    "D": 6.8,
+    "rise": 5.0,
+    "lit": 2,
+    "jet": 0.42
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "house",
+   "id": "house-forest-j",
+   "seed": 113,
+   "options": {
+    "W": 5.8,
+    "D": 8.0,
+    "rise": 4.0,
+    "lit": 1,
+    "sag": 0.3
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "house",
+   "id": "house-fen-d",
+   "seed": 131,
+   "options": {
+    "style": "fen",
+    "W": 4.2,
+    "D": 5.6,
+    "rise": 3.6,
+    "storeys": 1,
+    "lit": 1,
+    "sag": 0.3
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "house",
+   "id": "house-fen-e",
+   "seed": 149,
+   "options": {
+    "style": "fen",
+    "W": 5.6,
+    "D": 8.6,
+    "rise": 4.7,
+    "storeys": 1,
+    "lit": 2
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "house",
+   "id": "house-fen-f",
+   "seed": 163,
+   "options": {
+    "style": "fen",
+    "W": 4.8,
+    "D": 6.8,
+    "rise": 4.4,
+    "lit": 0,
+    "sag": 0.26
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-oak-d",
+   "seed": 41,
+   "options": {
+    "kind": "oak"
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-oak-e",
+   "seed": 58,
+   "options": {
+    "kind": "oak"
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-oak-f",
+   "seed": 77,
+   "options": {
+    "kind": "oak"
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-fen-d",
+   "seed": 33,
+   "options": {
+    "kind": "fen"
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-fen-e",
+   "seed": 52,
+   "options": {
+    "kind": "fen"
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-fen-f",
+   "seed": 71,
+   "options": {
+    "kind": "fen"
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-mast-d",
+   "seed": 44,
+   "options": {
+    "kind": "mast"
+   },
+   "state": "waiting"
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-mast-e",
+   "seed": 63,
+   "options": {
+    "kind": "mast"
+   },
+   "state": "waiting"
+  }
+ ]
+}

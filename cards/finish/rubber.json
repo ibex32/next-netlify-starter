@@ -1,0 +1,15 @@
+{
+ "id": "finish/rubber",
+ "level": "finish",
+ "name": "Rubber finish",
+ "says": "black tyre rubber with dried mud",
+ "tags": [
+  "vehicle",
+  "army"
+ ],
+ "recipe": "forge/finish.py",
+ "grade": "master",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

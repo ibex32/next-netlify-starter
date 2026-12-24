@@ -1,0 +1,16 @@
+{
+ "id": "matter/roof/shingle",
+ "level": "matter",
+ "name": "Old shingles",
+ "says": "grey split wooden shingles",
+ "tags": [
+  "roof"
+ ],
+ "size": [
+  2,
+  2
+ ],
+ "files": "materials/roof-shingle_*.webp",
+ "licence": "CC0",
+ "from": "Poly Haven or ambientCG"
+}

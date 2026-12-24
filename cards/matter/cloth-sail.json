@@ -1,0 +1,22 @@
+{
+ "id": "matter/cloth/sail",
+ "level": "matter",
+ "name": "Sailcloth",
+ "aka": [
+  "cloth"
+ ],
+ "says": "pale stained sailcloth with stitched seams",
+ "tags": [
+  "sail",
+  "tarpaulin",
+  "canvas",
+  "tent",
+  "cloth"
+ ],
+ "size": [
+  1.2,
+  1.2
+ ],
+ "files": "materials/cloth-sail_*.webp",
+ "from": "made"
+}

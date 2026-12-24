@@ -1,0 +1,18 @@
+{
+ "id": "asset/fallen-trunk-pale",
+ "level": "asset",
+ "name": "Fallen trunk PALE",
+ "aka": [
+  "log"
+ ],
+ "says": "fallen dead tree trunk with bark",
+ "tags": [
+  "forest",
+  "wood"
+ ],
+ "files": "things/fallen-trunk-pale/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/dead_tree_trunk_02"
+}

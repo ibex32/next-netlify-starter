@@ -1,0 +1,48 @@
+{
+ "id": "barrel",
+ "kind": "scan",
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.74,
+  0.87,
+  0.76
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 8996,
+   "pieces": 1,
+   "mb": 0.26
+  },
+  "headset": {
+   "triangles": 1797,
+   "pieces": 1,
+   "mb": 0.07
+  },
+  "far": {
+   "triangles": 177,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 2247,
+   "pieces": 1,
+   "mb": 0.09
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.4,
+  "most": 3.8,
+  "worst": 8.0,
+  "false_most": 3.8
+ },
+ "source": "polyhaven/wine_barrel_01"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "asset/grass-dry-e",
+ "level": "asset",
+ "name": "Dry grass E",
+ "aka": [
+  "reeds",
+  "sedge"
+ ],
+ "says": "tuft of long dry grass",
+ "tags": [
+  "fen",
+  "plant",
+  "meadow"
+ ],
+ "files": "things/grass-dry-e/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/grass_medium_02"
+}

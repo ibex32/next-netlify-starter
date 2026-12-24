@@ -1,0 +1,19 @@
+{
+ "id": "part/wheel",
+ "level": "part",
+ "name": "Road wheel",
+ "aka": [
+  "tyre",
+  "tire"
+ ],
+ "says": "pressed steel wheel with chunky cross-country tyre and mud",
+ "tags": [
+  "vehicle",
+  "1940s"
+ ],
+ "recipe": "forge/parts.py",
+ "grade": "master",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}
