@@ -490,7 +490,7 @@ const lines=(()=>{ const n=150,g=quad(n),at=(k,c)=>{ const a=new T.InstancedBuff
 // ================= sound: every sample is synthesised here =================
 let ac,bus,near,wet,muf,tun,amb,SND={};
 // real firearms, recorded in a field (public domain). The synthesised versions stand in until these arrive
-const REC={snap:6,slam:5,colt:2,garand:3,thompson:3,bar:3,far:3,farS:2,farM:2}, recRaw=Object.fromEntries(Object.entries(REC).map(([k,n])=>[k,Promise.all(Array.from({length:n},(_,i)=>fetch(`snd/${k}${i}.wav`).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); }))).catch(()=>null)]));
+const REC={snap:6,slam:5,colt:2,garand:3,thompson:3,bar:3,far:3,farS:2,farM:2}, recRaw=Object.fromEntries(Object.entries(REC).map(([k,n])=>[k,Promise.all(Array.from({length:n},(_,i)=>(async()=>{ for(let q=0;;q++){ const r=await fetch(`snd/${k}${i}.wav${q?'?try='+q:''}`).catch(()=>null); if(r?.ok) return r.arrayBuffer(); if(q>7) throw 0; await new Promise(z=>setTimeout(z,600+q*500)); } })())).catch(()=>null)]));
 function useRecordings(){ for(const k in REC) recRaw[k].then(async a=>{ if(!a) return; try{ SND[k]=await Promise.all(a.map(b=>ac.decodeAudioData(b))); game.rec=(game.rec||0)+1; }catch{} }); }
 function buildAudio(){
   const sr=ac.sampleRate, n=()=>Math.random()*2-1;

@@ -55,3 +55,5 @@ code=rep(code,("const REC={colt:2,","const REC={snap:6,slam:5,colt:2,"),
  ("out.release.value=.12; out.connect(ac.destination);","out.release.value=.12; const mas=ac.createWaveShaper(),mg_=ac.createGain(); { const q=new Float32Array(4097); for(let i=0;i<4097;i++){ const x=(i/2048-1)*4; q[i]=Math.abs(x)<.7?x:Math.sign(x)*(.7+.28*Math.tanh((Math.abs(x)-.7)/.28)); } mas.curve=q; mg_.gain.value=.25; mg_.connect(mas).connect(ac.destination); } out.connect(mg_);"),
  ("near.connect(c).connect(ac.destination);","near.connect(mg_);"),
  ("play(k.snd||k.id,{gain:TUNE.own,","play(k.snd||k.id,{gain:TUNE.own*.95,to:near,"))
+
+code=rep(code,("fetch(`snd/${k}${i}.wav`).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); })","(async()=>{ for(let q=0;;q++){ const r=await fetch(`snd/${k}${i}.wav${q?'?try='+q:''}`).catch(()=>null); if(r?.ok) return r.arrayBuffer(); if(q>7) throw 0; await new Promise(z=>setTimeout(z,600+q*500)); } })()"))
