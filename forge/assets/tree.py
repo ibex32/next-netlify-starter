@@ -1,7 +1,7 @@
 """Trees that grew somewhere hard. The limbs are grown first, then fused into one skin, so a branch leaves the trunk as a branch does.
 kind=oak: old, leaning, roots like hands. kind=fen: thin drowned alder, several stems, standing on its roots. kind=mast: straight dead conifer for the deep wood.
-kind=fir: living dark fir, boughs drooping in tiers; bare=.3 is how far up the living boughs start. leaf=oak or oak-brown puts leaves on an oak; full=.6 thins them"""
-from forge.structure import *
+kind=fir: living dark fir, boughs drooping in tiers; bare=.3 is how far up the living boughs start. leaf=oak or oak-brown puts leaves on an oak; full=.6 thins them. beard=1 hangs curtains of moss under the limbs"""
+from forge.structure import *; from forge.assets.moss import curtain
 KIND=dict(oak=dict(h=7.5,r=.62,stems=1,lean=.30,roots=10,rl=3.4,forks=4,limb=5.2,twigs=3,curl=.55,flute=.17,moss=.95),
  fen=dict(h=6.5,r=.17,stems=3,lean=.38,roots=9,rl=1.3,forks=5,limb=2.5,twigs=3,curl=.35,flute=.06,moss=.35),
  mast=dict(h=19.,r=.34,stems=1,lean=.06,roots=6,rl=1.2,forks=16,limb=2.3,twigs=1,curl=.10,flute=.07,moss=.45),
@@ -80,7 +80,7 @@ def skin(P,sides,flute,seed,fl=1):   # rings round a limb, with cords running up
         for j in range(sides): F.append((i*sides+j,i*sides+(j+1)%sides,(i+1)*sides+(j+1)%sides,(i+1)*sides+j))
     F+=[tuple(range(sides))[::-1],tuple((n-1)*sides+j for j in range(sides))]; return V,F
 def dense(P,k): return [(P[i][0].lerp(P[i+1][0],t),P[i][1]+(P[i+1][1]-P[i][1])*t) for i in range(len(P)-1) for t in[q/k for q in range(k)]]+[P[-1]]
-def build(s,kind='oak',size=1.,seedling=0,leaf='',bare=.17,full=1.):
+def build(s,kind='oak',size=1.,seedling=0,leaf='',bare=.17,full=1.,beard=0.):
     k=dict(KIND[kind]); seed=int(s.p.integers(1,9999)); L,T=grow(kind,k,seed); BB=[]; bark,bv=('bark/fir',1.) if kind=='fir' else('bark/oak',2.)
     if kind=='fir':
         tr=L[0]; BB=boughs(k,seed,tr,bare)
@@ -118,4 +118,9 @@ def build(s,kind='oak',size=1.,seedling=0,leaf='',bare=.17,full=1.):
             v,f=skin(Q,3 if s.t!='master' else 5,0,1); s.add('bark/twig',v,f,[(.2+.01*(i%4),i*.03) for g in f for i in g],r.random(),[max(0,min(1,.18*k['moss']+.2*(r.random()-.5)))]*len(v),sky=.42 if kind=='fir' else 1.)
         if leaf: leaves(s,tw[len(T) if s.t!='headset' else len(T[::2]):],seed,'leaf/'+leaf,full)
     if leaf and s.t=='far': leaves(s,[P for P in L+T if P[-1][0].z>1.6],seed,'leaf/'+leaf,full)
+    if beard and s.t!='hit':
+        r=np.random.default_rng(seed+33)      # under the limbs that run out sideways, never up the trunk
+        for P in L:
+            run=[p for p in P if p[0].z>2.1]; out_=(P[-1][0]-P[0][0]).normalized()
+            if len(run)>3 and abs(out_.z)<.93 and P[0][1]<k['r']*.95: curtain(s,run,r,beard,floor=.9)
     if kind=='fir' and s.t!='hit': needles(s,BB,L[0],seed)

@@ -1,6 +1,7 @@
 """Leaves and needles, laid out as sprays and cut round. Also the fir's bark. Each sheet is four sprays, two by two; every spray grows up from the middle of its bottom edge.
 leaf/fir: 0.95 m sprays, from the needle scans in Poly Haven's fir_tree_01. leaf/oak, leaf/oak-brown: 0.5 m twigs, from ambientCG LeafSet016 and LeafSet012. All CC0.
-python3 recipes/leaves.py [fir] [oak] [oak-brown] [bark]       pictures are fetched into $KIT_DL"""
+leaf/beard: 1.2 m curtains of hanging moss, drawn here strand by strand; it grows from the whole bottom edge, so point it down.
+python3 recipes/leaves.py [fir] [oak] [oak-brown] [beard] [bark]       pictures are fetched into $KIT_DL"""
 import os,sys,json,io,math,zipfile,urllib.request,numpy as np,cv2
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; DL=os.environ.get('KIT_DL','/home/claude/dl/models/'); UA={'User-Agent':'RuddlerKit/1.0 (personal project)'}; N=1024
@@ -77,11 +78,31 @@ def oak(name,src,tone,sat,seed,n=17):
             k_=int(r.integers(len(P))); h=P[k_][1].shape[0]; g=(.66+.55*r.random()); w=(.90+.2*r.random()); at=(e[0]+(r.random()-.5)*16,e[1]+(r.random()-.5)*16); s.lay(P[k_][0],P[k_][1],put(B[k_],l*PX/h,an,at,.55+.45*r.random(),1 if r.random()<.5 else -1),(tone[0]*g,tone[1]*g,tone[2]*g*w),.5,9)
         lum=s.c.mean(2,keepdims=True); s.c=np.clip(lum+(s.c-lum)*sat,0,1); S.append(s)
     save(S,name)
+def beard():
+    """old man's beard: threads that wander down, cling together in ropes, and fray"""
+    r=np.random.default_rng(31); S=[]; PX=N/1.2; way=lambda n,amp:(lambda y:y-y[0])(np.convolve(np.pad(np.interp(np.linspace(0,1,n),np.linspace(0,1,7),np.concatenate([[0],np.cumsum(r.normal(size=6))])),6,mode='edge'),np.hanning(15)[1:-1]/np.hanning(15).sum(),'valid'))*amp*PX
+    for q,(ropes,long,thick,loose) in enumerate([(17,.98,1.,70),(14,.84,1.2,60),(12,1.05,.8,90),(19,.70,.85,70)]):
+        c=np.zeros((N,N,3),np.float32); a=np.zeros((N,N),np.float32)
+        def thread(x,y,l,path,w,g,fine=1.):
+            n=max(8,int(l*PX/7)); k=np.convolve(np.cumsum(r.normal(size=n+6)),np.ones(7)/7,'valid'); k=(k-k[0])*fine; t=np.linspace(0,1,n); X=x+path(t)+k; Y=y-t*l*PX; p=np.stack([X,Y],1); x0,x1=int(max(0,X.min()-6)),int(min(N,X.max()+7)); y0,y1=int(max(0,Y.min()-6)),int(min(N,Y.max()+7))
+            if x1<=x0 or y1<=y0: return p
+            m=np.zeros((y1-y0,x1-x0),np.uint8); cv2.polylines(m,[np.round((p-[x0,y0])*16).astype(np.int32)],False,255,w,cv2.LINE_AA,4); A=(m/255.).astype(np.float32); ys=np.arange(y0,y1)[:,None]; tone=g*(.62+.55*np.clip((N-ys)/N,0,1)); d=c[y0:y1,x0:x1]; d*=(1-A)[...,None]; d+=(np.array([.215,.320,.280],np.float32)*tone[...,None])*A[...,None]; a[y0:y1,x0:x1]=np.maximum(a[y0:y1,x0:x1],A); return p
+        for i in range(loose): sw=way(40,.012); thread(N*(.08+.84*r.random()),N-1,long*(.12+.5*r.random()**1.6),lambda t,sw=sw:np.interp(t,np.linspace(0,1,40),sw),1,.5+.5*r.random())      # single threads between the ropes
+        for x0 in N*(.08+.84*(r.permutation(ropes)+.9*r.random(ropes))/ropes):
+            l=long*(.30+.70*r.random()**.8)*(1-.4*abs(x0/N-.5)); wide=.034*thick*(.45+1.1*r.random()); base=.62+.40*r.random(); sway=way(40,.016); 
+            for j in range(int(46*thick*(.6+wide*12))):
+                f=.12+.88*r.random()**.8; off=r.normal()*wide*PX*.6; g=base*(.55+.8*r.random()); own=way(40,.0035)
+                p=thread(x0+off,N-1,l*f,lambda t,f=f,off=off,own=own:np.interp(t*f,np.linspace(0,1,40),sway)+np.interp(t,np.linspace(0,1,40),own)-off*.92*np.clip(t*f*1.25,0,1)**.8,1 if r.random()<.8 else 2,g)
+                for h in range(int(1+3*l*f)):    # frayed ends that part from the rope and hang beside it
+                    e=p[int(r.integers(len(p)//5,len(p)))]; dr=r.normal()*.022*PX; thread(e[0],e[1],.05+.16*r.random(),lambda t,dr=dr:dr*t**.6,1,g*(.9+.4*r.random()),.8)
+        s=Sheet(); s.c=np.clip(c,0,1); s.a=np.clip(a*1.15,0,1); S.append(s)
+    save(S,'beard')
 def bark():
     for k,o,q in(('bark_diff','c',84),('bark_nor_gl','n',88),('bark_arm','orm',80)): i=cv2.resize(haven('fir_tree_01',k,'jpg'),(N,N),interpolation=cv2.INTER_AREA); cv2.imwrite(f'{R}materials/bark-fir_{o}.webp',i,[cv2.IMWRITE_WEBP_QUALITY,q])
 if __name__=='__main__':
-    w=sys.argv[1:] or['fir','oak','oak-brown','bark']
+    w=sys.argv[1:] or['fir','oak','oak-brown','beard','bark']
     if 'fir' in w: fir()
     if 'oak' in w: oak('oak','LeafSet016',(.55,.63,.64),.66,11)
     if 'oak-brown' in w: oak('oak-brown','LeafSet012',(.55,.60,.68),.85,23)
+    if 'beard' in w: beard()
     if 'bark' in w: bark()

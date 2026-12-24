@@ -1,0 +1,32 @@
+{
+ "id": "asset/tree-oak-bearded-a",
+ "level": "asset",
+ "name": "Bearded oak A",
+ "aka": [
+  "mossy oak",
+  "swamp oak"
+ ],
+ "says": "ancient bare gnarled oak with long grey-green curtains of hanging moss under its limbs",
+ "tags": [
+  "forest",
+  "moss",
+  "fen",
+  "winter",
+  "tree"
+ ],
+ "files": "things/tree-oak-bearded-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak",
+  "matter/leaf/beard"
+ ],
+ "recipe": "forge/assets/tree.py",
+ "seed": 5,
+ "options": {
+  "kind": "oak",
+  "beard": 1.0
+ }
+}

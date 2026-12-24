@@ -1,0 +1,52 @@
+{
+ "id": "tree-oak-bearded-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "tree",
+ "seed": 5,
+ "options": {
+  "kind": "oak",
+  "beard": 1.0
+ },
+ "size": [
+  7.82,
+  9.93,
+  8.03
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 102802,
+   "pieces": 3,
+   "mb": 2.48
+  },
+  "headset": {
+   "triangles": 16456,
+   "pieces": 3,
+   "mb": 0.45
+  },
+  "far": {
+   "triangles": 1408,
+   "pieces": 2,
+   "mb": 0.07
+  },
+  "hit": {
+   "triangles": 14000,
+   "pieces": 1,
+   "mb": 0.4
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.6,
+  "most": 16.8,
+  "worst": 92.0,
+  "false_most": 17.0
+ },
+ "matter": [
+  "bark/oak",
+  "bark/twig",
+  "leaf/beard"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,31 @@
+{
+ "id": "asset/moss-hanging-b",
+ "level": "asset",
+ "name": "Hanging moss B",
+ "aka": [
+  "old man's beard",
+  "spanish moss",
+  "lichen"
+ ],
+ "says": "loose curtain of grey-green old man's beard moss to hang under a bough or a beam: place it at the bough's height less the curtain's own",
+ "tags": [
+  "forest",
+  "moss",
+  "fen",
+  "plant"
+ ],
+ "files": "things/moss-hanging-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/leaf/beard"
+ ],
+ "recipe": "forge/assets/moss.py",
+ "seed": 11,
+ "options": {
+  "wide": 1.2,
+  "drop": 2.4
+ }
+}

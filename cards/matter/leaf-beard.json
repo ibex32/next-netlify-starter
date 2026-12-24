@@ -1,0 +1,20 @@
+{
+ "id": "matter/leaf/beard",
+ "level": "matter",
+ "name": "Hanging moss",
+ "says": "grey-green curtains of old man's beard moss, cut round",
+ "tags": [
+  "tree",
+  "forest",
+  "swamp",
+  "lichen",
+  "cutout"
+ ],
+ "size": [
+  2.4,
+  2.4
+ ],
+ "files": "materials/leaf-beard_*.webp",
+ "licence": "ours",
+ "from": "made"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "moss-hanging-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "moss",
+ "seed": 11,
+ "options": {
+  "wide": 1.2,
+  "drop": 2.4
+ },
+ "size": [
+  1.75,
+  2.39,
+  0.94
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 304,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 36,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "far": {
+   "triangles": 6,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "soft": true,
+ "matter": [
+  "leaf/beard"
+ ],
+ "lit": []
+}

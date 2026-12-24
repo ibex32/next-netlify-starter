@@ -807,5 +807,35 @@
 "village",
 "water"
 ]
+],
+"tree-oak-bearded": [
+"Bearded oak",
+"ancient bare gnarled oak with long grey-green curtains of hanging moss under its limbs",
+[
+"mossy oak",
+"swamp oak"
+],
+[
+"forest",
+"moss",
+"fen",
+"winter",
+"tree"
+]
+],
+"moss-hanging": [
+"Hanging moss",
+"loose curtain of grey-green old man's beard moss to hang under a bough or a beam: place it at the bough's height less the curtain's own",
+[
+"old man's beard",
+"spanish moss",
+"lichen"
+],
+[
+"forest",
+"moss",
+"fen",
+"plant"
+]
 ]
 }

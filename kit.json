@@ -291,6 +291,15 @@
      ],
      "cut": true,
      "from": "ambientCG"
+    },
+    "beard": {
+     "name": "Hanging moss",
+     "size": [
+      2.4,
+      2.4
+     ],
+     "cut": true,
+     "from": "made"
     }
    }
   },

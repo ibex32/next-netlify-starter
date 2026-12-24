@@ -132,15 +132,16 @@ def stray(A,B,n=6000,seed=1):
     return dict(typical=round(float(np.median(d)),1),most=round(float(np.percentile(d,95)),1),worst=round(float(d.max()),1),false_most=round(float(np.percentile(e,95)),1))
 def run(recipe,id_,seed=1,**kw):
     R=import_module('forge.assets.'+recipe.replace('-','_')); D=ROOT+f'things/{id_}/'; os.makedirs(D,exist_ok=True); out={}; T0=time.time(); keep={}
-    for t in('pc','headset','far','hit'):
+    soft=getattr(R,'SOFT',False); hs=None      # a soft thing bends out of the way, so it has no hit shape
+    for t in('pc','headset','far') if soft else('pc','headset','far','hit'):
         fresh(); s=S(t,seed); R.build(s,**kw); O=objects(s); smooth(O)
         if t=='pc': keep=dict(g=s.g,lit=s.lit,smoke=s.smoke)
         if t!='hit': shade(O,rays=40 if t=='pc' else 32)
         if t=='hit': s2=S('pc',seed); s2.g=keep['g']; A=objects(s2,'pc:'); hs=stray({k:v for k,v in A.items()},O)
         n=tris(O); mb=export(O,D+t+'.glb'); out[t]=dict(triangles=sum(n.values()),pieces=len(n),mb=mb); print(id_,t,sum(n.values()),n,round(time.time()-T0),'s',flush=True)
         if t=='pc': P=np.array([v for g in s.g.values() for v in g['V']]); size=[round(float(x),2) for x in np.ptp(P,axis=0)[[0,2,1]]]
-    faults=[m for m,b in(('hit shape strays',hs['most']>70 or hs['worst']>900),('hit shape has extra bulk',hs['false_most']>80),('too heavy for a PC',out['pc']['triangles']>140000),('nothing there',out['pc']['triangles']<50),('stands in the wrong place',abs(size[0])>40 or size[1]>45)) if b]
+    faults=[m for m,b in(('hit shape strays',hs and(hs['most']>70 or hs['worst']>900)),('hit shape has extra bulk',hs and hs['false_most']>80),('too heavy for a PC',out['pc']['triangles']>140000),('nothing there',out['pc']['triangles']<50),('stands in the wrong place',abs(size[0])>40 or size[1]>45)) if b]
     if faults: print(id_,'NEEDS A LOOK:',faults,flush=True)
-    json.dump(dict(id=id_,kind='structure',state='needs a look' if faults else 'new',faults=faults,recipe=recipe,seed=seed,options=kw,size=size,tiers=out,hit_strays_mm=hs,matter=sorted(keep['g']),lit=keep['lit'],smoke=keep['smoke']),open(D+'asset.json','w'),indent=1); print(id_,'hit strays (mm)',hs,flush=True); return out
+    json.dump(dict(id=id_,kind='structure',state='needs a look' if faults else 'new',faults=faults,recipe=recipe,seed=seed,options=kw,size=size,tiers=out,**(dict(soft=True) if soft else dict(hit_strays_mm=hs)),matter=sorted(keep['g']),lit=keep['lit'],smoke=keep['smoke']),open(D+'asset.json','w'),indent=1); print(id_,'hit strays (mm)',hs,flush=True); return out
 if __name__=='__main__':
     a=sys.argv[1:]; run(a[0],a[1],int(a[2]) if len(a)>2 and '=' not in a[2] else 1,**{k:(float(v) if v.replace('.','',1).replace('-','',1).isdigit() else v) for k,v in(x.split('=') for x in a if '=' in x)})

@@ -14,6 +14,7 @@
 | Cushion moss | ambientCG (Moss003) | CC0 |
 | Fir needles, fir bark | Poly Haven (fir_tree_01, its twig and bark pictures only), laid out as sprays and darkened in `recipes/leaves.py` | CC0 |
 | Oak leaves, green and brown | ambientCG (LeafSet016, LeafSet012), laid out as twigs and darkened in `recipes/leaves.py` | CC0 |
+| Hanging moss | Drawn here, strand by strand (`recipes/leaves.py`) | Matt's |
 | Every asset whose card says `from: polyhaven/…` | Poly Haven | CC0 |
 | Houses, walls, gatehouse, trees, field car | Made here (`forge/assets/`). The field car is our own design, not a copy of any maker's | Matt's |
 | Search | bge-small-en-v1.5 (MIT) for meaning, CLIP ViT-B/32 (MIT) for pictures | Used to search only |

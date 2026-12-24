@@ -19,8 +19,8 @@
    "id": "moss-hanging",
    "what": "curtains of hanging moss, soft",
    "why": "",
-   "state": "taken",
-   "since": "2026-12-24T23:08Z"
+   "state": "done",
+   "note": "moss-hanging-a to c, and tree-oak-bearded-a to c (beard= on any tree). moss.curtain() hangs it on anything"
   },
   {
    "id": "root-arch",
@@ -2220,6 +2220,36 @@
    "state": "done",
    "made": [
     "tree-oak-brown-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-oak-bearded-b",
+   "seed": 19,
+   "options": {
+    "kind": "oak",
+    "beard": 1.2
+   },
+   "state": "done",
+   "made": [
+    "tree-oak-bearded-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "tree",
+   "id": "tree-oak-bearded-c",
+   "seed": 88,
+   "options": {
+    "kind": "oak",
+    "beard": 0.6
+   },
+   "state": "done",
+   "made": [
+    "tree-oak-bearded-c"
    ],
    "note": ""
   }
