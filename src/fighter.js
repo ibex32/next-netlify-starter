@@ -3,8 +3,11 @@ import { Pose, v3, clamp, lerp, smooth, slerpDir } from './geom.js';
 import { TIME, DIST } from './tuning.js';
 import { LINES, MIRROR } from './lines.js';
 import { OPPONENTS, hold } from './opponents.js';
+import { ik, elbow } from './body.js';
 
+const REACH = 1.88;                   // radians: how far a wrist lets the blade stand off the forearm
 const EYES = 1.62, HILT = .55;       // eye height, and how far in front of the body the hands reach
+const sh = v3(), el = v3(), ha = v3(), po = v3(), fore = v3();
 const spinV = v3(), was = v3(), X = v3(1, 0, 0), Y = v3(0, 1, 0);
 export class Fighter {
   constructor(rand = Math.random, who = OPPONENTS.falk) {
@@ -65,10 +68,11 @@ export class Fighter {
   }
   slip(answer) { this.answer = answer; this.away = this.rand() < .5 ? -1 : 1; this.queue = []; this.go('slip'); }          // let the cut go by, then answer it
   counter() { const a = this.answer; this.answer = null; this.queue = []; this.answered = a; this.begin(a.line, a.line === 5 ? TIME.point : TIME.link, a.spin); }
-  parried(strong, perfect = false) { this.strong = strong; this.perfect = perfect; if (perfect) { this.queue = []; this.rv.z = -.3; } else if (!this.queue.length) this.rv.z = -.9; this.go('recoil'); }
+  parried(strong, perfect = false) { this.strong = strong; this.perfect = perfect; if (perfect) this.again = 0; if (perfect) { this.queue = []; this.rv.z = -.3; } else if (!this.queue.length) this.rv.z = -.9; this.go('recoil'); }
   die() { this.queue = []; this.rv.set(0, 0, -.7); this.go('fall'); }
   hit() { this.rv.z = -1.8; this.go('stagger'); }
 
+  get wind() { const c = this.cutDir; return Math.min(this.who.coil + this.way.coil, c ? 1.8 + .35 * Math.abs(c[1]) : 2); }          // how far round the blade is loaded: a flat cut cannot start from behind his back
   get cutDir() { return this.move.cut ?? LINES[this.line].cut; }
   // Work out where the blade meets the target, and lock it in. After this a step back makes the cut miss.
   aim(head) {
@@ -92,21 +96,32 @@ export class Fighter {
       out.hilt.copy(this.contact.hilt); out.hilt.z = z + lerp(.12, HILT + .14, hands); out.hilt.x += (-.16 + v.hand) * (1 - hands); out.hilt.y -= (.12 + v.hand) * (1 - hands);
       out.dir.subVectors(this.target, out.hilt); out.dir.z = Math.max(out.dir.z, .5); out.dir.normalize(); return out;
     }
-    const arc = Math.sin(Math.PI * clamp(hands, 0, 1)) * .07;                    // the hands travel on a curve, not a rail
-    out.hilt.set(lerp(this.root.x - cut[0] * (.24 + v.hand), this.contact.hilt.x, hands), lerp(1.36 + v.hand + this.who.raise * Math.max(0, -cut[1]) - cut[1] * .3, this.contact.hilt.y, hands) + arc * .5, z + lerp(.24, HILT, hands) + arc * .4);
-    if (theta > 0) out.hilt.addScaledVector(this.cut, .22 * theta);
+    // The arms make the cut. Hands start by the shoulder, over the head or at the hip, so where they load tells you what is coming.
+    const arc = Math.sin(Math.PI * clamp(hands, 0, 1)), down = Math.max(0, -cut[1]), h = clamp(hands, -.2, 1);
+    out.hilt.set(lerp(this.root.x - cut[0] * (.36 + v.hand), this.contact.hilt.x, h), lerp(1.3 + v.hand + this.who.raise * down * .5 - cut[1] * .42, this.contact.hilt.y, h) + arc * .05 * down, z + lerp(.17 + .05 * down, HILT, h) + arc * .07);
+    if (theta > 0) { const t = Math.min(theta, 1.7); out.hilt.addScaledVector(this.cut, .24 * t); out.hilt.z -= .09 * t * t; }      // and carry on through, swinging in towards the body
     out.dir.copy(this.contact.dir).applyAxisAngle(this.axis, theta);
+    if (theta < 0 && this.arm(out.hilt)) {                                        // load only as far as the wrist allows, always in the plane of the cut
+      const ease = .3 * clamp(1 + theta / .8, 0, 1); let t = theta; for (let i = 0; i < 14 && fore.angleTo(out.dir) > REACH + ease && t < -.1; i++) { t *= .9; out.dir.copy(this.contact.dir).applyAxisAngle(this.axis, t); }
+    }
     const low = (.05 - out.hilt.y) / 1.02; if (out.dir.y < low) { const flat = Math.hypot(out.dir.x, out.dir.z) || 1, k = Math.sqrt(1 - low * low) / flat; out.dir.set(out.dir.x * k, low, out.dir.z * k); }          // the tip skims the floor, never enters it
     return out;
   }
+  // A wrist only bends so far. The blade can lie along the forearm or stand up off it, but never fold back over it.
+  arm(hilt) { const S = sh, b = this.body; if (!b || b.first) return false; S.copy(b.shR).add(this.root).sub(b.at); ik(S, hilt, .31, .30, elbow(hilt, S, -1, this.face + this.spin, po), el, ha); fore.subVectors(hilt, el).normalize(); return true; }
+  wrist(w) {
+    if (!this.arm(w.hilt)) return; const a = fore.angleTo(w.dir); if (a > REACH) slerpDir(fore, w.dir, REACH / a, w.dir);
+  }
   // Whatever the sword was doing when the last movement ended, it keeps doing for a moment.
   carry(w) {
-    const k = this.t * Math.exp(-this.t * 10); w.hilt.addScaledVector(this.carryV, k);
+    const k = this.t * Math.exp(-this.t * 9); w.hilt.addScaledVector(this.carryV, k);
     const a = this.carryW.length(); if (a > .2) w.dir.applyAxisAngle(spinV.copy(this.carryW).divideScalar(a), clamp(a * k, 0, .8)).normalize();
   }
 
   step(dt, head) {
     this.vel.lerp(was.subVectors(this.pose.hilt, this.last.hilt).divideScalar(dt), .5); this.omega.lerp(spinV.crossVectors(this.last.dir, this.pose.dir).divideScalar(dt), .5); this.last.copy(this.pose);
+    const pinned = this.pose.dir.angleTo(this.want.dir) > .5;                                       // your blade is holding his back
+    const cutting = this.attacking;
     this.t += dt; this.clock += dt; const T = this.t, w = this.want, W = this.who, cad = W.cadence, live = W.sway;
     const low = this.line > 5 && ['tell', 'strike', 'follow'].includes(this.state) ? .7 : 0;               // he gets down to go for the legs
     const cut = this.cutDir, side = cut ? -cut[0] : -.6, down = cut ? Math.max(0, -cut[1]) : .5;
@@ -128,10 +143,10 @@ export class Fighter {
         if (T <= dt * 1.5) this.lineX = this.root.x; this.aim(head); if (T <= dt * 1.5) this.need = Math.hypot(this.rootTo - this.root.z, this.rootToX - this.root.x) / 2.5 - this.dur('strike'); const load = smooth(k * 1.8); this.toLand = d + this.way.hold - T + this.dur('strike');
         if (first && k < W.load) this.glide(dt, this.lineX, this.rootFrom - .06); else this.arrive(dt, this.rootToX, this.rootTo, this.toLand, .7); this.setEyes();
         if (!this.passed && this.toLand < .34 && ['pass', 'slope', 'change'].includes(this.move.step)) { this.passed = true; this.lead = this.lead === 'L' ? 'R' : 'L'; }      // the back foot comes through
-        this.swing(-(W.coil - .3 + this.way.coil + .3 * k + late * 1.2), -.12 * k - late * .3, this.root.z, w); this.blend(w, up); this.carry(w);
+        this.swing(-(this.wind - .3 + .3 * k + Math.min(.25, late * 1.2)), -.12 * k - late * .3, this.root.z, w); this.blend(w, up); this.carry(w);
         hip = lerp(hip, side * .95, load); twist = lerp(twist, side * 1.15, smooth(k * 1.4)); pitch = lerp(pitch, W.pitch - .16 * (.4 + W.bend) * down, load); roll = lerp(roll, -side * .22 * (.4 + W.bend), load); sink = lerp(sink, W.sink + .45 * (.3 + W.bend), load);
         if (this.turning) { this.spin = Math.PI * 2 * smooth(k) * -Math.sign(side || 1); was.subVectors(w.hilt, this.root).setY(0).applyAxisAngle(Y, this.spin); w.hilt.x = this.root.x + was.x; w.hilt.z = this.root.z + was.z; w.dir.applyAxisAngle(Y, this.spin); }
-        const caught = T >= d + this.way.hold && this.pose.dir.angleTo(w.dir) > .5;                // your blade is in the way of his wind-up: he frees it first, or gives up
+        const caught = T >= d + this.way.hold && pinned;                // your blade is in the way of his wind-up: he frees it first, or gives up
         if (caught && T > d + this.way.hold + .22) { this.spin = 0; this.go('recover'); } else if (T >= d + this.way.hold && !caught) { this.spin = 0; this.turning = false; this.go(this.feinting ? 'feint' : 'strike'); } break;
       }
       case 'feint': {                                // start one line, throw another
@@ -139,31 +154,31 @@ export class Fighter {
         if (k > .35 && this.feinting) { this.move = this.chooseMove(this.real); this.feinting = false; this.grab(); this.carryV.copy(this.vel); this.carryW.copy(this.omega); }
         this.aim(head); this.toLand = d - T + this.dur('strike'); this.arrive(dt, this.rootToX, this.rootTo, this.toLand, .7); this.setEyes();
         if (this.feinting) { this.swing(-1.4, .35, this.root.z, w); this.blend(w, smooth(k / .35)); hip = -side * .5; twist = side * .3; }
-        else { this.swing(-W.coil, 0, this.root.z, w); this.blend(w, smooth((k - .35) / .65)); hip = twist = side * smooth((k - .35) / .4); }
+        else { this.swing(-this.wind, 0, this.root.z, w); this.blend(w, smooth((k - .35) / .65)); hip = twist = side * smooth((k - .35) / .4); }
         sink = W.sink + .3; if (k >= 1) this.go('strike'); break;
       }
       case 'strike': {                               // back leg drives, hips turn, hands lead, the blade lags and then whips through as the foot lands
-        const D = this.dur('strike'), k = clamp(T / D, 0, 1), h = 1 - (1 - k) ** 2, start = -(W.coil + this.way.coil);
-        const whip = k < .18 ? -.045 * Math.sin(k / .18 * Math.PI) : ((k - .18) / .82) ** 1.7; this.toLand = D - T;
+        const D = this.dur('strike'), k = clamp(T / D, 0, 1), h = smooth(k ** .85), start = -this.wind;
+        const whip = k < .16 ? -.03 * Math.sin(k / .16 * Math.PI) : ((k - .16) / .84) ** 1.75; this.toLand = D - T;
         if (k < 1) this.arrive(dt, this.rootToX, this.rootTo, this.toLand, .7); this.setEyes();
-        this.swing(start * (1 - whip), cut ? h : k ** 1.6, this.root.z, w); this.blend(w, smooth(k / .3));
+        this.swing(start * (1 - whip), cut ? h : k ** 1.6, this.root.z, w); this.blend(w, smooth(k / .35));
         hip = side * (.95 - 2.1 * smooth(k * 1.7)); twist = side * (1.15 - 2.3 * smooth(k * 1.15)); pitch = W.pitch - .1 + (W.bend * (.55 + .45 * down) + .1) * smooth(k * 1.1); roll = side * .3 * W.bend * smooth(k); sink = W.sink + .35 + .5 * W.bend * k; reachOut = smooth(k * 1.2); rate = 30;
         if (k >= 1) this.go('follow'); break;
       }
       case 'follow': {
         const k = clamp(T / this.dur('follow'), 0, 1);
-        this.glide(dt, this.root.x, this.root.z, .1, 9); this.swing(1.2 * (1 - (1 - k) ** 2), 1, this.root.z, w); this.setEyes(); hip = -side * 1.15; twist = -side * 1.3; pitch = W.pitch + W.bend * (.7 + .55 * down); roll = side * .3 * W.bend; sink = W.sink + .35 + .6 * W.bend; reachOut = 1; rate = 28;
+        this.glide(dt, this.root.x, this.root.z, .1, 9); this.swing(cut ? 1.75 * (1 - Math.exp(-T * 9)) : 0, 1, this.root.z, w); this.setEyes(); hip = -side * 1.15; twist = -side * 1.3; pitch = W.pitch + W.bend * (.7 + .55 * down); roll = side * .3 * W.bend; sink = W.sink + .35 + .6 * W.bend; reachOut = 1; rate = 28;
         if (k >= 1) { if (this.queue.length && !this.landed) this.link(); else this.go('recover'); } break;
       }
       case 'recoil': {                               // knocked back the way it came
         const more = this.queue.length, k = clamp(T / (this.dur('recoil') * (more ? .55 : 1)), 0, 1);
         this.glide(dt, this.root.x, this.root.z, .1, 9); this.swing(more ? -.9 : this.perfect ? -1.9 : -1.25, more ? .6 : this.perfect ? .15 : .4, this.root.z, w); this.blend(w, 1 - (1 - k) ** 3); twist = side * .7 * k; hip = side * .4 * k; pitch = more ? W.pitch + .1 : W.pitch - .22 * k; roll = -side * .15 * k; reachOut = 1 - k; rate = 26;
-        if (k >= 1) { if (more) this.link(); else this.go('open'); } break;
+        if (k >= 1) { if (more) this.link(); else if (this.again && !this.perfect) { const l = this.again - 1; this.again = 0; this.begin(l, TIME.press); } else this.go('open'); } break;
       }
       case 'open': {                                 // off balance: this is the player's moment
         w.copy(this.from); w.hilt.y -= .1 * smooth(T * 3); w.hilt.x += side * .06 * Math.sin(T * 5); this.glide(dt, this.rootX, this.rootFrom - .5, 2.2, 16);      // springs back out of reach while he sorts himself out
         this.blend(w, 0); this.carry(w); twist = side * .9 + Math.sin(T * 7) * .2; hip = side * .5 - Math.sin(T * 6) * .35; pitch = -.04 + .14 * Math.sin(T * 6); roll = side * -.16 + .08 * Math.sin(T * 5); sink = W.sink + .3; rate = 18;
-        if (T >= (this.strong ? this.skill.open + (this.perfect ? .55 : .3) : this.dur('openWeak'))) this.go('recover'); break;
+        if (T >= (this.strong ? this.skill.open + (this.perfect ? .5 : .1) : this.dur('openWeak'))) this.go('recover'); break;
       }
       case 'recover': case 'stagger': {
         const hurt = this.state === 'stagger', k = clamp(T / this.dur(this.state), 0, 1);
@@ -188,7 +203,9 @@ export class Fighter {
       }
     }
     if (['ready', 'parry', 'recover', 'slip', 'open'].includes(this.state)) { was.copy(this.eyes); was.y -= .32; const l = spinV.subVectors(w.hilt, was).length(); if (l > .6) w.hilt.copy(was).addScaledVector(spinV, .6 / l); }      // arms are only so long
-    if (!this.attacking) { const a = Math.acos(clamp(this.pose.dir.dot(w.dir), -1, 1)), most = 34 * dt; if (a > most) slerpDir(this.pose.dir, w.dir, most / a, w.dir); const h = this.pose.hilt.distanceTo(w.hilt), far = 11 * dt; if (h > far) w.hilt.lerpVectors(this.pose.hilt, w.hilt, far / h); }   // wrists have limits
+    if (this.state !== 'strike') this.wrist(w);
+    if (!cutting) { const a = Math.acos(clamp(this.pose.dir.dot(w.dir), -1, 1)), most = 34 * dt; if (a > most) slerpDir(this.pose.dir, w.dir, most / a, w.dir); const h = this.pose.hilt.distanceTo(w.hilt), far = 11 * dt; if (h > far) w.hilt.lerpVectors(this.pose.hilt, w.hilt, far / h); }   // and hands only so quick
+    if (!cutting && this.arm(w.hilt)) { const l = spinV.subVectors(w.hilt, sh).length(); if (l > .7) w.hilt.copy(sh).addScaledVector(spinV, .7 / l); }                  // his hand never leaves the sword
     sink += low; pitch += low * .3;
     const e = r => 1 - Math.exp(-dt * r); this.hip = lerp(this.hip, hip, e(rate * 1.4)); this.twist = lerp(this.twist, twist, e(rate)); this.pitch = lerp(this.pitch, pitch, e(rate * .9)); this.roll = lerp(this.roll, roll, e(rate * .8)); this.sink = lerp(this.sink, sink, e(rate)); this.reachOut = lerp(this.reachOut, reachOut, e(rate));
   }

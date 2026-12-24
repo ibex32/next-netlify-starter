@@ -2,8 +2,8 @@
 export const BLADE = { gap: .10, len: .92, r: .025 };          // hilt centre to emitter, blade length, contact radius
 export const SPEED = { up: 1.03, down: .97, streak: 2, learn: .45, learnCut: .55 }; // 1 = real speed
 export const TIME = {                                           // all at real speed; the engine divides by the fighter's speed
-  tell: .35, strike: .23, follow: .14, recover: .42, feint: .3,
-  openWeak: .12, recoil: .2, parry: .085, slip: .34, stagger: .7, gap: [.2, .8], link: .62, point: 1.12        // link: a follow-up's wind-up, as a share of a fresh one
+  tell: .35, strike: .23, follow: .14, recover: .27, feint: .3,
+  openWeak: .12, recoil: .15, parry: .085, slip: .34, stagger: .7, gap: [.1, .6], link: .62, press: .8, point: 1.12        // link: a follow-up's wind-up, as a share of a fresh one
 };
 
 export const RULES = {
@@ -18,7 +18,8 @@ export const RULES = {
   aim: .45, arm: .52,   // a cut has to travel at him, or be made with the arms out
   edge: .3,             // the first 30% of the blade does not score
   perfect: { ms: 150, speed: 3, path: .2 },   // meet his cut this late with a cut of your own, and you go straight through
-  duelTo: 1, dying: 1.9, drill: 30, coach: 45
+  duelTo: 5, dying: .75, breath: .55,          // rounds to win, seconds to fall, seconds before the next attack can come
+  jolt: .07, drill: 30, coach: 45
 };
 
 export const DIST = { guard: 2.15, contact: 1.33, lunge: 1.0, closest: 1.1 };

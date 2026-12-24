@@ -32,7 +32,7 @@ export class Duel {
     this.frame = new Roam(this.who, rand, at, roam && mode !== 'learn'); this.input = { head: v3(), pose: new Pose() }; this.slack = 0;
     this.me = { pose: new Pose(), want: new Pose(), on: true, live: true, lag: false, short: 0, stroke: new Stroke(), seen: false };
     this.lines = LINES.map(() => ({ n: 0, ok: 0, strong: 0, ms: 0, perfect: 0 })); this.history = history;
-    this.score = [0, 0]; this.to = to; this.over = 0; this.poke = 0; this.thrown = 0; this.streak = 0; this.best = this.f.speed; this.t = 0; this.next = 1.8; this.touch = 0; this.immune = 0; this.inside = false;
+    this.score = [0, 0]; this.to = to; this.rounds = []; this.jolt = 0; this.over = 0; this.poke = 0; this.thrown = 0; this.streak = 0; this.best = this.f.speed; this.t = 0; this.next = 1.8; this.touch = 0; this.immune = 0; this.inside = false;
     this.done = false; this.events = []; this.ghost = null; this.threatT = 0; this.short = 0; this.through = 0;
   }
   emit(type, o = {}) { this.events.push({ type, ...o }); }
@@ -69,16 +69,23 @@ export class Duel {
   }
   play(dt, input) {
     const { f, me } = this; this.t += dt; this.immune -= dt; this.touch -= dt; this.through -= dt;
-    if (this.over > 0) { f.step(dt, input.head); this.body.update(f, dt); f.pose.copy(f.want); this.me.pose.copy(input.pose); this.ghost = null; if ((this.over -= dt) <= 0) this.finish(); return this.events; }
+    if (this.over > 0) { f.step(dt, input.head); this.body.update(f, dt); f.pose.copy(f.want); this.me.pose.copy(input.pose); this.ghost = null; if ((this.over -= dt) <= 0) { if (Math.max(...this.score) >= this.to) this.finish(); else this.nextRound(); } return this.events; }
     this.direct(dt, input);
-    const before = f.state; f.step(dt, input.head); this.watch(before); this.body.update(f, dt); this.reach(input, dt); this.sweep(input, dt);
+    // both blades stick for a moment when they meet
+    const before = f.state; f.step(this.jolt > 0 ? dt * .12 : dt, input.head); this.jolt -= dt; this.watch(before); this.body.update(f, dt); this.reach(input, dt); this.sweep(input, dt);
     f.pose.copy(this.oppNow); this.body.update(f, 0);
     return this.events;
   }
 
+  // Straight back into it: a fresh fighter on his mark, no menu.
+  nextRound() {
+    const pace = this.f.speed; this.f = new Fighter(this.rand, this.who); this.f.varied = true; this.f.speed = pace; this.body = new Body(); this.blow = 0; this.counted = true; this.combo = null; this.killer = null;
+    this.next = RULES.breath; this.touch = 0; this.immune = 0; this.through = 0; this.poke = 0; this.threatT = 0; this.judged = false; this.inside = false; this.jolt = 0; this.began = this.t; const m = this.me; m.on = true; m.live = true; m.lag = false; m.short = 0; m.seen = false; m.stroke.fresh = true; this.oppNow?.copy(this.f.pose);
+    this.emit('round', { score: [...this.score] });
+  }
   watch(before) {                                 // a new blow has begun, or one has been launched
     const { f } = this;
-    if (f.blow !== this.blow) { if (this.blow && !this.counted) this.emit('miss', { line: this.was }); this.blow = f.blow; this.thrown++; this.counted = false; this.emit('tell', { line: f.line, answer: f.answered?.name, name: f.move.name, link: f.scale !== 1, combo: this.combo?.name }); }
+    if (f.blow !== this.blow) { if (this.blow && !this.counted) this.emit('miss', { line: this.was }); this.blow = f.blow; this.thrown++; this.counted = false; this.emit('tell', { line: f.line, answer: f.answered?.name, again: f.scale === TIME.press, name: f.move.name, link: f.scale !== 1, combo: this.combo?.name }); }
     if (f.state === 'strike' && before !== 'strike') this.emit('lunge', { at: f.root.clone(), line: f.line }); this.was = f.line; f.answered = null;
   }
   // Self-preservation. Whatever he is doing, he sees a cut start, takes a moment to react, and judges each cut once. Good feints beat this.
@@ -190,7 +197,7 @@ export class Duel {
     const P = RULES.perfect, st = me.stroke, perfect = strong && f.state === 'strike' && ms <= P.ms && st.speed >= P.speed && st.path >= P.path && st.heading.dot(q.subVectors(f.eyes, me.pose.tip(p)).normalize()) > .1;
     if (perfect) { L.perfect++; this.through = .4; this.touch = 0; this.immune = 0; me.lag = false; me.live = true; }          // your cut carries on through his
     const broke = strong && this.combo && !f.queue.length ? this.combo.name : null; this.counted = true; L.n++; L.ok++; L.ms += Math.max(0, ms); if (strong) L.strong++;
-    this.emit('parry', { line: f.line, name: f.move.name, strong, perfect, broke, more: !perfect && f.queue.length > 0, ms: Math.max(0, ms), at: at.clone() }); f.parried(strong, perfect); this.adapt(true); this.next = Math.max(this.next, strong ? .25 : .05);
+    this.emit('parry', { line: f.line, name: f.move.name, strong, perfect, broke, more: !perfect && f.queue.length > 0, ms: Math.max(0, ms), at: at.clone() }); this.jolt = strong ? RULES.jolt : RULES.jolt * .4; f.again = this.mode === 'duel' && !f.queue.length && this.rand() < this.skill.press ? 1 + this.pick() : 0; f.parried(strong, perfect); this.adapt(true); this.next = Math.max(this.next, strong ? .25 : .05);
   }
   theirs(o, head) {
     const { f } = this; o.base(b0); o.tip(b1);
@@ -213,10 +220,10 @@ export class Duel {
     this.emit('score', { zone: z.name, thrust: isThrust, riposte, speed: s.speed, at: near.at.clone() });
     if (!f.attacking) { this.counted = true; f.hit(); } this.next = Math.max(this.next, .5); this.checkWin();
   }
-  checkWin() { if (this.mode === 'duel' && !this.over && Math.max(...this.score) >= this.to) { const won = this.score[0] > this.score[1]; this.over = RULES.dying; this.killer = won ? null : { line: this.f.line, name: this.f.move.name }; if (won) this.f.die(); else { this.f.queue = []; } this.emit(won ? 'kill' : 'dead', { line: this.f.line, name: this.f.move.name }); } }
+  checkWin() { if (this.mode === 'duel' && !(this.over > 0) && this.score[0] + this.score[1] > this.rounds.length && this.to < 1e6) { const won = this.score[0] > this.rounds.filter(r => r.won).length; this.rounds.push({ won, line: this.f.line, name: this.f.move.name, secs: this.t - (this.began ?? 0) }); this.over = RULES.dying; this.killer = won ? null : { line: this.f.line, name: this.f.move.name }; if (won) this.f.die(); else { this.f.queue = []; } this.emit(won ? 'kill' : 'dead', { line: this.f.line, name: this.f.move.name, score: [...this.score] }); } }
   finish() {
     this.done = true; const n = this.lines.reduce((s, l) => s + l.n, 0), ok = this.lines.reduce((s, l) => s + l.ok, 0), ms = this.lines.reduce((s, l) => s + l.ms, 0);
-    this.result = { mode: this.mode, who: this.who.id, perfect: this.lines.reduce((o, l) => o + l.perfect, 0), score: [...this.score], n, ok, strong: this.lines.reduce((s, l) => s + l.strong, 0), ms: ok ? Math.round(ms / ok) : null, best: this.best, speed: this.f.speed, lines: this.lines, short: this.short, time: this.t, killer: this.killer ?? null, seen: this.eye.sum(), plan: this.plan, fixed: !!this.fixed, bestRun: this.bestRun };
+    this.result = { mode: this.mode, who: this.who.id, perfect: this.lines.reduce((o, l) => o + l.perfect, 0), score: [...this.score], n, ok, strong: this.lines.reduce((s, l) => s + l.strong, 0), ms: ok ? Math.round(ms / ok) : null, best: this.best, speed: this.f.speed, lines: this.lines, short: this.short, time: this.t, rounds: this.rounds, seen: this.eye.sum(), plan: this.plan, fixed: !!this.fixed, bestRun: this.bestRun };
     this.emit('end', this.result);
   }
 }

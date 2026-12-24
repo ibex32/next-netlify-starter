@@ -8,6 +8,8 @@ export function ik(a, target, l1, l2, pole, mid, end) {
   const x = (l1 * l1 - l2 * l2 + L * L) / (2 * L), h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
   n.copy(pole).addScaledVector(d, -pole.dot(d)).normalize(); mid.copy(a).addScaledVector(d, x).addScaledVector(n, h);
 }
+// Elbows hang down and out, and lift outwards as the hands go up.
+export const elbow = (hand, sh, s, base, out) => { const up = clamp((hand.y - sh.y + .15) / .5, 0, 1); return out.set(s * (.55 + up * .75), -1 + up * .75, -.25 + up * .45).applyAxisAngle(Y, base); };
 const turn = a => Math.atan2(Math.sin(a), Math.cos(a)), want = (ft, base, front, k, W) => base + (front ? 0 : (k === 'L' ? 1 : -1) * (.75 + Math.abs(W.side) * .8));
 export class Body {
   constructor() {
@@ -40,6 +42,7 @@ export class Body {
     }
   }
   update(f, dt) {
+    f.body = this; (this.at ??= v3()).copy(f.root);
     const r = f.root, base = f.face + f.spin, hp = base + f.who.side * .85 + f.hip * .62, tw = base + f.who.side + f.twist * .78; this.yaw = tw; this.hipYaw = hp; this.pitch = f.pitch; this.roll = f.roll;
     this.walk(f, dt, base); this.first = false;
     // weight rides between the feet, and the hips drop as far as a long step needs
@@ -51,8 +54,8 @@ export class Body {
     this.tilt(this.shL.set(.19, .07, 0).applyAxisAngle(Y, tw - base), base).add(this.chest); this.tilt(this.shR.set(-.19, .07, 0).applyAxisAngle(Y, tw - base), base).add(this.chest);
     const off = f.who.hands === 1; if (off) grip.set(.2, .1, -.2).applyAxisAngle(Y, hp).add(this.pelvis); else grip.copy(f.pose.hilt).addScaledVector(f.pose.dir, -.1);
     this.reach(this.shR, f.pose.hilt); this.reach(this.shL, grip);
-    ik(this.shR, f.pose.hilt, UP, FORE, pole.set(-.6, -1, -.2).applyAxisAngle(Y, base), this.elR, this.haR);
-    ik(this.shL, grip, UP, FORE, pole.set(.6, -1, -.2).applyAxisAngle(Y, base), this.elL, this.haL);
+    ik(this.shR, f.pose.hilt, UP, FORE, elbow(f.pose.hilt, this.shR, -1, base, pole), this.elR, this.haR);
+    ik(this.shL, grip, UP, FORE, elbow(grip, this.shL, 1, base, pole), this.elL, this.haL);
     ik(this.hipL, tmp.copy(L.p).setY(L.p.y + ANKLE), THIGH, SHIN, pole.set(Math.sin(L.yaw), 0, Math.cos(L.yaw)), this.knL, this.ftL);
     ik(this.hipR, tmp.copy(R.p).setY(R.p.y + ANKLE), THIGH, SHIN, pole.set(Math.sin(R.yaw), 0, Math.cos(R.yaw)), this.knR, this.ftR);
   }

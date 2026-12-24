@@ -21,6 +21,8 @@ The engine has no graphics or browser code, so fights can be simulated: `npm ins
 ## Rules
 - Blades cannot pass through each other. After a clash your blade scores again only once it is back with your hand.
 - Push half a metre through a block and your blade shorts out for 0.45 s.
+- A Duel is first to five rounds. One clean hit ends a round, and the next starts about a second later with no menu.
+- His cuts come from the shoulder. The blade stays within about 110 degrees of the forearm, as far as a wrist goes, and carries on through after a cut.
 - In a Duel one clean hit kills, either way. A cut has to travel at him or be made with the arms out; sweeping between guards does not count.
 - He looks after himself: he covers up, springs back after a block, backs away from your point, and at the higher ranks drops his own attack to save his skin. After a strong block you have a fraction of a second before he can cover.
 - Block with the lower 72% of the blade for a strong parry, which leaves him open. The outer part gives a weak one.
