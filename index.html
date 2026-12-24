@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Ruddler stories</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="description" content="Short stories you stand inside, for a headset, a phone or a screen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+/* The Ruddler terrace after dark. A house is a collection, a floor is a chapter, a window is a story. Curate in shelf.json. */
+:root{color-scheme:dark;--sky:#10201f;--sky2:#1c3834;--ink:#e8efeb;--dim:#a3b8b1;--lamp:#ffd98a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(var(--sky),var(--sky2) 80vh);color:var(--ink);font:400 17px/1.45 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:3px solid var(--lamp);outline-offset:4px;border-radius:2px}
+header{width:min(1120px,100%);margin:0 auto;padding:22px 18px 6px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+h1{font-size:clamp(38px,8vw,58px);line-height:1;letter-spacing:-.035em;font-weight:800;margin:0}
+header a{border:2px solid var(--dim);border-radius:4px;padding:11px 18px;text-decoration:none;font-weight:600;white-space:nowrap}header a:hover{border-color:var(--ink)}
+.moon{position:absolute;right:7vw;top:118px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 38% 40%,#fbf8e8,#e6e1c8);box-shadow:0 0 60px 14px #e6e1c833;z-index:-1}
+main{flex:1;width:min(1120px,100%);margin:0 auto;padding:26px 18px 0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:0 34px}
+.house{width:min(620px,100%);filter:drop-shadow(0 10px 30px #0006)}
+.roof{height:clamp(112px,17vw,132px);background:var(--roof);clip-path:polygon(17% 0,83% 0,100% 100%,0 100%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 15% 14px}
+.roof h2{font-size:clamp(24px,5.4vw,36px);line-height:1.02;letter-spacing:-.025em;margin:0;font-weight:800}
+.roof p{margin:5px 0 0;color:#d2c3bd;font-size:15px;line-height:1.3}
+.wall{background:var(--wall);padding:6px clamp(12px,3vw,24px) 0}
+.floor h3{margin:0;padding:16px 0 10px;font-size:18px;font-weight:600;color:#f0ddd4}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.6vw,20px)}
+.win{display:block;text-decoration:none}
+.pane{position:relative;aspect-ratio:4/5;border:6px solid #e9ece6;background:#141b1d;overflow:hidden}
+.pane img{width:100%;height:100%;display:block;object-fit:cover}
+.pane::after{content:"";position:absolute;inset:0;background:linear-gradient(#e9ece6,#e9ece6) 50% 0/4px 100% no-repeat,linear-gradient(#e9ece6,#e9ece6) 0 44%/100% 4px no-repeat}
+.lit .pane{box-shadow:0 0 44px 6px #ffd98a66;border-color:#fff8e6}.lit .pane::after{opacity:0;transition:opacity .2s}
+.lit:hover .pane{box-shadow:0 0 60px 14px #ffd98a99}
+.dark .pane{border-color:#a39a92}.dark .pane::after{filter:brightness(.69)}.dark .pane::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 34%,#ffffff12 35% 46%,#0000 47% 52%,#ffffff0d 53% 57%,#0000 58%)}
+.sill{height:7px;margin:0 -5px;background:#cfd4cc}.dark .sill{background:#8d857d}
+.t{display:block;font-weight:600;line-height:1.2;margin-top:9px;font-size:clamp(15px,2.8vw,18px)}
+.l{display:block;font-size:14px;line-height:1.35;color:#e5d2c8;margin-top:3px}.dark .t{color:#cbb5ab;font-weight:400}
+.w{display:inline-block;margin-top:7px;padding:2px 8px;border-radius:3px;background:#f4d6a0;color:#3a1f18;font-size:14px;font-weight:600}
+.door{display:grid;place-items:end center;height:118px;margin-top:22px}.door i{width:74px;height:104px;background:#241a1c;border:6px solid #e9ece6;border-bottom:0;position:relative}.door i::after{content:"";position:absolute;right:8px;top:50px;width:9px;height:9px;border-radius:50%;background:#d9b259}
+.street{height:7px;background:#7f948c}footer{background:#24302f;padding:22px 18px 40px}footer p{margin:0 auto;padding-right:max(0px,min(1084px,100%) - 70ch);width:min(1084px,100%);color:var(--dim)}
+@media(max-width:480px){.pane,.door i{border-width:4px}.moon{width:54px;height:54px;top:84px}.sill{margin:0 -3px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<i class="moon" aria-hidden="true"></i>
+<header><h1>Stories</h1><a href="https://ruddler.uk/">All of Ruddler</a></header>
+<main id="street"><p id="wait">Lighting the windows…</p></main>
+<div class="street"></div>
+<footer><p>Choose a lit window. Each one is a story you stand inside: put a headset on, or use a phone or a screen with headphones. The dark ones aren’t ready yet.</p></footer>
+<script>{
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},ok=c=>/^#[0-9a-f]{3,8}$/i.test(c||'');
+const seen=s=>{try{return localStorage.getItem('story-seen:'+s)}catch(e){return null}};
+const win=s=>{const on=s.open&&/^[a-z0-9-]+$/.test(s.slug||''),a=el(on?'a':'div','win '+(on?'lit':'dark'));if(on)a.href=s.slug+'/';const p=el('span','pane');p.style.display='block';if(on){const i=el('img');i.src=s.slug+'/window.svg';i.alt='';p.append(i)}const k=el('span','sill');k.style.display='block';a.append(p,k,el('span','t',s.title));if(on&&s.line)a.append(el('span','l',s.line));if(on&&s.warn)a.append(el('span','w',s.warn));if(on&&seen(s.slug))a.append(el('span','l','You’ve been in this one.'));return a};
+const house=h=>{const b=el('section','house'),r=el('div','roof'),w=el('div','wall');if(ok(h.wall))b.style.setProperty('--wall',h.wall);if(ok(h.roof))b.style.setProperty('--roof',h.roof);r.append(el('h2','',h.title));if(h.line)r.append(el('p','',h.line));for(const f of h.floors){const d=el('div','floor'),g=el('div','row');d.append(el('h3','',f.title));f.stories.forEach(s=>g.append(win(s)));d.append(g);w.append(d)}const d=el('div','door');d.append(el('i'));w.append(d);b.append(r,w);return b};
+fetch('shelf.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>document.getElementById('street').replaceChildren(...d.houses.map(house))).catch(()=>document.getElementById('wait').textContent='The windows won’t light just now. Try again in a minute.');
+}</script></body></html>

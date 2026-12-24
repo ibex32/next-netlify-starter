@@ -1,0 +1,34 @@
+{
+  "houses": [
+    {
+      "title": "The long dark",
+      "line": "Stories from Aschehafen, where nobody stays buried.",
+      "wall": "#5b3a34",
+      "roof": "#2c2426",
+      "floors": [
+        {
+          "title": "The coast",
+          "stories": [
+            { "slug": "the-only-shade", "title": "The only shade", "line": "Seven minutes in a fishing boat.", "warn": "Frightening", "open": true },
+            { "title": "A good shift" },
+            { "title": "Yours not received" }
+          ]
+        },
+        {
+          "title": "The roads",
+          "stories": [
+            { "title": "The saint of Klosterau" },
+            { "title": "The tin" },
+            { "title": "The count-book" }
+          ]
+        },
+        {
+          "title": "The city",
+          "stories": [
+            { "title": "The house of the early" }
+          ]
+        }
+      ]
+    }
+  ]
+}
