@@ -18,21 +18,23 @@ export class Body {
     ];
     this.first = true;
   }
+  reach(sh, hand) { const over = sh.distanceTo(hand) - (UP + FORE) * .995; if (over > 0) sh.addScaledVector(d.subVectors(hand, sh).normalize(), Math.min(over, .15)); }   // a shoulder rolls forward at full stretch
   update(f, dt) {
-    const r = f.root, tw = f.twist * .55, ln = f.lean;
-    this.pelvis.set(r.x, .93 - Math.abs(ln) * .05, r.z);
-    this.chest.set(r.x + f.twist * .03, 1.32 - Math.abs(ln) * .06, r.z + ln * .11);
+    const r = f.root, tw = f.twist * .62, hp = f.hip * .5, ln = f.lean, breath = Math.sin(f.clock * 2.7) * .008, deep = Math.max(0, ln) * .07;
+    this.pelvis.set(r.x - f.hip * .035, .92 - Math.abs(ln) * .03 - deep + breath * .5, r.z);
+    this.chest.set(r.x + f.twist * .035, 1.32 - Math.abs(ln) * .03 - deep + breath, r.z + ln * .12);
     this.neck.set(this.chest.x, this.chest.y + .16, this.chest.z + ln * .03); this.head.copy(this.neck).add(tmp.set(0, .15, .02 + ln * .02));
     // his left is +x. The twist turns the shoulders into the cut before the blade moves.
     this.shL.set(.19, .08, 0).applyAxisAngle(Y, tw).add(this.chest); this.shR.set(-.19, .08, 0).applyAxisAngle(Y, tw).add(this.chest);
+    this.reach(this.shR, f.pose.hilt); this.reach(this.shL, tmp.copy(f.pose.hilt).addScaledVector(f.pose.dir, -.1));
     ik(this.shR, f.pose.hilt, UP, FORE, poleR, this.elR, this.haR);
     ik(this.shL, tmp.copy(f.pose.hilt).addScaledVector(f.pose.dir, -.1), UP, FORE, poleL, this.elL, this.haL);
-    this.hipL.set(.1, 0, 0).applyAxisAngle(Y, tw * .5).add(this.pelvis); this.hipR.set(-.1, 0, 0).applyAxisAngle(Y, tw * .5).add(this.pelvis);
+    this.hipL.set(.1, 0, 0).applyAxisAngle(Y, hp).add(this.pelvis); this.hipR.set(-.1, 0, 0).applyAxisAngle(Y, hp).add(this.pelvis);
     this.feet.forEach((ft, i) => {
-      tmp.set(r.x + ft.off[0], 0, r.z + ft.off[1] + (i ? Math.max(0, ln) * .16 : 0));
+      tmp.set(r.x + ft.off[0], 0, r.z + ft.off[1] + (i ? Math.max(0, ln) * .22 : 0));
       if (this.first) ft.p.copy(tmp);
       if (ft.t >= 1 && ft.p.distanceTo(tmp) > .13 && this.feet[1 - i].t > .45) { ft.t = 0; ft.from.copy(ft.p); }
-      if (ft.t < 1) { ft.t = Math.min(1, ft.t + dt / (.2 / f.speed)); ft.p.lerpVectors(ft.from, tmp, ft.t); ft.p.y = Math.sin(ft.t * Math.PI) * .07; }
+      if (ft.t < 1) { ft.t = Math.min(1, ft.t + dt / (f.attacking ? .13 : .2)); ft.p.lerpVectors(ft.from, tmp, ft.t); ft.p.y = Math.sin(ft.t * Math.PI) * .07; }
     }); this.first = false;
     ik(this.hipL, tmp.copy(this.feet[0].p).setY(this.feet[0].p.y + .07), THIGH, SHIN, knee, this.knL, this.ftL);
     ik(this.hipR, tmp.copy(this.feet[1].p).setY(this.feet[1].p.y + .07), THIGH, SHIN, knee, this.knR, this.ftR);

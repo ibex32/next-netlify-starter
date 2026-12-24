@@ -11,6 +11,9 @@ try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { }
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { } };
 const past = () => LINES.map((_, i) => save.runs.slice(-5).reduce((s, r) => ({ n: s.n + r.lines[i][0], ok: s.ok + r.lines[i][1] }), { n: 0, ok: 0 }));
 
+// pick up a little below where you left off
+const warm = () => { const r = save.runs.filter(r => r.mode !== 'learn' && r.end).slice(-3); return r.length ? Math.max(...r.map(x => x.end)) * .92 : null; };
+
 const renderer = new T.WebGLRenderer({ canvas: $('#view'), antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = T.ACESFilmicToneMapping; renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor');
 const camera = new T.PerspectiveCamera(70, 1, .04, 40), rig = new T.Group(); rig.add(camera); scene.add(rig); room();
 const mine = new Blade(ME), theirs = new Blade(THEM), man = new Man(), sparks = new Sparks(), guide = ghost(ME, .3), hand = ghost('#ffffff', .12);
@@ -35,7 +38,7 @@ const posts = MODES.map(([id, name, sub], i) => {
 let duel = null, idle = new Duel({ mode: 'drill' }), paused = false, menuFor = 0, msg = '', sub = '', tone = null, slow = 0; idle.next = 1e9;
 const head = v3(0, 1.62, 0), pose = new Pose(), fwd = v3(), A = v3(), B = v3(), C = v3(), hit = {}, stroke = { last: v3(), pose: null, mid: new Pose() };
 function start(mode) {
-  wake(); duel = new Duel({ mode, history: past() }); window.riposte.duel = duel; menu3d.visible = false; $('#menu').hidden = true; $('#quit').hidden = inVR(); flat.cut = 0; red.k = 0;
+  wake(); duel = new Duel({ mode, history: past(), speed: warm() }); window.riposte.duel = duel; menu3d.visible = false; $('#menu').hidden = true; $('#quit').hidden = inVR(); flat.cut = 0; red.k = 0;
   say('Get ready', mode === 'learn' ? 'Match the pale blade' : inVR() ? 'Block low on your blade' : 'Move to block, tap to cut'); play('bell', bm.position);
 }
 function say(m, s = '', t = null) { msg = m; sub = s; tone = t; paint(); }
@@ -44,13 +47,14 @@ function showMenu(r) {
   duel = null; window.riposte.duel = null; menuFor = 0; menu3d.visible = inVR(); $('#menu').hidden = inVR(); $('#quit').hidden = true; board.draw('', '', '');
   const o = r ? { title: r.mode === 'duel' ? (r.score[0] > r.score[1] ? 'You won' : 'You lost') + ` ${r.score[0]} – ${r.score[1]}` : `${r.ok} of ${r.n} blocked`,
     lines: [`Top speed ${Math.round(r.best * 100)}% of real`, r.ms === null ? 'No blocks to time' : `Blocks landed ${r.ms} ms ahead of the cut`, `${r.strong} strong blocks, blade shorted ${r.short} times`], rows: r.lines.map((l, i) => [LINES[i].name, l.ok, l.n]) }
-    : { title: 'Riposte', lines: ['Cut a post to start.', 'Block with the lower part of your blade.', 'Hit back while he is open.', 'Clear 2.5 metres all round.', '', `Thumbstick up or down: blade angle ${save.angle}°`, 'Trigger: swap sword hand'] };
+    : { title: 'Riposte', lines: ['Cut a post to start.', 'Block with the lower part of your blade.', 'Hit back while he is open.', 'Clear 2.5 metres all round.', 'Version 2: faster, combinations, footwork', `Thumbstick up or down: blade angle ${save.angle}°`, 'Trigger: swap sword hand'] };
   results.draw(o); if (r) { $('#title').textContent = o.title; $('#lead').textContent = o.lines.join('. ') + '.'; const L = $('#lines'); L.hidden = false; L.replaceChildren(...o.rows.map(([n, k, a]) => { const e = document.createElement('span'), b = document.createElement('b'); b.textContent = a ? `${k}/${a}` : '–'; e.append(b, n); return e; })); }
 }
 function on(e) {
   const at = e.at ?? head, L = LINES[e.line]?.name;
   switch (e.type) {
-    case 'parry': play('clash', at, 1); sparks.burst(at, '#ffd9a0', 34, 1.2); buzz(e.strong ? 1 : .6, 70); say(e.strong ? 'Blocked' : 'Weak block', e.strong ? `${L}, ${e.ms} ms to spare` : 'Catch it lower on your blade', e.strong ? ME : '#ffd36b'); break;
+    case 'parry': play('clash', at, 1); sparks.burst(at, '#ffd9a0', 34, 1.2); buzz(e.strong ? 1 : .6, 70); say(e.strong ? (e.more ? 'Blocked' : 'Blocked, he’s open') : 'Weak block', e.strong ? `${L}, ${e.ms} ms to spare` : 'Catch it lower on your blade', e.strong ? ME : '#ffd36b'); break;
+    case 'lunge': play('step', at); play('breath', theirs.g.position); break;
     case 'clash': play('clash', at, .4 + e.power * .6); sparks.burst(at, '#ffd9a0', 16, .5 + e.power * .6); buzz(.7, 45); break;
     case 'blocked': say('He blocked it', 'Pull back, go to another line', '#ffd36b'); break;
     case 'hurt': play('hurt', at); buzz(1, 220); red.k = 1; say(`Hit: ${L}`, e.zone === 'head' ? 'To the head' : 'To the body', '#ff8a6b'); break;
@@ -59,7 +63,7 @@ function on(e) {
     case 'score': play('score', at); sparks.burst(at, ME, 28, 1); man.hurt = 1; buzz(.8, 90); say(e.riposte ? 'Clean riposte' : 'Hit', `${e.thrust ? 'Thrust' : 'Cut'} to the ${e.zone}`, ME); break;
     case 'short': play('short', at); sparks.burst(at, THEM, 40, 1.5); buzz(1, 300); say('Blade shorted', 'Don’t push through a block', '#ff8a6b'); break;
     case 'ignite': play('ignite', mine.g.position); break;
-    case 'end': play('bell', bm.position); save.runs.push({ t: Date.now(), mode: e.mode, best: e.best, ms: e.ms, score: e.score, vr: inVR(), lines: e.lines.map(l => [l.n, l.ok, l.strong]) }); save.runs = save.runs.slice(-100); store(); showMenu(e); break;
+    case 'end': play('bell', bm.position); save.runs.push({ t: Date.now(), mode: e.mode, best: e.best, end: e.speed, ms: e.ms, score: e.score, vr: inVR(), lines: e.lines.map(l => [l.n, l.ok, l.strong]) }); save.runs = save.runs.slice(-100); store(); showMenu(e); break;
   }
 }
 // red edge when hit, fixed to the head

@@ -35,6 +35,7 @@ const S = {
   score(p) { noise(p, .22, 1500, 1, 'bandpass'); tone(p, 520, 1040, .16, .3, 'triangle'); },
   short(p) { tone(p, 900, 40, .4, .6, 'sawtooth'); noise(p, .3, 3800, .5, 'highpass'); },
   ignite(p) { tone(p, 70, 260, .3, .4, 'sawtooth'); noise(p, .25, 1800, .4); },
+  breath(p) { noise(p, .16, 1100, .22, 'bandpass', .8); },
   step(p) { noise(p, .09, 220, .5, 'lowpass'); },
   bell(p) { tone(p, 660, 655, .9, .3); tone(p, 990, 985, .6, .15); }
 };

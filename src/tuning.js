@@ -1,10 +1,12 @@
 // Every number worth arguing about lives here. Distances in metres, times in seconds.
 export const BLADE = { gap: .10, len: .92, r: .025 };          // hilt centre to emitter, blade length, contact radius
-export const SPEED = { start: .5, min: .35, max: 1.2, up: 1.05, down: .94, streak: 2, learn: .35 }; // 1 = real speed
+export const SPEED = { start: .7, min: .5, max: 1.4, up: 1.05, down: .95, streak: 2, learn: .4 }; // 1 = real speed
+// The cut itself never drops below these, however slow the wind-up is. A slow swing looks fake; a long wind-up only looks patient.
+export const CUT = { floor: .85, learn: .55 };
 
 export const TIME = {                                           // all at real speed; the engine divides by current speed
   tell: .35, strike: .23, follow: .14, recover: .42, feint: .3,
-  openStrong: .75, openWeak: .12, recoil: .2, parry: .15, react: .2, stagger: .7, gap: [.35, 1.1]
+  openStrong: .75, openWeak: .12, recoil: .2, parry: .15, react: .2, stagger: .7, gap: [.2, .8], link: .62        // link: a follow-up's wind-up, as a share of a fresh one
 };
 
 export const RULES = {
@@ -18,6 +20,7 @@ export const RULES = {
   thrust: { path: .22, speed: 1.2 },
   edge: .3,             // the first 30% of the blade does not score
   feintFrom: .8,        // speed at which feints start
+  combo: [.3, .75],     // chance of a follow-up at 60% speed and at 120%
   duelTo: 5, drill: 30, learn: 12
 };
 
