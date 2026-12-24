@@ -1,7 +1,7 @@
 // ================= what a man does with himself =================
 // Shooting and ducking are a blend of two poses, driven every frame. Everything else is a handful of keys he drifts between
 const SITS={sit:1,sleep:1,warm:1}, frameOf=(c,i=0)=>SOL.clip[c][0]+i;
-const sitSpot=m=>{ const h=m.hole,L=mates.filter(q=>q.on&&q.hole===h&&q.st!=='move'),i=L.indexOf(m), a=h.face+PI+(L.length>1||h===you.hole?(i%2?1.05:-1.05):.3), r=hR(h,Math.sin(a),-Math.cos(a),1)-.42; return [h.x+Math.sin(a)*r,h.z-Math.cos(a)*r]; };
+const sitSpot=m=>{ const h=m.hole,L=mates.filter(q=>q.on&&q.hole===h&&q.st!=='move'),i=L.indexOf(m), a=h.face+PI+(L.length>1||h===you.hole?(i%2?1.05:-1.05):.3), r=hR(h,Math.sin(a),-Math.cos(a),1)-.36; return [h.x+Math.sin(a)*r,h.z-Math.cos(a)*r]; };
 function keyTo(m,f,d){ if(m.kb===f) return; if(m.ku<1&&m.ku>.02){ m.kq=[f,d]; m.kd=Math.min(m.kd,.22); return; } m.ka=m.kb??f; m.kb=f; m.ku=0; m.kd=d; }
 function stepKeys(m,dt){ m.ku=Math.min(1,(m.ku??1)+dt/(m.kd||.4)); if(m.ku>=1&&m.kq){ const [f,d]=m.kq; m.kq=null; m.ka=m.kb; m.kb=f; m.ku=0; m.kd=d; } m.f0=m.ka??m.kb; m.f1=m.kb; m.fm=smooth(m.ku); }
 const doing=(m,act,secs)=>{ if(m.act!==act){ m.act=act; m.actK=0; m.actT=0; } m.actEnd=G.t+secs; };

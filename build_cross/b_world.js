@@ -26,19 +26,19 @@ const bil=(G_,x,z)=>{ const u=clamp(x+HALF,0,GN_-1.001),v=clamp(z+HALF,0,GN_-1.0
 // scraped holes: a pit, a lip of thrown-up dirt, higher towards the side it looks at
 const HOLES=[ // x, z, which way it looks (0 = north, clockwise), name
   {x:0,z:-7,face:0,n:'the middle'},{x:-9.5,z:-6.5,face:-.35,n:'the left'},{x:9.5,z:-4,face:.55,n:'the right'},{x:16,z:7,face:1.45,n:'the east side'},{x:-16,z:5,face:-1.5,n:'the west side'},{x:4,z:17,face:2.9,n:'the back'},{x:-3.5,z:4,face:0,n:'the dugout',cp:1},{x:-22,z:-9,face:-.9,n:'the log'},{x:21,z:-7,face:.9,n:'the bend'}];
-const DEEP=1.14, RIM=.13; HOLES.forEach((h,i)=>{ h.i=i; h.r=h.cp?1.5:1.25; h.y=bil(HG_,h.x,h.z)-DEEP+.05; h.top=h.y+DEEP+RIM; h.men=[]; h.hits=0; });
-// not a crater: a slot hacked out for two men, wider than it is deep, with corners. How far the edge is from the middle, that way
-HOLES.forEach(h=>{ h.wx=h.r*1.10; h.wz=h.r*.82; h.cf=Math.cos(h.face); h.sf=Math.sin(h.face); });
-const hR=(h,dx,dz,d=Math.hypot(dx,dz)||1e-6)=>{ const u=Math.abs(dx*h.cf+dz*h.sf)/d/h.wx, v=Math.abs(dx*h.sf-dz*h.cf)/d/h.wz, a=(u*u*u)**2, b=(v*v*v)**2; return (a*a+b*b)**(-1/12); }, inSlot=(h,x,z,k=0)=>{ const dx=x-h.x,dz=z-h.z,d=Math.hypot(dx,dz); return d<h.r*1.32+k&&d<hR(h,dx,dz,d)+k; };
+const DEEP=1.14, RIM=.13; HOLES.forEach((h,i)=>{ h.i=i; h.r=h.cp?1.10:.80; h.y=bil(HG_,h.x,h.z)-DEEP+.05; h.top=h.y+DEEP+RIM; h.men=[]; h.hits=0; });
+// not a crater: a slot hacked out for two men shoulder to shoulder, 1.8 by 1.2 metres, with corners. Everything in it is in reach from the middle. How far the edge is from the middle, that way
+HOLES.forEach(h=>{ h.wx=h.r*1.15; h.wz=h.r*.725; h.cf=Math.cos(h.face); h.sf=Math.sin(h.face); });
+const hR=(h,dx,dz,d=Math.hypot(dx,dz)||1e-6)=>{ const u=Math.abs(dx*h.cf+dz*h.sf)/d/h.wx, v=Math.abs(dx*h.sf-dz*h.cf)/d/h.wz, a=(u*u*u)**2, b=(v*v*v)**2; return (a*a+b*b)**(-1/12); }, inSlot=(h,x,z,k=0)=>{ const dx=x-h.x,dz=z-h.z,d=Math.hypot(dx,dz); return d<h.r*1.42+k&&d<hR(h,dx,dz,d)+k; };
 const craters=[];
 function hgt(x,z){ let y=bil(HG_,x,z); for(const c of craters){ const d=Math.hypot(x-c[0],z-c[1])/c[2]; if(d<1.5) y+=d<1?-(1-d*d)*c[2]*.30:.10*c[2]*Math.max(0,1-Math.abs(d-1.1)*2.4); }
-  if(x*x+z*z<900) for(const h of HOLES){ const dx=x-h.x,dz=z-h.z,d=Math.hypot(dx,dz); if(d>h.r*1.32+1.3) continue; const R_=hR(h,dx,dz,d); if(d<R_) return h.y; if(d>R_+1.3) continue; const f=.62+.38*(dx*Math.sin(h.face)-dz*Math.cos(h.face))/(d||1), e=(d-R_)/1.3; y=lerp(Math.max(y,h.y+DEEP-.05),y,ss(.4,1,e))+RIM*(.55+f)*Math.exp(-(((e-.16)/.26)**2)); } return y; }
+  if(x*x+z*z<900) for(const h of HOLES){ const dx=x-h.x,dz=z-h.z,d=Math.hypot(dx,dz); if(d>h.r*1.42+1.3) continue; const R_=hR(h,dx,dz,d); if(d<R_) return h.y; if(d>R_+1.3) continue; const f=.62+.38*(dx*Math.sin(h.face)-dz*Math.cos(h.face))/(d||1), e=(d-R_)/1.3; y=lerp(Math.max(y,h.y+DEEP-.05),y,ss(.4,1,e))+RIM*(.55+f)*Math.exp(-(((e-.16)/.26)**2)); } return y; }
 const slope=(x,z,o)=>o.set(hgt(x-.4,z)-hgt(x+.4,z),.8,hgt(x,z-.4)-hgt(x,z+.4)).normalize();
 // ---------- ground you can see ----------
 const TL={amb:{value:new T.Color(1,1,1)},fog:{value:new T.Color()},near:{value:20},far:{value:90},fp:{value:new T.Vector4(0,-99,0,0)},fc:{value:new T.Color()},tm:{value:0},sway:{value:.3}};
 const snowG=MAT.earth.clone(); const holeU={value:HOLES.map(h=>new T.Vector4(h.x,h.z,h.r,h.face))};
 snowG.onBeforeCompile=s=>{ s.uniforms.hs=holeU; s.vertexShader='attribute vec3 aG;varying vec3 vG;varying vec3 vW;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG=aG;vW=position;');
-  s.fragmentShader=`uniform vec4 hs[${HOLES.length}];varying vec3 vG;varying vec3 vW;float sK,wK;\n`+s.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>\nif(dot(vW.xz,vW.xz)<900.)for(int i=0;i<${HOLES.length};i++){vec2 q=vW.xz-hs[i].xy;if(dot(q,q)<hs[i].z*hs[i].z*1.75){float c=cos(hs[i].w),s=sin(hs[i].w);vec2 e=abs(vec2(q.x*c+q.y*s,q.x*s-q.y*c))/(hs[i].z*vec2(1.10,.82)*.985);e*=e;e=e*e*e;e*=e;if(e.x+e.y<1.)discard;}}`)
+  s.fragmentShader=`uniform vec4 hs[${HOLES.length}];varying vec3 vG;varying vec3 vW;float sK,wK;\n`+s.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>\nif(dot(vW.xz,vW.xz)<900.)for(int i=0;i<${HOLES.length};i++){vec2 q=vW.xz-hs[i].xy;if(dot(q,q)<hs[i].z*hs[i].z*2.02){float c=cos(hs[i].w),s=sin(hs[i].w);vec2 e=abs(vec2(q.x*c+q.y*s,q.x*s-q.y*c))/(hs[i].z*vec2(1.15,.725)*.975);e*=e;e=e*e*e;e*=e;if(e.x+e.y<1.)discard;}}`)
    .replace('#include <map_fragment>',`vec3 f1=texture2D(map,vW.xz*.93).rgb,f2=texture2D(map,vW.zx*.071+.3).rgb,f3=texture2D(map,vW.xz*.23+.7).rgb;const vec3 LW=vec3(.3,.6,.1);float a1=dot(f1,LW),a2=dot(f2,LW),a3=dot(f3,LW);
      vec3 mud=mix(vec3(a1),f1,.62)*(.46+a2*1.9)*vec3(.80,.80,.82);wK=smoothstep(.30,.75,vG.y+(a1-.3)*-.6);mud*=1.-wK*.45;
      float br=a2*1.7+a3*1.2+a1*.45;sK=smoothstep(.30,.62,vG.x*1.05+(br-.75)*.75);vec3 sn=vec3(.60,.645,.725)*(.74+.40*a1+.55*a3+.30*a2);sn*=1.-.10*smoothstep(.5,.0,a2);

@@ -72,3 +72,28 @@ code=rep(code,('ref=2,roll=1,to}={}){','ref=2,roll=1,to,who,loud}={}){'),('s.buf
 code=rep(code,("if(e.code==='KeyH') $('#aid').onclick();","if(e.code==='KeyH') aidOn=true;"),("addEventListener('keyup',e=>","addEventListener('keyup',e=>{ if(e.code==='KeyH') aidOn=false; }); addEventListener('keyup',e=>"))
 code=rep(code,("handMat.onBeforeCompile=s=>{ s.vertexShader=","handMat.onBeforeCompile=s=>{ s.uniforms.uB=bloodU; s.vertexShader="),("s.fragmentShader='varying float vF;\\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\\nif(!gl_FrontFacing)diffuseColor.rgb*=.10;');","s.fragmentShader='varying float vF;uniform float uB;float bW;float bH(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*4373.5);}float bN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(bH(i),bH(i+vec2(1.,0.)),f.x),mix(bH(i+vec2(0.,1.)),bH(i+1.),f.x),f.y);}\\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\\nif(!gl_FrontFacing)diffuseColor.rgb*=.10;{float bn=bN(vMapUv*19.)*.6+bN(vMapUv*57.+7.)*.4,th=mix(1.02,.44,uB);bW=smoothstep(th,th+.10,bn)*step(vMapUv.y,.655);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.105,.012,.010),bW*.92);}').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\\nroughnessFactor=mix(roughnessFactor,.32,bW);');"))
 code=rep(code,("roughness:1,metalness:1,envMapIntensity:1.35}); }","roughness:1,metalness:1,envMapIntensity:1.35}); frosted(gunMat[i],i); }"))
+
+# ---- 24 Dec, evening: he played it. Steady pictures first, a rifle that stays in your hands, and no guessed arms
+_a=code.index("const SHARP={"); _b=code.index("\n",code.index("SHARP.tick=dt=>"))
+code=code[:_a]+"""const SHARP={q:1,fov:.6,v:1,w:0,px:0,n:0,off:0}; try{ SHARP.q=clamp(+localStorage.getItem('cross-sharp3')||1,.7,1); }catch{}
+SHARP.go=s=>{ SHARP.v=1; SHARP.w=0; SHARP.n=0; SHARP.off=0; let n=1.2; try{ n=XRWebGLLayer.getNativeFramebufferScaleFactor(s)||n; }catch{} renderer.xr.setFramebufferScaleFactor(clamp(n,1,1.12)*SHARP.q); };
+// the lens can be asked to show a smaller picture from one moment to the next. Where a headset will not do that, what was learnt is used next time you put it on
+SHARP.view=frame=>{ const p=frame?.getViewerPose?.(renderer.xr.getReferenceSpace()), xc=renderer.xr.getCamera().cameras; if(!p||!xc.length) return; const w=xc[0].viewport.width; SHARP.w=Math.max(SHARP.w,w); SHARP.px=w; for(const v of p.views) v.requestViewportScale?.(SHARP.v); if(++SHARP.n%720===0&&SHARP.v<.9&&w>SHARP.w*.97){ SHARP.off=1; try{ localStorage.setItem('cross-sharp3',clamp(SHARP.q*SHARP.v,.7,1).toFixed(2)); }catch{} } else if(SHARP.n%9000===0&&SHARP.v===1&&SHARP.q<1) try{ localStorage.setItem('cross-sharp3',Math.min(1,SHARP.q+.06).toFixed(2)); }catch{} };"""+code[_b:]
+code=rep(code,('if(inVR()) SHARP.tick(real);','if(inVR()) SHARP.view(frame);'),
+ ("await renderer.xr.setSession(s); renderer.xr.setFoveation(SHARP.fov);","dull(); await renderer.xr.setSession(s); renderer.xr.setFoveation(SHARP.fov); s.updateTargetFrameRate?.(72)?.catch?.(()=>{});"),
+ ("const fk=near?1:0; if(AI.L!==fk){ AI.L=fk; renderer.xr.setFoveation?.(near?0:SHARP.fov); }",""),
+ ("G.hold?heldStep(dt):step(dt); }catch(e){","{ const c0=performance.now(); G.hold?heldStep(dt):step(dt); SM.cs+=performance.now()-c0; } }catch(e){"),
+ ("sendLive(now); draw(); });","sendLive(now); { const c0=performance.now(); draw(); SM.cd+=performance.now()-c0; } });"))
+# the rifle stays where your hands put it. Against the shoulder it steadies, and nothing moves it to your eye
+code=rep(code,("d=butt.distanceTo(seat), ahead=dir.dot(look), on=SH.on?d<.32&&ahead>.35:d<.19&&ahead>.6;","d=butt.distanceTo(seat), ahead=dir.dot(look), on=SH.on?d<.40&&ahead>.35:d<.27&&ahead>.55;"),
+ ("buzz(gun.hand,.45,40); if(!SH.told&&G.state==='play'){ SH.told=true; say('In your shoulder. Steer with the front hand',2.4); }","buzz(gun.hand,.3,30);"),
+ ("SH.s.lerp(butt.lerp(seat,.7),1-Math.exp(-dt*9));","SH.s.lerp(butt,1-Math.exp(-dt*13));"),
+ ("near=held_&&l<(sh?(AI.on?.14:.085):AI.on?.05:.028);","near=held_&&l<(AI.on?.055:.034);"),
+ ("if(sh&&AI.w) gun.pos.addScaledVector(off,smooth(AI.w));",""),
+ ("MONO.w=clamp(MONO.w+(near&&!both?dt*3.2:-dt*4),0,1);","MONO.w=clamp(MONO.w+(near&&!both?dt*2:-dt*3),0,1);"))
+# hands and a short cuff. A headset knows where your hands are and nothing about your elbows
+code=rep(code,("h.setAttribute('aF',F); h.setIndex(I);","h.setAttribute('aF',F); h.setIndex(I); { const a=h.index.array,o=[]; for(let q=0;q<a.length;q+=3){ const c=[0,1,2].map(k=>U.getY(a[q+k])); if(!c.every(v=>v>.66&&v<.895)) o.push(a[q],a[q+1],a[q+2]); } h.setIndex(o); }"),
+ ("stepArms(); swapProps();","swapProps();"))
+
+# reach: the nearest thing within a comfortable stretch, not a pixel hunt
+code=rep(code,("h.pos.distanceTo(LOOT[L].p)<.42","h.pos.distanceTo(LOOT[L].p)<.55"),("h.pos.distanceTo(gun.pos)<.16) gun.hand=i;","h.pos.distanceTo(gun.pos)<.20) gun.hand=i;"))
