@@ -34,7 +34,7 @@ vr=_r.sub(r"\$\('#note'\)\.textContent=vrOK\?'[^']*':'[^']*'","$('#note').textCo
 tune='\n'.join(I[find('const TUNE = {'):find('// mag, seconds per shot')]).replace('ally: 1.25,','').replace("const EYE=1.62, GROUND=1.0, TOP=1.36, PZ=-.95, BACK=1.0, BACKTOP=2.4, KEY='stand-to-v1';","const EYE=1.62;")
 guns=cut('const GUNS = [','const MATES')
 J=rep(R('j_loop.js'),('/*INPUT*/',inp),('/*HANDS*/',hnd),('/*VR*/',vr),('/*SIZE*/',''))
-code='\n'.join(['let game=null; const WATCH=false;',tune,guns,helpers,R('a_scene.js'),R('b_world.js'),R('q_props.js'),R('c_forest.js').replace('/*RUINS*/',R('c_ruins.js')).replace('/*FIRS*/',R('c_fir.js')),R('d_holes.js'),sol,wep,R('l_para.js'),par,aud,R('e_core.js'),heatc,R('f_foes.js').replace('/*CARPARTS*/',car),R('g_men.js').replace('/*NADELINES*/',nadel),R('m_life.js'),R('n_zook.js'),R('k_watch.js'),R('h_day.js'),R('o_night.js'),R('i_ui.js'),J])
+code='\n'.join(['let game=null; const WATCH=false;',tune,guns,helpers,R('a_scene.js'),R('b_world.js'),R('q_props.js'),R('c_forest.js').replace('/*RUINS*/',R('c_ruins.js')).replace('/*FIRS*/',R('c_fir.js')),R('d_holes.js'),sol,wep,R('l_para.js'),par,aud,R('e_core.js'),heatc,R('f_foes.js').replace('/*CARPARTS*/',car),R('g_men.js').replace('/*NADELINES*/',nadel),R('m_life.js'),R('n_zook.js'),R('k_watch.js'),R('h_day.js'),R('o_night.js'),R('i_ui.js'),'const BUILT=%d;'%(__import__('time').time()//60),R('r_smooth.js'),J])
 code=code.replace("fetch('art/say","fetch('art/say")
 
 code=rep(code,('near?0:.8','near?0:SHARP.fov'),('Math.min(real,.05); last=now;','Math.min(real,.05); last=now; if(inVR()) SHARP.tick(real);'))
@@ -68,3 +68,4 @@ code=code.replace('/*ARMS*/',R('p_arms.js'),1)
 
 code=code.replace('#cdd3da','#e8ebee')
 code=rep(code,("`art/gun_car${n}.webp`","`art/gun_car${n}.webp?v=3`"),("carMat.needsUpdate=true; }","carMat.normalScale.set(1.2,1.2); grain(carMat,{detail:22,tone:.4,bump:.3}); carMat.needsUpdate=true; } setTimeout(()=>{ carLook(); dressCar(); },1500);   // ready before it is needed, or it drives on as a black shape\n"))
+code=rep(code,('ref=2,roll=1,to}={}){','ref=2,roll=1,to,who,loud}={}){'),('s.buffer=pick(SND[name]);','s.buffer=pick(SND[name]); if(who) who.voice={b:s.buffer,t,r:rate,loud};'))
