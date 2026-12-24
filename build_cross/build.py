@@ -15,7 +15,7 @@ def rep(s,*pairs):
 helpers=cut('// ================= helpers','// ================= scene')
 stage=sys.argv[1] if len(sys.argv)>1 else 'all'
 if stage=='view':
-    code='\n'.join(['let game=null;',helpers,R('a_scene.js'),R('b_world.js'),R('c_forest.js').replace('/*RUINS*/',R('c_ruins.js')),R('d_holes.js'),R('view.js')])
+    code='\n'.join(['let game=null;',helpers,R('a_scene.js'),R('b_world.js'),R('q_props.js'),R('c_forest.js').replace('/*RUINS*/',R('c_ruins.js')),R('d_holes.js'),R('view.js')])
 else:
     exec(R('parts.py'))
 h=R('shell.html').replace('/*CSS*/',R('page.css')).replace('<!--BODY-->',R('page.html')).replace('/*CODE*/',code)
