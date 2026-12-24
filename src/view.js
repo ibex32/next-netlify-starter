@@ -36,18 +36,22 @@ export function room() {
 const glowMat = (c, o) => new T.MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: T.AdditiveBlending, depthWrite: false, fog: false });
 export class Blade {
   constructor(color, light = true) {
-    this.g = new T.Group(); this.beam = new T.Group(); this.g.add(this.beam); scene.add(this.g); this.k = 0; const L = BLADE.len;
+    this.tint = []; this.g = new T.Group(); this.beam = new T.Group(); this.g.add(this.beam); scene.add(this.g); this.k = 0; const L = BLADE.len;
     add(new T.CylinderGeometry(.018, .02, .24, 14), std('#aeb7ba', .3, .85), this.g, 0, -.02, 0); add(new T.CylinderGeometry(.0215, .0215, .11, 10), std('#22282b', .9), this.g, 0, -.04, 0); add(new T.CylinderGeometry(.027, .02, .025, 14), std('#737d81', .3, .9), this.g, 0, .092, 0);
     this.beam.position.y = BLADE.gap; const cap = r => new T.CapsuleGeometry(r, L - r * 2, 4, 10);
-    add(cap(.011), new T.MeshBasicMaterial({ color: '#fff', fog: false }), this.beam, 0, L / 2, 0); [[.018, .75], [.03, .28], [.052, .1]].forEach(([r, o]) => add(cap(r), glowMat(color, o), this.beam, 0, L / 2, 0));
+    add(cap(.011), new T.MeshBasicMaterial({ color: '#fff', fog: false }), this.beam, 0, L / 2, 0); [[.018, .75], [.03, .28], [.052, .1]].forEach(([r, o]) => this.tint.push(add(cap(r), glowMat(color, o), this.beam, 0, L / 2, 0).material));
     if (light) { this.light = new T.PointLight(color, 1.6, 3.2, 1.6); this.light.position.y = .55; this.g.add(this.light); }
     // trail
     this.n = 12; this.pts = Array.from({ length: this.n }, () => [v3(), v3()]); this.fresh = true; const geo = new T.BufferGeometry(), idx = [];
-    this.pos = new Float32Array(this.n * 6); const col = new Float32Array(this.n * 6), c = new T.Color(color);
-    for (let i = 0; i < this.n; i++) { const f = (1 - i / (this.n - 1)) ** 2 * .5; for (const j of [0, 1]) { const m = f * (j ? 1 : .35); col.set([c.r * m, c.g * m, c.b * m], (i * 2 + j) * 3); } if (i) idx.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2, i * 2 - 1, i * 2 + 1); }
+    this.pos = new Float32Array(this.n * 6); const col = this.col = new Float32Array(this.n * 6);
+    for (let i = 0; i < this.n; i++) { if (i) idx.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2, i * 2 - 1, i * 2 + 1); }
     geo.setAttribute('position', new T.BufferAttribute(this.pos, 3)); geo.setAttribute('color', new T.BufferAttribute(col, 3)); geo.setIndex(idx);
     this.trail = new T.Mesh(geo, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false })); this.trail.frustumCulled = false; scene.add(this.trail);
-    this.speed = 0; this.tip = v3();
+    this.speed = 0; this.tip = v3(); this.color(color);
+  }
+  color(hex) {
+    const c = new T.Color(hex); for (const m of this.tint) m.color.copy(c); this.light?.color.copy(c);
+    for (let i = 0; i < this.n; i++) for (const j of [0, 1]) { const m = (1 - i / (this.n - 1)) ** 2 * .5 * (j ? 1 : .35); this.col.set([c.r * m, c.g * m, c.b * m], (i * 2 + j) * 3); } this.trail.geometry.attributes.color.needsUpdate = true;
   }
   draw(pose, on, dt) {
     this.g.position.copy(pose.hilt); this.g.quaternion.setFromUnitVectors(Y, pose.dir);
@@ -64,7 +68,7 @@ export const place = (g, pose) => { g.position.copy(pose.hilt); g.quaternion.set
 
 export class Man {
   constructor() {
-    const g = this.g = new T.Group(); scene.add(g); const suit = std('#33393d', .75), plate = std('#8b9599', .45, .35), dark = std('#1d2124', .6);
+    const g = this.g = new T.Group(); scene.add(g); const suit = this.suit = std('#33393d', .75), plate = this.plate = std('#8b9599', .45, .35), dark = std('#1d2124', .6), glow = this.glow = new T.MeshBasicMaterial({ color: THEM });
     this.flash = [suit, plate].map(m => (m.emissive = new T.Color('#ff7a50'), m.emissiveIntensity = 0, m));
     const limb = (r1, r2, len, m) => { const o = new T.Group(); add(new T.CylinderGeometry(r2, r1, len, 12), m, o); add(new T.SphereGeometry(r1, 12, 8), m, o, 0, -len / 2, 0); add(new T.SphereGeometry(r2, 12, 8), m, o, 0, len / 2, 0); g.add(o); return o; };
     this.limbs = [['shL', 'elL', limb(.056, .046, .31, suit)], ['shR', 'elR', limb(.056, .046, .31, suit)], ['elL', 'haL', limb(.05, .036, .30, plate)], ['elR', 'haR', limb(.05, .036, .30, plate)],
@@ -76,17 +80,19 @@ export class Man {
     add(new T.LatheGeometry(prof, 24), suit, t).scale.set(1.12, 1, .74);
     const chest = add(new T.SphereGeometry(.17, 20, 14, 0, Math.PI * 2, 0, Math.PI * .62), plate, t, 0, .01, .035); chest.scale.set(1.08, 1.05, .68);
     for (const s of [-1, 1]) add(new T.SphereGeometry(.078, 14, 10), plate, t, s * .19, .1, 0).scale.set(1, .85, 1);
-    add(new T.BoxGeometry(.03, .12, .012), new T.MeshBasicMaterial({ color: THEM }), t, 0, .04, .148);
+    add(new T.BoxGeometry(.03, .12, .012), glow, t, 0, .04, .148);
     this.pelvis = add(new T.SphereGeometry(.15, 16, 12), dark, g); this.pelvis.scale.set(1.05, .72, .8);
     const h = this.head = new T.Group(); g.add(h); add(new T.CylinderGeometry(.045, .055, .14, 12), dark, h, 0, -.12, -.01);
-    add(new T.SphereGeometry(.112, 22, 18), plate, h).scale.set(.92, 1.15, 1.04); add(new T.SphereGeometry(.108, 22, 12, 0, Math.PI, 1.15, .62), dark, h, 0, .01, .012).scale.set(.95, 1.1, 1.08); add(new T.BoxGeometry(.13, .012, .01), new T.MeshBasicMaterial({ color: THEM }), h, 0, .015, .123);
+    add(new T.SphereGeometry(.112, 22, 18), plate, h).scale.set(.92, 1.15, 1.04); add(new T.SphereGeometry(.108, 22, 12, 0, Math.PI, 1.15, .62), dark, h, 0, .01, .012).scale.set(.95, 1.1, 1.08); add(new T.BoxGeometry(.13, .012, .01), glow, h, 0, .015, .123);
+    this.crest = add(new T.BoxGeometry(.016, .05, .2), plate, h, 0, .118, -.02); this.wings = [-1, 1].map(s => { const o = add(new T.BoxGeometry(.012, .13, .12), plate, h, s * .125, -.05, -.03); o.rotation.set(0, -s * .35, s * .45); return o; });
     const sh = canvasTex(128, 128, x => { const r = x.createRadialGradient(64, 64, 4, 64, 64, 64); r.addColorStop(0, '#000c'); r.addColorStop(1, '#0000'); x.fillStyle = r; x.fillRect(0, 0, 128, 128); }); sh.draw();
     this.shade = add(new T.PlaneGeometry(1, 1.1), new T.MeshBasicMaterial({ map: sh.t, transparent: true, depthWrite: false }), g); this.shade.rotation.x = -Math.PI / 2; this.hurt = 0;
   }
+  look(w) { this.suit.color.set(w.suit); this.plate.color.set(w.plate); this.glow.color.set(w.blade); this.crest.visible = !!w.crest; for (const o of this.wings) o.visible = !!w.wings; this.torso.scale.set(w.slim ? .88 : 1, 1, w.slim ? .9 : 1); }
   draw(b, f, head, dt) {
     for (const [a, c, o] of this.limbs) { o.position.copy(b[a]).add(b[c]).multiplyScalar(.5); o.quaternion.setFromUnitVectors(Y, d.subVectors(b[c], b[a]).normalize()); }
-    for (const [k, o] of this.hands) o.position.copy(b[k]); for (const [k, o] of this.feet) { o.position.copy(b[k]); o.rotation.y = k === 'ftL' ? .5 : 0; }
-    this.torso.position.copy(b.chest); this.torso.rotation.set(f.lean * .22, f.twist * .55, 0, 'YXZ'); this.pelvis.position.copy(b.pelvis); this.pelvis.rotation.y = f.twist * .27;
+    for (const [k, o] of this.hands) o.position.copy(b[k]); for (const [k, o] of this.feet) { o.position.copy(b[k]); const ft = b.feet[k === 'ftL' ? 'L' : 'R']; o.rotation.set(ft.t < 1 ? Math.sin(ft.t * Math.PI) * .35 : 0, ft.yaw, 0, 'YXZ'); }
+    this.torso.position.copy(b.chest); this.torso.rotation.set(b.pitch, b.yaw, b.roll, 'YXZ'); this.pelvis.position.copy(b.pelvis); this.pelvis.rotation.set(b.pitch * .4, b.hipYaw, b.roll * .4, 'YXZ');
     this.head.position.copy(b.head); this.head.lookAt(head); this.shade.position.set(b.pelvis.x, .008, b.pelvis.z);
     this.hurt = Math.max(0, this.hurt - dt * 3); for (const m of this.flash) m.emissiveIntensity = this.hurt;
   }

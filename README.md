@@ -5,10 +5,12 @@ Open `index.html` over HTTPS in the Quest browser and press Enter VR. No build s
 | File | Job |
 |---|---|
 | `src/tuning.js` | Speeds, timings, distances, scoring rules. Change these first. |
-| `src/lines.js` | The style: six attack lines, the guard for each, the opponent's stances. Swap it to teach another style. |
-| `src/fighter.js` | The opponent: wind-up, feint, strike, recover, parry, stagger. |
+| `src/opponents.js` | The three opponents: guards, attacks, steps, rhythm, temper and colours. Add one here. |
+| `src/styles.js` | The wider style library, for future opponents. Data only. |
+| `src/lines.js` | The six lines you defend and the guard that stops each. |
+| `src/fighter.js` | How an opponent thinks and moves: wind-up, feint, strike, recover, parry, stagger, and how the body carries it. |
 | `src/engine.js` | The duel: blade collision, parry strength, cut scoring, adaptive speed. |
-| `src/body.js`, `src/geom.js` | Joints and hit zones; segment and sword maths. |
+| `src/body.js`, `src/geom.js` | Feet, hips, trunk, joints and hit zones; segment and sword maths. |
 | `src/view.js`, `src/audio.js`, `src/main.js` | Drawing, sound, controls and menus. |
 
 The engine has no graphics or browser code, so fights can be simulated: `npm install`, then `npm test`.

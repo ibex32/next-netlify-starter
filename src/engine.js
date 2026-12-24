@@ -4,6 +4,7 @@ import { BLADE, RULES, SPEED, TIME, CUT } from './tuning.js';
 import { LINES, FLOWS, guard } from './lines.js';
 import { Fighter } from './fighter.js';
 import { Body } from './body.js';
+import { OPPONENTS } from './opponents.js';
 
 const a0 = v3(), a1 = v3(), b0 = v3(), b1 = v3(), p = v3(), q = v3(), vel = v3(), hit = {}, near = {};
 
@@ -21,9 +22,9 @@ class Stroke {
 }
 
 export class Duel {
-  constructor({ mode = 'drill', history = null, speed = null, rand = Math.random } = {}) {
-    this.mode = mode; this.rand = rand; this.f = new Fighter(rand); this.body = new Body();
-    this.f.varied = mode !== 'learn'; if (mode === 'duel') this.f.ward = 1; if (mode === 'learn') { this.f.loose = 0; this.f.floor = CUT.learn; }
+  constructor({ mode = 'drill', opp = 'falk', history = null, speed = null, rand = Math.random } = {}) {
+    this.mode = mode; this.rand = rand; this.who = typeof opp === 'string' ? OPPONENTS[opp] : opp; this.can = [...new Set(this.who.moves.map(m => m.line))].sort(); this.f = new Fighter(rand, this.who); this.body = new Body();
+    this.f.varied = mode !== 'learn'; if (mode === 'learn') { this.f.loose = 0; this.f.floor = CUT.learn; }
     this.f.speed = mode === 'learn' ? SPEED.learn : clamp(speed ?? SPEED.start, SPEED.start, SPEED.max); this.blow = 0;
     this.me = { pose: new Pose(), want: new Pose(), on: true, live: true, lag: false, short: 0, stroke: new Stroke(), seen: false };
     this.lines = LINES.map(() => ({ n: 0, ok: 0, strong: 0, ms: 0 })); this.history = history;
@@ -33,12 +34,12 @@ export class Duel {
   emit(type, o = {}) { this.events.push({ type, ...o }); }
 
   pick(from = null) {                             // the lines you miss come up more often
-    if (this.mode === 'learn') return this.thrown % 6;
-    const w = this.lines.map((l, i) => { const h = this.history?.[i] ?? { n: 0, ok: 0 }, n = l.n * 2 + h.n, ok = l.ok * 2 + h.ok; return from && !from.includes(i) ? 0 : .3 + (n - ok + 1) / (n + 2); });
-    let r = this.rand() * w.reduce((x, y) => x + y); for (let i = 0; i < 6; i++) if (w[i] && (r -= w[i]) <= 0) return i; return from?.[0] ?? 5;
+    if (this.mode === 'learn') return this.can[this.thrown % this.can.length];
+    const w = this.lines.map((l, i) => { const h = this.history?.[i] ?? { n: 0, ok: 0 }, n = l.n * 2 + h.n, ok = l.ok * 2 + h.ok; return !this.can.includes(i) || (from && !from.includes(i)) ? 0 : this.who.moves.reduce((s, m) => s + (m.line === i ? m.w ?? 1 : 0), 0) * (.3 + (n - ok + 1) / (n + 2)); });
+    let r = this.rand() * w.reduce((x, y) => x + y); for (let i = 0; i < 6; i++) if (w[i] && (r -= w[i]) <= 0) return i; return this.can.find(i => !from || from.includes(i)) ?? this.can[0];
   }
   combo(first) {                                  // one, two, sometimes three more, each flowing out of the last
-    if (this.mode === 'learn') return []; const { f } = this, [a, b] = RULES.combo, p = clamp(a + (b - a) * (f.speed - .6) / .6, 0, b), out = []; let at = first;
+    if (this.mode === 'learn') return []; const { f } = this, [a, b] = RULES.combo, p = clamp((a + (b - a) * (f.speed - .6) / .6) * this.who.feel.chain, 0, .9), out = []; let at = first;
     while (out.length < 3 && this.rand() < p * .8 ** out.length) out.push(at = this.pick(FLOWS[at])); return out;
   }
   adapt(ok) {
@@ -58,7 +59,7 @@ export class Duel {
 
   watch(before) {                                 // a new blow has begun, or one has been launched
     const { f } = this;
-    if (f.blow !== this.blow) { if (this.blow && !this.counted) this.emit('miss', { line: this.was }); this.blow = f.blow; this.thrown++; this.counted = false; this.emit('tell', { line: f.line, link: f.scale < 1 }); }
+    if (f.blow !== this.blow) { if (this.blow && !this.counted) this.emit('miss', { line: this.was }); this.blow = f.blow; this.thrown++; this.counted = false; this.emit('tell', { line: f.line, name: f.move.name, link: f.scale < 1 }); }
     if (f.state === 'strike' && before !== 'strike') this.emit('lunge', { at: f.root.clone(), line: f.line }); this.was = f.line;
   }
   // Decide what the opponent does next.
@@ -76,13 +77,13 @@ export class Duel {
       }
       this.threatT = 0; this.next -= dt;
       if (this.next <= 0) {
-        const total = this.mode === 'learn' ? RULES.learn : RULES.drill;
+        const total = this.mode === 'learn' ? this.can.length * 2 : RULES.drill;
         if (this.mode !== 'duel' && this.thrown >= total) return this.finish();
         const line = this.pick();
-        if (this.mode !== 'learn' && f.speed >= RULES.feintFrom && this.rand() < .3) f.feint((line + 1 + (this.rand() * 5 | 0)) % 6, line);
+        if (this.mode !== 'learn' && f.speed >= RULES.feintFrom && this.rand() < .25 * this.who.feint) { const o = this.can.filter(i => i !== line); f.feint(o[this.rand() * o.length | 0], line); }
         else f.attack(line, this.riposte, this.combo(line));
         this.riposte = false;
-        const [lo, hi] = TIME.gap; this.next = (lo + this.rand() * (hi - lo)) / f.speed;
+        const [lo, hi] = TIME.gap; this.next = (lo + this.rand() * (hi - lo)) * this.who.feel.gap / f.speed;
       }
     }
     this.ghost = this.mode === 'learn' && ['tell', 'strike'].includes(f.state) ? guard(f.line, input.head, this.ghost ?? new Pose()) : null;
@@ -147,7 +148,7 @@ this.me.pose.tip(p); return p.distanceTo(this.f.eyes) < 1.45;
   parry(s, at) {
     const { f } = this, strong = s < RULES.weakAt, ms = f.state === 'strike' ? Math.round((f.dur('strike') - f.t) * 1000) : 0, L = this.lines[f.line];
     this.counted = true; L.n++; L.ok++; L.ms += Math.max(0, ms); if (strong) L.strong++;
-    this.emit('parry', { line: f.line, strong, more: f.queue.length > 0, ms: Math.max(0, ms), at: at.clone() }); f.parried(strong); this.adapt(true); this.next = Math.max(this.next, strong ? .25 : .05);
+    this.emit('parry', { line: f.line, name: f.move.name, strong, more: f.queue.length > 0, ms: Math.max(0, ms), at: at.clone() }); f.parried(strong); this.adapt(true); this.next = Math.max(this.next, strong ? .25 : .05);
   }
   theirs(o, head) {
     const { f } = this; o.base(b0); o.tip(b1);
@@ -155,7 +156,7 @@ this.me.pose.tip(p); return p.distanceTo(this.f.eyes) < 1.45;
     if (segSeg(p, p, b0, b1, near).d < .13 + BLADE.r) zone = 'head';
     else { p.set(head.x, head.y - .3, head.z + .07); q.set(head.x, head.y - .75, head.z + .07); if (segSeg(p, q, b0, b1, near).d < .17 + BLADE.r) zone = 'body'; }
     if (!zone) return;
-    f.landed = true; this.counted = true; this.lines[f.line].n++; this.score[1]++; this.adapt(false); this.emit('hurt', { line: f.line, zone, at: near.at.clone() }); this.checkWin();
+    f.landed = true; this.counted = true; this.lines[f.line].n++; this.score[1]++; this.adapt(false); this.emit('hurt', { line: f.line, name: f.move.name, zone, at: near.at.clone() }); this.checkWin();
   }
   mine() {
     const { me, f } = this; me.pose.base(a0).lerp(me.pose.tip(a1), RULES.edge); let z = null;
@@ -172,7 +173,7 @@ this.me.pose.tip(p); return p.distanceTo(this.f.eyes) < 1.45;
   checkWin() { if (this.mode === 'duel' && Math.max(...this.score) >= RULES.duelTo) this.finish(); }
   finish() {
     this.done = true; const n = this.lines.reduce((s, l) => s + l.n, 0), ok = this.lines.reduce((s, l) => s + l.ok, 0), ms = this.lines.reduce((s, l) => s + l.ms, 0);
-    this.result = { mode: this.mode, score: [...this.score], n, ok, strong: this.lines.reduce((s, l) => s + l.strong, 0), ms: ok ? Math.round(ms / ok) : null, best: this.best, speed: this.f.speed, lines: this.lines, short: this.short };
+    this.result = { mode: this.mode, who: this.who.id, score: [...this.score], n, ok, strong: this.lines.reduce((s, l) => s + l.strong, 0), ms: ok ? Math.round(ms / ok) : null, best: this.best, speed: this.f.speed, lines: this.lines, short: this.short };
     this.emit('end', this.result);
   }
 }
