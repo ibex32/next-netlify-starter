@@ -16,14 +16,14 @@ form{display:grid;gap:12px}:focus-visible{outline:3px solid #ff6b3d;outline-offs
 <main id="idle" hidden><h1>Waiting for a game</h1><p id="which"></p><button class="quiet" id="change">Change code</button></main>
 <script>
 // One screen, one code. Listens to every game on that code and shows the one that started most recently.
-const GAMES=[{id:'trench',name:'Stand To',src:c=>'/live#'+c},{id:'keeper',name:'Safe Hands',src:c=>'https://keeper.ruddler.uk/watch#'+c}];
+const GAMES=[{id:'trench',name:'Stand To',src(c){ return (this.hill?'/hill#':'/live#')+c; }},{id:'keeper',name:'Safe Hands',src:c=>'https://keeper.ruddler.uk/watch#'+c}];
 const QUIET=4000, LINGER=20000, KEY='family-code', $=s=>document.querySelector(s), tidy=t=>String(t||'').toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g,'').slice(0,8);
 let code='', on=null, frame=null;
 try{ code=tidy(localStorage.getItem(KEY)); }catch{} { const h=tidy(location.hash.slice(1)); if(h.length===8) code=h; } if(code.length!==8) code='';
 const save=()=>{ try{ code?localStorage.setItem(KEY,code):localStorage.removeItem(KEY); }catch{} };
 function listen(g){ if(!code||g.ws) return; const w=g.ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/api/'+code+'/live?as=peek&game='+g.id);
   w.onopen=()=>{ g.tries=0; };
-  w.onmessage=e=>{ if(e.data==='pong') return; const t=performance.now(); if(t-g.last>QUIET) g.began=t; g.last=t; if(g!==on) pick(); };
+  w.onmessage=e=>{ if(e.data==='pong') return; if(g.id==='trench'){ const h=e.data.startsWith('{"x":1'); if(e.data[0]==='{'&&e.data.length>40&&h!==!!g.hill){ g.hill=h; if(g===on){ on=null; } } } const t=performance.now(); if(t-g.last>QUIET) g.began=t; g.last=t; if(g!==on) pick(); };
   w.onclose=()=>{ if(g.ws!==w) return; g.ws=null; setTimeout(()=>listen(g),Math.min(15e3,1500*2**g.tries++)); }; }
 function show(g){ if(on===g) return; on=g; frame?.remove(); frame=null; if(g){ frame=document.createElement('iframe'); frame.allow='autoplay; fullscreen'; frame.title=g.name; frame.src=g.src(code); document.body.append(frame); } draw(); }
 function pick(){ const t=performance.now(), live=GAMES.filter(g=>t-g.last<QUIET).sort((a,b)=>b.began-a.began)[0]; if(live) show(live); else if(on&&t-on.last>LINGER) show(null); }

@@ -32,5 +32,5 @@ vr=_r.sub(r"\$\('#note'\)\.textContent=vrOK\?'[^']*':'[^']*'","$('#note').textCo
 tune='\n'.join(I[find('const TUNE = {'):find('// mag, seconds per shot')]).replace('ally: 1.25,','').replace("const EYE=1.62, GROUND=1.0, TOP=1.36, PZ=-.95, BACK=1.0, BACKTOP=2.4, KEY='stand-to-v1';","const EYE=1.62;")
 guns=cut('const GUNS = [','const MATES')
 J=rep(R('j_loop.js'),('/*INPUT*/',inp),('/*HANDS*/',hnd),('/*VR*/',vr),('/*SIZE*/',''))
-code='\n'.join(['let game=null; const WATCH=false;',tune,guns,helpers,R('a_scene.js'),R('b_world.js'),R('c_forest.js'),R('d_holes.js'),sol,wep,par,aud,R('e_core.js'),heatc,R('f_foes.js').replace('/*CARPARTS*/',car),R('g_men.js').replace('/*NADELINES*/',nadel),R('h_day.js'),R('i_ui.js'),J])
+code='\n'.join(['let game=null; const WATCH=false;',tune,guns,helpers,R('a_scene.js'),R('b_world.js'),R('c_forest.js'),R('d_holes.js'),sol,wep,par,aud,R('e_core.js'),heatc,R('f_foes.js').replace('/*CARPARTS*/',car),R('g_men.js').replace('/*NADELINES*/',nadel),R('k_watch.js'),R('h_day.js'),R('i_ui.js'),J])
 code=code.replace("fetch('art/say","fetch('art/say")
