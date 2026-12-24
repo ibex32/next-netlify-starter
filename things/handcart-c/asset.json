@@ -1,0 +1,58 @@
+{
+ "id": "handcart-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "yard",
+ "seed": 253,
+ "options": {
+  "what": "cart",
+  "wood": "timber/weathered",
+  "wonk": 0.59,
+  "moss": 0.02,
+  "W": 0.87,
+  "D": 1.52,
+  "size": 0.6,
+  "load": 1.0
+ },
+ "size": [
+  1.31,
+  1.26,
+  2.79
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2040,
+   "pieces": 3,
+   "mb": 0.12
+  },
+  "headset": {
+   "triangles": 960,
+   "pieces": 3,
+   "mb": 0.06
+  },
+  "far": {
+   "triangles": 544,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "hit": {
+   "triangles": 760,
+   "pieces": 3,
+   "mb": 0.05
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.8,
+  "most": 39.7,
+  "worst": 126.0,
+  "false_most": 32.5
+ },
+ "matter": [
+  "bark/oak",
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,56 @@
+{
+ "id": "fence-rail-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "yard",
+ "seed": 243,
+ "options": {
+  "what": "rail",
+  "wood": "timber/weathered",
+  "wonk": 0.81,
+  "moss": 0.09,
+  "W": 2.6,
+  "H": 1.2,
+  "rails": 2.0,
+  "gap": 0.0
+ },
+ "size": [
+  2.84,
+  1.79,
+  0.22
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 252,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.3,
+  "most": 9.8,
+  "worst": 14.3,
+  "false_most": 10.5
+ },
+ "matter": [
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

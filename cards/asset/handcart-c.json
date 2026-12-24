@@ -1,0 +1,37 @@
+{
+ "id": "asset/handcart-c",
+ "level": "asset",
+ "name": "Handcart C",
+ "aka": [
+  "cart",
+  "barrow"
+ ],
+ "says": "two-wheeled handcart with spoked wheels and shafts, some loaded with logs",
+ "tags": [
+  "street",
+  "village",
+  "transport"
+ ],
+ "files": "things/handcart-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak",
+  "matter/timber/brown",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/yard.py",
+ "seed": 253,
+ "options": {
+  "what": "cart",
+  "wood": "timber/weathered",
+  "wonk": 0.59,
+  "moss": 0.02,
+  "W": 0.87,
+  "D": 1.52,
+  "size": 0.6,
+  "load": 1.0
+ }
+}

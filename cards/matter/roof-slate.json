@@ -1,0 +1,20 @@
+{
+ "id": "matter/roof/slate",
+ "level": "matter",
+ "name": "Stone slates",
+ "says": "dark grey split stone roof slates",
+ "aka": [],
+ "tags": [
+  "roof",
+  "house",
+  "village"
+ ],
+ "size": [
+  5.6,
+  5.6
+ ],
+ "source": "polyhaven/roof_slates_03",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

@@ -1,0 +1,34 @@
+{
+ "id": "asset/fence-rail-b",
+ "level": "asset",
+ "name": "Rail fence B",
+ "aka": [
+  "paddock fence"
+ ],
+ "says": "rough post and rail fence, some with a rail down",
+ "tags": [
+  "yard",
+  "village",
+  "fence"
+ ],
+ "files": "things/fence-rail-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/yard.py",
+ "seed": 243,
+ "options": {
+  "what": "rail",
+  "wood": "timber/weathered",
+  "wonk": 0.81,
+  "moss": 0.09,
+  "W": 2.6,
+  "H": 1.2,
+  "rails": 2.0,
+  "gap": 0.0
+ }
+}

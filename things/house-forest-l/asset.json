@@ -1,0 +1,110 @@
+{
+ "id": "house-forest-l",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "house",
+ "seed": 285,
+ "options": {
+  "style": "forest",
+  "kind": "longhouse",
+  "W": 6.17,
+  "D": 14.1,
+  "storeys": 1.0,
+  "H1": 2.18,
+  "H2": 1.95,
+  "jet": 0.02,
+  "rise": 3.76,
+  "cover": "thatch",
+  "wood": "timber/silver",
+  "frame": "close",
+  "wall1": "soot",
+  "wall2": "boards",
+  "gab": "boards",
+  "wing": 0.0,
+  "shed": 1.0,
+  "dormer": 0.0,
+  "porch": 0.0,
+  "chim": "none",
+  "moss": 0.05,
+  "bald": 0.0,
+  "patch": 0.0,
+  "shut": 0.3,
+  "lit": 0.2,
+  "tone": 0.19,
+  "lean": -0.007,
+  "leany": 0.001,
+  "twist": 0.01,
+  "sink": 0.07,
+  "bulge": 0.03,
+  "sag": 0.11,
+  "shore": 0.0
+ },
+ "size": [
+  8.71,
+  8.79,
+  15.31
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 31504,
+   "pieces": 8,
+   "mb": 1.69
+  },
+  "headset": {
+   "triangles": 5392,
+   "pieces": 8,
+   "mb": 0.33
+  },
+  "far": {
+   "triangles": 1914,
+   "pieces": 6,
+   "mb": 0.11
+  },
+  "hit": {
+   "triangles": 5748,
+   "pieces": 8,
+   "mb": 0.35
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.8,
+  "most": 19.7,
+  "worst": 242.5,
+  "false_most": 15.3
+ },
+ "matter": [
+  "glass/dark",
+  "glass/lit",
+  "iron/forged",
+  "plaster/soot",
+  "roof/thatch",
+  "stone/slates",
+  "timber/brown",
+  "timber/silver"
+ ],
+ "lit": [
+  [
+   -2.05,
+   1.43,
+   7.17
+  ],
+  [
+   -3.2,
+   1.48,
+   -1.13
+  ],
+  [
+   -3.21,
+   1.65,
+   2.78
+  ]
+ ],
+ "smoke": [
+  [
+   -0.04,
+   6.4,
+   2.72
+  ]
+ ]
+}

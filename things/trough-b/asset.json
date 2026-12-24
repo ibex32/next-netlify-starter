@@ -1,0 +1,54 @@
+{
+ "id": "trough-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "yard",
+ "seed": 254,
+ "options": {
+  "what": "trough",
+  "wood": "timber/weathered",
+  "wonk": 0.26,
+  "moss": 0.7,
+  "W": 1.22
+ },
+ "size": [
+  1.22,
+  0.57,
+  0.64
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 310,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 86,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 86,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 86,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.5,
+  "most": 4.2,
+  "worst": 10.7,
+  "false_most": 6.2
+ },
+ "matter": [
+  "glass/dark",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

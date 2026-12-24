@@ -1,0 +1,21 @@
+{
+ "id": "matter/timber/silver",
+ "level": "matter",
+ "name": "Silvered boards",
+ "says": "old boards gone silver grey in the weather",
+ "aka": [],
+ "tags": [
+  "wall",
+  "roof",
+  "house",
+  "village"
+ ],
+ "size": [
+  2.0,
+  2.0
+ ],
+ "source": "matter/timber/weathered",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

@@ -4,61 +4,101 @@
  "state": "new",
  "faults": [],
  "recipe": "house",
- "seed": 5,
+ "seed": 222,
  "options": {
   "style": "fen",
-  "W": 4.6,
-  "D": 6.4,
-  "rise": 3.8,
+  "kind": "longhouse",
+  "W": 5.87,
+  "D": 13.97,
   "storeys": 1.0,
-  "lit": 1.0
+  "H1": 2.26,
+  "H2": 2.04,
+  "jet": 0.29,
+  "rise": 3.79,
+  "cover": "thatch",
+  "wood": "timber/silver",
+  "frame": "few",
+  "wall1": "boards",
+  "wall2": "daub",
+  "gab": "boards",
+  "wing": 0.0,
+  "shed": 1.0,
+  "dormer": 2.0,
+  "porch": 0.0,
+  "chim": "end",
+  "moss": 0.53,
+  "bald": 0.19,
+  "patch": 0.0,
+  "shut": 0.31,
+  "lit": 0.27,
+  "tone": -0.12,
+  "lean": 0.02,
+  "leany": 0.017,
+  "twist": -0.31,
+  "sink": 0.13,
+  "bulge": 0.05,
+  "sag": 0.14,
+  "shore": 1.0
  },
  "size": [
-  5.89,
-  9.15,
-  9.39
+  10.14,
+  9.59,
+  17.28
  ],
  "tiers": {
   "pc": {
-   "triangles": 27186,
-   "pieces": 6,
-   "mb": 1.54
+   "triangles": 39556,
+   "pieces": 7,
+   "mb": 2.22
   },
   "headset": {
-   "triangles": 5042,
-   "pieces": 7,
-   "mb": 0.32
+   "triangles": 9304,
+   "pieces": 6,
+   "mb": 0.58
   },
   "far": {
-   "triangles": 1510,
-   "pieces": 6,
-   "mb": 0.1
+   "triangles": 3096,
+   "pieces": 5,
+   "mb": 0.2
   },
   "hit": {
-   "triangles": 3170,
+   "triangles": 9462,
    "pieces": 6,
-   "mb": 0.2
+   "mb": 0.58
   }
  },
  "hit_strays_mm": {
-  "typical": 3.2,
-  "most": 19.3,
-  "worst": 840.3,
-  "false_most": 13.5
+  "typical": 2.9,
+  "most": 18.8,
+  "worst": 840.9,
+  "false_most": 16.1
  },
  "matter": [
   "glass/dark",
   "glass/lit",
   "iron/forged",
+  "roof/thatch",
   "stone/slates",
   "timber/brown",
-  "timber/weathered"
+  "timber/silver"
  ],
  "lit": [
   [
-   1.05,
-   2.45,
-   3.32
+   -1.95,
+   2.36,
+   7.06
+  ],
+  [
+   -2.62,
+   4.13,
+   2.84
+  ]
+ ],
+ "smoke": [
+  [
+   -0.45,
+   8.03,
+   -7.41
   ]
  ]
 }

@@ -1,0 +1,99 @@
+{
+ "id": "house-forest-n",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "house",
+ "seed": 299,
+ "options": {
+  "style": "forest",
+  "kind": "cottage",
+  "W": 5.43,
+  "D": 7.87,
+  "storeys": 1.0,
+  "H1": 2.27,
+  "H2": 1.87,
+  "jet": 0.24,
+  "rise": 3.37,
+  "cover": "shingle",
+  "wood": "timber/weathered",
+  "frame": "tall",
+  "wall1": "soot",
+  "wall2": "soot",
+  "gab": "boards",
+  "wing": 0.0,
+  "shed": 1.0,
+  "dormer": 0.0,
+  "porch": 1.0,
+  "chim": "end",
+  "moss": 0.58,
+  "bald": 0.2,
+  "patch": 0.54,
+  "shut": 0.33,
+  "lit": 0.16,
+  "tone": 0.02,
+  "lean": 0.035,
+  "leany": -0.015,
+  "twist": -0.11,
+  "sink": 0.04,
+  "bulge": 0.1,
+  "sag": 0.25,
+  "shore": 1.0
+ },
+ "size": [
+  9.46,
+  8.32,
+  10.06
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 31286,
+   "pieces": 7,
+   "mb": 1.73
+  },
+  "headset": {
+   "triangles": 3614,
+   "pieces": 8,
+   "mb": 0.23
+  },
+  "far": {
+   "triangles": 1490,
+   "pieces": 7,
+   "mb": 0.1
+  },
+  "hit": {
+   "triangles": 2962,
+   "pieces": 7,
+   "mb": 0.19
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 6.6,
+  "most": 28.1,
+  "worst": 455.4,
+  "false_most": 24.8
+ },
+ "matter": [
+  "glass/dark",
+  "glass/lit",
+  "iron/forged",
+  "plaster/soot",
+  "stone/slates",
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "lit": [
+  [
+   -1.81,
+   1.63,
+   -3.99
+  ]
+ ],
+ "smoke": [
+  [
+   0.82,
+   7.01,
+   -4.1
+  ]
+ ]
+}

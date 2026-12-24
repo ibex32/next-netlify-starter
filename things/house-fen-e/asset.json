@@ -4,61 +4,122 @@
  "state": "new",
  "faults": [],
  "recipe": "house",
- "seed": 149,
+ "seed": 250,
  "options": {
   "style": "fen",
-  "W": 5.6,
-  "D": 8.6,
-  "rise": 4.7,
+  "kind": "cottage",
+  "W": 4.99,
+  "D": 5.76,
   "storeys": 1.0,
-  "lit": 2.0
+  "H1": 2.33,
+  "H2": 1.95,
+  "jet": 0.44,
+  "rise": 3.87,
+  "cover": "thatch",
+  "wood": "timber/weathered",
+  "frame": "tall",
+  "wall1": "boards",
+  "wall2": "ochre",
+  "gab": "daub",
+  "wing": 0.0,
+  "shed": 0.0,
+  "dormer": 0.0,
+  "porch": 0.0,
+  "chim": "ridge",
+  "moss": 0.3,
+  "bald": 0.04,
+  "patch": 0.17,
+  "shut": 0.38,
+  "lit": 0.17,
+  "tone": -0.1,
+  "lean": -0.018,
+  "leany": -0.002,
+  "twist": -0.08,
+  "sink": 0.09,
+  "bulge": 0.06,
+  "sag": 0.14,
+  "shore": 0.0
  },
  "size": [
-  6.89,
-  10.05,
-  11.59
+  6.43,
+  10.0,
+  9.01
  ],
  "tiers": {
   "pc": {
-   "triangles": 37088,
-   "pieces": 6,
-   "mb": 2.13
+   "triangles": 18464,
+   "pieces": 8,
+   "mb": 1.04
   },
   "headset": {
-   "triangles": 6016,
-   "pieces": 7,
-   "mb": 0.38
+   "triangles": 4850,
+   "pieces": 8,
+   "mb": 0.31
   },
   "far": {
-   "triangles": 1632,
-   "pieces": 6,
-   "mb": 0.11
+   "triangles": 1556,
+   "pieces": 7,
+   "mb": 0.1
   },
   "hit": {
-   "triangles": 3684,
-   "pieces": 6,
-   "mb": 0.23
+   "triangles": 4112,
+   "pieces": 8,
+   "mb": 0.26
   }
  },
  "hit_strays_mm": {
-  "typical": 3.7,
-  "most": 19.5,
-  "worst": 873.5,
-  "false_most": 14.5
+  "typical": 2.3,
+  "most": 15.7,
+  "worst": 872.0,
+  "false_most": 12.4
  },
  "matter": [
   "glass/dark",
   "glass/lit",
   "iron/forged",
+  "plaster/ochre",
+  "roof/thatch",
   "stone/slates",
   "timber/brown",
   "timber/weathered"
  ],
  "lit": [
   [
-   1.55,
-   2.45,
-   4.42
+   1.38,
+   2.51,
+   3.01
+  ],
+  [
+   -1.46,
+   2.6,
+   -2.98
+  ],
+  [
+   -2.62,
+   2.68,
+   -1.9
+  ],
+  [
+   -2.63,
+   2.58,
+   -0.22
+  ],
+  [
+   -0.1,
+   4.67,
+   3.02
+  ],
+  [
+   -0.04,
+   4.58,
+   -3.02
+  ]
+ ],
+ "smoke": [
+  [
+   -0.09,
+   8.66,
+   -1.38
   ]
  ]
 }

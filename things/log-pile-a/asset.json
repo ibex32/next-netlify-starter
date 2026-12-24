@@ -1,0 +1,57 @@
+{
+ "id": "log-pile-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "yard",
+ "seed": 228,
+ "options": {
+  "what": "logs",
+  "wood": "timber/silver",
+  "wonk": 0.56,
+  "moss": 0.4,
+  "W": 2.08,
+  "H": 1.42,
+  "roof": 1.0
+ },
+ "size": [
+  2.77,
+  2.65,
+  1.43
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 4296,
+   "pieces": 3,
+   "mb": 0.2
+  },
+  "headset": {
+   "triangles": 1804,
+   "pieces": 4,
+   "mb": 0.09
+  },
+  "far": {
+   "triangles": 168,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1976,
+   "pieces": 3,
+   "mb": 0.1
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 13.9,
+  "most": 49.8,
+  "worst": 142.6,
+  "false_most": 52.6
+ },
+ "matter": [
+  "bark/oak",
+  "timber/brown",
+  "timber/silver"
+ ],
+ "lit": [],
+ "smoke": []
+}

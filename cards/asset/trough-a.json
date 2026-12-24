@@ -1,0 +1,31 @@
+{
+ "id": "asset/trough-a",
+ "level": "asset",
+ "name": "Trough A",
+ "aka": [
+  "water trough"
+ ],
+ "says": "wooden water trough, black with wet",
+ "tags": [
+  "yard",
+  "village",
+  "water"
+ ],
+ "files": "things/trough-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/silver"
+ ],
+ "recipe": "forge/assets/yard.py",
+ "seed": 247,
+ "options": {
+  "what": "trough",
+  "wood": "timber/silver",
+  "wonk": 0.79,
+  "moss": 0.48,
+  "W": 1.78
+ }
+}

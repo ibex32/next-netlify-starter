@@ -1,19 +1,19 @@
 {
  "id": "asset/house-forest-i",
  "level": "asset",
- "name": "Timber house I",
+ "name": "Village house I",
  "aka": [
   "cottage",
   "dwelling",
-  "half-timbered"
+  "half-timbered",
+  "hall",
+  "longhouse",
+  "workshop"
  ],
- "says": "two-storey timber-framed house, daub walls on a stone foot, steep sagging shingle roof with moss, stone chimney",
+ "says": "timber, stone or daub house, each with its own plan, roof and repairs: cottage, hut, longhouse, townhouse, workshop or hall, some with a wing, lean-to, porch or dormers, some leaning",
  "tags": [
   "village",
   "street",
-  "forest",
-  "aschehafen",
-  "medieval",
   "building"
  ],
  "files": "things/house-forest-i/",
@@ -24,17 +24,46 @@
  "uses": [
   "matter/iron/forged",
   "matter/plaster/rough",
+  "matter/roof/thatch",
   "matter/stone/slates",
   "matter/timber/brown",
   "matter/timber/weathered"
  ],
  "recipe": "forge/assets/house.py",
- "seed": 97,
+ "seed": 264,
  "options": {
-  "W": 5.0,
-  "D": 6.8,
-  "rise": 5.0,
-  "lit": 2.0,
-  "jet": 0.42
+  "style": "forest",
+  "kind": "cottage",
+  "W": 5.37,
+  "D": 6.06,
+  "storeys": 1.0,
+  "H1": 2.13,
+  "H2": 1.85,
+  "jet": 0.32,
+  "rise": 3.36,
+  "cover": "thatch",
+  "wood": "timber/weathered",
+  "frame": "square",
+  "wall1": "daub",
+  "wall2": "daub",
+  "gab": "boards",
+  "wing": 0.0,
+  "shed": 0.0,
+  "dormer": 0.0,
+  "porch": 0.0,
+  "chim": "none",
+  "moss": 0.53,
+  "bald": 0.0,
+  "patch": 0.86,
+  "shut": 0.12,
+  "lit": 0.57,
+  "tone": 0.07,
+  "lean": 0.006,
+  "leany": -0.005,
+  "twist": 0.18,
+  "sink": 0.13,
+  "bulge": 0.02,
+  "sag": 0.15,
+  "shore": 0.0
  }
 }

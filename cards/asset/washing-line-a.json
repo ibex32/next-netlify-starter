@@ -1,0 +1,35 @@
+{
+ "id": "asset/washing-line-a",
+ "level": "asset",
+ "name": "Washing line A",
+ "aka": [
+  "laundry"
+ ],
+ "says": "rope between two poles hung with sacking, wool and sailcloth",
+ "tags": [
+  "yard",
+  "village",
+  "cloth"
+ ],
+ "files": "things/washing-line-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/sail",
+  "matter/cloth/wool",
+  "matter/rope/hemp",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/yard.py",
+ "seed": 244,
+ "options": {
+  "what": "line",
+  "wood": "timber/weathered",
+  "wonk": 0.56,
+  "moss": 0.27,
+  "W": 4.38,
+  "n": 2.0
+ }
+}

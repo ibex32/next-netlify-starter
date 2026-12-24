@@ -1,19 +1,19 @@
 {
  "id": "asset/house-forest-h",
  "level": "asset",
- "name": "Timber house H",
+ "name": "Village house H",
  "aka": [
   "cottage",
   "dwelling",
-  "half-timbered"
+  "half-timbered",
+  "hall",
+  "longhouse",
+  "workshop"
  ],
- "says": "two-storey timber-framed house, daub walls on a stone foot, steep sagging shingle roof with moss, stone chimney",
+ "says": "timber, stone or daub house, each with its own plan, roof and repairs: cottage, hut, longhouse, townhouse, workshop or hall, some with a wing, lean-to, porch or dormers, some leaning",
  "tags": [
   "village",
   "street",
-  "forest",
-  "aschehafen",
-  "medieval",
   "building"
  ],
  "files": "things/house-forest-h/",
@@ -23,18 +23,47 @@
  "from": "made",
  "uses": [
   "matter/iron/forged",
-  "matter/plaster/rough",
+  "matter/roof/slate",
+  "matter/stone/mossy",
   "matter/stone/slates",
   "matter/timber/brown",
-  "matter/timber/weathered"
+  "matter/timber/silver"
  ],
  "recipe": "forge/assets/house.py",
- "seed": 89,
+ "seed": 257,
  "options": {
-  "W": 6.6,
-  "D": 9.6,
-  "rise": 5.6,
-  "lit": 3.0,
-  "sag": 0.24
+  "style": "forest",
+  "kind": "workshop",
+  "W": 6.2,
+  "D": 6.47,
+  "storeys": 1.0,
+  "H1": 2.84,
+  "H2": 2.05,
+  "jet": 0.31,
+  "rise": 3.69,
+  "cover": "slate",
+  "wood": "timber/silver",
+  "frame": "cross",
+  "wall1": "boards",
+  "wall2": "boards",
+  "gab": "boards",
+  "wing": 0.0,
+  "shed": 1.0,
+  "dormer": 0.0,
+  "porch": 0.0,
+  "chim": "end",
+  "moss": 0.51,
+  "bald": 0.02,
+  "patch": 0.0,
+  "shut": 0.24,
+  "lit": 0.12,
+  "tone": -0.22,
+  "lean": -0.018,
+  "leany": 0.011,
+  "twist": 0.07,
+  "sink": 0.09,
+  "bulge": 0.04,
+  "sag": 0.06,
+  "shore": 0.0
  }
 }

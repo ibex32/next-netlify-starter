@@ -1,0 +1,20 @@
+{
+ "id": "matter/plaster/soot",
+ "level": "matter",
+ "name": "Sooted daub",
+ "says": "smoke-blackened daub",
+ "aka": [],
+ "tags": [
+  "wall",
+  "house",
+  "village"
+ ],
+ "size": [
+  2.0,
+  2.0
+ ],
+ "source": "matter/plaster/rough",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

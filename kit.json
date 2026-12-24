@@ -59,6 +59,14 @@
       1.8
      ],
      "from": "Poly Haven"
+    },
+    "silver": {
+     "name": "Silvered boards",
+     "size": [
+      2.0,
+      2.0
+     ],
+     "from": "made"
     }
    }
   },
@@ -297,6 +305,30 @@
       2
      ],
      "from": "Poly Haven"
+    },
+    "limewash": {
+     "name": "Old limewash",
+     "size": [
+      2.2,
+      2.2
+     ],
+     "from": "Poly Haven"
+    },
+    "ochre": {
+     "name": "Ochre daub",
+     "size": [
+      2.0,
+      2.0
+     ],
+     "from": "made"
+    },
+    "soot": {
+     "name": "Sooted daub",
+     "size": [
+      2.0,
+      2.0
+     ],
+     "from": "made"
     }
    }
   },
@@ -309,6 +341,22 @@
      "size": [
       2,
       2
+     ],
+     "from": "Poly Haven"
+    },
+    "thatch": {
+     "name": "Reed thatch",
+     "size": [
+      5,
+      5
+     ],
+     "from": "Poly Haven"
+    },
+    "slate": {
+     "name": "Stone slates",
+     "size": [
+      5.6,
+      5.6
      ],
      "from": "Poly Haven"
     }

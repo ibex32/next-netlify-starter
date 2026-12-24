@@ -1,0 +1,57 @@
+{
+ "id": "washing-line-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "yard",
+ "seed": 251,
+ "options": {
+  "what": "line",
+  "wood": "timber/silver",
+  "wonk": 0.9,
+  "moss": 0.31,
+  "W": 3.23,
+  "n": 5.0
+ },
+ "size": [
+  3.53,
+  2.46,
+  0.25
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 3512,
+   "pieces": 4,
+   "mb": 0.22
+  },
+  "headset": {
+   "triangles": 488,
+   "pieces": 4,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 228,
+   "pieces": 4,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 228,
+   "pieces": 4,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.4,
+  "most": 27.3,
+  "worst": 56.8,
+  "false_most": 26.3
+ },
+ "matter": [
+  "cloth/sack",
+  "cloth/sail",
+  "rope/hemp",
+  "timber/silver"
+ ],
+ "lit": [],
+ "smoke": []
+}

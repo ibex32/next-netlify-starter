@@ -1,34 +1,32 @@
 {
 "house-forest": [
-"Timber house",
-"two-storey timber-framed house, daub walls on a stone foot, steep sagging shingle roof with moss, stone chimney",
+"Village house",
+"timber, stone or daub house, each with its own plan, roof and repairs: cottage, hut, longhouse, townhouse, workshop or hall, some with a wing, lean-to, porch or dormers, some leaning",
 [
 "cottage",
 "dwelling",
-"half-timbered"
+"half-timbered",
+"hall",
+"longhouse",
+"workshop"
 ],
 [
 "village",
 "street",
-"forest",
-"aschehafen",
-"medieval",
 "building"
 ]
 ],
 "house-fen": [
 "Fen house",
-"boarded timber house standing on tarred piles over wet ground, steps and a landing, steep shingle roof, where a fisherman or peat cutter would live",
+"boarded house on piles with a landing and steps, each different: hut, loft, longhouse or workshop",
 [
 "stilt house",
-"fisher house"
+"fisherman",
+"net loft"
 ],
 [
-"village",
 "fen",
-"marsh",
-"coldfen",
-"aschehafen",
+"village",
 "building"
 ]
 ],
@@ -720,6 +718,94 @@
 "autumn",
 "leaves",
 "tree"
+]
+],
+"log-pile": [
+"Log pile",
+"split firewood stacked between posts, some with a little shingle roof",
+[
+"firewood",
+"woodpile",
+"stacked logs"
+],
+[
+"yard",
+"village",
+"wood"
+]
+],
+"fence-wattle": [
+"Wattle fence",
+"woven hazel fence between stakes, going green at the foot",
+[
+"hurdle",
+"woven fence"
+],
+[
+"yard",
+"village",
+"fence"
+]
+],
+"fence-rail": [
+"Rail fence",
+"rough post and rail fence, some with a rail down",
+[
+"paddock fence"
+],
+[
+"yard",
+"village",
+"fence"
+]
+],
+"handcart": [
+"Handcart",
+"two-wheeled handcart with spoked wheels and shafts, some loaded with logs",
+[
+"cart",
+"barrow"
+],
+[
+"street",
+"village",
+"transport"
+]
+],
+"well": [
+"Well",
+"round stone well with a windlass and a small roof",
+[
+"draw well"
+],
+[
+"square",
+"village",
+"water"
+]
+],
+"washing-line": [
+"Washing line",
+"rope between two poles hung with sacking, wool and sailcloth",
+[
+"laundry"
+],
+[
+"yard",
+"village",
+"cloth"
+]
+],
+"trough": [
+"Trough",
+"wooden water trough, black with wet",
+[
+"water trough"
+],
+[
+"yard",
+"village",
+"water"
 ]
 ]
 }

@@ -1,0 +1,20 @@
+{
+ "id": "matter/plaster/limewash",
+ "level": "matter",
+ "name": "Old limewash",
+ "says": "pale limewashed wall gone grey",
+ "aka": [],
+ "tags": [
+  "wall",
+  "house",
+  "village"
+ ],
+ "size": [
+  2.2,
+  2.2
+ ],
+ "source": "polyhaven/painted_plaster_wall",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

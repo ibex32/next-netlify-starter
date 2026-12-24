@@ -1,0 +1,58 @@
+{
+ "id": "well-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "yard",
+ "seed": 249,
+ "options": {
+  "what": "well",
+  "wood": "timber/silver",
+  "wonk": 0.2,
+  "moss": 0.0,
+  "size": 0.85,
+  "H": 0.84,
+  "cover": "thatch"
+ },
+ "size": [
+  2.6,
+  3.2,
+  2.04
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 5936,
+   "pieces": 4,
+   "mb": 0.25
+  },
+  "headset": {
+   "triangles": 1296,
+   "pieces": 4,
+   "mb": 0.08
+  },
+  "far": {
+   "triangles": 704,
+   "pieces": 4,
+   "mb": 0.05
+  },
+  "hit": {
+   "triangles": 1732,
+   "pieces": 4,
+   "mb": 0.11
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.8,
+  "most": 16.0,
+  "worst": 158.5,
+  "false_most": 19.0
+ },
+ "matter": [
+  "roof/thatch",
+  "rope/hemp",
+  "stone/slates",
+  "timber/silver"
+ ],
+ "lit": [],
+ "smoke": []
+}

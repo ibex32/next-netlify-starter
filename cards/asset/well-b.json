@@ -1,0 +1,36 @@
+{
+ "id": "asset/well-b",
+ "level": "asset",
+ "name": "Well B",
+ "aka": [
+  "draw well"
+ ],
+ "says": "round stone well with a windlass and a small roof",
+ "tags": [
+  "square",
+  "village",
+  "water"
+ ],
+ "files": "things/well-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/roof/thatch",
+  "matter/rope/hemp",
+  "matter/stone/slates",
+  "matter/timber/silver"
+ ],
+ "recipe": "forge/assets/yard.py",
+ "seed": 249,
+ "options": {
+  "what": "well",
+  "wood": "timber/silver",
+  "wonk": 0.2,
+  "moss": 0.0,
+  "size": 0.85,
+  "H": 0.84,
+  "cover": "thatch"
+ }
+}

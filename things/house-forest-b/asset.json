@@ -4,65 +4,138 @@
  "state": "new",
  "faults": [],
  "recipe": "house",
- "seed": 11,
+ "seed": 215,
  "options": {
-  "W": 5.6,
-  "D": 8.4,
-  "rise": 4.6,
-  "lit": 2.0
+  "style": "forest",
+  "kind": "tallhouse",
+  "W": 4.18,
+  "D": 5.57,
+  "storeys": 3.0,
+  "H1": 2.21,
+  "H2": 1.94,
+  "jet": 0.05,
+  "rise": 3.18,
+  "cover": "slate",
+  "wood": "timber/silver",
+  "frame": "few",
+  "wall1": "limewash",
+  "wall2": "limewash",
+  "gab": "daub",
+  "wing": 0.0,
+  "shed": 1.0,
+  "dormer": 0.0,
+  "porch": 1.0,
+  "chim": "side",
+  "moss": 0.19,
+  "bald": 0.0,
+  "patch": 0.81,
+  "shut": 0.09,
+  "lit": 0.41,
+  "tone": 0.2,
+  "lean": -0.008,
+  "leany": -0.001,
+  "twist": 0.1,
+  "sink": 0.04,
+  "bulge": 0.03,
+  "sag": 0.12,
+  "shore": 0.0
  },
  "size": [
-  7.25,
-  11.33,
-  9.95
+  7.41,
+  12.16,
+  7.77
  ],
  "tiers": {
   "pc": {
-   "triangles": 41302,
-   "pieces": 7,
-   "mb": 2.27
+   "triangles": 24686,
+   "pieces": 9,
+   "mb": 1.22
   },
   "headset": {
-   "triangles": 5484,
-   "pieces": 8,
+   "triangles": 5490,
+   "pieces": 9,
    "mb": 0.34
   },
   "far": {
-   "triangles": 1784,
+   "triangles": 2692,
    "pieces": 7,
-   "mb": 0.11
+   "mb": 0.17
   },
   "hit": {
-   "triangles": 3856,
-   "pieces": 7,
-   "mb": 0.24
+   "triangles": 5152,
+   "pieces": 9,
+   "mb": 0.32
   }
  },
  "hit_strays_mm": {
-  "typical": 4.3,
-  "most": 20.3,
-  "worst": 248.1,
-  "false_most": 15.7
+  "typical": 3.0,
+  "most": 23.4,
+  "worst": 369.8,
+  "false_most": 20.7
  },
  "matter": [
   "glass/dark",
   "glass/lit",
   "iron/forged",
-  "plaster/rough",
+  "plaster/limewash",
+  "roof/slate",
+  "stone/mossy",
   "stone/slates",
   "timber/brown",
-  "timber/weathered"
+  "timber/silver"
  ],
  "lit": [
   [
-   1.55,
-   1.95,
-   4.32
+   -1.13,
+   1.45,
+   2.92
   ],
   [
-   -1.0,
-   4.26,
-   4.62
+   2.19,
+   1.62,
+   -1.94
+  ],
+  [
+   -1.19,
+   3.59,
+   2.95
+  ],
+  [
+   1.29,
+   3.79,
+   2.95
+  ],
+  [
+   -1.19,
+   5.78,
+   3.0
+  ],
+  [
+   1.08,
+   5.92,
+   3.0
+  ],
+  [
+   2.23,
+   6.01,
+   0.24
+  ],
+  [
+   2.21,
+   5.8,
+   -1.88
+  ],
+  [
+   -0.05,
+   7.59,
+   3.04
+  ]
+ ],
+ "smoke": [
+  [
+   2.33,
+   10.47,
+   -1.04
   ]
  ]
 }

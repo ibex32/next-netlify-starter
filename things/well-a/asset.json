@@ -1,0 +1,57 @@
+{
+ "id": "well-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "yard",
+ "seed": 242,
+ "options": {
+  "what": "well",
+  "wood": "timber/weathered",
+  "wonk": 0.9,
+  "moss": 0.33,
+  "size": 0.63,
+  "H": 0.88,
+  "cover": "shingle"
+ },
+ "size": [
+  2.27,
+  3.03,
+  1.71
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 5848,
+   "pieces": 3,
+   "mb": 0.24
+  },
+  "headset": {
+   "triangles": 936,
+   "pieces": 4,
+   "mb": 0.06
+  },
+  "far": {
+   "triangles": 716,
+   "pieces": 4,
+   "mb": 0.05
+  },
+  "hit": {
+   "triangles": 1156,
+   "pieces": 3,
+   "mb": 0.07
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 4.3,
+  "most": 20.8,
+  "worst": 149.8,
+  "false_most": 17.0
+ },
+ "matter": [
+  "rope/hemp",
+  "stone/slates",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,37 @@
+{
+ "id": "asset/log-pile-d",
+ "level": "asset",
+ "name": "Log pile D",
+ "aka": [
+  "firewood",
+  "woodpile",
+  "stacked logs"
+ ],
+ "says": "split firewood stacked between posts, some with a little shingle roof",
+ "tags": [
+  "yard",
+  "village",
+  "wood"
+ ],
+ "files": "things/log-pile-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak",
+  "matter/timber/brown",
+  "matter/timber/silver"
+ ],
+ "recipe": "forge/assets/yard.py",
+ "seed": 249,
+ "options": {
+  "what": "logs",
+  "wood": "timber/silver",
+  "wonk": 0.69,
+  "moss": 0.51,
+  "W": 3.74,
+  "H": 1.68,
+  "roof": 1.0
+ }
+}

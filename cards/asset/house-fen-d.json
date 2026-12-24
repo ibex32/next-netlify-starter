@@ -4,15 +4,13 @@
  "name": "Fen house D",
  "aka": [
   "stilt house",
-  "fisher house"
+  "fisherman",
+  "net loft"
  ],
- "says": "boarded timber house standing on tarred piles over wet ground, steps and a landing, steep shingle roof, where a fisherman or peat cutter would live",
+ "says": "boarded house on piles with a landing and steps, each different: hut, loft, longhouse or workshop",
  "tags": [
-  "village",
   "fen",
-  "marsh",
-  "coldfen",
-  "aschehafen",
+  "village",
   "building"
  ],
  "files": "things/house-fen-d/",
@@ -22,19 +20,46 @@
  "from": "made",
  "uses": [
   "matter/iron/forged",
+  "matter/plaster/rough",
   "matter/stone/slates",
   "matter/timber/brown",
   "matter/timber/weathered"
  ],
  "recipe": "forge/assets/house.py",
- "seed": 131,
+ "seed": 243,
  "options": {
   "style": "fen",
-  "W": 4.2,
-  "D": 5.6,
-  "rise": 3.6,
+  "kind": "workshop",
+  "W": 6.21,
+  "D": 8.51,
   "storeys": 1.0,
-  "lit": 1.0,
-  "sag": 0.3
+  "H1": 2.7,
+  "H2": 2.04,
+  "jet": 0.1,
+  "rise": 3.01,
+  "cover": "shingle",
+  "wood": "timber/weathered",
+  "frame": "close",
+  "wall1": "boards",
+  "wall2": "daub",
+  "gab": "daub",
+  "wing": 0.0,
+  "shed": 0.0,
+  "dormer": 0.0,
+  "porch": 0.0,
+  "chim": "side",
+  "moss": 0.76,
+  "bald": 0.25,
+  "patch": 0.31,
+  "shut": 0.07,
+  "lit": 0.54,
+  "tone": 0.12,
+  "lean": -0.048,
+  "leany": -0.004,
+  "twist": -0.25,
+  "sink": 0.27,
+  "bulge": 0.04,
+  "sag": 0.25,
+  "shore": 1.0
  }
 }

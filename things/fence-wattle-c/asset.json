@@ -1,0 +1,56 @@
+{
+ "id": "fence-wattle-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "yard",
+ "seed": 246,
+ "options": {
+  "what": "wattle",
+  "wood": "timber/silver",
+  "wonk": 0.96,
+  "moss": 0.19,
+  "W": 3.39,
+  "H": 0.85,
+  "gap": 1.0
+ },
+ "size": [
+  3.44,
+  1.55,
+  0.08
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1300,
+   "pieces": 2,
+   "mb": 0.08
+  },
+  "headset": {
+   "triangles": 532,
+   "pieces": 2,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 124,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 124,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 6.6,
+  "most": 26.9,
+  "worst": 33.5,
+  "false_most": 13.4
+ },
+ "matter": [
+  "timber/brown",
+  "timber/silver"
+ ],
+ "lit": [],
+ "smoke": []
+}

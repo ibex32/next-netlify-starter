@@ -1,0 +1,35 @@
+{
+ "id": "asset/fence-wattle-a",
+ "level": "asset",
+ "name": "Wattle fence A",
+ "aka": [
+  "hurdle",
+  "woven fence"
+ ],
+ "says": "woven hazel fence between stakes, going green at the foot",
+ "tags": [
+  "yard",
+  "village",
+  "fence"
+ ],
+ "files": "things/fence-wattle-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/brown",
+  "matter/timber/silver"
+ ],
+ "recipe": "forge/assets/yard.py",
+ "seed": 232,
+ "options": {
+  "what": "wattle",
+  "wood": "timber/silver",
+  "wonk": 0.73,
+  "moss": 0.44,
+  "W": 2.52,
+  "H": 0.93,
+  "gap": 1.0
+ }
+}

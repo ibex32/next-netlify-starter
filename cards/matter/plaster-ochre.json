@@ -1,0 +1,20 @@
+{
+ "id": "matter/plaster/ochre",
+ "level": "matter",
+ "name": "Ochre daub",
+ "says": "clay daub stained yellow brown",
+ "aka": [],
+ "tags": [
+  "wall",
+  "house",
+  "village"
+ ],
+ "size": [
+  2.0,
+  2.0
+ ],
+ "source": "matter/plaster/rough",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}
