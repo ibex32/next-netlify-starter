@@ -2,7 +2,7 @@
 
 For a fresh session working with nobody watching. Read `GUIDE.md` first. One shift makes **one to three new recipes**, looks hard at each, and pushes. Two good assets beat five poor ones. Stop after about 90 minutes.
 
-1. **Set up** (tested from a clean copy: under a minute). Clone branch `kit`, then `pip install bpy fastembed opencv-python-headless numpy` (Python 3.13). Set `KIT_DL` and `KIT_SCANS` to empty folders of your own outside the clone, each path ending in `/`.
+1. **Set up** (tested from a clean copy: under a minute). Clone branch `kit`, then `./setup.sh`. `python3 forge.py` lists every tool. Set `KIT_DL` and `KIT_SCANS` to empty folders of your own outside the clone, each path ending in `/`.
 2. **Claim the top recipe** in `forge/queue.json` whose state is `waiting`: set it to `taken` with a `since` time, then commit and push that alone, so a shift that overlaps yours takes the next one. A `taken` recipe more than three hours old was abandoned, so you may take it.
 3. **Read its *why*:** it carries canon. If canon is unclear, search the second brain if you have it, and never invent lore. Mark anything invented as PROPOSED in the card. Never use the 1940s things (field car, Stand To's pieces) for Aschehafen.
 4. **Look before making.** Write its needs as a list of plain phrases and run `python3 forge/find.py --plan needs.json`. Use what we have, then fetch, then make. Only take CC0 sources and credit them in `CREDITS.md`. Check colour and age with `--look`: labels lie.
@@ -13,6 +13,8 @@ For a fresh session working with nobody watching. Read `GUIDE.md` first. One shi
 9. **Variants and scans.** Once a recipe is good, plan a family of four to eight with `variety.py family`, which puts them in the queue. After they are built, run `python3 forge/variety.py alike <name>`: anything marked CLONE is changed or dropped. Add a free outside item to `scans` only if a waiting recipe or scene needs it. `python3 forge/night.py --minutes 30` then builds them by itself. Look at every result on one sheet: it checks shape, not taste, and on the first night it passed a jug with printed tulips. Wrong century, wrong place: put it in `forge/rejects.json` with the reason and delete it.
 10. **Finish:** `python3 forge/cards.py`, `python3 forge/find.py --build ours`, `node test/solid.test.mjs`. If a test fails, fix it or leave that asset out. Mark the queue. Add a dated line to `forge/LOG.md`: what was made, what failed, what the next shift should know.
 11. **Push to `kit` only.** Pull with rebase first. If `index/`, `assets.json` or `cards/` clash, keep theirs and run the two build commands again. If `queue.json` or `LOG.md` clash, keep both sides. Never force a push.
+
+**The realism loop.** Matt asked on 24 December for the forge to keep looping on realism. Give a third of each shift to the first unticked line in `forge/REALISM.md`: take stills with `forge.py stills`, look hard at them, fix the most false thing you can see, take them again, and tick it only if it is plainly better. Add anything new you notice.
 
 **When nothing is waiting:** try the `needs a look` ones once each. If those are done too, make nothing, say so in `LOG.md`, and turn off your own scheduled task if you have one. Matt adds more when a story or game needs them.
 

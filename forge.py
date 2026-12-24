@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""The Ruddler forge: one front door for every tool.   python3 forge.py            lists them
+python3 forge.py <tool> ...        runs one. Add a tool: put it in forge/, add it to forge/tools.json and to RUN below."""
+import sys,os,json,subprocess as sp
+R=os.path.dirname(os.path.abspath(__file__)); os.chdir(R); T=os.environ.get('FORGE_TMP','/tmp/forge'); os.environ.setdefault('KIT_DL',T+'/dl/'); os.environ.setdefault('KIT_SCANS',T+'/scan/'); [os.makedirs(os.environ[k],exist_ok=True) for k in('KIT_DL','KIT_SCANS')]
+py=lambda f,*a:sp.call([sys.executable,'forge/'+f,*a])
+def plan(*a): p=T+'/needs.json'; json.dump(list(a),open(p,'w')); return py('find.py','--plan',p)
+def make(*a): return py('structure.py',*a) or py('picture.py',a[1])
+def check(*a):
+    py('cards.py'); py('find.py','--build','ours'); bad=0
+    for t in('solid','sound','mechanics'): bad|=sp.call(['node',f'test/{t}.test.mjs'])
+    return bad
+def save(*a):
+    g=lambda *x,**k:sp.run(['git',*x],text=True,capture_output=True,**k)
+    if g('branch','--show-current').stdout.strip()!='kit': print('not on the kit branch: nothing pushed'); return 1
+    who=[] if g('config','user.email').stdout.strip() else ['-c','user.name='+g('log','-1','--format=%an').stdout.strip(),'-c','user.email='+g('log','-1','--format=%ae').stdout.strip()]
+    g('add','-A'); g(*who,'commit','-qm',a[0] if a else 'Forge work'); r=g(*who,'pull','--rebase','origin','kit')
+    GEN=('assets.json','index/')      # made by check, so never worth arguing over: take theirs and make them again
+    while r.returncode:
+        U=g('diff','--name-only','--diff-filter=U').stdout.split()
+        if not U or not all(u.startswith(GEN) for u in U): break
+        g('checkout','--ours',*U); g('add','-A'); r=g(*who,'-c','core.editor=true','rebase','--continue')
+        if not r.returncode: check(); g('add','-A'); g(*who,'commit','-qm','Rebuild the lists')
+    if r.returncode: print('Someone else changed the same files. Sort these out, then: git rebase --continue, and save again\n',g('diff','--name-only','--diff-filter=U').stdout); return 1
+    r=g('push','origin','kit'); print(r.stderr[-300:] if r.returncode else 'pushed '+g('rev-parse','HEAD').stdout.strip()); return r.returncode
+RUN=dict(find=lambda *a:py('find.py',*a),plan=plan,family=lambda *a:py('variety.py','family',*a),alike=lambda *a:py('variety.py','alike',*a),make=make,bring=lambda *a:py('bring.py',*a),matter=lambda *a:py('matter.py',*a),master=lambda i,*a:py('make.py',i,'master',*a),night=lambda *a:py('night.py',*a),stills=lambda *a:py('stills.py',*a),check=check,save=save)
+if __name__=='__main__':
+    a=sys.argv[1:]
+    if not a or a[0] not in RUN: [print(f"{t['id']:8}{t['does']}\n        forge.py {t['use']}") for t in json.load(open('forge/tools.json'))]; print('\nIn a page: kit.js (materials, sound, people), world.js (places), land.js (ground), settle.js (villages), solid.js (touch), mechanics/. GUIDE.md shows how.'); sys.exit(bool(a))
+    sys.exit(RUN[a[0]](*a[1:]) or 0)

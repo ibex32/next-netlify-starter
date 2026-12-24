@@ -30,7 +30,7 @@
   "bald": 0.18,
   "patch": 0.0,
   "shut": 0.4,
-  "lit": 0.24,
+  "lit": 0.48,
   "tone": -0.06,
   "lean": -0.003,
   "leany": 0.006,
@@ -43,7 +43,7 @@
  "size": [
   6.43,
   6.76,
-  6.15
+  6.16
  ],
  "tiers": {
   "pc": {
@@ -69,9 +69,9 @@
  },
  "hit_strays_mm": {
   "typical": 5.4,
-  "most": 31.6,
-  "worst": 282.5,
-  "false_most": 34.3
+  "most": 31.5,
+  "worst": 279.0,
+  "false_most": 34.0
  },
  "matter": [
   "glass/dark",
@@ -84,6 +84,11 @@
   "timber/weathered"
  ],
  "lit": [
+  [
+   -0.11,
+   1.56,
+   -2.68
+  ],
   [
    1.82,
    1.62,

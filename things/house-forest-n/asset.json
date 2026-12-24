@@ -30,7 +30,7 @@
   "bald": 0.2,
   "patch": 0.54,
   "shut": 0.33,
-  "lit": 0.16,
+  "lit": 0.42,
   "tone": 0.02,
   "lean": 0.035,
   "leany": -0.015,
@@ -48,33 +48,32 @@
  "tiers": {
   "pc": {
    "triangles": 31286,
-   "pieces": 7,
+   "pieces": 6,
    "mb": 1.73
   },
   "headset": {
    "triangles": 3614,
-   "pieces": 8,
+   "pieces": 7,
    "mb": 0.23
   },
   "far": {
    "triangles": 1490,
-   "pieces": 7,
+   "pieces": 6,
    "mb": 0.1
   },
   "hit": {
    "triangles": 2962,
-   "pieces": 7,
+   "pieces": 6,
    "mb": 0.19
   }
  },
  "hit_strays_mm": {
-  "typical": 6.6,
-  "most": 28.1,
+  "typical": 6.4,
+  "most": 27.6,
   "worst": 455.4,
-  "false_most": 24.8
+  "false_most": 24.2
  },
  "matter": [
-  "glass/dark",
   "glass/lit",
   "iron/forged",
   "plaster/soot",
@@ -83,6 +82,11 @@
   "timber/weathered"
  ],
  "lit": [
+  [
+   0.32,
+   1.74,
+   -4.02
+  ],
   [
    -1.81,
    1.63,

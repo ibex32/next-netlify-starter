@@ -1,0 +1,16 @@
+"""Photographs a 3D page with no screen: python3 forge/stills.py village.html street,roofs [--size 1600x900] [--out /tmp/stills]. The page needs window.village.go(name) and .frame(ms), or just window.ready."""
+import sys,os,threading,http.server,functools,shutil
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def main(a):
+    from playwright.sync_api import sync_playwright
+    o=lambda k,d:a[a.index(k)+1] if k in a else d; W,H=map(int,o('--size','1600x900').split('x')); out=o('--out','/tmp/stills'); os.makedirs(out,exist_ok=True)
+    class Q(http.server.SimpleHTTPRequestHandler):
+        def log_message(s,*x): pass
+    srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=R)); threading.Thread(target=srv.serve_forever,daemon=True).start(); exe=next((x for x in map(shutil.which,('google-chrome','chromium','chromium-browser')) if x),None)
+    with sync_playwright() as p:
+        px=os.environ.get('HTTPS_PROXY'); b=p.chromium.launch(executable_path=exe,proxy=dict(server=px,bypass='127.0.0.1') if px else None,args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']); g=b.new_page(viewport=dict(width=W,height=H)); g.set_default_timeout(400000); g.on('pageerror',lambda e:print('ERROR',str(e)[:400])); g.add_init_script('window.HOLD=1'); g.goto(f'http://127.0.0.1:{srv.server_port}/{a[0]}'); g.wait_for_function('window.ready'); g.add_style_tag(content='#top,#say{display:none!important}')
+        for v in(a[1].split(',') if len(a)>1 and not a[1].startswith('--') else ['page']):
+            if v!='page': g.evaluate("v=>{village.go(v);village.frame(4000)}",v)
+            f=f'{out}/{v}.png'; g.screenshot(path=f,timeout=400000); print(f,g.evaluate('window.village?.w.drawn??""'),'triangles')
+        b.close()
+if __name__=='__main__': main(sys.argv[1:])

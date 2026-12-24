@@ -5,14 +5,14 @@ python3 forge/find.py --build                                                   
 python3 forge/find.py --plan needs.json                                          for each need: have it, close, fetch it, or make it"""
 import sys,os,json,re,math,glob,numpy as np
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); IX=ROOT+'/index/'; MODEL='BAAI/bge-small-en-v1.5'; _m=None
-LV=dict(matter='material surface',finish='surface finish coating',part='part component object',asset='whole object model',sky='sky lighting environment',person='person',move='movement')
+LV=dict(matter='material surface',finish='surface finish coating',part='part component object',asset='whole object model',sky='sky lighting environment',person='person',move='movement',tool='tool program command')
 def text(c): return f"{c['name']}. {LV.get(c['level'],'')}. "+'. '.join(filter(None,[', '.join(c.get('aka',[])),c.get('says',''),', '.join(c.get('tags',[])[:18])]))
 def embed(L,q=False):
     global _m
     if _m is None:
         from fastembed import TextEmbedding; _m=TextEmbedding(MODEL,cache_dir=os.path.expanduser('~/.cache/kit-find'))
     v=np.array(list(_m.query_embed(L) if q else _m.embed(L,batch_size=64)),np.float32); return v/np.linalg.norm(v,axis=1,keepdims=True)
-def ours(): return [json.load(open(f)) for f in sorted(glob.glob(ROOT+'/cards/**/*.json',recursive=True))]
+def ours(): return [json.load(open(f)) for f in sorted(glob.glob(ROOT+'/cards/**/*.json',recursive=True))]+[dict(id='tool/'+t['id'],level='tool',name=t['id'].capitalize(),says=t['does']+'. '+t['when'],aka=[],tags=[]) for t in json.load(open(ROOT+'/forge/tools.json'))]
 def outside():
     p=IX+'shelf-outside.json'; no=json.load(open(ROOT+'/forge/rejects.json')) if os.path.exists(ROOT+'/forge/rejects.json') else {}      # looked at and turned down
     return [c for c in json.load(open(p)) if c['id'] not in no] if os.path.exists(p) else []

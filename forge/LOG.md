@@ -19,3 +19,4 @@ For the next shift:
 - The shelf pictures show the moss darker than a scene does, because the camera is on its shaded side.
 - `village.html` was left alone. It still has only bare trees: swapping some `tree-mast` for `tree-fir` near the path is the obvious next thing, if Matt wants it. Not tried on a real graphics card yet.
 - Next in the queue: `root-arch`.
+**24 December, last thing.** Matt asked for natural ground, centralised tools and a loop on realism. Made `forge.py` (one front door), `land.js`, `settle.js`, smoke, rooms behind windows, `stills.py`, `REALISM.md`. The village is rebuilt on a hill with 39 houses.

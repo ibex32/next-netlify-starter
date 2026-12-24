@@ -1,0 +1,14 @@
+[
+{"id":"find","use":"find \"a jeep\" [--look] [--level matter|part|asset|tool] [--ours]","does":"finds anything by meaning, ours and 5,000 free things outside. --look judges by picture","when":"always first, before making anything"},
+{"id":"plan","use":"plan \"needles\" \"dark fir\" ...","does":"says for each need whether we have it, can fetch it, or must make it","when":"starting an asset or a scene"},
+{"id":"family","use":"family house house-forest 8 style=forest","does":"plans variants that are as unlike each other as possible and queues them","when":"you need more than one of something"},
+{"id":"alike","use":"alike house","does":"measures how close each one is to its nearest relation and names the clones","when":"after building variants"},
+{"id":"make","use":"make house my-id 12 storeys=2 cover=thatch","does":"builds one asset at every level of detail, with an exact touch shape, and its picture","when":"you want one thing"},
+{"id":"bring","use":"bring wooden_barrels_01 barrel --pc 9000 --matter timber","does":"fetches a free Poly Haven scan and steps it down for games","when":"find shows a good one outside"},
+{"id":"matter","use":"matter polyhaven/reed_roof_04 roof/thatch --size 5 --name Thatch","does":"brings in a surface, or recolours one we have","when":"a material or colour is missing"},
+{"id":"master","use":"master field-car front 40 1440","does":"near-photo render, slow","when":"stills, covers, film"},
+{"id":"night","use":"night --minutes 30","does":"works through the queue of variants and scans unattended","when":"after family, or overnight"},
+{"id":"stills","use":"stills village.html street,roofs","does":"photographs a 3D page without a screen","when":"checking any scene or game"},
+{"id":"check","use":"check","does":"rebuilds the cards, search index and pictures list, then runs the tests","when":"before saving"},
+{"id":"save","use":"save \"what changed\"","does":"commits, takes in other people's work, pushes to the kit branch only","when":"finished"}
+]

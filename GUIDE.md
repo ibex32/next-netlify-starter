@@ -2,6 +2,20 @@
 
 For any chat building a story or a game for Matt. Read this first, then use what is here before making anything new.
 
+
+## One front door
+
+`./setup.sh` once, then `python3 forge.py` lists every tool: find, plan, family, alike, make, bring, matter, master, night, stills, check, save. Tools are in the search too: `forge.py find "make several different ones"`.
+
+**Any chat that makes something reusable puts it back here**: tool in `forge/`, listed in `forge/tools.json`; browser code beside `kit.js`; assets through `make` or `bring`. Then `check` and `save`.
+
+## Natural ground and villages
+
+- `land.js`: `openLand({ seed, hills, roll, fen, lanes, flats })` gives `height`, `slope`, `path`, `wet`, `shade`. Never use flat ground: even a yard has a fall to it. Pass its functions to `world.ground(...)`.
+- `settle.js`: `settle(world, land, { bag, R, inside, skip, lanes })` grows houses along the lanes and digs a terrace for each.
+- `world.smoke([[x, y, z], ...])`: chimney smoke. Houses list their chimneys in `asset.json` as `smoke`.
+- Lit windows show a room with depth. No setting needed.
+
 ## The idea
 
 Four layers, in this order:
