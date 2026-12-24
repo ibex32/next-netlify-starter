@@ -15,7 +15,8 @@ export class Body {
     this.feet = { L: { p: v3(), from: v3(), t: 1, dur: .2, yaw: 0 }, R: { p: v3(), from: v3(), t: 1, dur: .2, yaw: 0 } };
     this.zones = [
       { name: 'head', a: this.head, b: this.head, r: .125 }, { name: 'body', a: this.pelvis, b: this.chest, r: .17 },
-      { name: 'arm', a: this.shR, b: this.elR, r: .055 }, { name: 'arm', a: this.elR, b: this.haR, r: .05 }, { name: 'arm', a: this.shL, b: this.elL, r: .055 }
+      { name: 'arm', a: this.shR, b: this.elR, r: .055 }, { name: 'arm', a: this.elR, b: this.haR, r: .05 }, { name: 'arm', a: this.shL, b: this.elL, r: .055 },
+      ...['L', 'R'].flatMap(s => [{ name: 'leg', a: this['hip' + s], b: this['kn' + s], r: .075 }, { name: 'leg', a: this['kn' + s], b: this['ft' + s], r: .055 }])
     ];
     this.first = true; this.lead = null; this.steps = 0; this.landed = null; this.yaw = 0; this.hipYaw = 0; this.pitch = 0; this.roll = 0;
   }

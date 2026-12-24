@@ -57,10 +57,10 @@ export class Fighter {
   parry(line, answer = null) { this.guardLine = line; this.answer = answer; this.met = 0; this.threat = null; this.go('parry'); }
   // Put the blade across the path of the cut: at right angles to it, between it and his chest, hilt low.
   cross(cut) {
-    const c = this.block, mid = spinV.copy(this.eyes).setY(this.eyes.y - .3), along = clamp(was.subVectors(mid, cut.hilt).dot(cut.dir), .1, 1.02); was.copy(cut.hilt).addScaledVector(cut.dir, along).sub(mid);
+    const c = this.block, under = cut.hilt.y + cut.dir.y * 1.02 < this.eyes.y - .8, mid = spinV.copy(this.eyes).setY(this.eyes.y - (under ? .85 : .3)), along = clamp(was.subVectors(mid, cut.hilt).dot(cut.dir), .1, 1.02); was.copy(cut.hilt).addScaledVector(cut.dir, along).sub(mid);
     const far = was.length(); was.divideScalar(far || 1); if (was.z < .25) { was.z = .25; was.normalize(); }
-    c.dir.crossVectors(cut.dir, was); if (c.dir.lengthSq() < .01) c.dir.set(.2, 1, .2); c.dir.normalize(); if (c.dir.y < -.25 || (Math.abs(c.dir.y) <= .25 && c.dir.x < 0)) c.dir.negate();
-    c.hilt.copy(mid).addScaledVector(was, clamp(far * .7, .3, .46)).addScaledVector(c.dir, -.42); mid.y -= .05; was.subVectors(c.hilt, mid); const l = was.length(); if (l > .56) c.hilt.copy(mid).addScaledVector(was, .56 / l);
+    c.dir.crossVectors(cut.dir, was); if (c.dir.lengthSq() < .01) c.dir.set(.2, 1, .2); c.dir.normalize(); if (under ? c.dir.y > 0 : c.dir.y < -.25 || (Math.abs(c.dir.y) <= .25 && c.dir.x < 0)) c.dir.negate();
+    c.hilt.copy(mid).addScaledVector(was, clamp(far * .7, .3, .46)).addScaledVector(c.dir, -.42); mid.y = this.eyes.y - .35; was.subVectors(c.hilt, mid); const l = was.length(); if (l > .56) c.hilt.copy(mid).addScaledVector(was, .56 / l);
   }
   slip(answer) { this.answer = answer; this.away = this.rand() < .5 ? -1 : 1; this.queue = []; this.go('slip'); }          // let the cut go by, then answer it
   counter() { const a = this.answer; this.answer = null; this.queue = []; this.answered = a; this.begin(a.line, a.line === 5 ? TIME.point : TIME.link, a.spin); }
@@ -71,12 +71,12 @@ export class Fighter {
   // Work out where the blade meets the target, and lock it in. After this a step back makes the cut miss.
   aim(head) {
     const L = LINES[this.line], cut = this.cutDir, at = this.move.at ?? L.at, v = this.way, j = cut ? 1 : .4;
-    this.target.set(head.x + at[0] + v.x * j, head.y + at[1] + v.y * j, head.z);
+    this.target.set(head.x + at[0] + v.x * j, head.y + at[1] * (this.line > 5 ? head.y / 1.65 : 1) + v.y * j, head.z);
     this.rootTo = clamp(head.z - DIST.contact, -this.home, -this.home + DIST.lunge + .1);
     const off = this.move.step === 'slope' ? .2 : this.move.step === 'side' ? .26 : 0;               // step off the line, to the side the cut comes from
     this.rootToX = clamp(this.lineX - (cut ? Math.sign(cut[0]) * off : 0), head.x - .42, head.x + .42);
     const c = this.contact, k = lerp(this.rootToX, this.target.x, cut ? .5 : .95);
-    c.hilt.set(k - (cut ? cut[0] * .06 : 0), clamp(this.target.y - (this.line === 4 ? .02 : .06), .85, 1.6), this.rootTo + HILT);
+    c.hilt.set(k - (cut ? cut[0] * .06 : 0), clamp(this.target.y - (this.line === 4 ? .02 : .06), this.line > 5 ? .47 * head.y : .85, 1.6), this.rootTo + HILT);
     c.dir.subVectors(this.target, c.hilt).normalize();
     if (cut) {
       const co = Math.cos(v.tilt), si = Math.sin(v.tilt); this.cut.set(cut[0] * co - cut[1] * si, cut[0] * si + cut[1] * co, 0);
@@ -93,7 +93,9 @@ export class Fighter {
     const arc = Math.sin(Math.PI * clamp(hands, 0, 1)) * .07;                    // the hands travel on a curve, not a rail
     out.hilt.set(lerp(this.root.x - cut[0] * (.24 + v.hand), this.contact.hilt.x, hands), lerp(1.36 + v.hand + this.who.raise * Math.max(0, -cut[1]) - cut[1] * .3, this.contact.hilt.y, hands) + arc * .5, z + lerp(.24, HILT, hands) + arc * .4);
     if (theta > 0) out.hilt.addScaledVector(this.cut, .22 * theta);
-    out.dir.copy(this.contact.dir).applyAxisAngle(this.axis, theta); return out;
+    out.dir.copy(this.contact.dir).applyAxisAngle(this.axis, theta);
+    const low = (.05 - out.hilt.y) / 1.02; if (out.dir.y < low) { const flat = Math.hypot(out.dir.x, out.dir.z) || 1, k = Math.sqrt(1 - low * low) / flat; out.dir.set(out.dir.x * k, low, out.dir.z * k); }          // the tip skims the floor, never enters it
+    return out;
   }
   // Whatever the sword was doing when the last movement ended, it keeps doing for a moment.
   carry(w) {
@@ -104,6 +106,7 @@ export class Fighter {
   step(dt, head) {
     this.vel.lerp(was.subVectors(this.pose.hilt, this.last.hilt).divideScalar(dt), .5); this.omega.lerp(spinV.crossVectors(this.last.dir, this.pose.dir).divideScalar(dt), .5); this.last.copy(this.pose);
     this.t += dt; this.clock += dt; const T = this.t, w = this.want, W = this.who, cad = W.cadence, live = W.sway;
+    const low = this.line > 5 && ['tell', 'strike', 'follow'].includes(this.state) ? .7 : 0;               // he gets down to go for the legs
     const cut = this.cutDir, side = cut ? -cut[0] : -.6, down = cut ? Math.max(0, -cut[1]) : .5;
     // resting rhythm: never still. Everything below adds to it.
     let hip = this.noise(2.5 * cad, 1) * .62 * W.hips, twist = this.noise(2.5 * cad, .45) * .5 * W.hips, pitch = W.pitch + this.noise(1.9 * cad, 3) * .07 * live, roll = this.noise(2.2 * cad, 2) * .07 * live, sink = W.sink + this.noise(3.1 * cad, 5) * .14 * live, reachOut = 0, rate = 13;
@@ -126,7 +129,8 @@ export class Fighter {
         this.swing(-(W.coil - .3 + this.way.coil + .3 * k + late * 1.2), -.12 * k - late * .3, this.root.z, w); this.blend(w, up); this.carry(w);
         hip = lerp(hip, side * .95, load); twist = lerp(twist, side * 1.15, smooth(k * 1.4)); pitch = lerp(pitch, W.pitch - .16 * (.4 + W.bend) * down, load); roll = lerp(roll, -side * .22 * (.4 + W.bend), load); sink = lerp(sink, W.sink + .45 * (.3 + W.bend), load);
         if (this.turning) { this.spin = Math.PI * 2 * smooth(k) * -Math.sign(side || 1); was.subVectors(w.hilt, this.root).setY(0).applyAxisAngle(Y, this.spin); w.hilt.x = this.root.x + was.x; w.hilt.z = this.root.z + was.z; w.dir.applyAxisAngle(Y, this.spin); }
-        if (T >= d + this.way.hold) { this.spin = 0; this.turning = false; this.go(this.feinting ? 'feint' : 'strike'); } break;
+        const caught = T >= d + this.way.hold && !this.turning && this.pose.dir.angleTo(w.dir) > .5;                // your blade is in the way of his wind-up: he frees it first, or gives up
+        if (caught && T > d + this.way.hold + .22) { this.spin = 0; this.go('recover'); } else if (T >= d + this.way.hold && !caught) { this.spin = 0; this.turning = false; this.go(this.feinting ? 'feint' : 'strike'); } break;
       }
       case 'feint': {                                // start one line, throw another
         const d = this.dur('feint'), k = clamp(T / d, 0, 1);
@@ -176,7 +180,8 @@ export class Fighter {
         if (k >= 1) this.counter(); break;
       }
     }
-    if (!this.attacking) { const a = Math.acos(clamp(this.pose.dir.dot(w.dir), -1, 1)), most = 34 * dt; if (a > most) slerpDir(this.pose.dir, w.dir, most / a, w.dir); }   // wrists have limits
+    if (!this.attacking) { const a = Math.acos(clamp(this.pose.dir.dot(w.dir), -1, 1)), most = 34 * dt; if (a > most) slerpDir(this.pose.dir, w.dir, most / a, w.dir); const h = this.pose.hilt.distanceTo(w.hilt), far = 11 * dt; if (h > far) w.hilt.lerpVectors(this.pose.hilt, w.hilt, far / h); }   // wrists have limits
+    sink += low; pitch += low * .3;
     const e = r => 1 - Math.exp(-dt * r); this.hip = lerp(this.hip, hip, e(rate * 1.4)); this.twist = lerp(this.twist, twist, e(rate)); this.pitch = lerp(this.pitch, pitch, e(rate * .9)); this.roll = lerp(this.roll, roll, e(rate * .8)); this.sink = lerp(this.sink, sink, e(rate)); this.reachOut = lerp(this.reachOut, reachOut, e(rate));
   }
 }

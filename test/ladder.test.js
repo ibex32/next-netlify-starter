@@ -5,7 +5,7 @@ test('every rank is harder than the last on every measure', () => { const down =
   for (const k of Object.keys(RANKS[0])) for (let i = 1; i < RANKS.length; i++) { const a = RANKS[i - 1][k], b = RANKS[i][k]; if (k === 'longest') assert(b >= a); else assert(down.includes(k) ? b < a : b > a, `${k} at rank ${i + 1}`); } });
 test('speed bands never overlap', () => { for (let i = 1; i < 5; i++) assert(ALL[i].low > ALL[i - 1].top, ALL[i].name); });
 test('every fighter has every feature', () => { assert.equal(ALL.length, 5); for (const w of ALL) {
-  assert.deepEqual([...new Set(w.moves.map(m => m.line))].sort(), [0, 1, 2, 3, 4, 5], w.name); assert(w.wards.length >= 4, w.name + ' guards'); assert.equal(w.combos.length, 3, w.name + ' combinations');
+  assert.deepEqual([...new Set(w.moves.map(m => m.line))].sort(), [0, 1, 2, 3, 4, 5, 6, 7], w.name); assert(w.wards.length >= 4, w.name + ' guards'); assert.equal(w.combos.length, 3, w.name + ' combinations');
   assert(w.combos.some(c => c.lines.length <= w.skill.longest)); for (const c of w.combos) assert(c.lines.every(l => w.moves.some(m => m.line === l))); assert(w.combos.some(c => c.lines.length === w.skill.longest), w.name + ' uses his longest');
   for (const k of ['parry', 'slip']) assert(w.counters[k].name && w.moves.some(m => m.line === w.counters[k].line), w.name + k); assert(w.skill.feint > 0); } });
 test('every fighter really does counter, combine and feint', () => { for (const w of ALL) { let parried = 0, slipped = 0, combos = new Set(), feints = 0;

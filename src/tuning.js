@@ -17,7 +17,7 @@ export const RULES = {
   thrust: { path: .22, speed: 1.2 },
   edge: .3,             // the first 30% of the blade does not score
   perfect: { ms: 150, speed: 3, path: .2 },   // meet his cut this late with a cut of your own, and you go straight through
-  duelTo: 5, drill: 30
+  duelTo: 5, drill: 30, coach: 45
 };
 
 export const DIST = { guard: 2.15, contact: 1.33, lunge: 1.0, closest: 1.1 };
