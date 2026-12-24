@@ -5,6 +5,7 @@ import { LINES, guard, ready } from './lines.js';
 import { scene, room, Blade, Man, Sparks, ghost, place, canvasTex, FONT, ME, THEM } from './view.js';
 import { wake, ears, hum, play } from './audio.js';
 import { OPPONENTS } from './opponents.js';
+import { Frame } from './roam.js';
 
 const $ = s => document.querySelector(s), MODES = [['learn', 'Learn', 'Slow, with guides'], ['drill', 'Drill', '30 attacks'], ['duel', 'Duel', 'First to 5']];
 const KEY = 'riposte-v1'; let save = { angle: 0, hand: 'right', who: 'falk', beaten: [], runs: [] };
@@ -19,7 +20,8 @@ const inVR = () => renderer.xr.isPresenting;
 
 // board behind the opponent
 const board = canvasTex(1024, 384, (x, big, msg, sub, tone) => { x.textAlign = 'center'; x.fillStyle = '#eef3f2'; x.font = `700 130px ${FONT}`; x.fillText(big, 512, 125); x.fillStyle = tone ?? '#eef3f2'; x.font = `600 74px ${FONT}`; x.fillText(msg, 512, 238); x.fillStyle = '#c3cdcf'; x.font = `500 50px ${FONT}`; x.fillText(sub, 512, 325); });
-const bm = new T.Mesh(new T.PlaneGeometry(4.2, 1.575), new T.MeshBasicMaterial({ map: board.t, transparent: true, fog: false, toneMapped: false })); bm.position.set(0, 3.05, -6.5); scene.add(bm);
+const bm = new T.Mesh(new T.PlaneGeometry(4.2, 1.575), new T.MeshBasicMaterial({ map: board.t, transparent: true, fog: false, toneMapped: false })); bm.position.set(0, 2.75, -4.9); bm.scale.setScalar(.78); bm.material.depthTest = false; bm.renderOrder = 5; const boardG = new T.Group(), boardAt = v3(0, 2.75, -4.9); boardG.add(bm); scene.add(boardG);
+const base = new Frame();          // which way the player faced when the menu came up
 const results = canvasTex(1024, 640, (x, r) => {
   x.fillStyle = '#15191df2'; x.fillRect(0, 0, 1024, 640); x.fillStyle = '#eef3f2'; x.textAlign = 'left'; x.font = `700 68px ${FONT}`; x.fillText(r.title, 48, 92); x.font = `500 38px ${FONT}`; x.fillStyle = '#c3cdcf'; r.lines.forEach((l, i) => x.fillText(l, 48, 155 + i * 50));
   r.rows?.forEach(([n, ok, all], i) => { const y = 335 + i * 50; x.fillStyle = '#eef3f2'; x.fillText(n, 48, y); x.fillStyle = '#39434a'; x.fillRect(330, y - 27, 500, 28); x.fillStyle = ME; if (all) x.fillRect(330, y - 27, 500 * ok / all, 28); x.fillStyle = '#eef3f2'; x.fillText(all ? `${ok}/${all}` : 'none', 860, y); });
@@ -30,7 +32,7 @@ const menu3d = new T.Group(); scene.add(menu3d); const rp = new T.Mesh(new T.Pla
 const plateT = canvasTex(1024, 300, (x, w) => { x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = `700 120px ${FONT}`; x.fillText(`${w.rank}. ${w.name}, ${w.style.toLowerCase()}`, 512, 118); x.font = `500 52px ${FONT}`; x.fillStyle = '#d5dddf'; x.fillText(w.about, 512, 192); x.fillText(save.beaten.includes(w.id) ? 'Beaten. Thumbstick left or right to change' : 'Thumbstick left or right to change', 512, 262); });
 const np = new T.Mesh(new T.PlaneGeometry(1.9, .557), new T.MeshBasicMaterial({ map: plateT.t, transparent: true, fog: false, toneMapped: false })); np.position.set(0, 2.35, -3); menu3d.add(np);
 function choose(id) {
-  save.who = OPPONENTS[id] ? id : 'falk'; const w = OPPONENTS[save.who]; idle = new Duel({ mode: 'duel', opp: w }); idle.next = 1e9; idle.f.home = 3.1; man.look(w); theirs.color(w.blade); theirs.fresh = true; plateT.draw(w);
+  save.who = OPPONENTS[id] ? id : 'falk'; const w = OPPONENTS[save.who]; idle = new Duel({ mode: 'duel', opp: w, at: base }); idle.next = 1e9; idle.f.home = 3.1; man.look(w); theirs.color(w.blade); theirs.fresh = true; plateT.draw(w);
   document.querySelectorAll('[data-w]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.w === save.who); const o = OPPONENTS[b.dataset.w]; b.textContent = `${o.rank}. ${o.name}${save.beaten.includes(o.id) ? ' ✓' : ''}`; }); $('#about').textContent = `${w.style}, ${Math.round(w.skill.speed * 100)}% speed. ${w.about}.`;
 }
 const cycle = d => { const k = Object.keys(OPPONENTS); choose(k[(k.indexOf(save.who) + d + k.length) % k.length]); store(); };
@@ -42,18 +44,20 @@ const posts = MODES.map(([id, name, sub], i) => {
 
 // ---------- game flow ----------
 let duel = null, idle = null, paused = false, menuFor = 0, msg = '', sub = '', tone = null, slow = 0;
+const UP = v3(0, 1, 0), PA = new Pose(), PB = new Pose(), PC = new Pose();
 const head = v3(0, 1.62, 0), pose = new Pose(), fwd = v3(), A = v3(), B = v3(), C = v3(), hit = {}, stroke = { last: v3(), pose: null, mid: new Pose() };
 function start(mode) {
-  wake(); duel = new Duel({ mode, opp: save.who, history: past() }); window.riposte.duel = duel; theirs.fresh = true; menu3d.visible = false; $('#menu').hidden = true; $('#quit').hidden = inVR(); flat.cut = 0; red.k = 0;
-  say('Get ready', mode === 'learn' ? 'Match the pale blade' : inVR() ? 'Block low on your blade' : 'Move to block, tap to cut'); play('bell', bm.position);
+  wake(); duel = new Duel({ mode, opp: save.who, history: past(), roam: true, at: base }); window.riposte.duel = duel; theirs.fresh = true; menu3d.visible = false; $('#menu').hidden = true; $('#quit').hidden = inVR(); flat.cut = 0; red.k = 0;
+  say('Get ready', mode === 'learn' ? 'Match the pale blade' : inVR() ? 'Block low on your blade' : 'Move to block, tap to cut'); play('bell', boardAt);
 }
 function say(m, s = '', t = null) { msg = m; sub = s; tone = t; paint(); }
 function paint() { if (!duel) return board.draw('', '', ''); const d = duel; board.draw(d.mode === 'duel' ? `${d.score[0]} – ${d.score[1]}` : `${d.lines.reduce((s, l) => s + l.ok, 0)} of ${d.lines.reduce((s, l) => s + l.n, 0)}`, msg, sub || `Speed ${Math.round(d.f.speed * 100)}%`, tone); }
 function showMenu(r, title) {
+  if (duel) { if (inVR()) { camera.getWorldDirection(fwd); base.yaw = Math.atan2(-fwd.x, -fwd.z); base.x = clamp(head.x, -.5, .5); base.z = clamp(head.z, -.5, .5); } else base.yaw = 0; menu3d.position.set(base.x, 0, base.z); menu3d.rotation.y = base.yaw; if (idle) idle.frame.copy(base); }
   duel = null; window.riposte.duel = null; menuFor = 0; menu3d.visible = inVR(); $('#menu').hidden = inVR(); $('#quit').hidden = true; board.draw('', '', '');
   const o = r ? { title: title ?? (r.mode === 'duel' ? (r.score[0] > r.score[1] ? 'You won' : 'You lost') + ` ${r.score[0]} – ${r.score[1]}` : `${r.ok} of ${r.n} blocked`),
     lines: [`Top speed ${Math.round(r.best * 100)}% of real`, r.ms === null ? 'No blocks to time' : `Blocks landed ${r.ms} ms ahead of the cut`, `${r.strong} strong blocks, ${r.perfect} perfect counters`], rows: r.lines.map((l, i) => [LINES[i].name, l.ok, l.n]) }
-    : { title: 'Riposte', lines: ['Cut a post to start.', 'Block with the lower part of your blade.', 'Hit back when they stagger.', 'Clear 2.5 metres all round.', 'Version 4: five fighters, each harder than the last', `Thumbstick up or down: blade angle ${save.angle}°`, 'Trigger: swap sword hand'] };
+    : { title: 'Riposte', lines: ['Cut a post to start.', 'Block with the lower part of your blade.', 'Hit back when they stagger.', 'Clear 2.5 metres all round.', 'Version 5: they circle, chase and give ground', `Thumbstick up or down: blade angle ${save.angle}°`, 'Trigger: swap sword hand'] };
   results.draw(o); if (r) { $('#title').textContent = o.title; $('#lead').textContent = o.lines.join('. ') + '.'; const L = $('#lines'); L.hidden = false; L.replaceChildren(...o.rows.map(([n, k, a]) => { const e = document.createElement('span'), b = document.createElement('b'); b.textContent = a ? `${k}/${a}` : '–'; e.append(b, n); return e; })); }
 }
 function on(e) {
@@ -70,7 +74,7 @@ function on(e) {
     case 'score': play('score', at); sparks.burst(at, ME, 28, 1); man.hurt = 1; buzz(.8, 90); say(e.riposte ? 'Clean riposte' : 'Hit', `${e.thrust ? 'Thrust' : 'Cut'} to the ${e.zone}`, ME); break;
     case 'short': play('short', at); sparks.burst(at, OPPONENTS[save.who].blade, 40, 1.5); buzz(1, 300); say('Blade shorted', 'Don’t push through a block', '#ff8a6b'); break;
     case 'ignite': play('ignite', mine.g.position); break;
-    case 'end': play('bell', bm.position); save.runs.push({ t: Date.now(), mode: e.mode, who: e.who, best: e.best, end: e.speed, ms: e.ms, score: e.score, vr: inVR(), lines: e.lines.map(l => [l.n, l.ok, l.strong]) }); save.runs = save.runs.slice(-100); { const w = OPPONENTS[e.who], won = e.mode === 'duel' && e.score[0] > e.score[1], next = Object.values(OPPONENTS)[w.rank]; if (won && !save.beaten.includes(e.who)) save.beaten.push(e.who); store(); showMenu(e, won ? (next ? `You beat ${w.name}. ${next.name} is next` : `You beat ${w.name}, the master`) : null); choose(won && next ? next.id : e.who); store(); } break;
+    case 'end': play('bell', boardAt); save.runs.push({ t: Date.now(), mode: e.mode, who: e.who, best: e.best, end: e.speed, ms: e.ms, score: e.score, vr: inVR(), lines: e.lines.map(l => [l.n, l.ok, l.strong]) }); save.runs = save.runs.slice(-100); { const w = OPPONENTS[e.who], won = e.mode === 'duel' && e.score[0] > e.score[1], next = Object.values(OPPONENTS)[w.rank]; if (won && !save.beaten.includes(e.who)) save.beaten.push(e.who); store(); showMenu(e, won ? (next ? `You beat ${w.name}. ${next.name} is next` : `You beat ${w.name}, the master`) : null); choose(won && next ? next.id : e.who); store(); } break;
   }
 }
 // red edge when hit, fixed to the head
@@ -87,9 +91,9 @@ function buttons() {
     if (s.info.handedness === save.hand) { const y = g.axes[3] ?? 0; if (!duel && Math.abs(y) > .7 && Math.abs(y) > Math.abs(g.axes[2] ?? 0) && !stick) { save.angle = clamp(save.angle - Math.sign(y) * 5, -60, 60); store(); showMenu(); buzz(.4, 30); } const sx = g.axes[2] ?? 0; if (!duel && Math.abs(sx) > .7 && !stick) { cycle(Math.sign(sx)); buzz(.5, 40); } stick = Math.max(Math.abs(y), Math.abs(sx)) > .4;
       const b = !!(g.buttons[5]?.pressed || g.buttons[4]?.pressed); if (b && duel && !s.b) showMenu(); s.b = b; } }
 }
-const flat = { x: 0, y: 0, cut: 0, dir: 1, a: new Pose(), b: new Pose(), g: LINES.map(() => new Pose()), r: new Pose() }, SPOT = [[-.6, .25], [.6, .25], [-.6, -.45], [.6, -.45], [0, .75], [0, -.55]];
+const flat = { x: 0, y: 0, cut: 0, dir: 1, p: new Pose(), a: new Pose(), b: new Pose(), g: LINES.map(() => new Pose()), r: new Pose() }, SPOT = [[-.6, .25], [.6, .25], [-.6, -.45], [.6, -.45], [0, .75], [0, -.55]];
 function flatHand(dt) {                         // the pointer picks between the six guards; a tap swings from wherever you are
-  let w = .35; ready(head, flat.r); A.copy(flat.r.hilt).multiplyScalar(w); B.copy(flat.r.dir).multiplyScalar(w); let sum = w;
+  const pose = flat.p; let w = .35; ready(head, flat.r); A.copy(flat.r.hilt).multiplyScalar(w); B.copy(flat.r.dir).multiplyScalar(w); let sum = w;
   SPOT.forEach(([x, y], i) => { guard(i, head, flat.g[i]); const k = 1 / (.02 + ((flat.x - x) ** 2 + (flat.y - y) ** 2) * 3) ** 2 * .02; A.addScaledVector(flat.g[i].hilt, k); B.addScaledVector(flat.g[i].dir, k); sum += k; });
   flat.a.hilt.copy(A.divideScalar(sum)); flat.a.dir.copy(B).normalize(); const e = 1 - Math.exp(-dt * 26);
   if (flat.cut > 0) { flat.cut -= dt; const s = flat.dir, k = 1 - flat.cut / .42;       // wind up, cut through, return
@@ -98,7 +102,9 @@ function flatHand(dt) {                         // the pointer picks between the
   } else pose.mix(pose, flat.a, e);
 }
 function hands(dt) {
-  if (!inVR()) { head.set(0, 1.62, flat.cut > 0 ? -.35 : 0); return flatHand(dt); }
+  if (!inVR()) {                                // on a flat screen the view turns to keep him in front
+    const y = rig.rotation.y = duel ? duel.frame.yaw : 0; head.set(0, 1.62, flat.cut > 0 ? -.35 : 0); flatHand(dt); pose.copy(flat.p); head.applyAxisAngle(UP, y); pose.hilt.applyAxisAngle(UP, y); pose.dir.applyAxisAngle(UP, y); return;
+  }
   camera.getWorldPosition(head); const s = sword(); if (!s?.grip.visible) return;
   s.grip.getWorldPosition(pose.hilt); s.grip.getWorldQuaternion(wq).multiply(tilt.setFromAxisAngle(X, save.angle * Math.PI / 180)); pose.dir.set(0, 0, -1).applyQuaternion(wq).normalize();
 }
@@ -110,10 +116,10 @@ function cut() { if (duel && flat.cut <= 0) { flat.cut = .42; flat.dir = flat.x 
 let centreIn = 0;
 function centre() { const e = new T.Euler().setFromQuaternion(camera.quaternion, 'YXZ'); rig.rotation.y = -e.y; rig.position.copy(camera.position).setY(0).applyAxisAngle(v3(0, 1, 0), -e.y).negate(); rig.updateMatrixWorld(true); mine.fresh = true; }
 async function enter() {
-  wake();
+  wake(); base.copy(new Frame()); menu3d.position.set(0, 0, 0); menu3d.rotation.y = 0; choose(save.who);
   try {
     const s = await navigator.xr.requestSession('immersive-vr', { requiredFeatures: ['local-floor'], optionalFeatures: ['bounded-floor'] });
-    s.addEventListener('visibilitychange', () => paused = s.visibilityState !== 'visible'); s.addEventListener('end', () => { paused = false; rig.position.set(0, 0, 0); rig.rotation.y = 0; size(); showMenu(); });
+    s.addEventListener('visibilitychange', () => paused = s.visibilityState !== 'visible'); s.addEventListener('end', () => { paused = false; rig.position.set(0, 0, 0); rig.rotation.y = 0; base.copy(new Frame()); if (idle) idle.frame.copy(base); size(); showMenu(); });
     await renderer.xr.setSession(s); renderer.xr.setFoveation(.5); const hz = s.supportedFrameRates; if (hz?.length) s.updateTargetFrameRate?.(Math.max(...[...hz].filter(h => h <= 90))).catch(() => { });
     renderer.xr.getReferenceSpace()?.addEventListener?.('reset', () => centreIn = .2); centreIn = .4; showMenu();
   } catch (e) { $('#note').textContent = `VR would not open here (${e.name}). In a headset, open this page at its own web address.`; }
@@ -128,9 +134,10 @@ function frame(dt) {
   if (centreIn > 0 && inVR() && (centreIn -= dt) <= 0) centre();
   hands(dt); if (inVR()) buttons(); const d = duel ?? idle;
   if (!paused) { const ev = [...d.step(dt, { head, pose })]; if (duel) for (const e of ev) on(e); }
-  const playing = !!duel, me = d.me; mine.draw(playing ? me.pose : pose, playing ? me.on : true, dt); theirs.draw(d.f.pose, true, dt); man.draw(d.body, d.f, head, dt);
-  hand.visible = playing && me.lag && me.on; if (hand.visible) place(hand, pose); guide.visible = !!d.ghost; if (d.ghost) place(guide, d.ghost);
-  if (!playing && inVR()) { menuFor += dt; const v = pose.tip(B).distanceTo(stroke.last) / dt, was = stroke.pose ??= pose.clone(); for (const p of posts) { let near = false; for (let i = 1; i <= 12 && !near; i++) { stroke.mid.mix(was, pose, i / 12); near = segSeg(stroke.mid.base(A), stroke.mid.tip(B), p.a, p.b, hit).d < .06; } p.m.material.emissiveIntensity = near ? 1 : .25; if (near && v > 1.5 && menuFor > 1) { sparks.burst(hit.at, ME, 30, 1); play('score', hit.at); buzz(1, 90); start(p.id); break; } } }
+  const playing = !!duel, me = d.me, F = d.frame; mine.draw(playing ? F.poseOut(me.pose, PA) : pose, playing ? me.on : true, dt); theirs.draw(F.poseOut(d.f.pose, PB), true, dt); man.g.position.set(F.x, 0, F.z); man.g.rotation.y = F.yaw; man.g.updateMatrixWorld(true);
+  boardG.position.set(F.x, 0, F.z); boardG.rotation.y += Math.atan2(Math.sin(F.yaw - boardG.rotation.y), Math.cos(F.yaw - boardG.rotation.y)) * (1 - Math.exp(-dt * 4)); bm.getWorldPosition(boardAt); man.draw(d.body, d.f, head, dt);
+  hand.visible = playing && me.lag && me.on; if (hand.visible) place(hand, pose); guide.visible = !!d.ghost; if (d.ghost) place(guide, F.poseOut(d.ghost, PC));
+  if (!playing && inVR()) { menuFor += dt; const v = pose.tip(B).distanceTo(stroke.last) / dt, was = stroke.pose ??= pose.clone(); base.poseInto(was, PA); base.poseInto(pose, PB); for (const p of posts) { let near = false; for (let i = 1; i <= 12 && !near; i++) { stroke.mid.mix(PA, PB, i / 12); near = segSeg(stroke.mid.base(A), stroke.mid.tip(B), p.a, p.b, hit).d < .06; } p.m.material.emissiveIntensity = near ? 1 : .25; if (near && v > 1.5 && menuFor > 1) { base.out(hit.at); sparks.burst(hit.at, ME, 30, 1); play('score', hit.at); buzz(1, 90); start(p.id); break; } } }
   pose.tip(stroke.last); stroke.pose?.copy(pose); sparks.step(dt); red.k = Math.max(0, red.k - dt * 2.2); red.m.material.opacity = red.k * .7; red.m.visible = red.k > 0;
   camera.getWorldDirection(fwd); ears(head, fwd); hum(0, mine.g.position, mine.speed, playing && me.on); hum(1, theirs.g.position, theirs.speed, playing);
 }

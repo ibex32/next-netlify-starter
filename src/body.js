@@ -2,12 +2,13 @@
 import { v3, clamp } from './geom.js';
 import { STEPS, curve } from './steps.js';
 const UP = .31, FORE = .30, THIGH = .46, SHIN = .46, LEG = THIGH + SHIN, ANKLE = .07;
-const d = v3(), n = v3(), u = v3(), tmp = v3(), X = v3(1, 0, 0), Y = v3(0, 1, 0), Z = v3(0, 0, 1), pole = v3(), grip = v3();
+const d = v3(), n = v3(), u = v3(), go = v3(), tmp = v3(), X = v3(1, 0, 0), Y = v3(0, 1, 0), Z = v3(0, 0, 1), pole = v3(), grip = v3();
 export function ik(a, target, l1, l2, pole, mid, end) {
   d.subVectors(target, a); let L = clamp(d.length(), .05, (l1 + l2) * .999); d.normalize(); end.copy(a).addScaledVector(d, L);
   const x = (l1 * l1 - l2 * l2 + L * L) / (2 * L), h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
   n.copy(pole).addScaledVector(d, -pole.dot(d)).normalize(); mid.copy(a).addScaledVector(d, x).addScaledVector(n, h);
 }
+const turn = a => Math.atan2(Math.sin(a), Math.cos(a)), want = (ft, base, front, k, W) => base + (front ? 0 : (k === 'L' ? 1 : -1) * (.75 + Math.abs(W.side) * .8));
 export class Body {
   constructor() {
     for (const k of ['pelvis', 'chest', 'neck', 'head', 'shL', 'shR', 'elL', 'elR', 'haL', 'haR', 'hipL', 'hipR', 'knL', 'knR', 'ftL', 'ftR']) this[k] = v3();
@@ -21,20 +22,20 @@ export class Body {
   reach(sh, hand) { const over = sh.distanceTo(hand) - (UP + FORE) * .995; if (over > 0) sh.addScaledVector(d.subVectors(hand, sh).normalize(), Math.min(over, .17)); }   // a shoulder rolls forward at full stretch
   tilt(v, yaw) { return v.applyAxisAngle(Z, this.roll).applyAxisAngle(X, this.pitch).applyAxisAngle(Y, yaw); }
   walk(f, dt, base) {                              // feet stay planted until the body leaves them behind, then take a captured step
-    const W = f.who, len = .19 * W.length, turned = f.lead !== this.lead, fwd = pole.set(Math.sin(base), 0, Math.cos(base)), wide = .12 - Math.abs(W.side) * .06, pace = f.rv.length(); this.lead = f.lead; this.landed = null; this.bob = 0;
+    const W = f.who, len = .19 * W.length, turned = f.lead !== this.lead, fwd = pole.set(Math.sin(base), 0, Math.cos(base)), wide = .12 - Math.abs(W.side) * .06, pace = go.addVectors(f.rv, f.drift).length(); this.lead = f.lead; this.landed = null; this.bob = 0;
     for (const k of ['L', 'R']) {
       const ft = this.feet[k], other = this.feet[k === 'L' ? 'R' : 'L'], front = f.lead === k, closing = f.toLand !== null && f.toLand < .4 && front;
       tmp.set(k === 'L' ? wide : -wide, 0, front ? len + f.reachOut * .2 : -len - f.reachOut * .1).applyAxisAngle(Y, base).add(f.root).setY(0);
       if (this.first) ft.p.copy(tmp);
-      if (ft.t >= 1) tmp.addScaledVector(f.rv, closing ? f.toLand * .5 : .2);                                                  // step to where the body is going
+      if (ft.t >= 1) tmp.addScaledVector(go, closing ? f.toLand * .5 : .2);                                                  // step to where the body is going
       const far = ft.p.distanceTo(tmp), free = other.t >= .92;
-      if (ft.t >= 1 && ((closing && far > .08 && !ft.closed) || (far > .13 && free) || (turned && far > .1) || (far > .42 && other.t > .5))) {
+      if (ft.t >= 1 && ((closing && far > .08 && !ft.closed) || (far > .13 && free) || (free && Math.abs(turn(ft.yaw - want(ft, base, front, k, W))) > .5) || (turned && far > .1) || (far > .42 && other.t > .5))) {
         d.subVectors(tmp, ft.p); const along = d.dot(fwd) / far, kind = turned && pace < .8 ? 'switch' : Math.abs(along) < .55 ? 'side' : along < 0 ? 'back' : pace > 1.1 || closing ? 'fast' : 'go';
-        ft.t = 0; ft.from.copy(ft.p); ft.go = STEPS[kind]; ft.dur = closing ? Math.max(.17, f.toLand) : ft.go.dur * clamp(.62 + far * .55, .62, 1); ft.size = clamp(far / ft.go.len, .35, 1.3) * (W.glide ? .4 : 1); ft.closed = closing;
+        ft.t = 0; ft.from.copy(ft.p); ft.yaw0 = ft.yaw; ft.go = STEPS[kind]; ft.dur = closing ? Math.max(.17, f.toLand) : ft.go.dur * clamp(.62 + far * .55, .62, 1); ft.size = clamp(far / ft.go.len, .35, 1.3) * (W.glide ? .4 : 1); ft.closed = closing;
       }
       if (f.toLand === null) ft.closed = false;
       if (ft.t < 1) { ft.t = Math.min(1, ft.t + dt / ft.dur); ft.p.lerpVectors(ft.from, tmp, curve(ft.go.prog, ft.t)); ft.p.y = curve(ft.go.lift, ft.t) * ft.size * 1.25; this.bob += curve(ft.go.bob, ft.t) * ft.size; if (ft.t >= 1) { ft.p.y = 0; this.steps++; this.landed = ft; } }
-      ft.yaw = base + (front ? 0 : (k === 'L' ? 1 : -1) * (.75 + Math.abs(W.side) * .8));
+      if (this.first) ft.yaw = want(ft, base, front, k, W); else if (ft.t < 1 || ft.t0 < 1) { const e = curve(ft.go.prog, ft.t); ft.yaw = ft.yaw0 + turn(want(ft, base, front, k, W) - ft.yaw0) * e; } ft.t0 = ft.t;
     }
   }
   update(f, dt) {

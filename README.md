@@ -6,6 +6,7 @@ Open `index.html` over HTTPS in the Quest browser and press Enter VR. No build s
 |---|---|
 | `src/tuning.js` | Speeds, timings, distances, scoring rules. Change these first. |
 | `src/opponents.js` | The ladder: one skill table, then five fighters with their guards, attacks, combinations and counters. |
+| `src/roam.js` | Where he is in the room: circling, chasing, giving ground. The duel is worked out as if he were straight ahead. |
 | `src/steps.js` | Footwork averaged from motion capture. |
 | `src/lines.js` | The six lines you defend and the guard that stops each. |
 | `src/fighter.js` | How an opponent thinks and moves: wind-up, feint, strike, recover, parry, stagger, and how the body carries it. |
@@ -23,6 +24,7 @@ The engine has no graphics or browser code, so fights can be simulated: `npm ins
 - A cut must travel 55 cm and land at 3 m/s. Thrusts need 22 cm at 1.2 m/s.
 - Five fighters in order: Falk (longsword), Hale (sabre), Ren (kendo), Nova (sport saber), Orin (all four). Each is faster and smarter on every measure; `test/ladder.test.js` enforces it.
 - Speed moves only inside a fighter's own band, and the bands never overlap.
+- He circles you inside an arc that widens by rank (25 to 105 degrees either side), so you never turn a full circle. In Learn he stays put.
 - Every fighter has three named combinations, two counters and feints. Only a strong block on the last blow of a combination leaves him open.
 - Perfect counter: meet his cut in its last 150 ms with a cut of your own. You go straight through.
 

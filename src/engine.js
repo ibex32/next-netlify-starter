@@ -4,6 +4,7 @@ import { BLADE, RULES, SPEED, TIME } from './tuning.js';
 import { LINES, guard } from './lines.js';
 import { Fighter } from './fighter.js';
 import { Body } from './body.js';
+import { Roam } from './roam.js';
 import { OPPONENTS } from './opponents.js';
 
 const a0 = v3(), a1 = v3(), b0 = v3(), b1 = v3(), p = v3(), q = v3(), vel = v3(), hit = {}, near = {};
@@ -22,10 +23,11 @@ class Stroke {
 }
 
 export class Duel {
-  constructor({ mode = 'drill', opp = 'falk', history = null, rand = Math.random } = {}) {
+  constructor({ mode = 'drill', opp = 'falk', history = null, rand = Math.random, roam = false, at = null } = {}) {
     this.mode = mode; this.rand = rand; this.who = typeof opp === 'string' ? OPPONENTS[opp] : opp; this.can = [...new Set(this.who.moves.map(m => m.line))].sort(); this.f = new Fighter(rand, this.who); this.body = new Body();
     this.skill = this.who.skill; this.f.varied = mode !== 'learn'; if (mode === 'learn') { this.f.loose = 0; this.f.slow = SPEED.learnCut; this.f.speed = SPEED.learn; } this.blow = 0; this.combo = null;
     this.lessons = [...this.can.map(l => [l]), ...this.who.combos.map(c => c.lines)]; this.lesson = 0;      // learn: each line once, then each combination
+    this.frame = new Roam(this.who, rand, at, roam && mode !== 'learn'); this.input = { head: v3(), pose: new Pose() }; this.slack = 0;
     this.me = { pose: new Pose(), want: new Pose(), on: true, live: true, lag: false, short: 0, stroke: new Stroke(), seen: false };
     this.lines = LINES.map(() => ({ n: 0, ok: 0, strong: 0, ms: 0, perfect: 0 })); this.history = history;
     this.score = [0, 0]; this.thrown = 0; this.streak = 0; this.best = this.f.speed; this.t = 0; this.next = 1.8; this.touch = 0; this.immune = 0; this.inside = false;
@@ -43,8 +45,18 @@ export class Duel {
     this.f.speed = clamp(this.f.speed, this.who.low, this.who.top); this.best = Math.max(this.best, this.f.speed);
   }
 
-  step(dt, input) {
+  // input is the player's head and hand in the room. Everything inside, and me, f, body and ghost, is seen from this.frame; events are in the room.
+  step(dt, room) {
     this.events.length = 0; if (this.done) return this.events;
+    const F = this.frame, input = this.input;
+    if (F.step(dt, room.head, this.f, this.f.drift)) {                            // whatever is standing in the room stays there
+      const s = this.me.stroke; F.keep(this.me.pose.hilt); F.keepDir(this.me.pose.dir); if (!s.fresh) { F.keep(s.last); F.keep(s.start); F.keepDir(s.heading); }
+      for (const k of ['L', 'R']) { const ft = this.body.feet[k]; if (this.body.first) break; F.keep(ft.p); F.keep(ft.from); ft.yaw += F.was.yaw - F.yaw; if (ft.yaw0 !== undefined) ft.yaw0 += F.was.yaw - F.yaw; }
+    }
+    F.into(room.head, input.head); F.poseInto(room.pose, input.pose);
+    this.play(dt, input); for (const e of this.events) if (e.at) F.out(e.at); return this.events;
+  }
+  play(dt, input) {
     const { f, me } = this; this.t += dt; this.immune -= dt; this.touch -= dt; this.through -= dt;
     this.direct(dt, input);
     const before = f.state; f.step(dt, input.head); this.watch(before); this.body.update(f, dt); this.reach(input, dt); this.sweep(input, dt);
@@ -75,8 +87,9 @@ export class Duel {
         }
         return;
       }
-      this.threatT = 0; this.next -= dt;
-      if (this.next <= 0) {
+      this.threatT = 0; this.next -= dt; const R = this.frame.on ? this.who.roam : null; f.back = R && this.next > .35 ? R.out : 0;      // hangs back, then comes into range to attack
+      const near = !R || Math.hypot(input.head.x - f.root.x, input.head.z - f.root.z) < this.who.dist + .22; if (this.next <= 0 && (near || (this.slack += dt) > 1.5)) {
+        this.slack = 0;
         if (this.mode === 'learn' ? this.lesson >= this.lessons.length : this.mode === 'drill' && this.thrown >= RULES.drill) return this.finish();
         const S = this.skill, line = this.pick(), long = this.who.combos.filter(c => c.lines.length <= S.longest);
         if (this.mode === 'learn') { const l = this.lessons[this.lesson++]; this.combo = this.who.combos.find(c => c.lines === l) ?? null; f.attack(l[0], l.slice(1)); }

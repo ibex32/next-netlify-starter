@@ -11,7 +11,7 @@ export class Fighter {
     this.rand = rand; this.who = who; this.skill = who.skill; this.speed = who.skill.speed; this.slow = 0; this.loose = 1;      // loose: how much one attack differs from the next
     this.pose = new Pose(); this.want = new Pose(); this.from = new Pose(); this.last = new Pose();
     this.home = who.dist; this.root = v3(0, 0, -this.home); this.eyes = v3(); this.target = v3(); this.contact = new Pose(); this.block = new Pose(); this.threat = null; this.axis = v3(); this.cut = v3();
-    this.rv = v3(); this.toLand = null; this.passed = true;          // how fast the body is travelling, and when the attacking foot must land
+    this.rv = v3(); this.toLand = null; this.drift = v3(); this.back = 0; this.hang = 0; this.passed = true;          // how fast the body is travelling, and when the attacking foot must land
     this.vel = v3(); this.omega = v3(); this.carryV = v3(); this.carryW = v3();               // momentum, carried from one movement into the next
     this.state = 'ready'; this.t = 0; this.clock = rand() * 90; this.move = who.moves[0]; this.queue = []; this.blow = 0; this.landed = false; this.ward = 0; this.varied = false; this.wardT = 1; this.flourish = 0;
     // the body: angles in radians except hip and twist, which are shares of a full turn into the cut
@@ -108,7 +108,7 @@ export class Fighter {
     // resting rhythm: never still. Everything below adds to it.
     let hip = this.noise(2.5 * cad, 1) * .62 * W.hips, twist = this.noise(2.5 * cad, .45) * .5 * W.hips, pitch = W.pitch + this.noise(1.9 * cad, 3) * .07 * live, roll = this.noise(2.2 * cad, 2) * .07 * live, sink = W.sink + this.noise(3.1 * cad, 5) * .14 * live, reachOut = 0, rate = 13;
     const face = Math.atan2(head.x - this.root.x, head.z - this.root.z); this.face = lerp(this.face, face, 1 - Math.exp(-dt * 10)); this.toLand = null;
-    const homeX = clamp(head.x, -.4, .4) + this.noise(1.15 * cad, 9) * .24 * live, homeZ = clamp(head.z - W.dist, -this.home - .35, -this.home + .35) + this.noise(1.7 * cad, 7) * .17 * live;
+    const homeX = clamp(head.x, -.4, .4) + this.noise(1.15 * cad, 9) * .24 * live, homeZ = clamp(head.z - W.dist, -this.home - .35, -this.home + .35) - (this.hang = lerp(this.hang, this.back, 1 - Math.exp(-dt * 4))) + this.noise(1.7 * cad, 7) * .17 * live;
     switch (this.state) {
       case 'ready': {
         this.glide(dt, homeX, homeZ);                                                        // prowling: in and out of range, round to one side
