@@ -1,0 +1,32 @@
+{
+ "id": "asset/stones-fallen-a",
+ "level": "asset",
+ "name": "Fallen stones",
+ "aka": [
+  "rubble"
+ ],
+ "says": "loose wall stones scattered on the ground",
+ "tags": [
+  "field",
+  "wall",
+  "stone",
+  "outside"
+ ],
+ "files": "things/stones-fallen-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/hewn"
+ ],
+ "recipe": "forge/assets/drystone.py",
+ "seed": 2,
+ "options": {
+  "what": "spill",
+  "L": 2.8,
+  "H": 0.95
+ }
+}

@@ -17,7 +17,7 @@ Worked from the top by each shift. Add to it whenever something in a still gives
 - [ ] Forest floor: needle litter under firs, leaf drifts in hollows, saplings, trees that have fallen on each other.
 - [ ] Thatch and slate at arm's length.
 - [ ] Nobody lives here. No people, animals or undead yet: needs Matt's say on how they look.
-- [ ] A bank wall stops dead at its ends. Want it to tumble away into loose stones.
+- [ ] A bank wall stops dead at its ends. Want it to tumble away into loose stones. `drystone.py` now has the way to do it: `fall`, `stub` and `loose()`.
 - [x] Lamp posts are plain square planks with the board joints running across them. Want round, tarred, leaning posts with a proper bracket. Done 25 December: `lamp-post-a`, `lamp-post-b`.
 - [ ] Far off, the shingle roofs in shadow go one flat brown.
 - [x] Inside: windows want a deep sill with something on it, and a glimpse of the village outside. Done 25 December.

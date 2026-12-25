@@ -862,6 +862,15 @@
      ],
      "from": "made",
      "relief": 0.012
+    },
+    "rotten": {
+     "name": "Rotten straw",
+     "size": [
+      1.2,
+      1.2
+     ],
+     "from": "made",
+     "relief": 0.012
     }
    }
   },

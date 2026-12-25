@@ -1,0 +1,34 @@
+{
+ "id": "asset/wall-field-e",
+ "level": "asset",
+ "name": "Field wall, stub",
+ "aka": [
+  "drystone",
+  "dyke"
+ ],
+ "says": "short length of dry-stone wall, both ends fallen",
+ "tags": [
+  "field",
+  "wall",
+  "stone",
+  "outside"
+ ],
+ "files": "things/wall-field-e/",
+ "grade": "pc",
+ "state": "needs a look",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/hewn",
+  "matter/stone/sooted"
+ ],
+ "recipe": "forge/assets/drystone.py",
+ "seed": 14,
+ "options": {
+  "what": "stub",
+  "L": 2.8,
+  "H": 0.95
+ }
+}

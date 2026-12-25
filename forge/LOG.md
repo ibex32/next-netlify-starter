@@ -92,3 +92,5 @@ For the next shift:
 - The pieces that fall short are in `floor.json` under `owed`. Worst: the field car, the carved press, chest, cupboard and settle, and tarred, bare and worn timber, all too blurred up close.
 - The floor measures; it does not see. It would pass an ugly thing. Look as well.
 - Not tried on a real headset.
+
+**25 December, walls, middens and a pigsty.** Matt: keep making the models better, only through the forge, and flag what is wrong with the forge. New recipes `drystone.py` (a wall laid stone by stone; `lay()` builds any wall with any top and holes, for other recipes), `midden.py` and `sty.py`, and new matter `straw/rotten`. `pack.py` came in from Stand To and now checks what it packs. Snags have their own list: `SNAGS.md`. `wall-field-d` and `wall-field-e` are marked `needs a look`: their touch shape is up to 100 mm out where they have collapsed. Not tried on a headset.

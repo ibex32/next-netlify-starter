@@ -163,16 +163,21 @@ def export(O,path):
     return glb(path,M)
 def stray(A,B,n=6000,seed=1):
     """how far the hit shape strays from the real surface, both ways, in millimetres"""
-    def soup(O,skip=('glass','bark/twig','leaf','pc:glass','pc:bark/twig','pc:leaf')):   # twigs bend out of the way: nothing under about 25 mm is solid
+    def soup(O,skip=('glass','bark/twig','leaf','straw/loose','pc:glass','pc:bark/twig','pc:leaf','pc:straw/loose')):   # twigs bend out of the way: nothing under about 25 mm is solid
         V=[];F=[]
         for m,o in O.items():
             if m.startswith(skip): continue
             b=len(V); V+=[v.co.copy() for v in o.data.vertices]; F+=[tuple(b+i for i in p.vertices) for p in o.data.polygons]
         return V,F
-    def pts(V,F,k):
-        r=np.random.default_rng(seed); T=[(f[0],f[i],f[i+1]) for f in F for i in range(1,len(f)-1)]; P=np.array(V); T=np.array(T); a=np.linalg.norm(np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]),axis=1); q=r.choice(len(T),k,p=a/a.sum()); u=r.random((k,2)); u=np.where(u.sum(1,keepdims=True)>1,1-u,u); return P[T[q,0]]+(P[T[q,1]]-P[T[q,0]])*u[:,:1]+(P[T[q,2]]-P[T[q,0]])*u[:,1:]
-    a,b=soup(A),soup(B); Ta,Tb=BVHTree.FromPolygons(*a),BVHTree.FromPolygons(*b); d=np.array([Tb.find_nearest(V3(p))[3] for p in pts(*a,n)])*1000; e=np.array([Ta.find_nearest(V3(p))[3] for p in pts(*b,n)])*1000
-    if os.environ.get('WHY'): P=pts(*a,n); [print('   off by',int(d[i]),'mm at',np.round(P[i],2)) for i in np.argsort(-d)[:12]]
+    def pts(V,F,k,tree):
+        r=np.random.default_rng(seed); T=[(f[0],f[i],f[i+1]) for f in F for i in range(1,len(f)-1)]; P=np.array(V); T=np.array(T); X=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]); a=np.linalg.norm(X,axis=1); q=r.choice(len(T),k*2,p=a/a.sum()); u=r.random((k*2,2)); f=u.sum(1)>1; u[f]=1-u[f]; A_,B_,C_=P[T[q,0]],P[T[q,1]],P[T[q,2]]; O=A_+(B_-A_)*u[:,:1]+(C_-A_)*u[:,1:]; N=X[q]/np.maximum(a[q],1e-12)[:,None]; D=r.normal(size=(k*2,8,3)); D/=np.linalg.norm(D,axis=2,keepdims=True); D=D+N[:,None]*1.05; D/=np.linalg.norm(D,axis=2,keepdims=True); got=[]
+        for o,n,ds in zip(O,N,D):      # only what somebody could reach: the backs of stones inside a wall, and what is under the ground, touch nobody
+            if o[2]<-.01: continue
+            if sum(o[2]+d[2]*.9>-.02 and tree.ray_cast(V3(o+n*.004),V3(d),.9)[0] is None for d in ds)>1: got.append(o)
+            if len(got)>=k: break
+        return np.array(got) if len(got)>50 else O[:k]
+    a,b=soup(A),soup(B); Ta,Tb=BVHTree.FromPolygons(*a),BVHTree.FromPolygons(*b); PA=pts(*a,n,Ta); d=np.array([Tb.find_nearest(V3(p))[3] for p in PA])*1000; e=np.array([Ta.find_nearest(V3(p))[3] for p in pts(*b,n,Tb)])*1000
+    if os.environ.get('WHY'): P=PA; [print('   off by',int(d[i]),'mm at',np.round(P[i],2)) for i in np.argsort(-d)[:12]]
     return dict(typical=round(float(np.median(d)),1),most=round(float(np.percentile(d,95)),1),worst=round(float(d.max()),1),false_most=round(float(np.percentile(e,95)),1))
 def run(recipe,id_,seed=1,**kw):
     R=import_module('forge.assets.'+recipe.replace('-','_')); D=ROOT+f'things/{id_}/'; os.makedirs(D,exist_ok=True); out={}; T0=time.time(); keep={}

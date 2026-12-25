@@ -17,12 +17,16 @@
  "uses": [
   "matter/iron/rust",
   "matter/mud/peat",
-  "matter/roof/thatch",
-  "matter/timber/weathered"
+  "matter/straw/loose",
+  "matter/straw/rotten",
+  "matter/timber/oak-worn"
  ],
- "recipe": "forge/assets/ardennes.py",
+ "recipe": "forge/assets/midden.py",
  "seed": 2,
  "options": {
-  "what": "heap"
+  "W": 3.6,
+  "D": 2.7,
+  "H": 1.1,
+  "fork": 1.0
  }
 }

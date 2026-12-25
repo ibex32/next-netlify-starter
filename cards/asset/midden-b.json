@@ -1,0 +1,32 @@
+{
+ "id": "asset/midden-b",
+ "level": "asset",
+ "name": "Low midden",
+ "aka": [
+  "manure heap"
+ ],
+ "says": "low heap of dung and rotten straw",
+ "tags": [
+  "farm",
+  "yard",
+  "outside"
+ ],
+ "files": "things/midden-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/mud/peat",
+  "matter/straw/loose",
+  "matter/straw/rotten"
+ ],
+ "recipe": "forge/assets/midden.py",
+ "seed": 5,
+ "options": {
+  "W": 2.8,
+  "D": 2.2,
+  "H": 0.75,
+  "fresh": 0.25
+ }
+}

@@ -3,7 +3,7 @@
  "level": "asset",
  "name": "Pigsty",
  "aka": [],
- "says": "low stone pigsty with slate roof and yard walls",
+ "says": "stone pigsty with two walled runs, slate roof laid slate by slate, and stone troughs",
  "tags": [
   "1944",
   "ww2",
@@ -11,18 +11,21 @@
  ],
  "files": "things/ww2-pigsty/",
  "grade": "pc",
- "state": "new",
+ "state": "needs a look",
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/roof/slate",
-  "matter/stone/slates",
-  "matter/timber/oak",
+  "matter/iron/rust",
+  "matter/roof/slate-one",
+  "matter/snow/fresh",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/hewn",
+  "matter/stone/sooted",
+  "matter/straw/loose",
   "matter/timber/weathered"
  ],
- "recipe": "forge/assets/ardennes.py",
+ "recipe": "forge/assets/sty.py",
  "seed": 2,
- "options": {
-  "what": "pigsty"
- }
+ "options": {}
 }

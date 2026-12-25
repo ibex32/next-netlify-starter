@@ -1792,7 +1792,7 @@
  ],
  "ww2-pigsty": [
   "Pigsty",
-  "low stone pigsty with slate roof and yard walls",
+  "stone pigsty with two walled runs, slate roof laid slate by slate, and stone troughs",
   [],
   [
    "1944",
@@ -2399,6 +2399,142 @@
   [
    "house",
    "door"
+  ]
+ ],
+ "wall-field-a": [
+  "Field wall",
+  "dry-stone field wall, laid stone by stone, with upright cope stones",
+  [
+   "drystone",
+   "dyke"
+  ],
+  [
+   "field",
+   "wall",
+   "stone",
+   "outside"
+  ]
+ ],
+ "wall-field-b": [
+  "Field wall, second",
+  "dry-stone field wall, another stretch",
+  [
+   "drystone",
+   "dyke"
+  ],
+  [
+   "field",
+   "wall",
+   "stone",
+   "outside"
+  ]
+ ],
+ "wall-field-f": [
+  "Field wall, third",
+  "dry-stone field wall, another stretch",
+  [
+   "drystone",
+   "dyke"
+  ],
+  [
+   "field",
+   "wall",
+   "stone",
+   "outside"
+  ]
+ ],
+ "wall-field-g": [
+  "Field wall, fourth",
+  "dry-stone field wall, another stretch",
+  [
+   "drystone",
+   "dyke"
+  ],
+  [
+   "field",
+   "wall",
+   "stone",
+   "outside"
+  ]
+ ],
+ "wall-field-c": [
+  "Field wall, tumbled end",
+  "dry-stone wall whose end has fallen into loose stones",
+  [
+   "drystone",
+   "dyke"
+  ],
+  [
+   "field",
+   "wall",
+   "stone",
+   "outside"
+  ]
+ ],
+ "wall-field-d": [
+  "Field wall, breached",
+  "dry-stone wall broken through in the middle",
+  [
+   "drystone",
+   "dyke"
+  ],
+  [
+   "field",
+   "wall",
+   "stone",
+   "outside"
+  ]
+ ],
+ "wall-field-e": [
+  "Field wall, stub",
+  "short length of dry-stone wall, both ends fallen",
+  [
+   "drystone",
+   "dyke"
+  ],
+  [
+   "field",
+   "wall",
+   "stone",
+   "outside"
+  ]
+ ],
+ "stones-fallen-a": [
+  "Fallen stones",
+  "loose wall stones scattered on the ground",
+  [
+   "rubble"
+  ],
+  [
+   "field",
+   "wall",
+   "stone",
+   "outside"
+  ]
+ ],
+ "midden-a": [
+  "Midden with a fork",
+  "dung and rotten straw heap with a fork standing in it",
+  [
+   "manure heap",
+   "muck heap"
+  ],
+  [
+   "farm",
+   "yard",
+   "outside"
+  ]
+ ],
+ "midden-b": [
+  "Low midden",
+  "low heap of dung and rotten straw",
+  [
+   "manure heap"
+  ],
+  [
+   "farm",
+   "yard",
+   "outside"
   ]
  ]
 }

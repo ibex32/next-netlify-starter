@@ -1,0 +1,19 @@
+{
+ "id": "matter/straw/rotten",
+ "level": "matter",
+ "name": "Rotten straw",
+ "says": "wet brown straw and dung",
+ "aka": [],
+ "tags": [
+  "farm",
+  "yard"
+ ],
+ "size": [
+  1.2,
+  1.2
+ ],
+ "source": "matter/straw/loose",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

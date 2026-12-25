@@ -35,3 +35,5 @@ For a fresh session working with nobody watching. Read `GUIDE.md` first. One shi
 3. **Big things need the close-up layer.** Anything too large for its picture (over 2 mm to the dot, or 3 mm past a metre and a half) carries a mask and `grit`, so there is still something to see at arm's length.
 4. **If it exists, look at photographs of it first**, from the front, side and back, and put yours beside them. A Sherman went out angular because nobody did.
 5. **Look from arm's length as well as from the shelf camera**, in the light it will be used in.
+
+**Snags (Matt, 25 December).** When the forge itself gets in your way, write it in `forge/SNAGS.md`, and give the top open one a turn when you can.

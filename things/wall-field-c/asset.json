@@ -1,0 +1,54 @@
+{
+ "id": "wall-field-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "drystone",
+ "seed": 5,
+ "options": {
+  "what": "fall",
+  "L": 2.8,
+  "H": 0.95
+ },
+ "size": [
+  3.37,
+  1.38,
+  1.56
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 16892,
+   "pieces": 4,
+   "mb": 0.82
+  },
+  "headset": {
+   "triangles": 4518,
+   "pieces": 4,
+   "mb": 0.18
+  },
+  "far": {
+   "triangles": 92,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1002,
+   "pieces": 3,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 14.5,
+  "most": 69.1,
+  "worst": 176.9,
+  "false_most": 49.2
+ },
+ "matter": [
+  "stone/face",
+  "stone/face-dark",
+  "stone/hewn",
+  "stone/sooted"
+ ],
+ "lit": [],
+ "smoke": []
+}

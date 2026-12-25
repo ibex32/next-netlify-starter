@@ -1,0 +1,34 @@
+{
+ "id": "asset/wall-field-c",
+ "level": "asset",
+ "name": "Field wall, tumbled end",
+ "aka": [
+  "drystone",
+  "dyke"
+ ],
+ "says": "dry-stone wall whose end has fallen into loose stones",
+ "tags": [
+  "field",
+  "wall",
+  "stone",
+  "outside"
+ ],
+ "files": "things/wall-field-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/hewn",
+  "matter/stone/sooted"
+ ],
+ "recipe": "forge/assets/drystone.py",
+ "seed": 5,
+ "options": {
+  "what": "fall",
+  "L": 2.8,
+  "H": 0.95
+ }
+}

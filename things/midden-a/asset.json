@@ -1,0 +1,56 @@
+{
+ "id": "midden-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "midden",
+ "seed": 2,
+ "options": {
+  "W": 3.6,
+  "D": 2.7,
+  "H": 1.1,
+  "fork": 1.0
+ },
+ "size": [
+  4.33,
+  2.39,
+  3.42
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 43684,
+   "pieces": 5,
+   "mb": 1.57
+  },
+  "headset": {
+   "triangles": 10912,
+   "pieces": 5,
+   "mb": 0.43
+  },
+  "far": {
+   "triangles": 138,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1172,
+   "pieces": 3,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 23.3,
+  "most": 66.3,
+  "worst": 158.9,
+  "false_most": 35.2
+ },
+ "matter": [
+  "iron/rust",
+  "mud/peat",
+  "straw/loose",
+  "straw/rotten",
+  "timber/oak-worn"
+ ],
+ "lit": [],
+ "smoke": []
+}

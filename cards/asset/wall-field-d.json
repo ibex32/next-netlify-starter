@@ -1,0 +1,34 @@
+{
+ "id": "asset/wall-field-d",
+ "level": "asset",
+ "name": "Field wall, breached",
+ "aka": [
+  "drystone",
+  "dyke"
+ ],
+ "says": "dry-stone wall broken through in the middle",
+ "tags": [
+  "field",
+  "wall",
+  "stone",
+  "outside"
+ ],
+ "files": "things/wall-field-d/",
+ "grade": "pc",
+ "state": "needs a look",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/hewn",
+  "matter/stone/sooted"
+ ],
+ "recipe": "forge/assets/drystone.py",
+ "seed": 11,
+ "options": {
+  "what": "gap",
+  "L": 2.8,
+  "H": 0.95
+ }
+}

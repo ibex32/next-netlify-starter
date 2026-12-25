@@ -33,7 +33,9 @@ def outline(i,res=.10,span=26,tall=18):
         out.append(m>0)
     return out
 def looks(i):
-    m=cv2.imread(f'{R}cards/pics/asset-{i}.jpg'); m=cv2.GaussianBlur(cv2.resize(m,(48,36)),(0,0),1); return cv2.cvtColor(m,cv2.COLOR_BGR2LAB).astype(float).reshape(-1,3) if m is not None else None
+    m=cv2.imread(f'{R}cards/pics/asset-{i}.jpg')
+    if m is None: sys.exit(f'{i} has no picture yet: python3 forge/picture.py {i}')
+    m=cv2.GaussianBlur(cv2.resize(m,(48,36)),(0,0),1); return cv2.cvtColor(m,cv2.COLOR_BGR2LAB).astype(float).reshape(-1,3) if m is not None else None
 def apart(a,b):
     sh=np.mean([1-(x&y).sum()/max(1,(x|y).sum()) for x,y in zip(a[0],b[0])]); c=min(1,np.abs(a[1]-b[1]).mean()/14) if a[1] is not None and b[1] is not None else 0; return .65*sh+.35*c
 def alike(prefix):

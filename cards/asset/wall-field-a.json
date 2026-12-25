@@ -1,0 +1,34 @@
+{
+ "id": "asset/wall-field-a",
+ "level": "asset",
+ "name": "Field wall",
+ "aka": [
+  "drystone",
+  "dyke"
+ ],
+ "says": "dry-stone field wall, laid stone by stone, with upright cope stones",
+ "tags": [
+  "field",
+  "wall",
+  "stone",
+  "outside"
+ ],
+ "files": "things/wall-field-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/hewn",
+  "matter/stone/sooted"
+ ],
+ "recipe": "forge/assets/drystone.py",
+ "seed": 3,
+ "options": {
+  "what": "run",
+  "L": 2.8,
+  "H": 0.95
+ }
+}

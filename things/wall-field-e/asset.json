@@ -1,0 +1,56 @@
+{
+ "id": "wall-field-e",
+ "kind": "structure",
+ "state": "needs a look",
+ "faults": [
+  "hit shape strays"
+ ],
+ "recipe": "drystone",
+ "seed": 14,
+ "options": {
+  "what": "stub",
+  "L": 2.8,
+  "H": 0.95
+ },
+ "size": [
+  3.94,
+  1.36,
+  1.25
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 17090,
+   "pieces": 4,
+   "mb": 0.85
+  },
+  "headset": {
+   "triangles": 4454,
+   "pieces": 4,
+   "mb": 0.17
+  },
+  "far": {
+   "triangles": 92,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1418,
+   "pieces": 3,
+   "mb": 0.06
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 16.8,
+  "most": 86.6,
+  "worst": 210.6,
+  "false_most": 76.6
+ },
+ "matter": [
+  "stone/face",
+  "stone/face-dark",
+  "stone/hewn",
+  "stone/sooted"
+ ],
+ "lit": [],
+ "smoke": []
+}

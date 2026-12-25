@@ -1,0 +1,37 @@
+{
+ "id": "asset/wall-field-b",
+ "level": "asset",
+ "name": "Field wall, second",
+ "aka": [
+  "drystone",
+  "dyke"
+ ],
+ "says": "dry-stone field wall, another stretch",
+ "tags": [
+  "field",
+  "wall",
+  "stone",
+  "outside"
+ ],
+ "files": "things/wall-field-b/",
+ "grade": "pc",
+ "state": "needs a look",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/hewn",
+  "matter/stone/sooted"
+ ],
+ "recipe": "forge/assets/drystone.py",
+ "seed": 8,
+ "options": {
+  "what": "run",
+  "L": 2.8,
+  "H": 0.8,
+  "coarse": 1.45,
+  "moss": 0.8,
+  "sag": 0.14
+ }
+}

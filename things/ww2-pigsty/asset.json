@@ -1,50 +1,55 @@
 {
  "id": "ww2-pigsty",
  "kind": "structure",
- "state": "new",
- "faults": [],
- "recipe": "ardennes",
+ "state": "needs a look",
+ "faults": [
+  "hit shape strays"
+ ],
+ "recipe": "sty",
  "seed": 2,
- "options": {
-  "what": "pigsty"
- },
+ "options": {},
  "size": [
-  5.0,
-  2.92,
-  4.86
+  5.34,
+  2.9,
+  5.17
  ],
  "tiers": {
   "pc": {
-   "triangles": 3558,
-   "pieces": 4,
-   "mb": 0.13
+   "triangles": 132802,
+   "pieces": 9,
+   "mb": 6.98
   },
   "headset": {
-   "triangles": 1686,
-   "pieces": 4,
-   "mb": 0.07
+   "triangles": 39568,
+   "pieces": 9,
+   "mb": 1.61
   },
   "far": {
-   "triangles": 442,
+   "triangles": 1516,
    "pieces": 4,
-   "mb": 0.03
+   "mb": 0.08
   },
   "hit": {
-   "triangles": 1686,
-   "pieces": 4,
-   "mb": 0.1
+   "triangles": 5488,
+   "pieces": 7,
+   "mb": 0.24
   }
  },
  "hit_strays_mm": {
-  "typical": 1.2,
-  "most": 9.3,
-  "worst": 30.0,
-  "false_most": 9.2
+  "typical": 12.9,
+  "most": 70.9,
+  "worst": 274.5,
+  "false_most": 64.9
  },
  "matter": [
-  "roof/slate",
-  "stone/slates",
-  "timber/oak",
+  "iron/rust",
+  "roof/slate-one",
+  "snow/fresh",
+  "stone/face",
+  "stone/face-dark",
+  "stone/hewn",
+  "stone/sooted",
+  "straw/loose",
   "timber/weathered"
  ],
  "lit": [],

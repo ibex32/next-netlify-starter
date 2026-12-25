@@ -1,0 +1,496 @@
+{
+"stone/slates": [
+"stone",
+[
+1,
+1,
+1
+]
+],
+"stone/field": [
+"granite",
+[
+0.95,
+0.62,
+0.5
+]
+],
+"stone/hewn": [
+"hewn",
+[
+1.1,
+1.08,
+1.05
+]
+],
+"plaster/limewash": [
+"lime",
+[
+1.05,
+1.05,
+1.04
+]
+],
+"roof/slate": [
+"slate",
+[
+0.95,
+1,
+1.08
+]
+],
+"timber/weathered": [
+"wood",
+[
+0.92,
+0.9,
+0.88
+]
+],
+"timber/silver": [
+"wood",
+[
+1.15,
+1.15,
+1.15
+]
+],
+"timber/brown": [
+"wood",
+[
+0.85,
+0.7,
+0.55
+]
+],
+"timber/charred": [
+"char",
+[
+1,
+1,
+1
+]
+],
+"timber/shutter": [
+"wood",
+[
+0.38,
+0.55,
+0.47
+]
+],
+"iron/forged": [
+"rust",
+[
+0.35,
+0.36,
+0.38
+]
+],
+"iron/rust": [
+"rust",
+[
+0.5,
+0.46,
+0.46
+]
+],
+"iron/tin": [
+"paint",
+[
+1.25,
+1.3,
+1.35
+]
+],
+"glass/dark": [
+"paint",
+[
+0.05,
+0.055,
+0.06
+],
+0.25
+],
+"glass/ice": [
+"granite",
+[
+1.1,
+1.25,
+1.4
+]
+],
+"ground/ash": [
+"earth",
+[
+0.42,
+0.42,
+0.45
+]
+],
+"mud/peat": [
+"earth",
+[
+0.8,
+0.62,
+0.45
+]
+],
+"roof/thatch": [
+"straw",
+[
+1,
+0.95,
+0.85
+],
+0.8
+],
+"stone/granite": [
+"granite",
+[
+1.05,
+1.05,
+1.05
+]
+],
+"cloth/oil": [
+"canvas",
+[
+0.28,
+0.27,
+0.3
+]
+],
+"cloth/wool": [
+"wool",
+[
+1,
+1,
+1
+],
+0.6
+],
+"cloth/sail": [
+"silk",
+[
+1,
+1,
+1
+],
+0.5
+],
+"iron/olive": [
+"paint",
+[
+0.36,
+0.37,
+0.22
+],
+0.85
+],
+"iron/burnt": [
+"rust",
+[
+0.3,
+0.29,
+0.3
+]
+],
+"iron/feld": [
+"paint",
+[
+0.34,
+0.36,
+0.33
+],
+0.42
+],
+"iron/gun": [
+"paint",
+[
+0.16,
+0.17,
+0.19
+],
+0.3
+],
+"iron/wire": [
+"rust",
+[
+0.42,
+0.4,
+0.42
+],
+0
+],
+"paint/signs": [
+"signs",
+[
+1.1,
+1.1,
+1.1
+]
+],
+"rubber/tyre": [
+"earth",
+[
+0.3,
+0.3,
+0.32
+]
+],
+"cloth/tilt": [
+"canvas",
+[
+0.8,
+0.82,
+0.7
+],
+0.55
+],
+"cloth/chute": [
+"silk",
+[
+1,
+1,
+1
+],
+0.45
+],
+"cloth/cord": [
+"wool",
+[
+1.9,
+1.8,
+1.4
+],
+0
+],
+"cloth/belt": [
+"paint",
+[
+1.05,
+0.8,
+0.4
+],
+0.3
+],
+"cloth/sack": [
+"wool",
+[
+1.3,
+1.16,
+0.98
+],
+0.6
+],
+"cloth/blood": [
+"wool",
+[
+0.5,
+0.06,
+0.05
+],
+0.2
+],
+"paper/card": [
+"wool",
+[
+1.9,
+1.55,
+1.05
+]
+],
+"paper/white": [
+"silk",
+[
+1.15,
+1.12,
+1.02
+]
+],
+"mud/churned": [
+"earth",
+[
+1,
+1,
+1
+],
+0.22
+],
+"bark/fir": [
+"bark",
+[
+1.1,
+1.1,
+1.1
+]
+],
+"timber/walnut": [
+"oak",
+[
+0.85,
+0.54,
+0.33
+],
+0.3
+],
+"leather/boot": [
+"wool",
+[
+0.75,
+0.48,
+0.3
+],
+0.35
+],
+"glow/ember": [
+"paint",
+[
+1.6,
+0.42,
+0.08
+]
+],
+"glass/plasma": [
+"wool",
+[
+2.2,
+1.6,
+0.5
+]
+],
+"iron/hat": [
+"paint",
+[
+0.36,
+0.37,
+0.22
+],
+0.42
+],
+"timber/oak": [
+"oak",
+[
+0.92,
+0.9,
+0.88
+]
+],
+"timber/oak-brown": [
+"oak",
+[
+0.85,
+0.7,
+0.55
+]
+],
+"timber/oak-worn": [
+"oak",
+[
+1,
+0.9,
+0.75
+]
+],
+"timber/oak-dark": [
+"oak",
+[
+0.8,
+0.52,
+0.33
+],
+0.3
+],
+"timber/oak-silver": [
+"oak",
+[
+1.15,
+1.15,
+1.15
+]
+],
+"stone/face": [
+"hewn",
+[
+1.0,
+1.0,
+1.0
+]
+],
+"stone/face-warm": [
+"hewn",
+[
+1.12,
+1.02,
+0.9
+]
+],
+"stone/face-dark": [
+"hewn",
+[
+0.72,
+0.73,
+0.76
+]
+],
+"stone/laid": [
+"stone",
+[
+1,
+1,
+1
+]
+],
+"stone/flags": [
+"stone",
+[
+1,
+1,
+1
+]
+],
+"straw/rotten": [
+"straw",
+[
+0.4,
+0.33,
+0.27
+],
+0.8
+],
+"straw/loose": [
+"straw",
+[
+0.95,
+0.85,
+0.68
+],
+0.5
+],
+"roof/slate-one": [
+"slate",
+[
+0.95,
+1,
+1.08
+]
+],
+"stone/sooted": [
+"hewn",
+[
+0.22,
+0.21,
+0.21
+],
+0.3
+],
+"snow/fresh": [
+"granite",
+[
+1.1,
+1.25,
+1.4
+]
+]
+}

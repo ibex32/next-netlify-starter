@@ -1,0 +1,35 @@
+{
+ "id": "asset/midden-a",
+ "level": "asset",
+ "name": "Midden with a fork",
+ "aka": [
+  "manure heap",
+  "muck heap"
+ ],
+ "says": "dung and rotten straw heap with a fork standing in it",
+ "tags": [
+  "farm",
+  "yard",
+  "outside"
+ ],
+ "files": "things/midden-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/rust",
+  "matter/mud/peat",
+  "matter/straw/loose",
+  "matter/straw/rotten",
+  "matter/timber/oak-worn"
+ ],
+ "recipe": "forge/assets/midden.py",
+ "seed": 2,
+ "options": {
+  "W": 3.6,
+  "D": 2.7,
+  "H": 1.1,
+  "fork": 1.0
+ }
+}
