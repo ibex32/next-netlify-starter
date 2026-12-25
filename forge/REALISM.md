@@ -11,7 +11,7 @@ Worked from the top by each shift. Add to it whenever something in a still gives
 - [x] Banks. Dry-stone retaining walls, turf hanging over the edge, roots, and steps cut in (`bank.py`, `land.cut`, `banks()` in `settle.js`). Only banks steeper than about 0.4 m get one: the long gentle slope by the first street view is still plain.
 - [ ] Yards are thin. Paths worn from door to lane, kitchen beds, middens, straw, puddles under the eaves.
 - [ ] House walls meet the ground on a clean line. Want splash marks, weeds, leaning stones.
-- [ ] Fen: reeds, tussocks and willows now exist (`reed-bed`, `willow-pollard`) but `village.html` does not use them yet. Also dead wood in the water, scum at the edge, mist lying in bands.
+- [ ] Fen: reeds, tussocks and willows are planted. Still wanted: dead wood in the water, scum at the edge, mist lying in bands.
 - [ ] Far hills need a tree line that breaks up, and one or two distant lights.
 - [ ] The palisade is too regular. Different lengths, repairs, a sag, moss on the north side.
 - [ ] Forest floor: needle litter under firs, leaf drifts in hollows, saplings, trees that have fallen on each other.
