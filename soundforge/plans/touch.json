@@ -1,0 +1,60 @@
+{
+ "plan": {
+  "nails": {
+   "ids": [
+    "fsd50k/104008.wav",
+    "fsd50k/319640.wav"
+   ],
+   "pitch": -2.5
+  },
+  "grain": {
+   "ids": [
+    "fsd50k/188204.wav"
+   ],
+   "db": -4
+  },
+  "ticks": {
+   "ids": [
+    "fsd50k/250139.wav"
+   ]
+  },
+  "_eq": {},
+  "_seed": 1,
+  "_takes": [
+   8,
+   7,
+   17,
+   15
+  ]
+ },
+ "single": 0.4627428948879242,
+ "real": 0.21,
+ "key": [
+  0.0,
+  0.467
+ ],
+ "verdict": {
+  "ok": true,
+  "score": 0.467,
+  "n_faults": 0,
+  "together": [],
+  "takes": [
+   {
+    "score": 0.504,
+    "faults": []
+   },
+   {
+    "score": 0.461,
+    "faults": []
+   },
+   {
+    "score": 0.456,
+    "faults": []
+   },
+   {
+    "score": 0.446,
+    "faults": []
+   }
+  ]
+ }
+}

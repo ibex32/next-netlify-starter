@@ -1,0 +1,57 @@
+{
+ "plan": {
+  "knock": {
+   "ids": [
+    "fsd50k/431745.wav"
+   ],
+   "pitch": -0.5
+  },
+  "body": {
+   "db": 0
+  },
+  "bone": {
+   "ids": [
+    "fsd50k/250139.wav",
+    "fsd50k/360462.wav"
+   ]
+  },
+  "_eq": {},
+  "_seed": 0,
+  "_takes": [
+   0,
+   6,
+   4,
+   12
+  ]
+ },
+ "single": 0.4715995904058218,
+ "real": 0.44,
+ "key": [
+  0.0,
+  0.632
+ ],
+ "verdict": {
+  "ok": true,
+  "score": 0.632,
+  "n_faults": 0,
+  "together": [],
+  "takes": [
+   {
+    "score": 0.637,
+    "faults": []
+   },
+   {
+    "score": 0.637,
+    "faults": []
+   },
+   {
+    "score": 0.629,
+    "faults": []
+   },
+   {
+    "score": 0.626,
+    "faults": []
+   }
+  ]
+ }
+}

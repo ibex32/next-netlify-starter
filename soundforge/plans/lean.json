@@ -1,0 +1,71 @@
+{
+ "plan": {
+  "strain": {
+   "ids": [
+    "fsd50k/125956.wav"
+   ],
+   "pitch": -1.5
+  },
+  "onset": {
+   "ids": [
+    "fsd50k/237937.wav"
+   ],
+   "off": 1
+  },
+  "body": {
+   "db": 0
+  },
+  "iron": {
+   "ids": [
+    "sfxlib/lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Metal Rattling 1.wav",
+    "fsd50k/125343.wav",
+    "fsd50k/213724.wav"
+   ],
+   "db": -4
+  },
+  "crack": {
+   "ids": [
+    "fsd50k/183450.wav"
+   ],
+   "off": 1
+  },
+  "_eq": {},
+  "_seed": 0,
+  "_takes": [
+   1,
+   7,
+   15,
+   0
+  ]
+ },
+ "single": 0.6221832543611526,
+ "real": 0.25,
+ "key": [
+  0.0,
+  0.614
+ ],
+ "verdict": {
+  "ok": true,
+  "score": 0.614,
+  "n_faults": 0,
+  "together": [],
+  "takes": [
+   {
+    "score": 0.643,
+    "faults": []
+   },
+   {
+    "score": 0.62,
+    "faults": []
+   },
+   {
+    "score": 0.598,
+    "faults": []
+   },
+   {
+    "score": 0.595,
+    "faults": []
+   }
+  ]
+ }
+}

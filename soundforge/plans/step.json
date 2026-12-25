@@ -1,0 +1,57 @@
+{
+ "plan": {
+  "boot": {
+   "ids": [
+    "fsd50k/388509.wav"
+   ],
+   "pitch": -3.5
+  },
+  "board": {
+   "ids": [
+    "fsd50k/248258.wav"
+   ],
+   "off": 1
+  },
+  "body": {
+   "db": 0
+  },
+  "_eq": {},
+  "_seed": 0,
+  "_takes": [
+   4,
+   15,
+   0,
+   7
+  ]
+ },
+ "single": 0.566497540473938,
+ "real": 0.45,
+ "key": [
+  0.0,
+  0.577
+ ],
+ "verdict": {
+  "ok": true,
+  "score": 0.577,
+  "n_faults": 0,
+  "together": [],
+  "takes": [
+   {
+    "score": 0.616,
+    "faults": []
+   },
+   {
+    "score": 0.609,
+    "faults": []
+   },
+   {
+    "score": 0.573,
+    "faults": []
+   },
+   {
+    "score": 0.511,
+    "faults": []
+   }
+  ]
+ }
+}

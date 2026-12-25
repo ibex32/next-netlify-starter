@@ -11,5 +11,6 @@
 {"id":"stills","use":"stills village.html street,roofs","does":"photographs a 3D page without a screen","when":"checking any scene or game"},
 {"id":"trial","use":"stills \"forge/trial.html?put=root-arch-a:0:0:0&view=0,1.6,7,0,2,0&wood=1\" 0","does":"stands any asset on real ground in the real viewer and photographs it from walking height","when":"before passing anything: the shelf picture hides faults"},
 {"id":"check","use":"check","does":"rebuilds the cards, search index and pictures list, then runs the tests","when":"before saving"},
-{"id":"save","use":"save \"what changed\"","does":"commits, takes in other people's work, pushes to the kit branch only","when":"finished"}
+{"id":"save","use":"save \"what changed\"","does":"commits, takes in other people's work, pushes to the kit branch only","when":"finished"},
+{"id":"sound","use":"sound find \"a heavy door slamming\" | sound loop gate-shut --rounds 3 | sound export <folder>","does":"makes sounds for a thing from 5,866 free recordings, judges them harshly and keeps every stage. sound alone prints the guide","when":"a thing, place or story needs a voice"}
 ]

@@ -1,0 +1,81 @@
+{
+ "plan": {
+  "groan": {
+   "ids": [
+    "fsd50k/339184.wav",
+    "fsd50k/390124.wav",
+    "fsd50k/323564.wav"
+   ],
+   "pitch": 1.5
+  },
+  "drag": {
+   "ids": [
+    "fsd50k/323496.wav"
+   ],
+   "off": 1
+  },
+  "slam": {
+   "ids": [
+    "fsd50k/367221.wav"
+   ],
+   "pitch": 0,
+   "db": 3
+  },
+  "slam2": {
+   "ids": [
+    "fsd50k/349307.wav",
+    "fsd50k/349289.wav",
+    "fsd50k/379016.wav"
+   ],
+   "db": 3
+  },
+  "body": {
+   "off": 1
+  },
+  "iron": {
+   "ids": [
+    "fsd50k/324509.wav",
+    "fsd50k/261465.wav",
+    "fsd50k/125343.wav"
+   ]
+  },
+  "_eq": {},
+  "_seed": 1,
+  "_takes": [
+   0,
+   11,
+   22,
+   3
+  ]
+ },
+ "single": 0.4529675304889679,
+ "real": 0.35,
+ "key": [
+  0.0,
+  0.511
+ ],
+ "verdict": {
+  "ok": true,
+  "score": 0.511,
+  "n_faults": 0,
+  "together": [],
+  "takes": [
+   {
+    "score": 0.567,
+    "faults": []
+   },
+   {
+    "score": 0.505,
+    "faults": []
+   },
+   {
+    "score": 0.494,
+    "faults": []
+   },
+   {
+    "score": 0.477,
+    "faults": []
+   }
+  ]
+ }
+}

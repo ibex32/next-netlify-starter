@@ -1,0 +1,64 @@
+{
+ "plan": {
+  "links": {
+   "ids": [
+    "fsd50k/386215.wav",
+    "fsd50k/386129.wav"
+   ]
+  },
+  "run": {
+   "ids": [
+    "fsd50k/189224.wav"
+   ],
+   "pitch": 0.5
+  },
+  "heap": {
+   "ids": [
+    "fsd50k/84526.wav"
+   ],
+   "db": -4,
+   "off": 1
+  },
+  "_eq": {},
+  "_seed": 11,
+  "_takes": [
+   4,
+   1,
+   22,
+   19
+  ]
+ },
+ "single": 0.6199369542300701,
+ "real": 0.4,
+ "key": [
+  -0.5,
+  0.512
+ ],
+ "verdict": {
+  "ok": false,
+  "score": 0.512,
+  "n_faults": 2,
+  "together": [
+   "two takes are nearly the same (1.00 alike in shape)",
+   "layering made it worse than its best ingredient (0.512 against 0.620)"
+  ],
+  "takes": [
+   {
+    "score": 0.519,
+    "faults": []
+   },
+   {
+    "score": 0.512,
+    "faults": []
+   },
+   {
+    "score": 0.512,
+    "faults": []
+   },
+   {
+    "score": 0.504,
+    "faults": []
+   }
+  ]
+ }
+}

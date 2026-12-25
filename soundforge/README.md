@@ -1,0 +1,22 @@
+# The sound forge
+
+Makes sounds for a thing from real CC0 recordings, and keeps every stage so a fault can be heard where it began.
+
+1. Write a brief in `events/`: what the thing must be able to say, how loud at 1 m, what each sound cannot do without (`CORE`), and which titles count as the real thing (`REAL`).
+2. `python3 calibrate.py` first: is the critic fair? Real recordings should pass, ruined ones must not.
+3. `python3 loop.py <names> --rounds 3`: searches, cuts, shapes, joins, judges, mends. Stop when scores stop rising.
+4. `python3 look.py out.png <names>` and read every ingredient's title. The machine is fooled by both ears and words.
+5. `python3 scene.py`, then `python3 export.py <folder>` for the listening page.
+6. Matt listens. His verdict beats the critic's.
+
+Needs: `pip install torch transformers librosa soundfile scipy matplotlib` and ffmpeg. Recordings and models are fetched when first wanted. Working files go in `/tmp/soundforge` (`SF_TMP`). Plans that made it are in `plans/`, finished takes in `sounds/gatehouse/`.
+
+State: eight of nine gatehouse sounds pass the critic, the chain does not. **Matt has not judged them yet.** That the dead are silent at the gate is PROPOSED, not canon.
+
+Learned on the gatehouse, 25 December 2026:
+- Start from one excellent recording and make each layer earn its place. Stacking first made most sounds worse.
+- Record sixteen takes, keep the few that are clean and differ.
+- Two judges that disagree are worth more than one that is sure. One loved a groan the other called music.
+- Test the critic before believing it. The first version rejected every real gate.
+- A missing ingredient cannot be looped into existence: there is no heavy iron chain on the shelf.
+- FSD50K (Zenodo 4060432) holds 19,873 CC0 clips with a licence each. BigSoundBank asks machines not to fetch its audio, so we do not.

@@ -1,0 +1,66 @@
+{
+ "plan": {
+  "slide": {
+   "ids": [
+    "fsd50k/104008.wav"
+   ]
+  },
+  "end1": {
+   "ids": [
+    "sfxlib/lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_misc_06.ogg"
+   ],
+   "pitch": 1
+  },
+  "end2": {
+   "ids": [
+    "fsd50k/431745.wav"
+   ],
+   "pitch": -2.5,
+   "db": 3
+  },
+  "body": {
+   "off": 1
+  },
+  "iron": {
+   "ids": [
+    "fsd50k/386111.wav",
+    "fsd50k/386219.wav",
+    "fsd50k/386215.wav"
+   ]
+  },
+  "iron2": {
+   "ids": [
+    "fsd50k/386111.wav"
+   ],
+   "off": 1
+  },
+  "_eq": {},
+  "_seed": 11,
+  "_takes": [
+   8,
+   11
+  ]
+ },
+ "single": 0.5238323658704757,
+ "real": 0.33,
+ "key": [
+  0.0,
+  0.567
+ ],
+ "verdict": {
+  "ok": true,
+  "score": 0.567,
+  "n_faults": 0,
+  "together": [],
+  "takes": [
+   {
+    "score": 0.588,
+    "faults": []
+   },
+   {
+    "score": 0.546,
+    "faults": []
+   }
+  ]
+ }
+}

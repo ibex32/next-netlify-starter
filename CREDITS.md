@@ -28,3 +28,5 @@
 | Dried turf | Drawn here, `recipes/turf.py` | Matt's |
 | Worn floor flags | ambientCG, PavingStones069 | CC0 |
 | Drop test on the anvil | Rapier physics (Apache 2.0), loaded from jsDelivr | Code only |
+| Gatehouse voices (`sounds/gatehouse/`) | Layered here (`soundforge/`) from 34 CC0 recordings, listed in `sounds/gatehouse/sounds.json`. From Freesound by way of FSD50K, by 13FPanska_Cerny_Jan, Adam_N, Hephaestus, LadyAni, PITFACTORY, RutgerMuller, Ryding, SpliceSound, Starvolt, Topschool, Vehicle, XPLOman, adeluc4, edsward, elliottmoo, jameswrowles, joedeshon, joseph.larralde, kd_jack, ldezem, rightpurdy, singingmonk02, tec studios, toiletrolltube; and from github.com/Robj1925/free-sfx-library | CC0 |
+| Sound search and marking | CLAP (laion/larger_clap_general) and AST (MIT), FSD50K's list of licences | Used to search and mark only |

@@ -1,0 +1,60 @@
+{
+ "plan": {
+  "unstick": {
+   "ids": [
+    "fsd50k/237937.wav"
+   ],
+   "off": 1
+  },
+  "groan": {
+   "ids": [
+    "fsd50k/323564.wav"
+   ],
+   "pitch": 3
+  },
+  "groan2": {
+   "ids": [
+    "fsd50k/352987.wav",
+    "fsd50k/159645.wav",
+    "fsd50k/107121.wav"
+   ],
+   "db": -4
+  },
+  "drag": {
+   "ids": [
+    "fsd50k/354104.wav",
+    "fsd50k/263931.wav",
+    "fsd50k/323496.wav"
+   ],
+   "off": 1
+  },
+  "_eq": {},
+  "_seed": 0,
+  "_takes": [
+   12,
+   21
+  ]
+ },
+ "single": 0.49430302679538723,
+ "real": 0.45,
+ "key": [
+  0.0,
+  0.621
+ ],
+ "verdict": {
+  "ok": true,
+  "score": 0.621,
+  "n_faults": 0,
+  "together": [],
+  "takes": [
+   {
+    "score": 0.639,
+    "faults": []
+   },
+   {
+    "score": 0.602,
+    "faults": []
+   }
+  ]
+ }
+}

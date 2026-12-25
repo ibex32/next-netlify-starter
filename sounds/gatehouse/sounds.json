@@ -1,0 +1,215 @@
+[
+ {
+  "id": "gate-shut",
+  "says": "Both leaves swung to and meeting",
+  "files": [
+   "gate-shut-1.mp3",
+   "gate-shut-2.mp3",
+   "gate-shut-3.mp3",
+   "gate-shut-4.mp3"
+  ],
+  "loop": false,
+  "db_at_1m": 100,
+  "heard_to_m": {
+   "still_night": 609,
+   "stiff_wind": 197
+  },
+  "critic": "pass",
+  "matt": "not judged yet",
+  "made_from": [
+   "fsd50k/125343.wav",
+   "fsd50k/261465.wav",
+   "fsd50k/323564.wav",
+   "fsd50k/324509.wav",
+   "fsd50k/339184.wav",
+   "fsd50k/349289.wav",
+   "fsd50k/349307.wav",
+   "fsd50k/367221.wav",
+   "fsd50k/379016.wav",
+   "fsd50k/390124.wav"
+  ]
+ },
+ {
+  "id": "gate-open",
+  "says": "One leaf dragged open",
+  "files": [
+   "gate-open-1.mp3",
+   "gate-open-2.mp3"
+  ],
+  "loop": false,
+  "db_at_1m": 84,
+  "heard_to_m": {
+   "still_night": 163,
+   "stiff_wind": 69
+  },
+  "critic": "pass",
+  "matt": "not judged yet",
+  "made_from": [
+   "fsd50k/107121.wav",
+   "fsd50k/159645.wav",
+   "fsd50k/323564.wav",
+   "fsd50k/352987.wav"
+  ]
+ },
+ {
+  "id": "bar-drop",
+  "says": "The oak bar let down into its iron brackets",
+  "files": [
+   "bar-drop-1.mp3",
+   "bar-drop-2.mp3"
+  ],
+  "loop": false,
+  "db_at_1m": 92,
+  "heard_to_m": {
+   "still_night": 286,
+   "stiff_wind": 131
+  },
+  "critic": "pass",
+  "matt": "not judged yet",
+  "made_from": [
+   "fsd50k/104008.wav",
+   "fsd50k/386111.wav",
+   "fsd50k/386215.wav",
+   "fsd50k/386219.wav",
+   "fsd50k/431745.wav",
+   "sfxlib/lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_misc_06.ogg"
+  ]
+ },
+ {
+  "id": "chain",
+  "says": "A chain pulled through its iron ring and let fall",
+  "files": [
+   "chain-1.mp3",
+   "chain-2.mp3",
+   "chain-3.mp3",
+   "chain-4.mp3"
+  ],
+  "loop": false,
+  "db_at_1m": 82,
+  "heard_to_m": {
+   "still_night": 133,
+   "stiff_wind": 53
+  },
+  "critic": "fail: layering made it worse than its best ingredient (0.512 against 0.620); two takes are nearly the same (1.00 alike in shape)",
+  "matt": "not judged yet",
+  "made_from": [
+   "fsd50k/189224.wav",
+   "fsd50k/386129.wav",
+   "fsd50k/386215.wav"
+  ]
+ },
+ {
+  "id": "step",
+  "says": "One boot on the boards of the guard walk",
+  "files": [
+   "step-1.mp3",
+   "step-2.mp3",
+   "step-3.mp3",
+   "step-4.mp3"
+  ],
+  "loop": false,
+  "db_at_1m": 70,
+  "heard_to_m": {
+   "still_night": 82,
+   "stiff_wind": 30
+  },
+  "critic": "pass",
+  "matt": "not judged yet",
+  "made_from": [
+   "fsd50k/388509.wav"
+  ]
+ },
+ {
+  "id": "touch",
+  "says": "Finger bones drawn slowly down the outside of the planks",
+  "files": [
+   "touch-1.mp3",
+   "touch-2.mp3",
+   "touch-3.mp3",
+   "touch-4.mp3"
+  ],
+  "loop": false,
+  "db_at_1m": 58,
+  "heard_to_m": {
+   "still_night": 30,
+   "stiff_wind": 8
+  },
+  "critic": "pass",
+  "matt": "not judged yet",
+  "made_from": [
+   "fsd50k/104008.wav",
+   "fsd50k/188204.wav",
+   "fsd50k/250139.wav",
+   "fsd50k/319640.wav"
+  ]
+ },
+ {
+  "id": "taps",
+  "says": "It tries the boards: a few uneven knocks, listening between them",
+  "files": [
+   "taps-1.mp3",
+   "taps-2.mp3",
+   "taps-3.mp3",
+   "taps-4.mp3"
+  ],
+  "loop": false,
+  "db_at_1m": 64,
+  "heard_to_m": {
+   "still_night": 51,
+   "stiff_wind": 16
+  },
+  "critic": "pass",
+  "matt": "not judged yet",
+  "made_from": [
+   "fsd50k/250139.wav",
+   "fsd50k/360462.wav",
+   "fsd50k/431745.wav"
+  ]
+ },
+ {
+  "id": "lean",
+  "says": "Its weight comes onto the gate, stays, and goes",
+  "files": [
+   "lean-1.mp3",
+   "lean-2.mp3",
+   "lean-3.mp3",
+   "lean-4.mp3"
+  ],
+  "loop": false,
+  "db_at_1m": 74,
+  "heard_to_m": {
+   "still_night": 107,
+   "stiff_wind": 30
+  },
+  "critic": "pass",
+  "matt": "not judged yet",
+  "made_from": [
+   "fsd50k/125343.wav",
+   "fsd50k/125956.wav",
+   "fsd50k/213724.wav",
+   "sfxlib/lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Metal Rattling 1.wav"
+  ]
+ },
+ {
+  "id": "wind",
+  "says": "Wind over the wall, in the pines and through the gaps",
+  "files": [
+   "wind-1.mp3"
+  ],
+  "loop": true,
+  "db_at_1m": 46,
+  "heard_to_m": {
+   "still_night": 11,
+   "stiff_wind": 2
+  },
+  "critic": "pass",
+  "matt": "not judged yet",
+  "made_from": [
+   "fsd50k/182902.wav",
+   "fsd50k/182910.wav",
+   "fsd50k/182912.wav",
+   "fsd50k/182921.wav",
+   "fsd50k/352421.wav"
+  ]
+ }
+]

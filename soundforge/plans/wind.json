@@ -1,0 +1,46 @@
+{
+ "plan": {
+  "real": {
+   "ids": [
+    "fsd50k/182912.wav",
+    "fsd50k/182910.wav",
+    "fsd50k/182902.wav",
+    "fsd50k/182921.wav"
+   ]
+  },
+  "howl": {
+   "ids": [
+    "fsd50k/352421.wav"
+   ],
+   "db": 0
+  },
+  "pines": {
+   "db": 2
+  },
+  "slits": {
+   "db": 2
+  },
+  "_eq": {
+   "low": -6
+  },
+  "_seed": 3
+ },
+ "single": 0.5617700025439263,
+ "real": 0.25,
+ "key": [
+  0.0,
+  0.571
+ ],
+ "verdict": {
+  "ok": true,
+  "score": 0.571,
+  "n_faults": 0,
+  "together": [],
+  "takes": [
+   {
+    "score": 0.571,
+    "faults": []
+   }
+  ]
+ }
+}
