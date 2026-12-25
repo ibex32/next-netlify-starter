@@ -1,0 +1,38 @@
+{
+ "id": "asset/ww2-village",
+ "level": "asset",
+ "name": "Village across the valley",
+ "aka": [],
+ "says": "distant Ardennes village: stone church with a slate spire and eleven houses, to be seen from far off",
+ "tags": [
+  "1944",
+  "ww2",
+  "village",
+  "far"
+ ],
+ "files": "things/ww2-village/",
+ "grade": "pc",
+ "state": "needs a look",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/plaster/limewash",
+  "matter/roof/slate",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/face-warm",
+  "matter/stone/field",
+  "matter/stone/slates",
+  "matter/timber/brown",
+  "matter/timber/charred",
+  "matter/timber/oak",
+  "matter/timber/shutter",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/ardennes.py",
+ "seed": 4,
+ "options": {
+  "what": "hamlet"
+ }
+}

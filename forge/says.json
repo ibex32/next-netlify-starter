@@ -2365,5 +2365,16 @@
 "ww2",
 "army"
 ]
+],
+"ww2-village": [
+"Village across the valley",
+"distant Ardennes village: stone church with a slate spire and eleven houses, to be seen from far off",
+[],
+[
+"1944",
+"ww2",
+"village",
+"far"
+]
 ]
 }

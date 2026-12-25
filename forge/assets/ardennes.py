@@ -340,4 +340,65 @@ def shelve(s):
     if getattr(s,'game',0): return
     for a in [m for m in s.g if m in ALIAS]:
         G=s.g.pop(a); H=s.g.setdefault(ALIAS[a],dict(V=[],F=[],U=[],R=[],M=[],D=[],A=[],N=[])); b=len(H['V']); H['F']+=[tuple(b+i for i in f) for f in G['F']]; [H[k].extend(G[k]) for k in 'VURMDAN']
+def _hamlet(s,**o):
+    """a village a hundred yards and more off, to be seen across a valley and never walked in: a church with a slate spire, and houses round it. Tall z up; the church stands at the middle, its tower to the south-west"""
+    R_=s.p.random; A=lambda m,P,F,U:s.add(m,P,F,[U[i] for f in F for i in f])
+    def wall(cx,cy,w,d,h,a,m,rise=0,win=(),ww=.9,wh=1.25):      # four walls and two gables, windows as dark panes set in pale frames
+        with s.at((cx,cy,0),a):
+            X,Y=w/2,d/2; t=lambda p,q,z0,z1:[V3((p[0],p[1],z0)),V3((q[0],q[1],z0)),V3((q[0],q[1],z1)),V3((p[0],p[1],z1))]
+            for p,q in(((-X,-Y),(X,-Y)),((X,-Y),(X,Y)),((X,Y),(-X,Y)),((-X,Y),(-X,-Y))):
+                L=math.hypot(q[0]-p[0],q[1]-p[1]); n=max(2,int(L/2.4)); A(m,[V3((p[0]+(q[0]-p[0])*i/n,p[1]+(q[1]-p[1])*i/n,z)) for z in(-2.5,h*.5,h) for i in range(n+1)],[(i+j*(n+1),i+1+j*(n+1),i+1+(j+1)*(n+1),i+(j+1)*(n+1)) for j in range(2) for i in range(n)],[(L*i/n/2.5,z/2.5) for z in(0,h*.5,h) for i in range(n+1)])
+            if rise:
+                for sg in(-1,1): P=[V3((sg*X,-Y,h)),V3((sg*X,Y,h)),V3((sg*X,0,h+rise))]; A(m,P if sg>0 else [P[1],P[0],P[2]],[(0,1,2)],[(0,0),(d/2.5,0),(d/5,rise/2.5)])
+            for sd,u,z in win:
+                y=sd*(Y+.02); s.block((u,y,z),ww+.28,.10,wh+.28,m=QU,rough=0,k=1); s.block((u,y+sd*.05,z),ww,.06,wh,m='glass/dark',rough=0,k=1)
+                if wh<1.6 and R_()<.7: [s.block((u+g*(ww*.5+.30),y+sd*.05,z),.46,.05,wh,m='timber/shutter',rough=0,k=1) for g in(-1,1)]
+    def roof(cx,cy,w,d,h,rise,a,m=SL,over=.45,hip=0,sag=.12):
+        with s.at((cx,cy,0),a):
+            X,Y=w/2+over,d/2+over; e=h-over*rise/(d/2)*.9; sl=math.hypot(Y,rise+.2); nx=max(4,int(w/1.5)); nv=4
+            for sg in(-1,1):
+                for th,fl in((0,0),(.16,1)):
+                    P=[];U=[]
+                    for j in range(nv+1):
+                        for i in range(nx+1): u=i/nx*2-1; v=j/nv; k=1-hip*v; P.append(V3((u*X*k,sg*Y*(1-v),e+(h+rise-e)*v-sag*math.sin(math.pi*i/nx)*(.3+.7*v)-.05*nz(i*.7+cx,j*.8,sg)-th))); U.append((i/nx*2*X/3,v*sl/3))
+                    F=[(i+j*(nx+1),i+1+j*(nx+1),i+1+(j+1)*(nx+1),i+(j+1)*(nx+1)) for j in range(nv) for i in range(nx)]; F=F if (sg<0)!=bool(fl) else [f[::-1] for f in F]; A(m if not fl else TI,P,F,U)
+                s.beam((-X,sg*Y,e-.08),(X,sg*Y,e-.08),.10,.20,TI,segs=3)
+            s.beam((-X*(1-hip),0,h+rise+.04),(X*(1-hip),0,h+rise+.04),.26,.12,m,segs=4)
+            if hip:
+                for sg in(-1,1): P=[V3((sg*X,-Y,e)),V3((sg*X,Y,e)),V3((sg*X*(1-hip),0,h+rise))]; A(m,P if sg>0 else [P[1],P[0],P[2]],[(0,1,2)],[(0,0),(2*Y/3,0),(Y/3,sl/3)])
+            for sg in(-1,1): [s.beam((sg*X,q*Y,e-.05),(sg*X*(1-hip),0,h+rise-.05),.08,.22,TI,segs=2) for q in(-1,1)] if not hip else None
+    def stack(x,y,z,w=.8,h=1.3): s.block((x,y,z+h/2),w,w*.8,h,m=ST,rough=.02,k=1); s.block((x,y,z+h),w*1.2,w,.14,m=QU,rough=.01,k=1); [turned(s,[(.12,0),(.10,.4),(.13,.45),(.08,.45)],(x+q*w*.22,y,z+h+.05),'stone/field',7) for q in(-1,1)]
+    # the church
+    nh,nr=6.6,5.2; wall(4.6,0,17,8.6,nh,0,ST,nr,[(sd,-6.2+i*3.7,3.7) for sd in(-1,1) for i in range(4)],1.05,3.0); roof(4.6,0,17,8.6,nh,nr,0); wall(15.0,0,4.4,5.8,5.4,0,ST); roof(15.2,0,4.6,5.8,5.4,3.0,0,hip=.45)
+    for i in range(5):
+        for sd in(-1,1): s.block((-3.6+i*3.75+.4,sd*4.75,2.0),.7,1.0,4.4,m=QU,rough=.02,k=2)
+    T_=2.75; th=15.5; wall(-6.4,0,T_*2,T_*2,th,0,ST)
+    for sx in(-1,1):
+        for sy in(-1,1): s.block((-6.4+sx*T_,sy*T_,th/2-.6),.62,.62,th+.6,m=QU,rough=.02,k=3)
+    for z in(5.4,10.4,th): s.block((-6.4,0,z),T_*2+.55,T_*2+.55,.30,m=QU,rough=.01,k=2)
+    for a in range(4):
+        with s.at((-6.4,0,0),a*math.pi/2):
+            for u in(-.95,.95): s.block((u,-T_-.03,12.7),1.12,.14,2.9,m=QU,rough=0,k=1); s.block((u,-T_-.09,12.7),.80,.08,2.5,m='glass/dark',rough=0,k=1); [s.block((u,-T_-.13,11.7+k*.42),.80,.10,.07,m=SL,rough=0,k=1) for k in range(6)]
+            s.block((0,-T_-.05,7.6),1.0,.10,1.7,m='glass/dark',rough=0,k=1)
+    s.block((-6.4,-T_-.12,1.5),2.3,.3,3.6,m=QU,rough=0,k=1); s.block((-6.4,-T_-.24,1.35),1.7,.14,3.0,m='timber/brown',rough=0,k=1)
+    # the spire: square at its foot, eight-sided above, slated, a little crooked with age
+    R0=T_*1.10; rings=[(0,1.30,4),(.9,1.02,4),(2.2,.80,8),(5.5,.585,8),(9.0,.36,8),(12.2,.155,8),(14.2,.03,8)]; n=32; P=[];U=[]
+    for z,r,k in rings:
+        for i in range(n+1):
+            a=i/n*2*math.pi+math.pi/8; rr=R0*r/max(abs(math.cos(a)),abs(math.sin(a))) if k==4 else R0*r/math.cos((a+math.pi/8)%(math.pi/4)-math.pi/8)
+            P.append(V3((-6.4+math.cos(a)*rr+.012*z*1.2,math.sin(a)*rr+.01*z,th+.15+z))); U.append((i/n*6,z/3))
+    A(SL,P,[(i+j*(n+1),i+1+j*(n+1),i+1+(j+1)*(n+1),i+(j+1)*(n+1)) for j in range(len(rings)-1) for i in range(n)],U)
+    top=V3((-6.4+.21,.14,th+14.2)); s.beam(top,top+V3((0,0,2.3)),.10,.10,'iron/forged',segs=1); s.beam(top+V3((-.55,0,1.45)),top+V3((.55,0,1.45)),.09,.09,'iron/forged',segs=1); turned(s,[(.02,0),(.22,.12),(.24,.26),(.02,.42)],top+V3((0,0,-.05)),'iron/forged',8); s.block(top+V3((.12,0,2.45)),.62,.05,.34,m='iron/forged',rough=.02,k=1)
+    # houses, no two alike: where, how big, which way, what of, and whether the war has been in
+    for i,(x,y,w,d,h,r,a,m,hip,hurt) in enumerate(((-19,-9,11,7,4.6,3.3,.12,LI,0,0),(-31,-3,9.5,6.6,4.2,3.1,-.35,ST,.28,0),(-17,8,12.5,7.4,4.4,3.6,.05,ST,0,1),(-29,13,10,7,4.9,3.0,1.35,LI,0,0),(24,-11,10.5,7,4.7,3.2,-.10,LI,.3,0),(35,-6,13,8,4.0,3.9,.32,ST,0,0),(27,7,9,6.6,4.4,3.1,1.25,LI,0,0),(39,9,10.5,7,4.6,3.3,-.2,LI,.25,1),(7,-14,11.5,7,4.8,3.2,.06,LI,0,0),(-43,6,8.5,6,3.9,2.9,.6,ST,0,0),(9,15,10,6.8,4.5,3.2,.2,ST,0,0))):
+        nw=int(w/2.3); win=[(sd,-w/2+1.35+k*(w-2.7)/(nw-1),z) for sd in(-1,1) for z in(1.55,3.55) for k in range(nw) if not(z<2 and k==nw//2)]; wall(x,y,w,d,h,a,m,0 if hip else r,win)
+        with s.at((x,y,0),a): s.block((-w/2+1.35+(nw//2)*(w-2.7)/(nw-1),-d/2-.03,1.0),1.1,.12,2.2,m='timber/shutter',rough=0,k=1)
+        if not hurt: roof(x,y,w,d,h,r,a,hip=hip)
+        else:
+            roof(x-math.cos(a)*w*.20,y-math.sin(a)*w*.20,w*.60,d,h,r,a,over=.3)
+            with s.at((x,y,0),a): [s.beam((w*(.16+k*.085),sg*(d/2+.2),h-.1),(w*(.16+k*.085)+.2*R_(),0 if R_()<.7 else sg*d*.2,h+r-.1 if R_()<.6 else h+r*.6),.13,.17,CH,segs=1) for k in range(5) for sg in(-1,1)]
+        c,q=math.cos(a),math.sin(a); u=(w/2-1.0)*(1-hip*1.3); stack(x-c*u,y-q*u,h+r-.55); u=u if i%2 else -.8; (stack(x+c*u,y+q*u,h+r-.5,.65,1.0) if not hurt else 0)
+        if i%3==0: wx=w/2+1.9; wall(x+c*wx,y+q*wx,3.6,d*.72,2.5,a,ST); roof(x+c*wx,y+q*wx,3.6,d*.72,2.5,1.7,a)
+    # the churchyard wall
+    for a,b in(((-11,-6.5),(17,-7.5)),((17,-7.5),(19,6.5)),((-11,-6.5),(-12,6.5))): s.block(((a[0]+b[0])/2,(a[1]+b[1])/2,.5),math.hypot(b[0]-a[0],b[1]-a[1]),.4,2.6,m=ST,rough=.03,k=3,rot=math.atan2(b[1]-a[1],b[0]-a[0]))
 def build(s,what='barn',lod=1.,**o): s.lod=lod if s.t=='headset' else 1.; s.mo=0; s.bald=0; s.full=s.full or s.t=='hit'; eased(s); globals()['_'+what](s,**o); shelve(s)      # what you touch is as ragged as what you see

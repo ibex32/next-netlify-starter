@@ -1,0 +1,64 @@
+{
+ "id": "ww2-village",
+ "kind": "structure",
+ "state": "needs a look",
+ "faults": [
+  "stands in the wrong place"
+ ],
+ "recipe": "ardennes",
+ "seed": 4,
+ "options": {
+  "what": "hamlet"
+ },
+ "size": [
+  92.26,
+  34.81,
+  40.84
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 129384,
+   "pieces": 14,
+   "mb": 3.94
+  },
+  "headset": {
+   "triangles": 16496,
+   "pieces": 12,
+   "mb": 0.85
+  },
+  "far": {
+   "triangles": 15506,
+   "pieces": 12,
+   "mb": 0.82
+  },
+  "hit": {
+   "triangles": 16496,
+   "pieces": 12,
+   "mb": 0.83
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.3,
+  "most": 16.0,
+  "worst": 148.1,
+  "false_most": 26.1
+ },
+ "matter": [
+  "glass/dark",
+  "iron/forged",
+  "plaster/limewash",
+  "roof/slate",
+  "stone/face",
+  "stone/face-dark",
+  "stone/face-warm",
+  "stone/field",
+  "stone/slates",
+  "timber/brown",
+  "timber/charred",
+  "timber/oak",
+  "timber/shutter",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}
