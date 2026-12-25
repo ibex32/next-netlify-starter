@@ -32,3 +32,11 @@
 | Sound search and marking | CLAP (laion/larger_clap_general) and AST (MIT), FSD50K's list of licences | Used to search and mark only |
 | Gatehouse chain, opening | "CHAIN_DOOR_SQUEAK_OPEN_001.wav" by **JoelAudio** (Freesound, by way of FSD50K), lowered and joined to CC0 chain drops by ldezem | **CC BY 3.0: any story or game that uses it must show this credit** |
 | Gatehouse gate, shutting | "massive wooden door shut.aif" by **Tomlija**; in take 3 also "Goahti door creaks.wav" by **el-bee** (Freesound, by way of FSD50K), lowered and joined to CC0 door creaks by jemburyturner and others | **CC BY 3.0: any story or game that uses it must show this credit** |
+| Village sound `axe-2.mp3` | "Chopping Wood_01.wav" by **CGEffex** (Freesound, by way of FSD50K), cut and lowered | **CC BY 3.0: show this credit if used** |
+| Village sound `axe-3.mp3` | "Chopping wood.aif" by **MAJ061785** (Freesound, by way of FSD50K), cut and lowered | **CC BY 3.0: show this credit if used** |
+| Village sound `hens-2.mp3` | "chicken_01.aif" by **Ondruska** (Freesound, by way of FSD50K), cut and lowered | **CC BY 3.0: show this credit if used** |
+| Village sound `hens-3.mp3` | "Chicken_house1.wav" by **digifishmusic** (Freesound, by way of FSD50K), cut and lowered | **CC BY 3.0: show this credit if used** |
+| Village sound `hooves-2.mp3` | "Horse-drawn carriage - On board.wav" by **Sirderf** (Freesound, by way of FSD50K), cut and lowered | **CC BY 3.0: show this credit if used** |
+| Village sound `hooves-3.mp3` | "horse.mp3" by **3bagbrew** (Freesound, by way of FSD50K), cut and lowered | **CC BY 3.0: show this credit if used** |
+| Other village sounds (`sounds/village/`) | Freesound, by way of FSD50K, by 13F_Panska_Petruzelova_Anna, Electroviolence, Erokia, Kinoton, Kubuzz, LOVEBURD, Leafs67, MarcMatthewsMusic, Millavsb, OldSchool_, Q.K., dauser, domrodrig, editor_adp, edsward, felix.blume, ftpalad, ivolipa, jamesabels, jsbarrett, ldezem, mauxuam, nickyg11p, olliehahn12, signorvaso, soundrecorder7, swiftoid | CC0 |
+| Measured ears (`soundforge/ears_sadie_d1.npz`) | SADIE II database, subject D1, AudioLab, University of York; one direction in fifteen kept | Apache 2.0 |

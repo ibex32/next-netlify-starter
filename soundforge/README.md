@@ -30,3 +30,19 @@ Learned on the gatehouse, 25 December 2026:
 - Test the critic before believing it. The first version rejected every real gate.
 - If the search says something is missing, look again by title. It passed over a 750 kg chain hoist.
 - FSD50K (Zenodo 4060432) holds 19,873 CC0 clips with a licence each. BigSoundBank asks machines not to fetch its audio, so we do not.
+
+## In bulk, without a person hearing each one
+
+A person approves **kinds and recipes**, the machine makes and bins, and a person hears **a sample**.
+
+1. Write the kinds in `batches/<name>.py`: what each is, how many, which titles count, how far to lower it.
+2. `python3 batch.py <name>` finds real recordings, cuts and lowers them, bins the faulty and the modern, ranks the rest by closeness to other real ones, and ships the best. It says when a kind comes up short; never fill the gap with something worse. Name kinds after it to redo only those.
+3. **Read every shipped title.** The first batch shipped a truck as a cart, a Shih Tzu and a bath. Add the word to `never` and redo that kind.
+4. `python3 audition.py <name> <folder>` draws ten at random, plus two hidden checks. Do not redraw to get a nicer sample. Two or more failures among the ten hold the batch.
+5. `sounds/<name>/sounds.json` carries the batch's `status`. Nothing ships in a finished story or game until that says it passed.
+
+Sounds that carry a scene (the gate, the dead) are always heard by Matt. `../flag.js` is the "that broke it" button for games.
+
+**What predicts Matt's ear** (16 pairs, 25 December 2026, so only a lead): closeness to real recordings 81%, no faults 72%, the critic's overall score 50%. Do not rank by the critic's score. Measure again after each batch.
+
+`field.py` is the second sound-field engine (whole-body sources, measured ears, ground, forest echo). Matt slightly preferred it blind; his test of five distances is still open. Ears: SADIE II, subject D1, University of York, Apache 2.0.

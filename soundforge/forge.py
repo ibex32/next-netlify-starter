@@ -63,7 +63,7 @@ def cut(i,phrase,lo,hi,nth=0):
     k=(i,phrase,lo,hi)
     if k not in _seg:
         x=filt(raw(i),38); q=[p.strip() for p in phrase.split('|')]; R=[r for r in moments(x,lo,hi)]; B=[x[int(a*SR):int(b*SR)] for a,b in R]; s=(ear.hear(B)@ear.words(['the sound of '+p for p in q]).T); s=s[:,0]-.35*np.maximum(0,s[:,1:]).max(1) if len(q)>1 else s[:,0]
-        pw=np.array([20*np.log10(strong(b)+1e-9) for b in B]); s=s+.004*(pw-pw.max()); q=np.argsort(-s); _seg[k]=[(*R[j],float(s[j])) for j in q if s[j]>s[q[0]]-.12 and pw[j]>pw.max()-14]
+        pw=np.array([20*np.log10(strong(b)+1e-9) for b in B]); s=s+.004*(pw-pw.max()); q=np.argsort(-s); _seg[k]=[(*R[j],float(s[j])) for j in q if s[j]>s[q[0]]-.12 and pw[j]>pw.max()-14] or [(*R[q[0]],float(s[q[0]]))]
     return _seg[k][nth%len(_seg[k])]     # other moments of the same recording make the most natural other takes
 def clean(i,phrase,lo,hi,nth=0):
     a,b,s=cut(i,phrase,lo,hi,nth); x=filt(raw(i),38); f=20*np.log10(np.percentile(env(x),8)/env(x).max()); y=hush(x) if f>-58 else x; p=max(0,int((a-.004)*SR)); y=y[p:int(b*SR)].copy(); k=min(len(y)//8,int(.012*SR)); y[:min(96,len(y))]*=np.linspace(0,1,min(96,len(y))); y[-k:]*=np.linspace(1,0,k); return y/max(1e-6,strong(y)),(round(a,2),round(b,2))

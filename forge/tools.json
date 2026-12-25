@@ -13,5 +13,7 @@
 {"id": "check", "use": "check", "does": "rebuilds the cards, search index and pictures list, then runs the tests", "when": "before saving"},
 {"id": "save", "use": "save \"what changed\"", "does": "commits, takes in other people's work, pushes to the kit branch only", "when": "finished"},
 {"id": "weigh", "use": "weigh [street.html|village.html] [phone|pc]", "does": "What a scene costs to load, hold and draw, against a budget for a phone or a PC", "when": "before a scene goes out, and after anything big is added"},
-{"id": "sound", "use": "sound find \"a heavy door slamming\" | sound loop gate-shut --rounds 3 | sound export <folder>", "does": "makes sounds for a thing from 5,866 free recordings, judges them harshly and keeps every stage. sound alone prints the guide", "when": "a thing, place or story needs a voice"}
+{"id": "sound", "use": "sound find \"a heavy door slamming\" | sound loop gate-shut --rounds 3 | sound export <folder>", "does": "makes sounds for a thing from 5,866 free recordings, judges them harshly and keeps every stage. sound alone prints the guide", "when": "a thing, place or story needs a voice"},
+{"id":"soundbatch","use":"sound batch village | sound audition village <folder>","does":"makes background sounds in bulk: finds, cuts, bins, ranks and ships them, then draws a random sample for Matt to hear","when":"a place needs many ordinary sounds"},
+{"id":"flag","use":"import {flag} from './flag.js'","does":"a \"that broke it\" button: one press notes which sounds were playing, how far off, and when","when":"a game or story is being played for real"}
 ]
