@@ -685,5 +685,17 @@
 "seed": 2,
 "what": "spill",
 "tier": "headset"
+},
+"barn_h": {
+"rec": "ardennes",
+"what": "barn",
+"seed": 3,
+"tier": "headset"
+},
+"house_h": {
+"rec": "ardennes",
+"what": "house",
+"seed": 5,
+"tier": "headset"
 }
 }

@@ -21,31 +21,31 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 9290,
+   "triangles": 10778,
    "pieces": 7,
-   "mb": 0.25
+   "mb": 0.34
   },
   "headset": {
-   "triangles": 1296,
+   "triangles": 1860,
+   "pieces": 5,
+   "mb": 0.09
+  },
+  "far": {
+   "triangles": 906,
    "pieces": 5,
    "mb": 0.05
   },
-  "far": {
-   "triangles": 704,
-   "pieces": 5,
-   "mb": 0.04
-  },
   "hit": {
-   "triangles": 1732,
+   "triangles": 2574,
    "pieces": 5,
-   "mb": 0.06
+   "mb": 0.12
   }
  },
  "hit_strays_mm": {
-  "typical": 3.6,
-  "most": 18.0,
-  "worst": 158.2,
-  "false_most": 35.5
+  "typical": 3.4,
+  "most": 17.6,
+  "worst": 160.0,
+  "false_most": 26.3
  },
  "matter": [
   "roof/thatch",

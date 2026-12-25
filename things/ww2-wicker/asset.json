@@ -20,26 +20,26 @@
    "mb": 0.2
   },
   "headset": {
-   "triangles": 558,
+   "triangles": 566,
    "pieces": 3,
    "mb": 0.03
   },
   "far": {
-   "triangles": 234,
+   "triangles": 274,
    "pieces": 3,
    "mb": 0.02
   },
   "hit": {
-   "triangles": 558,
+   "triangles": 566,
    "pieces": 3,
    "mb": 0.02
   }
  },
  "hit_strays_mm": {
-  "typical": 2.0,
-  "most": 5.4,
-  "worst": 8.2,
-  "false_most": 5.2
+  "typical": 1.9,
+  "most": 5.6,
+  "worst": 8.1,
+  "false_most": 5.3
  },
  "matter": [
   "cloth/sack",

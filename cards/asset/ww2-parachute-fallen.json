@@ -22,6 +22,6 @@
  "seed": 2,
  "options": {
   "what": "chute",
-  "lie": 1
+  "lie": 1.0
  }
 }

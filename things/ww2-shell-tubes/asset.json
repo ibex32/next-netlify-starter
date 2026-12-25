@@ -15,22 +15,22 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 1840,
+   "triangles": 2028,
    "pieces": 2,
-   "mb": 0.07
+   "mb": 0.08
   },
   "headset": {
-   "triangles": 980,
+   "triangles": 1083,
    "pieces": 2,
    "mb": 0.04
   },
   "far": {
-   "triangles": 340,
+   "triangles": 362,
    "pieces": 2,
    "mb": 0.02
   },
   "hit": {
-   "triangles": 980,
+   "triangles": 1083,
    "pieces": 2,
    "mb": 0.04
   }

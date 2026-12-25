@@ -1,6 +1,6 @@
 """A midden: dung and wet straw thrown up a forkful at a time beside a yard, one side steep where it is cut away for the fields. Straw sticks out everywhere. fork=1 leaves a fork standing in it."""
 from forge.structure import *
-ROUND=60; nz=lambda *p:noise.noise(V3(p)); pick=lambda r,a:a[int(r.random()*len(a))%len(a)]; u=lambda r,a,b,q=2:round(float(a+(b-a)*r.random()),q); DU,SR,RO='mud/peat','straw/loose','straw/rotten'
+ROUND=60; nz=lambda *p:noise.noise(V3(p)); pick=lambda r,a:a[int(r.random()*len(a))%len(a)]; u=lambda r,a,b,q=2:round(float(a+(b-a)*r.random()),q); FL=True; DU,SR,RO='mud/peat','straw/loose','straw/rotten'
 def life(r,**k): return dict(W=u(r,2.6,4.2),D=u(r,2.,3.2),H=u(r,.7,1.3),fresh=u(r,.2,.7),fork=int(r.random()<.4))
 def mound(s,W,D,H):
     o=s.off
@@ -12,7 +12,7 @@ def forkful(s,z,x,y,R,m,q,damp):
     n,k=(16,3) if s.pc else (9,2); sd=q[0]*50; e=.05; nx=V3((-(z(x+e,y)-z(x-e,y))/(2*e),-(z(x,y+e)-z(x,y-e))/(2*e),1)).normalized(); X=nx.cross(V3((math.cos(sd),math.sin(sd),.01))).normalized(); Y=nx.cross(X); c=V3((x,y,z(x,y))); t=.03+.075*q[1]
     def fn(a,b):
         f=a*6.28318; r=R*b*(1+.30*nz(math.cos(f)*1.7+sd,math.sin(f)*1.7,b)+.16*nz(math.cos(f)*5+sd,math.sin(f)*5,3)); p=c+X*(r*math.cos(f)*1.25)+Y*(r*math.sin(f)*.85); g=z(p.x,p.y); p.z=.35*p.z+.65*g if abs(g-p.z)<.4 else p.z; return p+nx*(t*(1-b**2.5)-.022*b+.022*nz(p.x*13+sd,p.y*13,5)*(1-.4*b))
-    s.sheet(m,fn,n,k,1.6 if m==DU else 1.2,None,lambda a,b:damp+.25*b,span=(R*5.5,R),rnd=.15+.7*q[2],uvs=(q[3]*3,q[4]*3))
+    s.sheet(m,fn,n,k,1.6 if m==DU else 1.2,None,lambda a,b:damp+.25*b,span=(R*5.5,R),rnd=.15+.7*q[2],uvs=(q[3]*3,q[4]*3),flip=FL)
 def straws(s,z,W,D,n,at=None):
     """loose stalks, flattened and bent once"""
     P=np.random.default_rng(s.seed*13+n)

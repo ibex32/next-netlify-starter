@@ -21,6 +21,6 @@
  "seed": 2,
  "options": {
   "what": "churn",
-  "open": 1
+  "open": 1.0
  }
 }

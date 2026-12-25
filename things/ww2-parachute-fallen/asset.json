@@ -7,7 +7,7 @@
  "seed": 2,
  "options": {
   "what": "chute",
-  "lie": 1
+  "lie": 1.0
  },
  "size": [
   12.76,
@@ -37,10 +37,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 4.9,
-  "most": 21.1,
-  "worst": 51.9,
-  "false_most": 21.2
+  "typical": 5.1,
+  "most": 20.6,
+  "worst": 55.9,
+  "false_most": 19.7
  },
  "matter": [
   "cloth/sack",

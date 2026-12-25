@@ -7,7 +7,7 @@
  "seed": 2,
  "options": {
   "what": "churn",
-  "open": 1
+  "open": 1.0
  },
  "size": [
   0.39,
@@ -16,29 +16,29 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 652,
+   "triangles": 866,
    "pieces": 1,
    "mb": 0.03
   },
   "headset": {
-   "triangles": 408,
+   "triangles": 552,
    "pieces": 1,
    "mb": 0.02
   },
   "far": {
-   "triangles": 188,
-   "pieces": 1,
-   "mb": 0.01
-  },
-  "hit": {
-   "triangles": 408,
+   "triangles": 244,
    "pieces": 1,
    "mb": 0.02
+  },
+  "hit": {
+   "triangles": 552,
+   "pieces": 1,
+   "mb": 0.03
   }
  },
  "hit_strays_mm": {
   "typical": 0.7,
-  "most": 2.0,
+  "most": 2.1,
   "worst": 2.3,
   "false_most": 2.0
  },

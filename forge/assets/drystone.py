@@ -56,7 +56,7 @@ def lay(s,W,top,T=.50,T1=.38,coarse=1.,holes=(),cope=True,z0=-.25,moss=.4,ends=(
             for sg in(-1,1): s.sheet(core,lambda i,j:V3((a+(b-a)*i,sg*(th(0)/2-ins),lo+((p+(q-p)*i)-lo)*j)),1,1,1.6,flip=sg>0,rnd=.15,damp=lambda i,j:.6)
             s.sheet(core,lambda i,j:V3((a+(b-a)*i,(j*2-1)*(th(0)/2-ins),p+(q-p)*i)),1,1,1.6,rnd=.2)
     for x,sg in((.12,-1),(W-.12,1)):      # and it is closed at each end
-        t=top(x)-.14; t>z0+.05 and s.sheet(core,lambda i,j:V3((x,(i*2-1)*(th(0)/2-.03),z0+(t-z0)*j)),1,2,1.6,rnd=.15,flip=sg<0,damp=lambda i,j:.6)
+        t=top(x)-.14; t>z0+.05 and s.sheet(core,lambda i,j:V3((x,(i*2-1)*(th(0)/2-ins),z0+(t-z0)*j)),1,2,1.6,rnd=.15,flip=sg<0,damp=lambda i,j:.6)
     P=s.p; z=z0 if ends[0] or ends[1] else -.06; prev=[[],[]]; row=0
     while z<H-.02:
         h=(.20-.08*max(0,z)/H)*coarse*(.62+.62*P.random()); h=H-z if H-z-h<.06 else h
@@ -76,7 +76,7 @@ def lay(s,W,top,T=.50,T1=.38,coarse=1.,holes=(),cope=True,z0=-.25,moss=.4,ends=(
                             elif xa<a and xb>b: xb=a
                     if xb-xa<.05 or zc+hh*.45>lim+.05*r[6]: continue
                     dp=th(zc)*(.50+.06*r[2]); a_=(r[3]-.5)*.07; tl=(r[4]-.5)*.07; lx=(xb-xa)-.007; XV=V3((math.cos(a_)*math.cos(tl),math.sin(a_),math.sin(tl))); YV=(V3((0,1,0))-XV*XV.y).normalized(); ZV=XV.cross(YV); yy=sg*(th(zc)/2-dp/2+bul(xm,zc,sg)+.028*(r[5]-.45)); jam=any(abs(xa-b)<.02 or abs(xb-a)<.02 for a,b,c,d in hol)
-                    sk=[(1,-sg)]; topmost=zc+hh*1.6>min(lim,H); (0 if topmost else sk.append((2,1) if s.t!='pc' else (2,9))); sk.append((2,-1) if not s.pc or zc<.1 else (2,9)); 
+                    topmost=zc+hh*1.6>min(lim,H); sk=[] if zc+hh*2.6>min(lim,H) else [(1,-sg)]; (0 if topmost else sk.append((2,1) if s.t!='pc' else (2,9))); sk.append((2,-1) if not s.pc or zc<.1 else (2,9)); 
                     if not s.pc and not(e0 or e1 or jam or topmost): sk+=[(0,1),(0,-1)] if hh<.10 else []
                     stone(s,((xa+xb)/2,yy,zc),XV,YV,ZV,lx,dp,hh-.006,ST[0] if r[2]<.5 else ST[1] if r[2]<.8 else ST[2],skip=sk,rnd=.15+.75*r[7],moss=moss*max(0,(zc/H)*.6+.5*r[6]-.35),damp=max(0,.75-zc*1.2))
                 x+=l
@@ -89,13 +89,13 @@ def lay(s,W,top,T=.50,T1=.38,coarse=1.,holes=(),cope=True,z0=-.25,moss=.4,ends=(
     while x<W-.03:
         t=top(x)
         if t<full_*.93 and not inh(x,t-.05) and t>.08:
-            for k in range(3 if s.pc else 2): q=K_.random(9); l=.10+.13*q[0]; a=q[1]*6.28; X_=V3((math.cos(a),math.sin(a),(q[2]-.5)*.7)).normalized(); Z_=(V3(((q[3]-.5)*.6,(q[4]-.5)*.6,1))); Z_=(Z_-X_*X_.dot(Z_)).normalized(); stone(s,(x+(q[5]-.5)*.07,(q[6]-.5)*(th(t)-.20),t-.10+.05*q[7]),X_,Z_.cross(X_),Z_,l,l*.75,l*(.45+.3*q[8]),pick_(q[8]),skip=() if s.pc else [(2,-1)],rnd=.1+.6*q[2],damp=.3)
+            for k in range(3 if s.pc else 2): q=K_.random(9); l=.10+.13*q[0]; a=q[1]*6.28; X_=V3((math.cos(a),math.sin(a),(q[2]-.5)*.7)).normalized(); Z_=(V3(((q[3]-.5)*.6,(q[4]-.5)*.6,1))); Z_=(Z_-X_*X_.dot(Z_)).normalized(); stone(s,(x+(q[5]-.5)*.07,(q[6]-.5)*(th(t)-.20),t-.10+.05*q[7]),X_,Z_.cross(X_),Z_,l,l*.75,l*(.45+.3*q[8]),pick_(q[8]),skip=(),rnd=.1+.6*q[2],damp=.3)
         x+=.085 if s.pc else .12
     if cope:
         x=.02
         while x<W-.05:
             r=P.random(6); t=.06+.075*r[0]; hh=.13+.09*r[1]+.05*(r[4]>.85); z=top(min(W,x+t/2))-.02; sl=abs(top(min(W,x+.12))-top(max(0,x-.12)))
-            if z>H*.86 and sl<.09 and r[2]>.06: a=.20+.55*(r[3]-.4)*(1 if r[5]>.7 else .5); XV=V3((math.cos(a),0,-math.sin(a))); stone(s,(x+t/2,(r[4]-.5)*.05,z+hh*.46),XV,V3((0,1,0)),V3((math.sin(a),0,math.cos(a))),t,T1*(.88+.24*r[5]),hh,ST[1] if r[5]<.6 else ST[0],skip=[(2,-1)],rnd=.2+.7*r[4],moss=moss*.8*r[3])
+            if z>H*.86 and sl<.09 and r[2]>.06: a=.20+.55*(r[3]-.4)*(1 if r[5]>.7 else .5); XV=V3((math.cos(a),0,-math.sin(a))); stone(s,(x+t/2,(r[4]-.5)*.05,z+hh*.46),XV,V3((0,1,0)),V3((math.sin(a),0,math.cos(a))),t,T1*(.88+.24*r[5]),hh,ST[1] if r[5]<.6 else ST[0],skip=[],rnd=.2+.7*r[4],moss=moss*.8*r[3])
             x+=t+.012
 def loose(s,n,cx,cy,rx,ry,big=.30):
     """stones that have come down: flat side to the ground, thick near the wall, a few that rolled"""

@@ -15,7 +15,7 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 8712,
+   "triangles": 8718,
    "pieces": 3,
    "mb": 0.26
   },
@@ -36,10 +36,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 3.3,
-  "most": 15.6,
-  "worst": 84.3,
-  "false_most": 10.1
+  "typical": 3.8,
+  "most": 21.4,
+  "worst": 86.3,
+  "false_most": 13.2
  },
  "matter": [
   "bark/fir",

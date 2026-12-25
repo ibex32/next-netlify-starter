@@ -6,7 +6,7 @@ from forge.structure import *; from importlib import import_module
 LAY=json.load(open(JOB+'layers.json')); IX={k:i for i,k in enumerate(LAY)}; TINT=json.load(open(JOB+'tint.json'))
 b64=lambda a:base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
 def piece(rec,seed=1,tier='headset',ground=True,flakes=True,**kw):
-    R=import_module('forge.assets.'+rec); fresh(); s=S(tier,seed); s.game=1; R.build(s,**kw); O=objects(s); smooth(O); soften(O,getattr(R,'ROUND',44)); shade(O,rays=36,ground=ground); V=[];F=[]
+    R=import_module('forge.assets.'+rec); fresh(); s=S(tier,seed); s.game=1; R.build(s,**kw); right_way(s); O=objects(s); smooth(O); soften(O,getattr(R,'ROUND',44)); shade(O,rays=36,ground=ground); V=[];F=[]
     for m,o in O.items(): b=len(V); V+=[v.co.copy() for v in o.data.vertices]; F+=[tuple(b+i for i in p.vertices) for p in o.data.polygons]
     T=BVHTree.FromPolygons(V,F,epsilon=0); DD=[V3((math.cos(a)*r,math.sin(a)*r,1)).normalized() for r,n in((0,1),(.35,4),(.8,5)) for a in[i*6.28/n+.3 for i in range(n)]]
     P_=[];N_=[];U_=[];C_=[];I_=[];b=0

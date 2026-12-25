@@ -18,10 +18,11 @@
  "from": "made",
  "uses": [
   "matter/plaster/limewash",
+  "matter/plaster/rough",
   "matter/roof/slate",
+  "matter/roof/slate-one",
   "matter/stone/face",
   "matter/stone/face-dark",
-  "matter/stone/face-warm",
   "matter/stone/field",
   "matter/stone/hewn",
   "matter/stone/slates",

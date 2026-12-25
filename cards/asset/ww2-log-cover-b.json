@@ -23,7 +23,7 @@
  "seed": 5,
  "options": {
   "what": "cover",
-  "n": 4,
+  "n": 4.0,
   "L": 1.9
  }
 }

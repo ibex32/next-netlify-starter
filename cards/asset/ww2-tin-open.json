@@ -24,6 +24,6 @@
  "seed": 2,
  "options": {
   "what": "tin",
-  "open": 1
+  "open": 1.0
  }
 }

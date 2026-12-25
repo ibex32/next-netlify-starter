@@ -36,10 +36,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 0.5,
-  "most": 3.2,
+  "typical": 0.6,
+  "most": 3.3,
   "worst": 3.9,
-  "false_most": 3.2
+  "false_most": 3.3
  },
  "matter": [
   "timber/weathered"

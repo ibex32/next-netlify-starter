@@ -36,10 +36,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 0.6,
-  "most": 2.0,
+  "typical": 0.8,
+  "most": 2.1,
   "worst": 2.3,
-  "false_most": 2.0
+  "false_most": 2.1
  },
  "matter": [
   "iron/steel"

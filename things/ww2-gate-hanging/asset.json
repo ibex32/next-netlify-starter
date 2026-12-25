@@ -7,7 +7,7 @@
  "seed": 3,
  "options": {
   "what": "gate",
-  "hang": 1
+  "hang": 1.0
  },
  "size": [
   2.85,
@@ -37,10 +37,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 1.0,
-  "most": 4.8,
-  "worst": 10.0,
-  "false_most": 5.2
+  "typical": 1.1,
+  "most": 5.5,
+  "worst": 10.3,
+  "false_most": 5.5
  },
  "matter": [
   "timber/oak",

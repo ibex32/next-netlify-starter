@@ -14,5 +14,5 @@ def run(id_,mj,pj,pic,span,matter='iron',pc=60000):
     for k,n in(('pc',pc),('headset',30000),('far',3000),('hit',9000 if N<40000 else 26000)): q=mesh(o,min(1,n/N)); H[k]={'m0':bpy.data.objects.new('x',q)}; x=data(q,np.zeros(3)); tiers[k]=dict(triangles=len(x['i'])//3,pieces=1,mb=glb(O+k+'.glb',dict(m0=x)))
     hs=stray(H['pc'],H['hit'],5000)
     for a,b in(('','c'),('_n','n'),('_o','orm'),('_m','m')): shutil.copy(pic+a+'.webp',f'{O}m0_{b}.webp')
-    json.dump(dict(id=id_,kind='scan',state='needs a look' if hs['most']>40 else 'new',faults=[],matter=matter,soft=False,pictures='',grit=float(span),materials=dict(m0=dict(cut=False,n=True,orm=True)),size=[round(float(v),2) for v in np.ptp(V,axis=0)],tiers=tiers,hit_strays_mm=hs,source='made'),open(O+'asset.json','w'),indent=1); print(id_,{k:v['triangles'] for k,v in tiers.items()},hs)
+    json.dump(dict(id=id_,kind='scan',state='needs a look' if hs['most']>40 else 'new',faults=[],matter=matter,soft=False,pictures='',grit=float(span),materials=dict(m0=dict(cut=False,n=True,orm=True,two=True)),size=[round(float(v),2) for v in np.ptp(V,axis=0)],tiers=tiers,hit_strays_mm=hs,source='made'),open(O+'asset.json','w'),indent=1); print(id_,{k:v['triangles'] for k,v in tiers.items()},hs)
 if __name__=='__main__': run(*sys.argv[1:])

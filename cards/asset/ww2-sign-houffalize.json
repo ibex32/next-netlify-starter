@@ -24,6 +24,6 @@
  "seed": 2,
  "options": {
   "what": "enamel",
-  "cell": 1
+  "cell": 1.0
  }
 }

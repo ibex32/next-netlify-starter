@@ -104,6 +104,36 @@ class S(Form):
                 def fn(u,v,ax=ax,sg=sg): p=[0,0,0]; p[ax]=sg; p[(ax+1)%3]=(u*2-1)*sg; p[(ax+2)%3]=v*2-1; return pt(p)
                 s.sheet(m,fn,n,n,size,(lambda u,v:moss) if moss else None,(lambda u,v:damp) if damp else None)
 def split(L,step): n=max(1,round(L/step)); return [i/n*L for i in range(n+1)]
+TWO=('leaf','glass','bark/twig','straw/loose')
+def right_way(s):
+    """turns every face to look outwards, and gives a back to any thin sheet that can be seen from both sides. Backs are not drawn, so without this you look straight through. Works by asking each face which of its sides can see out"""
+    import trimesh; from trimesh.ray.ray_pyembree import RayMeshIntersector
+    V=[];T=[];W=[];c=0; ks=list(s.g)
+    for k in ks:
+        G=s.g[k]; V.append(np.array(G['V'],float).reshape(-1,3)); [(T.append((c+f[0],c+f[i],c+f[i+1])),W.append((ks.index(k),j))) for j,f in enumerate(G['F']) for i in range(1,len(f)-1)]; c+=len(G['V'])
+    if not T: return
+    V=np.vstack(V); T=np.array(T); W=np.array(W); lo,hi=V[:,2].min(),V[:,2].max(); g=0. if lo<-.02 and hi>.1 else lo-.002; X=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]); a=np.linalg.norm(X,axis=1); N=X/np.maximum(a,1e-14)[:,None]; r=np.random.default_rng(5); b=len(V); q=400.
+    ray=RayMeshIntersector(trimesh.Trimesh(np.vstack([V,[(-q,-q,g),(q,-q,g),(q,q,g),(-q,q,g)]]),np.vstack([T,[(b,b+1,b+2),(b,b+2,b+3)]]),process=False)); C=V[T].mean(1); see=np.zeros((2,len(T)))
+    for i in range(36):
+        w=r.dirichlet((2,2,2),len(T)); p=(V[T]*w[:,:,None]).sum(1); d=r.normal(size=(len(T),3)); d/=np.linalg.norm(d,axis=1,keepdims=True)
+        for j,sg in enumerate((1,-1)): e=d+N*sg*1.05; e/=np.linalg.norm(e,axis=1,keepdims=True); see[j]+=~ray.intersects_any(p+N*sg*.0015,e)
+    see/=36; under=(C[:,2]<g+.004)|(a<1e-10); flip={};dbl={}
+    for t in np.where(~under&(see[1]>.02))[0]: (flip if see[0][t]<=.03 and see[1][t]>.14 else dbl).setdefault(tuple(W[t]),0)
+    n=[0,0]
+    for ki,k in enumerate(ks):
+        if k.startswith(TWO): continue
+        G=s.g[k]; P=[tuple(round(x*2000) for x in v) for v in G['V']]; seen={}
+        way=lambda f:(lambda q:(lambda k:tuple(q[k:]+q[:k]))(q.index(min(q))))([P[i] for i in f])
+        for f in G['F']: seen.setdefault(tuple(sorted(P[i] for i in f)),set()).add(way(f))
+        F=[];U=[];at=0; own=bool(G['N']); nv=len(G['V'])
+        for j,f in enumerate(G['F']):
+            u=G['U'][at:at+len(f)]; at+=len(f); once=len(seen[tuple(sorted(P[i] for i in f))])==1
+            if (ki,j) in flip and (ki,j) not in dbl and once: F.append(f[::-1]); U+=u[::-1]; n[0]+=1; [G['N'].__setitem__(i,tuple(-x for x in G['N'][i])) for i in f] if own and len(G['N'])==nv else 0; continue
+            F.append(f); U+=u
+            if (ki,j) in dbl and once:
+                o=len(G['V']); L=len(G['N'])==len(G['V']) and own; [G[z].append(G[z][i]) for i in f for z in 'VRMDA']; [G['N'].append(tuple(-x for x in G['N'][i])) for i in f] if L else 0; F.append((o,)+tuple(o+i for i in range(1,len(f)))[::-1]); U+=u[:1]+u[1:][::-1]; n[1]+=1      # starts at the same corner, so it splits into the same triangles
+        G['F'],G['U']=F,U
+    if n[0]+n[1]: print('  turned the right way out',n[0],' given a back',n[1],flush=True)
 def objects(s,tag=''):
     O={}
     for m,G in s.g.items():
@@ -183,7 +213,7 @@ def run(recipe,id_,seed=1,**kw):
     R=import_module('forge.assets.'+recipe.replace('-','_')); D=ROOT+f'things/{id_}/'; os.makedirs(D,exist_ok=True); out={}; T0=time.time(); keep={}
     soft=getattr(R,'SOFT',False); hs=None      # a soft thing bends out of the way, so it has no hit shape
     for t in('pc','headset','far') if soft else('pc','headset','far','hit'):
-        fresh(); s=S(t,seed); R.build(s,**kw); O=objects(s); smooth(O); getattr(R,'ROUND',0) and t!='hit' and soften(O,R.ROUND)
+        fresh(); s=S(t,seed); R.build(s,**kw); right_way(s); O=objects(s); smooth(O); getattr(R,'ROUND',0) and t!='hit' and soften(O,R.ROUND)
         if t=='pc': keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks,x={k:v for k,v in(('tops',s.tops),('flames',s.flames),('room',s.room),('home',getattr(s,'home',None))) if v})
         if t!='hit': shade(O,rays=40 if t=='pc' else 32)
         if t=='hit': s2=S('pc',seed); s2.g=keep['g']; A=objects(s2,'pc:'); hs=stray({k:v for k,v in A.items()},O)

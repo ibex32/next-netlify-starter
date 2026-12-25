@@ -15,22 +15,22 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 9560,
+   "triangles": 10200,
    "pieces": 3,
-   "mb": 0.44
+   "mb": 0.47
   },
   "headset": {
-   "triangles": 2376,
+   "triangles": 2494,
    "pieces": 3,
    "mb": 0.15
   },
   "far": {
-   "triangles": 616,
+   "triangles": 674,
    "pieces": 2,
    "mb": 0.04
   },
   "hit": {
-   "triangles": 2376,
+   "triangles": 2494,
    "pieces": 3,
    "mb": 0.15
   }
@@ -38,8 +38,8 @@
  "hit_strays_mm": {
   "typical": 1.3,
   "most": 7.5,
-  "worst": 18.6,
-  "false_most": 8.0
+  "worst": 18.1,
+  "false_most": 7.9
  },
  "matter": [
   "iron/forged",

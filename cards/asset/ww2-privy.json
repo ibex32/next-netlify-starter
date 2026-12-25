@@ -16,7 +16,7 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/roof/slate",
+  "matter/roof/slate-one",
   "matter/timber/oak",
   "matter/timber/weathered"
  ],

@@ -18,31 +18,31 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 43684,
+   "triangles": 43894,
    "pieces": 5,
-   "mb": 1.57
+   "mb": 1.58
   },
   "headset": {
-   "triangles": 10912,
+   "triangles": 11048,
    "pieces": 5,
    "mb": 0.43
   },
   "far": {
-   "triangles": 138,
+   "triangles": 168,
    "pieces": 2,
    "mb": 0.01
   },
   "hit": {
-   "triangles": 1172,
+   "triangles": 1274,
    "pieces": 3,
-   "mb": 0.03
+   "mb": 0.04
   }
  },
  "hit_strays_mm": {
-  "typical": 23.3,
-  "most": 66.3,
-  "worst": 158.9,
-  "false_most": 35.2
+  "typical": 17.6,
+  "most": 56.1,
+  "worst": 164.1,
+  "false_most": 34.6
  },
  "matter": [
   "iron/rust",

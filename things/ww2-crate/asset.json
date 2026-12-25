@@ -15,30 +15,30 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 1900,
+   "triangles": 1997,
    "pieces": 3,
-   "mb": 0.08
+   "mb": 0.09
   },
   "headset": {
-   "triangles": 328,
+   "triangles": 330,
    "pieces": 2,
    "mb": 0.02
   },
   "far": {
-   "triangles": 244,
+   "triangles": 274,
    "pieces": 2,
    "mb": 0.02
   },
   "hit": {
-   "triangles": 328,
+   "triangles": 330,
    "pieces": 2,
    "mb": 0.02
   }
  },
  "hit_strays_mm": {
   "typical": 0.1,
-  "most": 1.1,
-  "worst": 11.1,
+  "most": 4.1,
+  "worst": 12.1,
   "false_most": 0.8
  },
  "matter": [

@@ -23,6 +23,6 @@
  "seed": 3,
  "options": {
   "what": "gate",
-  "hang": 1
+  "hang": 1.0
  }
 }

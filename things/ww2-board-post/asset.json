@@ -7,8 +7,8 @@
  "seed": 2,
  "options": {
   "what": "board",
-  "c": 1,
-  "r": 1
+  "c": 1.0,
+  "r": 1.0
  },
  "size": [
   0.92,
@@ -38,10 +38,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 0.6,
+  "typical": 0.5,
   "most": 3.8,
   "worst": 7.3,
-  "false_most": 3.7
+  "false_most": 4.0
  },
  "matter": [
   "paint/signs",

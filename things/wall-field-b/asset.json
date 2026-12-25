@@ -23,31 +23,31 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 12356,
+   "triangles": 13534,
    "pieces": 4,
-   "mb": 0.64
+   "mb": 0.7
   },
   "headset": {
-   "triangles": 3390,
+   "triangles": 4224,
    "pieces": 4,
-   "mb": 0.13
+   "mb": 0.17
   },
   "far": {
-   "triangles": 104,
+   "triangles": 144,
    "pieces": 2,
    "mb": 0.01
   },
   "hit": {
-   "triangles": 382,
+   "triangles": 420,
    "pieces": 1,
    "mb": 0.02
   }
  },
  "hit_strays_mm": {
-  "typical": 17.1,
-  "most": 107.9,
-  "worst": 193.8,
-  "false_most": 119.0
+  "typical": 16.8,
+  "most": 111.2,
+  "worst": 198.5,
+  "false_most": 116.2
  },
  "matter": [
   "stone/face",

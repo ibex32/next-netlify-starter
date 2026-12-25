@@ -25,7 +25,7 @@
    "mb": 0.02
   },
   "far": {
-   "triangles": 168,
+   "triangles": 210,
    "pieces": 4,
    "mb": 0.01
   },
@@ -37,9 +37,9 @@
  },
  "hit_strays_mm": {
   "typical": 1.8,
-  "most": 49.6,
-  "worst": 88.0,
-  "false_most": 3.4
+  "most": 53.6,
+  "worst": 88.1,
+  "false_most": 3.2
  },
  "matter": [
   "bark/fir",

@@ -2,11 +2,14 @@
 what=barn | house | pigsty | privy | waggon | plough | churn | pump | heap | gate | butt | ladder | pram | case | chair | kmstone. Snow is not in the model: a game lays it on whatever faces the sky."""
 from forge.structure import *
 from forge.assets.house import iron,ring
+from forge.assets.facing import coursed,heads,slated
+from forge.assets.drystone import stone
+near=lambda s:s.full and getattr(s,'lod',1)<=1.01      # close enough to count the stones: PC, and what a headset shows when you walk up
 ROUND=44      # degrees: gentler than this is a curve, sharper is an edge
 fine=lambda s,k:max(5,round(k*(1.9 if s.pc else 1.3 if s.full and getattr(s,'lod',1)<1.3 else 1 if s.full else .5)))
 ST,QU,LI,SL,TI,CH='stone/slates','stone/hewn','plaster/limewash','roof/slate','timber/weathered','timber/charred'
 nz=lambda *p:noise.noise(V3(p))
-def rag(s,o,dx,out,W,top,T=.55,holes=(),m=ST,inner=ST,step=.42,base=-.6,flake=None,burnt=0,ends=(True,True)):
+def rag(s,o,dx,out,W,top,T=.55,holes=(),m=ST,inner=ST,step=.42,base=-.6,flake=None,burnt=0,ends=(True,True),tall=None,corner=(.0,.0)):
     """a rubble wall of real thickness: top(x) gives its height there, holes are (x0,x1,z0,z1). flake(x,z): how far the whitewash has come away, 0 to 1"""
     o,dx,out=V3(o),V3(dx).normalized(),V3(out).normalized(); far=s.t=='far'; step=step*(2.6 if far else s.lod); hol=[h for h in holes]
     X=sorted({0.,float(W)}|{float(e) for h in hol for e in h[:2]}); XX=[]
@@ -15,8 +18,9 @@ def rag(s,o,dx,out,W,top,T=.55,holes=(),m=ST,inner=ST,step=.42,base=-.6,flake=No
     def P(x,z,side):
         k=1 if s.pc else .8; b=(.05*nz(x*1.3+sd,z*1.3,side*4)+.028*nz(x*3.7,z*3.7+sd,side))*k; b+=.07*max(0,1-z/1.2); return o+dx*x+V3((0,0,z))+out*((b if side>0 else -T-b))
     U=lambda x,z:(x/2.5+sd%7,z/2.5)
-    def quad(mat,a,b,c,d,ua,ub,uc,ud,fl=0,dp=0): 
-        if not getattr(s,'game',0) and mat==LI: mat,fl=(ST if (sum(fl)/4 if fl else 0)>.52 else LI),0      # where the game's surface blends whitewash into stone, the shelf changes from one to the other
+    def quad(mat,a,b,c,d,ua,ub,uc,ud,fl=0,dp=0,bare=False): 
+        if bare and mat==ST: mat='plaster/rough' if not getattr(s,'game',0) else 'stone/mortar'
+        if not getattr(s,'game',0) and mat==LI: mat,fl=((ST if not bare else 'plaster/rough') if (sum(fl)/4 if fl else 0)>.52 else LI),0      # where the game's surface blends whitewash into stone, the shelf changes from one to the other
         s.add(mat,[a,b,c,d],[(0,1,2,3)],[ua,ub,uc,ud],rnd=.5,moss=fl,damp=dp)
     for x0,x1 in zip(XX,XX[1:]):
         xm=(x0+x1)/2; h=[q for q in hol if q[0]-.001<=x0 and x1<=q[1]+.001]; t0,t1=top(x0),top(x1); cuts=[(base,None)]
@@ -33,7 +37,7 @@ def rag(s,o,dx,out,W,top,T=.55,holes=(),m=ST,inner=ST,step=.42,base=-.6,flake=No
                     q=[P(x0,za0,side),P(x1,za1,side),P(x1,zb1,side),P(x0,zb0,side)]; u=[U(x0,za0),U(x1,za1),U(x1,zb1),U(x0,zb0)]
                     f=[flake(x,z_) if flake and side>0 else 0 for x,z_ in((x0,za0),(x1,za1),(x1,zb1),(x0,zb0))]; d=[max(0,.8-z_*.6)*.8+burnt*.7*max(0,min(1,z_/2.6-.3+.5*nz(x,z_,sd))) for x,z_ in((x0,za0),(x1,za1),(x1,zb1),(x0,zb0))]
                     if side<0: q=q[::-1];u=u[::-1];f=f[::-1];d=d[::-1]
-                    quad(mt,*q,*u,f,d)
+                    quad(mt,*q,*u,f,d,bare=side>0 and near(s) and T>.3)
             zt0,zt1=b0,b1   # the top of this piece: a wall head, or a sill
             q=[P(x0,zt0,1),P(x1,zt1,1),P(x1,zt1,-1),P(x0,zt0,-1)]; quad(ST,*q,(x0/2.5,0),(x1/2.5,0),(x1/2.5,T/2.5),(x0/2.5,T/2.5))
             if a>base+.01: q=[P(x0,a,-1),P(x1,a,-1),P(x1,a,1),P(x0,a,1)]; quad(ST,*q,(x0/2.5,0),(x1/2.5,0),(x1/2.5,T/2.5),(x0/2.5,T/2.5),0,.5)
@@ -43,17 +47,24 @@ def rag(s,o,dx,out,W,top,T=.55,holes=(),m=ST,inner=ST,step=.42,base=-.6,flake=No
         for i in range(n):
             a,b=z0+(z1-z0)*i/n,z0+(z1-z0)*(i+1)/n; q=[P(x,a,1),P(x,a,-1),P(x,b,-1),P(x,b,1)]; u=[(0,a/2.5),(T/2.5,a/2.5),(T/2.5,b/2.5),(0,b/2.5)]
             if sg<0: q,u=q[::-1],u[::-1]
-            quad(ST,*q,*u,0,.2)
+            quad(QU if near(s) else ST,*q,*u,0,.2)
     if ends[0]: jamb(0,base,top(0),-1)
     if ends[1]: jamb(W,base,top(W),1)
     for h in hol: jamb(h[0],h[2],min(h[3],top(h[0])),1); jamb(h[1],h[2],min(h[3],top(h[1])),-1)
+    if s.full and T>.3:
+        sd_=int(abs(o.x)*131+abs(o.y)*17+dx.x*5+dx.y*3+W*7)&65535; heads(s,P,dx,out,W,top,T,max(top(W*i/20) for i in range(21)) if tall is None else tall,sd_,step=.26 if near(s) else .5)
+        if near(s): coursed(s,P,out,W,top,hol,(lambda x,z:(not flake or flake(x,z)>.52) and corner[0]<x<W-corner[1]),burnt=burnt,seed=sd_)
     return P
+def squared(s,c,X,a,b,h,m,rough=.26):
+    """a stone a mason has squared: flat faces, edges knocked, the same in every version"""
+    if s.full and not near(s): return s.block(c,a,b,h,m=m,rough=0,k=1)      # seen from across a field
+    X=V3(X); Z=V3((0,0,1)); stone(s,c,X,Z.cross(X),Z,a,b,h,m,rough=rough)
 def quoins(s,x,y,z1,sx,sy,m=QU,z0=-.1):
     """long and short dressed stones up a corner. sx,sy: which way is out"""
     if s.t=='far': return
     z=z0; i=0; q=s.p.random((40,3))
     while z<z1-.12:
-        h=.24+.10*q[i%40,0]; a,b=(.56,.30) if i%2 else (.30,.56); a*=.88+.25*q[i%40,1]; b*=.88+.25*q[i%40,2]; s.block((x-sx*(a/2-.045),y-sy*(b/2-.045),z+h/2),a,b,h-.018,m=m,rough=.018,k=2); z+=h; i+=1
+        h=.24+.10*q[i%40,0]; a,b=(.56,.30) if i%2 else (.30,.56); a*=.88+.25*q[i%40,1]; b*=.88+.25*q[i%40,2]; squared(s,(x-sx*(a/2-.045),y-sy*(b/2-.045),z+h/2),V3((1,.012*(q[i%40,1]-.5),0)).normalized(),a,b,h-.012,m); z+=h; i+=1
 def dressed(s,c,X,Y,Z,w,h,d,m=QU,size=2.5):
     """a squared stone in any position: X along, Y out, Z up"""
     c,X,Y,Z=V3(c),V3(X)*w/2,V3(Y)*d/2,V3(Z)*h/2; o=s.r.random(2)*3
@@ -74,6 +85,8 @@ def planks(s,A,B,H,out,m=TI,w=.16,gone=0,bat=2,th=.03,dy=0):
         for k in range(bat): z=H*(k+.5)/bat; s.beam(A+out*(th*.5+.014)+up*z,B+out*(th*.5+.014)+up*(z+.02*(k%2)),.12,.028,m,up=out,ch=.003,segs=1)
 def slates(s,surf,U0,U1,V0,V1,cu,cv,keep,m=SL,under=True,size=5.6,lift=.05):
     """slates laid in cells, so that a hole has a ragged edge. surf(u,v): u metres along, v metres up the slope. keep(u,v): is it still there"""
+    if near(s): 
+        slated(s,surf,U0,U1,V0,V1,keep,seed=int(abs(surf(U0,V0).y)*100+U1*10+(surf(U0,V0).y>0)*7)); m=None
     k=s.lod**.8 if s.full else 2.2; nu,nv=max(2,round((U1-U0)/(cu*k))),max(2,round((V1-V0)/(cv*k))); n=(surf(U1,V0)-surf(U0,V0)).cross(surf(U0,V1)-surf(U0,V0)).normalized(); n=n if n.z>0 else -n; right=(surf(U1,V0)-surf(U0,V0)).cross(surf(U0,V1)-surf(U0,V0)).z>0
     for j in range(nv):
         for i in range(nu):
@@ -82,9 +95,9 @@ def slates(s,surf,U0,U1,V0,V1,cu,cv,keep,m=SL,under=True,size=5.6,lift=.05):
             r=s.r.random(4)*.014 if s.full else [0]*4; e=[(.0,0) if keep(um+(q if ax==0 else 0),vm+(q if ax else 0)) else (.12,0) for ax,q in((0,-(b-a)),(0,(b-a)))]
             a_,b_=a+(e[0][0]*s.r.random()*2 if s.full else 0),b-(e[1][0]*s.r.random()*2 if s.full else 0)
             Q=[surf(a_,c)+n*(lift+.02+r[0]),surf(b_,c)+n*(lift+.02+r[1]),surf(b_,d+.03)+n*(lift+r[2]*.4),surf(a_,d+.03)+n*(lift+r[3]*.4)]; u=[(a_/size+s.off,c/size),(b_/size+s.off,c/size),(b_/size+s.off,d/size),(a_/size+s.off,d/size)]
-            s.add(m,Q if right else Q[::-1],[(0,1,2,3)],u if right else u[::-1],rnd=.42+.2*s.r.random())
+            m and s.add(m,Q if right else Q[::-1],[(0,1,2,3)],u if right else u[::-1],rnd=.42+.2*s.r.random())
             if under: Q=[surf(a_,c),surf(b_,c),surf(b_,d),surf(a_,d)]; w=[(a_/2,c/2),(b_/2,c/2),(b_/2,d/2),(a_/2,d/2)]; s.add(TI,Q[::-1] if right else Q,[(0,1,2,3)],w[::-1] if right else w,rnd=.3,damp=.5)
-def rubble(s,spots,m=ST,lo=.14,hi=.42):
+def rubble(s,spots,m=QU,lo=.14,hi=.42):
     for x,y,z in spots: a=lo+(hi-lo)*s.r.random()**1.6; s.block((x,y,z+a*.18),a*1.35,a*(.8+.4*s.r.random()),a*.62,m=m,rough=.05,rot=s.r.random()*3,k=2)
 def heapy(s,cx,cy,R,H,m,n=10,seed=0,sq=1.,top=None,size=2.):
     """a mound that dies away into the ground"""
@@ -120,10 +133,10 @@ def _barn(s,W=11.2,D=8.6,eave=3.1,rise=3.5,**o):
     east=lambda y:max(.75,2.9-1.5*(y/D)**.7*1.35+.5*n(y,1.3)+.16*n(y,4)) # y runs from the back to the front: it falls away towards the hill
     north=lambda x:(eave-.05 if x<7.4 else eave-.05-(x-7.4)*.22)+.09*n(x,2.6); south=lambda x:(eave-.05+.05*n(x,3) if x<3.0 else eave-.4-(x-3)*1.2 if x<3.7 else .95+.45*n(x,1.1)+.18*n(x,3.6)-(x-W)*.03)
     door=(3.7,7.9,-1.,9.)
-    rag(s,(x0,y0,0),(1,0,0),(0,-1,0),W,south,T,[door,(1.35,1.62,1.05,2.0)],burnt=.8)
-    P=rag(s,(-x0,-y0,0),(-1,0,0),(0,1,0),W,lambda x:north(W-x),T,[(6.9,7.15,1.3,2.1),(3.3,3.55,1.3,2.1)],burnt=.6)
-    rag(s,(x0,-y0,0),(0,-1,0),(-1,0,0),D,west,T,[(3.9,4.75,3.3,4.45),(1.6,1.85,1.2,2.),(6.7,6.95,1.2,2.)],burnt=.5)
-    rag(s,(-x0,y0,0),(0,1,0),(1,0,0),D,lambda y:east(D-y),T,burnt=.9)
+    rag(s,(x0,y0,0),(1,0,0),(0,-1,0),W,south,T,[door,(1.35,1.62,1.05,2.0)],burnt=.8,corner=(.42,.42))
+    P=rag(s,(-x0,-y0,0),(-1,0,0),(0,1,0),W,lambda x:north(W-x),T,[(6.9,7.15,1.3,2.1),(3.3,3.55,1.3,2.1)],burnt=.6,corner=(.42,.42))
+    rag(s,(x0,-y0,0),(0,-1,0),(-1,0,0),D,west,T,[(3.9,4.75,3.3,4.45),(1.6,1.85,1.2,2.),(6.7,6.95,1.2,2.)],burnt=.5,tall=0,corner=(.42,.42))
+    rag(s,(-x0,y0,0),(0,1,0),(1,0,0),D,lambda y:east(D-y),T,burnt=.9,corner=(.2,.42))
     quoins(s,x0,y0,eave-.2,-1,-1); quoins(s,x0,-y0,eave-.2,-1,1); quoins(s,-x0,-y0,2.3,1,1); quoins(s,-x0,y0,.8,1,-1); quoins(s,x0+3.7,y0,2.0,1,-1)
     # the loft door in the gable, and its hoist beam
     s.beam((x0-.75,0.,5.15),(x0+1.2,0.,5.15),.18,.22,TI,segs=2); planks(s,(x0+.12,.42,3.3),(x0+.12,-.42,3.3),1.1,(-1,0,0),gone=.25)
@@ -175,17 +188,17 @@ def _house(s,W=11.6,D=7.0,eave=4.35,rise=3.1,**o):
     class PP:      # rag's point function, with its frame, for the windows
         def __init__(p,f,oo,dx): p.f,p.o,p.dx=f,V3(oo),V3(dx)
         def __call__(p,*a): return p.f(*a)
-    G=lambda x,z:(x,z); lo,hi=(1.0,2.12),(2.95,3.85); fw=[(1.0,1.95,*lo),(3.05,4.0,*lo),(5.35,6.4,-.05,2.12),(7.7,8.65,*lo),(9.7,10.6,*lo),(1.1,1.85,*hi),(3.15,3.9,*hi),(5.5,6.25,*hi),(7.8,8.55,*hi),(9.75,10.5,*hi)]
+    lo,hi=(1.0,2.12),(2.95,3.85); fw=[(1.0,1.95,*lo),(3.05,4.0,*lo),(5.35,6.4,-.05,2.12),(7.7,8.65,*lo),(9.7,10.6,*lo),(1.1,1.85,*hi),(3.15,3.9,*hi),(5.5,6.25,*hi),(7.8,8.55,*hi),(9.75,10.5,*hi)]
     hit=lambda x,z:max(0,1-math.hypot((x-9.6)/2.3,(z-3.9)/1.9))      # a shell came in high on the right
     fl=lambda x,z:min(1,max(0,.50-.32*z+.35*(z<.8)+.55*nz(x*.7+s.off,z*.7,3)+.3*nz(x*2.1,z*2.1,5)+1.3*hit(x,z)+.25*max(0,1-(W-x)/.6)+.25*max(0,1-x/.6)))
     front=lambda x:eave+.03*n(x,2) if x<8.9 else eave-.15-.55*min(1,(x-8.9)/.8)+.32*n(x,1.9)*(x<11)
-    P=PP(rag(s,(x0,y0,0),(1,0,0),(0,-1,0),W,front,T,fw,m=LI,flake=fl),(x0,y0,0),(1,0,0)); [farmwin(s,P,*w,(0,-1,0),(1,0,0),k) for w,k in zip([w for i,w in enumerate(fw) if i!=2],('open','shut','blown','blown','open','shut','open','blown','blown'))]
+    P=PP(rag(s,(x0,y0,0),(1,0,0),(0,-1,0),W,front,T,fw,m=LI,flake=fl,corner=(.45,.45)),(x0,y0,0),(1,0,0)); [farmwin(s,P,*w,(0,-1,0),(1,0,0),k) for w,k in zip([w for i,w in enumerate(fw) if i!=2],('open','shut','blown','blown','open','shut','open','blown','blown'))]
     d=fw[2]; surround(s,P,d[0],d[1],-.05,d[3],V3((0,-1,0)),False); s.block((x0+(d[0]+d[1])/2,y0-.45,-.03),1.7,.7,.26,m=QU,rough=.012); s.block((x0+(d[0]+d[1])/2,y0-.95,-.16),1.9,.6,.24,m=QU,rough=.012)
     s.add('glass/dark',[V3((x0+d[0],y0+.5,-.05)),V3((x0+d[1],y0+.5,-.05)),V3((x0+d[1],y0+.5,d[3])),V3((x0+d[0],y0+.5,d[3]))],[(0,1,2,3)],[(5,0),(6,0),(6,2),(5,2)],rnd=.5); planks(s,(x0+d[0]+.04,y0+.22,.04),(x0+d[0]+.62,y0+.80,.04),2.0,(1,-1,0),m='timber/shutter',w=.15,bat=2)      # the door stands open
     gab=lambda y:eave+rise*(1-abs(y-D/2)/(D/2))+.04*n(y,3); fg=lambda y,z:min(1,max(0,.45-.12*z+.6*nz(y*.6+s.off,z*.6,9)+.3*nz(y*2,z*2,8))); egab=lambda y:min(gab(y),3.7+.5*n(y,1.4)+max(0,(y-2.6))*.95)
     for a,dx,ou,tp,h,mode in(((x0,-y0,0),(0,-1,0),(-1,0,0),gab,[(1.1,1.95,*lo),(4.9,5.75,*lo),(3.1,3.75,4.75,5.55)],('shut','open','open')),((-x0,y0,0),(0,1,0),(1,0,0),egab,[(4.6,5.5,*lo)],('blown',))):
-        Q=PP(rag(s,a,dx,ou,D,tp,T,h,m=LI,flake=fg),a,dx); [farmwin(s,Q,*w,ou,dx,k) for w,k in zip(h,mode)]
-    bk=[(2.,2.8,*lo),(6.,6.8,*lo),(9.,9.8,*lo)]; Q=PP(rag(s,(-x0,-y0,0),(-1,0,0),(0,1,0),W,lambda x:eave+.03*n(x,2),T,bk,m=LI,flake=fg),(-x0,-y0,0),(-1,0,0)); [farmwin(s,Q,*w,(0,1,0),(-1,0,0),'shut') for w in bk]
+        Q=PP(rag(s,a,dx,ou,D,tp,T,h,m=LI,flake=fg,tall=0 if a[0]<0 else 5.2,corner=(.45,.45)),a,dx); [farmwin(s,Q,*w,ou,dx,k) for w,k in zip(h,mode)]
+    bk=[(2.,2.8,*lo),(6.,6.8,*lo),(9.,9.8,*lo)]; Q=PP(rag(s,(-x0,-y0,0),(-1,0,0),(0,1,0),W,lambda x:eave+.03*n(x,2),T,bk,m=LI,flake=fg,corner=(.45,.45)),(-x0,-y0,0),(-1,0,0)); [farmwin(s,Q,*w,(0,1,0),(-1,0,0),'shut') for w in bk]
     for a,b,h in((x0,y0,eave),(-x0,y0,2.7),(x0,-y0,eave),(-x0,-y0,eave)): quoins(s,a,b,h-.1,1 if a>0 else -1,1 if b>0 else -1)
     hw=D/2; sl=math.hypot(hw,rise); e=.32; ridge=eave+rise
     for sd in(-1,1):
@@ -205,7 +218,7 @@ def _house(s,W=11.6,D=7.0,eave=4.35,rise=3.1,**o):
         a=x0-.22+(W+.44)*i/(12 if s.full else 3); b=a+(W+.44)/(12 if s.full else 3)
         if b<x0+9.4 or i==11: z=lambda x:ridge+.20-.07*math.sin(math.pi*min(1,max(0,(x-x0)/W))); [s.beam((a,sg*.09,z(a)),(b+.03,sg*.09,z(b)),.22,.03,SL,up=(0,sg*.7,.7),segs=1,ch=0) for sg in(-1,1)]
     for x,h,w in((x0+.55,1.25,.95),(x0+7.6,.9,.8)):      # chimneys, one short of its pots
-        s.block((x,.05,ridge-.1+h/2-.35),w,.72,h+.7,m=ST,rough=.03,k=3); s.block((x,.05,ridge-.1+h+.05),w*1.14,.84,.14,m=QU,rough=.015); 
+        s.block((x,.05,ridge-.1+h/2-.35),w,.72,h+.7,m=QU,rough=.012,k=3); s.block((x,.05,ridge-.1+h+.05),w*1.14,.84,.14,m=QU,rough=.015); 
         for k in((-.2,.2) if h>1 else (-.18,)): turned(s,[(.10,0),(.12,.05),(.10,.10),(.09,.36),(.11,.40),(.08,.40),(.07,.1)],(x+k,.05,ridge+h+.02),'timber/shutter' if 0 else 'stone/field',10)
     if s.full: 
         for i in range(4): s.beam((x0+.2,-.1,eave+.02),(x0+.2,-.1,eave+.02+.01),.01,.01,TI,ch=0,segs=1) if 0 else None
@@ -283,7 +296,7 @@ def _chair(s,**o):
 def _kmstone(s,**o):
     f=lambda u,v:V3(((-.17+.34*u),-.09-.012*math.sin(v*3),-.3+1.05*v if v<.8 else -.3+.84+.21*math.sin((v-.8)/.2*1.57)*(1-abs(u*2-1)**2.4)**.5))
     s.sheet('stone/granite',f,8,10,2.5); s.sheet('stone/granite',lambda u,v:f(u,v)*1+V3((0,.18,0)),8,10,2.5,flip=True); [s.sheet('stone/granite',lambda u,v,e=e:f(e,v).lerp(f(e,v)+V3((0,.18,0)),u),1,10,2.5,flip=e<.5) for e in(0,1)]; s.sheet('stone/granite',lambda u,v:f(u,1).lerp(f(u,1)+V3((0,.18,0)),v),8,1,2.5); s.warp(lambda v:v+V3((v.z*.09,v.z*.05,0)))
-ALIAS={'iron/tin':'iron/steel','iron/burnt':'iron/rust','iron/wire':'iron/rust','iron/feld':'iron/forged','stone/granite':'stone/hewn','iron/gun':'iron/forged','iron/hat':'iron/olive','cloth/oil':'cloth/waxed','cloth/chute':'cloth/sail','cloth/cord':'cloth/sack','cloth/belt':'cloth/sack','cloth/blood':'cloth/wool','paper/card':'cloth/sack','paper/white':'cloth/sail','rubber/tyre':'mud/trench','leather/boot':'timber/walnut','glow/ember':'glass/lit','glass/plasma':'glass/lit','glass/ice':'snow/fresh'}
+ALIAS={'stone/rubble':'stone/hewn','stone/rubble-dark':'stone/face','iron/tin':'iron/steel','iron/burnt':'iron/rust','iron/wire':'iron/rust','iron/feld':'iron/forged','stone/granite':'stone/hewn','iron/gun':'iron/forged','iron/hat':'iron/olive','cloth/oil':'cloth/waxed','cloth/chute':'cloth/sail','cloth/cord':'cloth/sack','cloth/belt':'cloth/sack','cloth/blood':'cloth/wool','paper/card':'cloth/sack','paper/white':'cloth/sail','rubber/tyre':'mud/trench','leather/boot':'timber/walnut','glow/ember':'glass/lit','glass/plasma':'glass/lit','glass/ice':'snow/fresh'}
 def spl(P,n):
     """a few points made into a curve"""
     if n<2: return P

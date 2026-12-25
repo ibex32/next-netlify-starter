@@ -21,31 +21,31 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 8792,
+   "triangles": 8870,
    "pieces": 6,
    "mb": 0.31
   },
   "headset": {
-   "triangles": 936,
+   "triangles": 1008,
    "pieces": 5,
    "mb": 0.06
   },
   "far": {
-   "triangles": 716,
+   "triangles": 730,
    "pieces": 5,
    "mb": 0.05
   },
   "hit": {
-   "triangles": 1156,
+   "triangles": 1202,
    "pieces": 4,
    "mb": 0.06
   }
  },
  "hit_strays_mm": {
-  "typical": 5.1,
-  "most": 21.9,
-  "worst": 134.8,
-  "false_most": 33.8
+  "typical": 3.9,
+  "most": 19.5,
+  "worst": 155.8,
+  "false_most": 28.3
  },
  "matter": [
   "rope/hemp",

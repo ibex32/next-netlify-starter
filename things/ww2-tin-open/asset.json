@@ -7,7 +7,7 @@
  "seed": 2,
  "options": {
   "what": "tin",
-  "open": 1
+  "open": 1.0
  },
  "size": [
   0.12,
@@ -16,9 +16,9 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 3518,
+   "triangles": 3677,
    "pieces": 4,
-   "mb": 0.11
+   "mb": 0.12
   },
   "headset": {
    "triangles": 420,
@@ -38,8 +38,8 @@
  },
  "hit_strays_mm": {
   "typical": 0.2,
-  "most": 2.1,
-  "worst": 14.3,
+  "most": 2.2,
+  "worst": 14.0,
   "false_most": 2.6
  },
  "matter": [

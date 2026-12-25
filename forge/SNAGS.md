@@ -10,15 +10,18 @@ Matt, 25 December 2026: use only the forge, and flag anything that gets in the w
 - [x] **Anything thin and bendy counted as solid.** Loose straw now bends out of the way, like twigs.
 - [x] **No field wall, no midden.** Both were made by hand inside the game as a result. Now `drystone.py` and `midden.py`.
 - [x] **The clone checker crashed** on any piece without a picture. It now says which one.
+- [x] **The shelf picture flattered.** It only ever showed the PC version. `forge.py compare` puts headset beside PC, whole and at arm's length. First use: the barn's corner stones were pillows on PC and boxes in the headset, and the new wall stones looked stuck on like tiles.
+- [x] **No check for daylight.** `forge.py daylight` looks from 18 sides. First run: 97 of 402 pieces could be seen through. Rifles, a wire reel and a manure heap were partly inside out.
+- [x] **Surfaces could face the wrong way.** `right_way()` in `structure.py` now turns every face outwards as a piece is built, and gives thin sheets a back. Older pieces keep their faults until they are rebuilt: `python3 forge/again.py`.
 
 ## Open
 
 - [ ] **Two versions of every surface.** A game with one shared sheet needs its own copy of each surface and its own colours (`games/standto/tint.json`), so what you approve on the shelf is not quite what ships. Want one sheet the forge makes itself, from its own materials.
 - [ ] **Versions can disagree.** A recipe that rolls its dice a different number of times in the light version puts things in different places. The rule is written down, but nothing tests it. Want a check that lays the versions over each other.
-- [ ] **The shelf picture flatters.** It is always the PC version. The field wall looked perfect there and had wide black joints in the headset version. Want the picture to show headset beside PC, from arm's length.
-- [ ] **`headset` pieces have no agreed budget.** A pigsty came out at 38,000 triangles and nothing objected. The check only looks at PC.
-- [ ] **No check for daylight.** Corners let light through and a roof had no underside. Only looking caught it. Want rays fired at a piece from outside to find gaps.
+- [ ] **`headset` pieces have no agreed budget.** The barn, farmhouse and pigsty are 43,000 to 48,000 triangles each in the headset version and nothing objected. Stand To gets by with a plainer version beyond 17 m, which the forge does not make: it goes straight from headset to far.
 - [ ] **Footings.** Pieces assume flat ground, so a building on a slope shows its underside. Want every building to carry half a metre of footing, or a way to ask how steep the ground is.
-- [ ] **Old recipes use the old ways.** `ardennes.py` still wraps wall pictures round blocks (`rag`, `slates`), against the Depth rule: the barn and the farmhouse. Nothing lists which recipes break the rule.
+- [ ] **Old recipes use the old ways.** The barn and farmhouse now have laid stone and single slates (`facing.py`). The village (`ww2-village`) and the privy still do not. Nothing lists which recipes break the Depth rule.
 - [ ] **Bark is one flat scan.** No relief for trunks at arm's length in a game, and no birch, beech or cut log ends.
 - [ ] **`again.py` does not know about games.** Change a recipe and the game's copy goes stale without a word.
+
+- [ ] **Packed games are fat.** Stand To's pieces come to 17 MB because every corner of every stone is stored three times over. `fast.mjs` already packs the shelf to a fifth: `pack.py` should use it.

@@ -17,12 +17,12 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 1728,
+   "triangles": 1786,
    "pieces": 3,
    "mb": 0.09
   },
   "headset": {
-   "triangles": 640,
+   "triangles": 708,
    "pieces": 3,
    "mb": 0.03
   },
@@ -32,16 +32,16 @@
    "mb": 0.0
   },
   "hit": {
-   "triangles": 640,
+   "triangles": 708,
    "pieces": 3,
    "mb": 0.03
   }
  },
  "hit_strays_mm": {
   "typical": 3.0,
-  "most": 10.6,
+  "most": 10.4,
   "worst": 52.7,
-  "false_most": 10.2
+  "false_most": 10.3
  },
  "matter": [
   "stone/face",

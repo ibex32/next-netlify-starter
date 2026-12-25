@@ -24,6 +24,6 @@
  "seed": 3,
  "options": {
   "what": "crate",
-  "open": 1
+  "open": 1.0
  }
 }

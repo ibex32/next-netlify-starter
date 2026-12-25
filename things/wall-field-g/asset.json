@@ -3,8 +3,7 @@
  "kind": "structure",
  "state": "needs a look",
  "faults": [
-  "hit shape strays",
-  "hit shape has extra bulk"
+  "hit shape strays"
  ],
  "recipe": "drystone",
  "seed": 34,
@@ -24,31 +23,31 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 11972,
+   "triangles": 12774,
    "pieces": 4,
-   "mb": 0.64
+   "mb": 0.69
   },
   "headset": {
-   "triangles": 2802,
+   "triangles": 3554,
    "pieces": 4,
-   "mb": 0.11
+   "mb": 0.14
   },
   "far": {
-   "triangles": 82,
+   "triangles": 124,
    "pieces": 2,
    "mb": 0.01
   },
   "hit": {
-   "triangles": 340,
+   "triangles": 386,
    "pieces": 1,
    "mb": 0.02
   }
  },
  "hit_strays_mm": {
-  "typical": 18.7,
-  "most": 86.9,
-  "worst": 194.3,
-  "false_most": 81.4
+  "typical": 19.0,
+  "most": 82.7,
+  "worst": 174.2,
+  "false_most": 78.2
  },
  "matter": [
   "stone/face",
