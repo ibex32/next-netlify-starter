@@ -19,7 +19,6 @@
  "from": "made",
  "uses": [
   "matter/ground/ash",
-  "matter/iron/forged",
   "matter/plaster/limewash",
   "matter/stone/face",
   "matter/stone/face-dark",

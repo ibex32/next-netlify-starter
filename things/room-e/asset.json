@@ -26,19 +26,19 @@
  },
  "size": [
   4.17,
-  2.27,
-  4.04
+  2.28,
+  4.02
  ],
  "tiers": {
   "pc": {
-   "triangles": 66820,
+   "triangles": 66196,
    "pieces": 16,
-   "mb": 1.8
+   "mb": 1.78
   },
   "headset": {
-   "triangles": 14006,
-   "pieces": 16,
-   "mb": 0.51
+   "triangles": 13886,
+   "pieces": 15,
+   "mb": 0.5
   },
   "far": {
    "triangles": 638,
@@ -52,10 +52,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 3.8,
-  "most": 17.2,
-  "worst": 243.0,
-  "false_most": 12.1
+  "typical": 3.5,
+  "most": 17.3,
+  "worst": 223.7,
+  "false_most": 12.3
  },
  "matter": [
   "glass/dark",
@@ -123,6 +123,7 @@
     1.9
    ],
    "w": 0.95,
+   "h": 1.86,
    "wall": "front"
   },
   "windows": [
@@ -133,7 +134,8 @@
      0.92,
      -0.177
     ],
-    "w": 0.652821923114976
+    "w": 0.652821923114976,
+    "h": 0.614
    }
   ],
   "hearth": {

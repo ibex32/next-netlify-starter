@@ -1,0 +1,49 @@
+{
+ "id": "asset/home-e",
+ "level": "asset",
+ "name": "House to walk into E",
+ "aka": [
+  "enterable house",
+  "cottage"
+ ],
+ "says": "timber house built round a furnished room, with an open doorway and real windows",
+ "tags": [
+  "village",
+  "street",
+  "house"
+ ],
+ "files": "things/home-e/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/plaster/limewash",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/face-warm",
+  "matter/stone/mortar",
+  "matter/timber/brown",
+  "matter/timber/oak",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/house.py",
+ "seed": 645,
+ "options": {
+  "room": "room-e",
+  "storeys": 2.0,
+  "H2": 2.0,
+  "jet": 0.45,
+  "cover": "shingle",
+  "rise": 3.3,
+  "wall1": "mossstone",
+  "wall2": "limewash",
+  "gab": "boards",
+  "frame": "cross",
+  "wood": "timber/weathered",
+  "moss": 0.6,
+  "lit": 0.8,
+  "dormer": 1.0
+ }
+}

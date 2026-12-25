@@ -36,6 +36,14 @@ Matt, 25 December: stone, timber and daub have depth, and that has to be solved 
 - **Form** (`forge/form.py`), between matter and part. In a recipe use `s.beam` (hewn, waney, tool-marked), `s.masonry` with `s.path` (stones laid one by one round corners), `s.slab`, `s.flags`. Never wrap a wall picture round a block. Beams want a jointless wood: `timber/oak` and its colours. Set `s.fine = True` for things seen at arm's length.
 - After changing a low layer: `python3 forge/again.py all` builds everything above it again, or name the recipes.
 
+## Houses you can walk into
+`street.html` is the example: a lane at night, light enough for a phone, where every door opens.
+
+- **The house is built round the room.** `python3 forge/structure.py house home-x 611 room=room-a storeys=1 cover=thatch ...` takes its width, depth, door, windows and chimney from `room-a`. There are eight, `home-a` to `home-h`.
+- **`homes.js`** does the rest: `const H = await openHomes(THREE, kit, world, props, [{ id, x, y, z, turn, seed }])`, add `H.group` and `H.doors` to the scene, and call `H.step(feet, t, dt)` each frame. The nearest house is furnished, its door opens as you come, and its light stays inside its walls.
+- **Openings.** In a recipe a hole can be `'way'` (doorway, no door) or `'gap'` (window, no glass). The door is its own piece, `door-leaf-a` to `-c`.
+- **Walking** goes by the door: see `way` in `street.html`. Test every house in and out after a change.
+
 ## Cloth falls
 `forge/soft.py` drops, fills or hangs real cloth with Blender's own simulation, and the shape it settles into is the piece. In a recipe: `K = soft.sack(...)`, `soft.pillow(...)` or `soft.sheet(...)`, then `s.cloth(matter, K, at)`. Never draw a fold by hand. Weaves: `cloth/burlap`, `cloth/flax`, `cloth/homespun`, `cloth/fleece`.
 

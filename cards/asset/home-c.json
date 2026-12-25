@@ -1,0 +1,50 @@
+{
+ "id": "asset/home-c",
+ "level": "asset",
+ "name": "House to walk into C",
+ "aka": [
+  "enterable house",
+  "cottage"
+ ],
+ "says": "timber house built round a furnished room, with an open doorway and real windows",
+ "tags": [
+  "village",
+  "street",
+  "house"
+ ],
+ "files": "things/home-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/plaster/ochre",
+  "matter/roof/slate-one",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/face-warm",
+  "matter/stone/mortar",
+  "matter/timber/brown",
+  "matter/timber/oak",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/house.py",
+ "seed": 623,
+ "options": {
+  "room": "room-c",
+  "storeys": 2.0,
+  "H2": 1.95,
+  "jet": 0.38,
+  "cover": "slate",
+  "rise": 3.4,
+  "wall1": "stone",
+  "wall2": "ochre",
+  "gab": "daub",
+  "frame": "square",
+  "wood": "timber/weathered",
+  "moss": 0.35,
+  "lit": 0.7,
+  "sag": 0.14
+ }
+}

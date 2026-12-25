@@ -80,3 +80,5 @@ For the next shift:
 **25 December, bar and boots.** Matt chose the dock walk for the patrol (excellent) and called all four bars fake. His bass rule is in `soundforge/README.md`.
 
 **25 December, soft things.** Sacks, pillows, blankets, cloaks and dropped cloths now come from a cloth simulation (`soft.py`), with four better weaves. Windowsills hold things, tall shelves keep clear of windows, and each window looks out on the village at night.
+
+**25 December, in from the street.** `home-a` to `home-h` are built round `room-a` to `room-h`. `homes.js` and `street.html` join them: seven houses on a lane, all entered and left by script. On the way: middle rails no longer cross doors or windows on any house. The frame rate on a phone is not measured. The village (`village.html`) does not use `homes.js` yet.

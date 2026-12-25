@@ -47,12 +47,12 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 129064,
+   "triangles": 129400,
    "pieces": 12,
-   "mb": 3.76
+   "mb": 3.77
   },
   "headset": {
-   "triangles": 5398,
+   "triangles": 5446,
    "pieces": 12,
    "mb": 0.31
   },
@@ -62,16 +62,16 @@
    "mb": 0.13
   },
   "hit": {
-   "triangles": 5026,
+   "triangles": 5074,
    "pieces": 11,
-   "mb": 0.25
+   "mb": 0.26
   }
  },
  "hit_strays_mm": {
   "typical": 5.0,
-  "most": 25.6,
-  "worst": 460.0,
-  "false_most": 16.6
+  "most": 28.1,
+  "worst": 437.1,
+  "false_most": 17.4
  },
  "matter": [
   "glass/dark",

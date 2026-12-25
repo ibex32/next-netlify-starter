@@ -1,0 +1,127 @@
+{
+ "id": "home-h",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "house",
+ "seed": 667,
+ "options": {
+  "room": "room-h",
+  "storeys": 2.0,
+  "H2": 1.9,
+  "jet": 0.3,
+  "cover": "slate",
+  "rise": 3.2,
+  "wall1": "limewash",
+  "wall2": "limewash",
+  "gab": "daub",
+  "frame": "close",
+  "wood": "timber/weathered",
+  "moss": 0.3,
+  "lit": 0.7
+ },
+ "size": [
+  5.24,
+  10.27,
+  6.36
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 81752,
+   "pieces": 11,
+   "mb": 2.7
+  },
+  "headset": {
+   "triangles": 3738,
+   "pieces": 10,
+   "mb": 0.22
+  },
+  "far": {
+   "triangles": 1670,
+   "pieces": 9,
+   "mb": 0.1
+  },
+  "hit": {
+   "triangles": 3102,
+   "pieces": 10,
+   "mb": 0.17
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.7,
+  "most": 23.0,
+  "worst": 282.8,
+  "false_most": 14.2
+ },
+ "matter": [
+  "glass/lit",
+  "iron/forged",
+  "plaster/limewash",
+  "roof/slate-one",
+  "stone/face",
+  "stone/face-dark",
+  "stone/face-warm",
+  "stone/mortar",
+  "timber/brown",
+  "timber/oak",
+  "timber/weathered"
+ ],
+ "home": {
+  "room": "room-h",
+  "floor": 0.33
+ },
+ "lit": [
+  [
+   -0.81,
+   3.99,
+   2.64
+  ],
+  [
+   0.91,
+   3.94,
+   -2.64
+  ],
+  [
+   -1.2,
+   3.94,
+   -2.64
+  ],
+  [
+   -2.29,
+   3.85,
+   -1.43
+  ],
+  [
+   -2.29,
+   3.9,
+   1.47
+  ],
+  [
+   2.29,
+   4.08,
+   1.52
+  ],
+  [
+   2.29,
+   4.02,
+   -1.26
+  ],
+  [
+   0.0,
+   5.7,
+   2.65
+  ],
+  [
+   -0.0,
+   5.65,
+   -2.65
+  ]
+ ],
+ "smoke": [
+  [
+   -0.1,
+   8.94,
+   -2.8
+  ]
+ ]
+}

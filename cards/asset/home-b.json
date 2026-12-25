@@ -1,0 +1,47 @@
+{
+ "id": "asset/home-b",
+ "level": "asset",
+ "name": "House to walk into B",
+ "aka": [
+  "enterable house",
+  "cottage"
+ ],
+ "says": "timber house built round a furnished room, with an open doorway and real windows",
+ "tags": [
+  "village",
+  "street",
+  "house"
+ ],
+ "files": "things/home-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/roof/slate-one",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/face-warm",
+  "matter/stone/mortar",
+  "matter/timber/brown",
+  "matter/timber/oak",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/house.py",
+ "seed": 678,
+ "options": {
+  "room": "room-b",
+  "storeys": 1.0,
+  "cover": "slate",
+  "rise": 4.0,
+  "wall1": "stone",
+  "gab": "boards",
+  "frame": "cross",
+  "wood": "timber/weathered",
+  "moss": 0.5,
+  "lit": 0.6,
+  "dormer": 2.0,
+  "sag": 0.15
+ }
+}

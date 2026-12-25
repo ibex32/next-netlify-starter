@@ -179,7 +179,7 @@ def run(recipe,id_,seed=1,**kw):
     soft=getattr(R,'SOFT',False); hs=None      # a soft thing bends out of the way, so it has no hit shape
     for t in('pc','headset','far') if soft else('pc','headset','far','hit'):
         fresh(); s=S(t,seed); R.build(s,**kw); O=objects(s); smooth(O); getattr(R,'ROUND',0) and t!='hit' and soften(O,R.ROUND)
-        if t=='pc': keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks,x={k:v for k,v in(('tops',s.tops),('flames',s.flames),('room',s.room)) if v})
+        if t=='pc': keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks,x={k:v for k,v in(('tops',s.tops),('flames',s.flames),('room',s.room),('home',getattr(s,'home',None))) if v})
         if t!='hit': shade(O,rays=40 if t=='pc' else 32)
         if t=='hit': s2=S('pc',seed); s2.g=keep['g']; A=objects(s2,'pc:'); hs=stray({k:v for k,v in A.items()},O)
         n=tris(O); mb=export(O,D+t+'.glb'); out[t]=dict(triangles=sum(n.values()),pieces=len(n),mb=mb); print(id_,t,sum(n.values()),n,round(time.time()-T0),'s',flush=True)

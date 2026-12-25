@@ -1,0 +1,79 @@
+{
+ "id": "home-f",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "house",
+ "seed": 689,
+ "options": {
+  "room": "room-f",
+  "storeys": 1.0,
+  "cover": "thatch",
+  "rise": 3.9,
+  "wall1": "soot",
+  "gab": "boards",
+  "frame": "tall",
+  "wood": "timber/silver",
+  "moss": 0.7,
+  "lit": 0.5,
+  "sag": 0.3
+ },
+ "size": [
+  7.27,
+  9.74,
+  7.38
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 73304,
+   "pieces": 11,
+   "mb": 2.0
+  },
+  "headset": {
+   "triangles": 2594,
+   "pieces": 9,
+   "mb": 0.13
+  },
+  "far": {
+   "triangles": 1066,
+   "pieces": 7,
+   "mb": 0.06
+  },
+  "hit": {
+   "triangles": 2446,
+   "pieces": 8,
+   "mb": 0.1
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 4.6,
+  "most": 22.3,
+  "worst": 204.3,
+  "false_most": 16.9
+ },
+ "matter": [
+  "glass/dark",
+  "iron/forged",
+  "plaster/soot",
+  "roof/thatch",
+  "stone/face",
+  "stone/face-dark",
+  "stone/face-warm",
+  "stone/mortar",
+  "timber/brown",
+  "timber/oak-silver",
+  "timber/silver"
+ ],
+ "home": {
+  "room": "room-f",
+  "floor": 0.33
+ },
+ "lit": [],
+ "smoke": [
+  [
+   3.18,
+   7.56,
+   0.05
+  ]
+ ]
+}

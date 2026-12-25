@@ -26,3 +26,4 @@ Worked from the top by each shift. Add to it whenever something in a still gives
 - [ ] Plank backs, boarded doors and panelling still use the board picture. They want the form layer too.
 - [ ] Hearth hoods are one flat side sheet. Want thickness and a hand-smoothed edge.
 - [ ] Washing lines, wagon covers and the loom still have drawn folds. Give them `soft.py`.
+- [ ] Put `homes.js` into `village.html`, so village houses open too.

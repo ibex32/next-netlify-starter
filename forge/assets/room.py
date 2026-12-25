@@ -17,7 +17,7 @@ def build(s,kind='cottage',W=4.4,D=5.,H=2.2,floor='boards',wall1='daub',low='non
     else:      # trodden earth: hollow where people walk, never swept level into the corners
         k=(int(W/.11),int(D/.11)) if s.pc else (10,12) if s.full else (6,6); s.sheet('mud/trench',lambda a,b:(x0+W*a,y0+D*b,.022*N(x0+W*a,y0+D*b,.9)+((.012*N(x0+W*a,y0+D*b,3.1)+.005*N(x0+W*a,y0+D*b,8.)+.030*max(0,1-min(a*W,(1-a)*W,b*D,(1-b)*D)/.35)**2) if s.full else 0)),*k,1.8)
     # openings: door in the front wall, windows where there is wall left
-    xd=(.5+q[0]*.6) if q[1]<.5 else W-1.45-q[0]*.6; dr=(xd,xd+.95,.0,min(H-.18,1.86),'door'); F=[dr]; wz=(.92,1.52+.12*q[2]); wins=[]
+    xd=(.5+q[0]*.6) if q[1]<.5 else W-1.45-q[0]*.6; dr=(xd,xd+.95,.0,min(H-.18,1.86),'way'); F=[dr]; wz=(.92,1.52+.12*q[2]); wins=[]
     side={'back':['left','right'],'left':['right','back'],'right':['left','back']}[hearth]; hs=dict(back=[],left=[],right=[])
     for i,sd in enumerate(side[:int(win)]): L=W if sd=='back' else D; c=L*(.38+.24*q[3+i]); ww=.62+.35*q[5+i]; hs[sd].append((c-ww/2,c+ww/2,*wz,'dark')); wins.append((sd,c,ww))
     Wl=dict(front=((-x0,y0,0),(-1,0,0),(0,1,0),W,F),back=((x0,-y0,0),(1,0,0),(0,-1,0),W,hs['back']),left=((x0,y0,0),(0,1,0),(1,0,0),D,hs['left']),right=((-x0,-y0,0),(0,-1,0),(-1,0,0),D,hs['right']))
@@ -58,4 +58,4 @@ def build(s,kind='cottage',W=4.4,D=5.,H=2.2,floor='boards',wall1='daub',low='non
     for i in range(4 if s.t!='far' else 2): a=s.p.random(5); y=.10+.05*(i>1); log(s,lx(-.30+.12*a[0],y,.28+.10*(i%2)+.03*a[1]),lx(.30-.1*a[2],y+.05*(a[3]-.4),.27+.11*((i+1)%2)+.03*a[4]),.042+.018*a[1],s.r.random()*3,9 if s.pc else 5,bark='timber/charred')
     c=P(0,.16,.35); s.flame(c,.34); s.hook(P(0,hh+.16,.37)); s.top(*[v for v in (min(P(-ho,0,dep-.10).x,P(ho,0,dep+.04).x),max(P(-ho,0,dep-.10).x,P(ho,0,dep+.04).x),min(P(-ho,0,dep-.10).y,P(ho,0,dep+.04).y),max(P(-ho,0,dep-.10).y,P(ho,0,dep+.04).y))],mant+.042,'mantel')
     v=lambda p:[round(p.x,3),round(p.z,3),round(-p.y,3)]; Wx=dict(front=(0,-1),back=(0,1),left=(1,0),right=(-1,0))      # three.js way: which way each wall faces, (x,z)
-    s.room=dict(skin=.165 if low!='none' else .14,W=W,D=D,H=H,kind=kind,floor=floor,beams=by,beamY=round(H-.13,2),big=big,door=dict(p=v(V3((-x0-(dr[0]+dr[1])/2,y0,0))),w=.95,wall='front'),windows=[dict(wall=a,p=v(V3(Wl[a][0])+V3(Wl[a][1])*c+V3((0,0,wz[0]))),w=ww) for a,c,ww in wins],hearth=dict(wall=hearth,p=v(P(0,0,0)),w=round(2*ho,2),deep=round(dep+.38,2),fire=v(c),mantel=round(mant+.042,3),inside=round(hh,2)))
+    s.room=dict(skin=.165 if low!='none' else .14,W=W,D=D,H=H,kind=kind,floor=floor,beams=by,beamY=round(H-.13,2),big=big,door=dict(p=v(V3((-x0-(dr[0]+dr[1])/2,y0,0))),w=.95,h=round(dr[3],3),wall='front'),windows=[dict(wall=a,p=v(V3(Wl[a][0])+V3(Wl[a][1])*c+V3((0,0,wz[0]))),w=ww,h=round(wz[1]-wz[0],3)) for a,c,ww in wins],hearth=dict(wall=hearth,p=v(P(0,0,0)),w=round(2*ho,2),deep=round(dep+.38,2),fire=v(c),mantel=round(mant+.042,3),inside=round(hh,2)))

@@ -1,0 +1,53 @@
+{
+ "id": "door-leaf-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "doorleaf",
+ "seed": 3,
+ "options": {
+  "H": 1.79,
+  "W": 0.8,
+  "wood": "timber/weathered",
+  "style": "ledged"
+ },
+ "size": [
+  0.81,
+  1.77,
+  0.09
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 860,
+   "pieces": 2,
+   "mb": 0.04
+  },
+  "headset": {
+   "triangles": 180,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 72,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 12,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.7,
+  "most": 27.1,
+  "worst": 42.0,
+  "false_most": 1.7
+ },
+ "matter": [
+  "iron/forged",
+  "timber/oak"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,49 @@
+{
+ "id": "asset/home-h",
+ "level": "asset",
+ "name": "House to walk into H",
+ "aka": [
+  "enterable house",
+  "cottage"
+ ],
+ "says": "timber house built round a furnished room, with an open doorway and real windows",
+ "tags": [
+  "village",
+  "street",
+  "house"
+ ],
+ "files": "things/home-h/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/plaster/limewash",
+  "matter/roof/slate-one",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/face-warm",
+  "matter/stone/mortar",
+  "matter/timber/brown",
+  "matter/timber/oak",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/house.py",
+ "seed": 667,
+ "options": {
+  "room": "room-h",
+  "storeys": 2.0,
+  "H2": 1.9,
+  "jet": 0.3,
+  "cover": "slate",
+  "rise": 3.2,
+  "wall1": "limewash",
+  "wall2": "limewash",
+  "gab": "daub",
+  "frame": "close",
+  "wood": "timber/weathered",
+  "moss": 0.3,
+  "lit": 0.7
+ }
+}

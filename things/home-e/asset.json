@@ -1,0 +1,103 @@
+{
+ "id": "home-e",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "house",
+ "seed": 645,
+ "options": {
+  "room": "room-e",
+  "storeys": 2.0,
+  "H2": 2.0,
+  "jet": 0.45,
+  "cover": "shingle",
+  "rise": 3.3,
+  "wall1": "mossstone",
+  "wall2": "limewash",
+  "gab": "boards",
+  "frame": "cross",
+  "wood": "timber/weathered",
+  "moss": 0.6,
+  "lit": 0.8,
+  "dormer": 1.0
+ },
+ "size": [
+  6.19,
+  10.41,
+  5.85
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 89730,
+   "pieces": 11,
+   "mb": 3.08
+  },
+  "headset": {
+   "triangles": 4052,
+   "pieces": 11,
+   "mb": 0.25
+  },
+  "far": {
+   "triangles": 1498,
+   "pieces": 9,
+   "mb": 0.09
+  },
+  "hit": {
+   "triangles": 3374,
+   "pieces": 9,
+   "mb": 0.17
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 6.8,
+  "most": 24.6,
+  "worst": 316.6,
+  "false_most": 14.9
+ },
+ "matter": [
+  "glass/dark",
+  "glass/lit",
+  "iron/forged",
+  "plaster/limewash",
+  "stone/face",
+  "stone/face-dark",
+  "stone/face-warm",
+  "stone/mortar",
+  "timber/brown",
+  "timber/oak",
+  "timber/weathered"
+ ],
+ "home": {
+  "room": "room-e",
+  "floor": 0.33
+ },
+ "lit": [
+  [
+   -1.0,
+   3.88,
+   2.59
+  ],
+  [
+   1.11,
+   4.09,
+   2.59
+  ],
+  [
+   -1.32,
+   4.06,
+   -2.59
+  ],
+  [
+   2.37,
+   5.54,
+   -0.13
+  ]
+ ],
+ "smoke": [
+  [
+   -2.66,
+   8.57,
+   0.23
+  ]
+ ]
+}

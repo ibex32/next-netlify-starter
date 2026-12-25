@@ -1,0 +1,48 @@
+{
+ "id": "asset/home-g",
+ "level": "asset",
+ "name": "House to walk into G",
+ "aka": [
+  "enterable house",
+  "cottage"
+ ],
+ "says": "timber house built round a furnished room, with an open doorway and real windows",
+ "tags": [
+  "village",
+  "street",
+  "house"
+ ],
+ "files": "things/home-g/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/plaster/limewash",
+  "matter/roof/thatch",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/face-warm",
+  "matter/stone/mortar",
+  "matter/timber/brown",
+  "matter/timber/oak",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/house.py",
+ "seed": 656,
+ "options": {
+  "room": "room-g",
+  "storeys": 1.0,
+  "cover": "thatch",
+  "rise": 3.3,
+  "wall1": "limewash",
+  "gab": "boards",
+  "frame": "square",
+  "wood": "timber/weathered",
+  "moss": 0.4,
+  "lit": 0.5,
+  "porch": 1.0,
+  "sag": 0.18
+ }
+}

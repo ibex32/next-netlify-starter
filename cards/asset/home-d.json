@@ -1,0 +1,47 @@
+{
+ "id": "asset/home-d",
+ "level": "asset",
+ "name": "House to walk into D",
+ "aka": [
+  "enterable house",
+  "cottage"
+ ],
+ "says": "timber house built round a furnished room, with an open doorway and real windows",
+ "tags": [
+  "village",
+  "street",
+  "house"
+ ],
+ "files": "things/home-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/plaster/ochre",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/face-warm",
+  "matter/stone/mortar",
+  "matter/timber/oak-silver",
+  "matter/timber/silver",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/house.py",
+ "seed": 634,
+ "options": {
+  "room": "room-d",
+  "storeys": 1.0,
+  "cover": "shingle",
+  "rise": 2.7,
+  "wall1": "ochre",
+  "gab": "boards",
+  "frame": "tall",
+  "wood": "timber/silver",
+  "moss": 0.5,
+  "lit": 0.5,
+  "sag": 0.2,
+  "patch": 0.4
+ }
+}

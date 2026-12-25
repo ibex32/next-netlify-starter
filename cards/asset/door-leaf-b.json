@@ -1,0 +1,31 @@
+{
+ "id": "asset/door-leaf-b",
+ "level": "asset",
+ "name": "Door B",
+ "aka": [
+  "door leaf"
+ ],
+ "says": "boarded door with iron straps and a ring, hinged at its edge so it can swing",
+ "tags": [
+  "house",
+  "door"
+ ],
+ "files": "things/door-leaf-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/timber/brown",
+  "matter/timber/oak-brown"
+ ],
+ "recipe": "forge/assets/doorleaf.py",
+ "seed": 5,
+ "options": {
+  "H": 1.86,
+  "W": 0.8,
+  "wood": "timber/brown",
+  "style": "braced"
+ }
+}

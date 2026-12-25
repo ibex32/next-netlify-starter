@@ -1,0 +1,91 @@
+{
+ "id": "home-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "house",
+ "seed": 678,
+ "options": {
+  "room": "room-b",
+  "storeys": 1.0,
+  "cover": "slate",
+  "rise": 4.0,
+  "wall1": "stone",
+  "gab": "boards",
+  "frame": "cross",
+  "wood": "timber/weathered",
+  "moss": 0.5,
+  "lit": 0.6,
+  "dormer": 2.0,
+  "sag": 0.15
+ },
+ "size": [
+  7.43,
+  9.64,
+  8.67
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 114964,
+   "pieces": 11,
+   "mb": 3.98
+  },
+  "headset": {
+   "triangles": 3656,
+   "pieces": 11,
+   "mb": 0.21
+  },
+  "far": {
+   "triangles": 1484,
+   "pieces": 9,
+   "mb": 0.09
+  },
+  "hit": {
+   "triangles": 3592,
+   "pieces": 10,
+   "mb": 0.16
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 7.4,
+  "most": 21.6,
+  "worst": 208.5,
+  "false_most": 14.5
+ },
+ "matter": [
+  "glass/dark",
+  "glass/lit",
+  "iron/forged",
+  "roof/slate-one",
+  "stone/face",
+  "stone/face-dark",
+  "stone/face-warm",
+  "stone/mortar",
+  "timber/brown",
+  "timber/oak",
+  "timber/weathered"
+ ],
+ "home": {
+  "room": "room-b",
+  "floor": 0.33
+ },
+ "lit": [
+  [
+   2.66,
+   4.53,
+   1.54
+  ],
+  [
+   -2.9,
+   4.23,
+   -1.54
+  ]
+ ],
+ "smoke": [
+  [
+   0.07,
+   8.55,
+   -3.93
+  ]
+ ]
+}

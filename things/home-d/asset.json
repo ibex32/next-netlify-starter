@@ -1,0 +1,79 @@
+{
+ "id": "home-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "house",
+ "seed": 634,
+ "options": {
+  "room": "room-d",
+  "storeys": 1.0,
+  "cover": "shingle",
+  "rise": 2.7,
+  "wall1": "ochre",
+  "gab": "boards",
+  "frame": "tall",
+  "wood": "timber/silver",
+  "moss": 0.5,
+  "lit": 0.5,
+  "sag": 0.2,
+  "patch": 0.4
+ },
+ "size": [
+  6.5,
+  8.13,
+  7.24
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 61076,
+   "pieces": 10,
+   "mb": 2.16
+  },
+  "headset": {
+   "triangles": 2416,
+   "pieces": 9,
+   "mb": 0.14
+  },
+  "far": {
+   "triangles": 1030,
+   "pieces": 7,
+   "mb": 0.06
+  },
+  "hit": {
+   "triangles": 1950,
+   "pieces": 7,
+   "mb": 0.1
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 6.7,
+  "most": 25.2,
+  "worst": 186.0,
+  "false_most": 16.0
+ },
+ "matter": [
+  "glass/dark",
+  "iron/forged",
+  "plaster/ochre",
+  "stone/face",
+  "stone/face-dark",
+  "stone/face-warm",
+  "stone/mortar",
+  "timber/oak-silver",
+  "timber/silver",
+  "timber/weathered"
+ ],
+ "home": {
+  "room": "room-d",
+  "floor": 0.33
+ },
+ "lit": [],
+ "smoke": [
+  [
+   -2.86,
+   6.28,
+   0.51
+  ]
+ ]
+}

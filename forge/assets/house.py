@@ -32,7 +32,7 @@ def wall(s,o,dx,out,W,H,holes=(),kind='daub',frame='square'):
     """one wall. o: bottom left seen from outside, dx: along it, out: which way it faces. holes: (x0,x1,z0,z1,kind)"""
     o,dx,out=V3(o),V3(dx).normalized(),V3(out).normalized(); up=V3((0,0,1)); P=lambda x,z,d=0:o+dx*x+up*z+out*d; T=.17; step,mid,brc,crs=FRAMES[frame]; X=split(W,step); wd=s.wood; B=lambda a,b,w=T,h=.19,d=.035,**k:s.beam(P(*a,d),P(*b,d),w,h,wd,up=out,**k); far=s.t=='far'; boards=kind=='boards'; stone=kind in STONE; dice=s.p.random((40,5))
     if not stone:
-        B((-.05,T/2),(W+.05,T/2),segs=3,damp=.5); B((-.05,H-T/2),(W+.05,H-T/2),segs=3)
+        gaps=[h for h in holes if h[4]=='way']; ends=[-.05]+[v for h in sorted(gaps) for v in(h[0],h[1])]+[W+.05]; [B((p,T/2),(q,T/2),segs=3,damp=.5) for p,q in zip(ends[::2],ends[1::2])]; B((-.05,H-T/2),(W+.05,H-T/2),segs=3)
         for i,x in enumerate(X):
             if any(h[0]-.05<x<h[1]+.05 for h in holes) or (far and 0<i<len(X)-1 and (i%2 or step<.7)): continue
             B((x,T),(x,H-T),w=T*(.8+.35*dice[i,3]) if 0<i<len(X)-1 else .21,damp=.25)
@@ -40,7 +40,11 @@ def wall(s,o,dx,out,W,H,holes=(),kind='daub',frame='square'):
         if not far and not boards:
             for i,(a,b) in enumerate(zip(X,X[1:])):
                 k,k2,k3,k4,k5=dice[i]; busy=any(h[0]<b and h[1]>a for h in holes)
-                if mid and not any(h[0]<(a+b)/2<h[1] and h[2]<m<h[3] for h in holes): B((a+T/2,m),(b-T/2,m),w=.13,d=.030)
+                if mid:      # the middle rail stops at anything that opens
+                    G=[(a+T/2,b-T/2)]
+                    for h in holes:
+                        if h[2]-.08<m<h[3]+.08: G=[g for p,q in G for g in((p,min(q,h[0])),(max(p,h[1]),q)) if g[1]-g[0]>.10]
+                    for p,q in G: B((p,m),(q,m),w=.13,d=.030)
                 if k<brc and not busy:
                     z0,z1=((T,m) if k2<.6 else (m,H-T)) if mid else (T,H-T); q=(a+.12,b-.12); q=q if k3<.5 else q[::-1]; B((q[0],z0+.02),(q[1],z1-.02),w=.12,h=.12,d=.066)
                     if k4<crs: B((q[1],z0+.02),(q[0],z1-.02),w=.12,h=.11,d=.066)
@@ -62,22 +66,24 @@ def wall(s,o,dx,out,W,H,holes=(),kind='daub',frame='square'):
             if bare and s.full:      # and the sticks show
                 for j in range(int((d_-c_-.3)/.10)): z=c_+.2+j*.10; s.beam(P(a_+.06,z,-.040+.012*(j%2)),P(b_-.06,z+s.j(.03),-.040+.012*((j+1)%2)),.030,.022,'timber/brown',up=out,ch=0,segs=1,ends=False)
     if stone:
-        s.masonry(lambda l,z,d=0:P(l,z,.02+d),W,H,fill,course=(.13,.27),long_=(.20,.58),holes=[(max(0,h[0]-.03),min(W,h[1]+.03),h[2],h[3]+(.17 if h[4]!='door' else .05)) for h in holes],moss=lambda l,z:s.mo*max(0,.55-z*.45),damp=lambda l,z:max(0,.8-z*.55))
-        for h in holes: h[4]!='door' and s.beam(P(h[0]-.2,h[3]+.09,.03),P(h[1]+.2,h[3]+.09,.03),.18,.22,wd,up=out)
-    for x0,x1,z0,z1,k in holes: (window if k not in('door','open') else door)(s,P,out,x0,x1,z0,z1,k)
+        s.masonry(lambda l,z,d=0:P(l,z,.02+d),W,H,fill,course=(.13,.27),long_=(.20,.58),holes=[(max(0,h[0]-.03),min(W,h[1]+.03),h[2],h[3]+(.17 if h[4] not in('door','way') else .05)) for h in holes],moss=lambda l,z:s.mo*max(0,.55-z*.45),damp=lambda l,z:max(0,.8-z*.55))
+        for h in holes: h[4] not in('door','way') and s.beam(P(h[0]-.2,h[3]+.09,.03),P(h[1]+.2,h[3]+.09,.03),.18,.22,wd,up=out)
+    for x0,x1,z0,z1,k in holes: (window if k not in('door','open','way') else door)(s,P,out,x0,x1,z0,z1,k)
 def reveal(s,P,x0,x1,z0,z1,d0,d1,m):
     for a,b in(((x0,z0),(x1,z0)),((x1,z0),(x1,z1)),((x1,z1),(x0,z1)),((x0,z1),(x0,z0))): s.sheet(m,lambda q,v,a=a,b=b:P(a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q,d1+(d0-d1)*v),1,1,2.,None,lambda q,v:.4)
 def window(s,P,out,x0,x1,z0,z1,k):
     F=lambda a,b,w=.075,h=.12,d=.082:s.beam(P(*a,d),P(*b,d),w,h,s.wood,up=out,ch=.008,segs=1); IN=-.09
     F((x0-.03,z0),(x1+.03,z0),.09,.20,.09); F((x0-.03,z1),(x1+.03,z1)); F((x0,z0),(x0,z1)); F((x1,z0),(x1,z1)); w=x1-x0; sh,two,hang,dq,sty,rm=s.p.random(6); drp=(dq-.5)*.07 if hang<.35 else 0
-    if k=='shut':
+    if k=='gap':      # nothing in it: the room behind brings its own glass
+        s.full and reveal(s,P,x0,x1,z0,z1,.03,IN,s.wood)
+    elif k=='shut':
         s.sheet(s.board,lambda q,v:P(x0+w*q,z0+(z1-z0)*v,-.02),1,1,1.8)
         if s.t!='far':
             for i in range(3): zz=z0+(z1-z0)*(i+.5)/3; s.beam(P(x0-.10,zz+(dq-.5)*.12*(i-1),.160),P(x1+.10,zz-(dq-.5)*.12*(i-1)+(hang-.5)*.08,.160),.15,.028,'timber/brown',up=out,ch=.003,segs=1)
         return
     if k=='lit': s.light(P((x0+x1)/2,(z0+z1)/2,.12))
-    s.sheet('glass/lit' if k=='lit' else 'glass/dark',lambda q,v:P(x0+w*q,z0+(z1-z0)*v,IN),1,1,1.,uvs=(10*int(rm*60)+5-w/2,0))      # the whole tens say which room it is
-    if s.full:
+    if k!='gap': s.sheet('glass/lit' if k=='lit' else 'glass/dark',lambda q,v:P(x0+w*q,z0+(z1-z0)*v,IN),1,1,1.,uvs=(10*int(rm*60)+5-w/2,0))      # the whole tens say which room it is
+    if s.full and k!='gap':
         reveal(s,P,x0,x1,z0,z1,.03,IN,s.wood); F(((x0+x1)/2,z0),((x0+x1)/2,z1),.045,.06,IN+.03); H=z1-z0
         if sty<.35: F((x0,z0+H*.52),(x1,z0+H*.52),.04,.05,IN+.03)
         elif s.pc:   # leaded panes, on the slant or square
@@ -105,6 +111,7 @@ def lead(s,a,b,out,w=.010):
 def door(s,P,out,x0,x1,z0,z1,k):
     F=lambda a,b,w=.13,h=.20,d=.05,**q:s.beam(P(*a,d),P(*b,d),w,h,s.wood,up=out,segs=2,**q); F((x0,z0),(x0,z1+.05),damp=.6); F((x1,z0),(x1,z1+.05),damp=.6); F((x0-.14,z1+.08),(x1+.14,z1+.08),.17,.24); n=5 if s.full else 1; w=(x1-x0-.12)/n; IN=-.10; sty,rm=s.p.random(2)
     if s.full: reveal(s,P,x0+.05,x1-.05,z0,z1,.0,IN,s.wood)
+    if k=='way': return      # an open doorway. The door is its own piece, so it can swing
     if k=='open':      # left on the latch: the room shows past it
         s.sheet('glass/lit',lambda q,v:P(x0+(x1-x0)*q,z0+(z1-z0)*v,IN-.02),1,1,1.,uvs=(10*int(rm*60)+5-(x1-x0)/2,0)); s.light(P((x0+x1)/2,z0+1.1,.25)); c,sn=math.cos(1.05),math.sin(1.05); O=P(x0+.07,0,IN+.02); ax=(P(1,0)-P(0,0)); Q=lambda x,z:O+ax*(x*c)+out*(x*sn)+V3((0,0,z)); on=out*c-ax*sn
         for i in range(n): cc=w*(i+.5); s.beam(Q(cc,z0+.03),Q(cc,z1-.03),w-.007*s.full,.05,s.board,up=on,ch=.004,segs=1,damp=.5)
@@ -251,6 +258,7 @@ def body(s,W,D,z,H1,H2,storeys,jet,rise,sag,o,front=True,back=True,rback=0,spike
     sidesq=(((x0,y0,z),(1,0,0),(0,-1,0),W,front),((-x0,-y0,z),(-1,0,0),(0,1,0),W,back),((x0,-y0,z),(0,-1,0),(-1,0,0),D,True),((-x0,y0,z),(0,1,0),(1,0,0),D,True))
     for i,(a,b,c,L,on) in enumerate(sidesq):
         h=openings(s,L,H1,.85 if i==0 else .5,min(1,lit*(1.5 if i==0 else .8)),shut,dr if i==0 and o['door'] else None); h=([dr] if i==0 and o['door'] else [])+h
+        if o.get('own'): h=o['own'][i]
         if on: wall(s,a,b,c,L,H1,h,F1,fr)
         else: s.p.random((40,5)); [s.p.random(6 if k[4] not in('door','open') else 2) for k in h]
     z2=z+H1; hw,hd=W/2,D/2
@@ -269,9 +277,17 @@ def body(s,W,D,z,H1,H2,storeys,jet,rise,sag,o,front=True,back=True,rback=0,spike
         z2+=H2
     ov=.30+.35*q[2]; e=.30+.3*q[0]; surf=roof(s,0,-hd-e,hd+(e if back else rback),hw,z2,rise,sag,over=ov,spike=spike); gf=o['gab'] if o['gab']=='boards' else F2 if F2 in WALLS else F1 if F1 in WALLS else 'daub'
     for y,k,on in((-hd,-1,True),(hd,1,back)): on and gable(s,0,y,k,hw,z2,rise,'lit' if q[3]>.8 else 'dark',gf)
+    if o.get('own'): dr=o['own'][0][0]
     return dict(hw=hw,hd=hd,z2=z2,surf=surf,door=x0+(dr[0]+dr[1])/2,top=z2+rise)
-def build(s,W=5.0,D=7.2,style='forest',kind='townhouse',H1=2.35,H2=2.05,jet=.30,rise=4.1,sag=.16,lit=.3,storeys=2,cover='shingle',wood='timber/weathered',frame='square',wall1='daub',wall2='daub',gab='boards',wing=0,shed=0,dormer=0,porch=0,chim='side',moss=.45,bald=0,patch=0,shut=.15,tone=0,lean=0,leany=0,twist=0,sink=.05,bulge=.03,shore=0):
-    s.cover,s.wood,s.mo,s.bald,s.patch,s.tone=cover,wood,moss,bald,patch,tone; s.board='timber/brown' if wood!='timber/silver' else 'timber/silver'; fen=style=='fen'; q=s.p.random(12); z=(.95+.5*q[0]) if fen else .30+.4*q[0]; o=dict(lit=lit,shut=shut,wall1=wall1,wall2=wall2,frame=frame,gab=gab,door=True); sd=1 if q[1]<.5 else -1
+def build(s,W=5.0,D=7.2,style='forest',kind='townhouse',H1=2.35,H2=2.05,jet=.30,rise=4.1,sag=.16,lit=.3,storeys=2,cover='shingle',wood='timber/weathered',frame='square',wall1='daub',wall2='daub',gab='boards',wing=0,shed=0,dormer=0,porch=0,chim='side',moss=.45,bald=0,patch=0,shut=.15,tone=0,lean=0,leany=0,twist=0,sink=.05,bulge=.03,shore=0,room=''):
+    """room: the id of a room (room.py). The house is then built round it: same width and depth, same door and windows, the chimney over the same hearth, so you can walk in"""
+    G=None
+    if room: G=json.load(open(ROOT+f'things/{room}/asset.json'))['room']; W,D,H1=G['W']+.24,G['D']+.24,max(H1 if storeys<2 else 0,G['H']+.30); style='forest'; wing=shed=shore=0; lean=leany=twist=sink=0; bulge=.008
+    s.cover,s.wood,s.mo,s.bald,s.patch,s.tone=cover,wood,moss,bald,patch,tone; s.board='timber/brown' if wood!='timber/silver' else 'timber/silver'; fen=style=='fen'; q=s.p.random(12); z=.30 if G else (.95+.5*q[0]) if fen else .30+.4*q[0]; o=dict(lit=lit,shut=shut,wall1=wall1,wall2=wall2,frame=frame,gab=gab,door=True); sd=1 if q[1]<.5 else -1
+    if G:
+        d=G['door']; e=.03; own=[[(W/2+d['p'][0]-d['w']/2,W/2+d['p'][0]+d['w']/2,.0,d['h']+e,'way')],[],[],[]]      # e: the room's floor lies this far above the footing
+        for v in G['windows']: x,_,zz=v['p']; i,l={'back':(1,W/2-x),'left':(2,D/2+zz),'right':(3,D/2-zz)}[v['wall']]; own[i].append((l-v['w']/2,l+v['w']/2,v['p'][1]+e,v['p'][1]+v['h']+e,'gap'))
+        o['own']=own; s.home=dict(room=room,floor=round(z+e,3))
     if fen: piles(s,W,D,z,-1 if q[2]<.5 else 1)
     else: foot(s,W,D,z)
     b=body(s,W,D,z,H1,H2,storeys,jet,rise,sag,o); xd=b['door']
@@ -298,7 +314,9 @@ def build(s,W=5.0,D=7.2,style='forest',kind='townhouse',H1=2.35,H2=2.05,jet=.30,
             for y in(-.85,.85): s.beam((1.15,y,-.6),(1.15,y,z+1.92),.15,.15,s.wood,damp=.5,up=(0,1,0)); s.full and s.beam((1.15,y,z+1.2),(.05,y,z+1.95),.09,.10,s.wood)
             roof(s,0,-1.1,1.1,1.15,z+1.92,min(.75,z+H1-.05-(z+1.92)+.35),.03,over=.25,sides=(1,),spike=False,ridge=False,cover='shingle' if cover=='thatch' else None)
     cq=s.p.random(3); hw,hd,z2=b['hw'],b['hd'],b['z2']; cm='stone/slates' if cq[2]<.6 else 'stone/mossy'; bs=-1.0
-    if chim=='side': e=-sd if wing else (1 if cq[0]<.5 else -1); chimney(s,e*(hw+.30),(cq[1]-.5)*D*.44,bs,z2+rise*(.95+.12*cq[2]),m=cm)
+    if G:      # over the hearth that is really there
+        h=G['hearth']; X,_,Z=h['p']; t=z2+rise; (chimney(s,X,hd+.28,bs,t+.35+.4*cq[2],1.15,.75,m=cm) if h['wall']=='back' else chimney(s,(1 if X>0 else -1)*(hw+.30),-Z,bs,z2+rise*(.95+.12*cq[2]),m=cm))
+    elif chim=='side': e=-sd if wing else (1 if cq[0]<.5 else -1); chimney(s,e*(hw+.30),(cq[1]-.5)*D*.44,bs,z2+rise*(.95+.12*cq[2]),m=cm)
     elif chim=='ridge': chimney(s,(cq[0]-.5)*.5,(cq[1]-.5)*D*.5,z2+rise*.45,z2+rise+.75+.5*cq[2],.72,.72,m=cm)
     elif chim=='end': chimney(s,(cq[0]-.5)*hw*.5,hd+.28,bs,z2+rise+.35+.5*cq[2],1.25,.75,m=cm)
     else: s.p.random(1); s.smokes((0,(cq[1]-.5)*D*.4,z2+rise+.1))

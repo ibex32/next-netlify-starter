@@ -1,0 +1,80 @@
+{
+ "id": "home-g",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "house",
+ "seed": 656,
+ "options": {
+  "room": "room-g",
+  "storeys": 1.0,
+  "cover": "thatch",
+  "rise": 3.3,
+  "wall1": "limewash",
+  "gab": "boards",
+  "frame": "square",
+  "wood": "timber/weathered",
+  "moss": 0.4,
+  "lit": 0.5,
+  "porch": 1.0,
+  "sag": 0.18
+ },
+ "size": [
+  6.79,
+  8.83,
+  7.64
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 67052,
+   "pieces": 11,
+   "mb": 1.89
+  },
+  "headset": {
+   "triangles": 2774,
+   "pieces": 11,
+   "mb": 0.15
+  },
+  "far": {
+   "triangles": 1088,
+   "pieces": 9,
+   "mb": 0.06
+  },
+  "hit": {
+   "triangles": 2892,
+   "pieces": 9,
+   "mb": 0.12
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 4.6,
+  "most": 23.8,
+  "worst": 481.8,
+  "false_most": 16.9
+ },
+ "matter": [
+  "glass/dark",
+  "iron/forged",
+  "plaster/limewash",
+  "roof/thatch",
+  "stone/face",
+  "stone/face-dark",
+  "stone/face-warm",
+  "stone/mortar",
+  "timber/brown",
+  "timber/oak",
+  "timber/weathered"
+ ],
+ "home": {
+  "room": "room-g",
+  "floor": 0.33
+ },
+ "lit": [],
+ "smoke": [
+  [
+   3.01,
+   6.71,
+   -0.4
+  ]
+ ]
+}

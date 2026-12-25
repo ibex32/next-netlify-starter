@@ -11,15 +11,15 @@ export function pose(it, box) {
 }
 const wide = (m, b) => { const w = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (let i = 0; i < 8; i++) { const p = [b[i & 1 ? 3 : 0], b[i & 2 ? 4 : 1], b[i & 4 ? 5 : 2]]; for (let a = 0; a < 3; a++) { const v = m[a] * p[0] + m[4 + a] * p[1] + m[8 + a] * p[2] + m[12 + a]; w[a] = Math.min(w[a], v); w[a + 3] = Math.max(w[a + 3], v); } } return w; };
 const NOW = { front: [0, -1], back: [0, 1], left: [1, 0], right: [-1, 0] };
-export function fit(set, props, world) {
-  const R = props[set.room].room, room = { id: set.room, m: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], w: [-1e3, -1e3, -1e3, 1e3, 1e3, 1e3] }, done = new Map(), gone = [], keep = [], soft = { earth: .010, flags: .003, boards: .001 }[R.floor] || 0;
+export function fit(set, props, world, fixed = []) {
+  const R = props[set.room].room, room = { id: set.room, m: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], w: [-1e3, -1e3, -1e3, 1e3, 1e3, 1e3] }, done = new Map(), bars = fixed.map(f => ({ id: f.id, m: f.m, w: wide(f.m, f.box) })), gone = [], keep = [], soft = { earth: .010, flags: .003, boards: .001 }[R.floor] || 0;
   const kids = i => set.items.map((q, j) => q.at === i ? j : -1).filter(j => j >= 0);
   const drop = (i, why) => { gone.push({ id: set.items[i].id, why }); done.set(i, null); };
   set.items.forEach((was, i) => {
     const it = { ...was }, box = props[it.id].box, up = it.at === undefined ? undefined : done.get(it.at); if (up === null) { drop(i, 'what it stood on has gone'); return; }
     if (up) { it.x += up.dx; it.y += up.dy; it.z += up.dz; }
     if (it.flat) { keep.push(it); done.set(i, { it, dx: 0, dy: 0, dz: 0, flat: 1 }); return; }
-    const m = pose(it, box), w = wide(m, box), R0 = .42, near = [room, ...[...done.values()].filter(q => q && !q.flat && q.w[0] < w[3] + R0 && q.w[3] > w[0] - R0 && q.w[2] < w[5] + R0 && q.w[5] > w[2] - R0 && q.w[1] < w[4] + .1 && q.w[4] > w[1] - .1)], ask = near.map(q => ({ q, f: world.pair(it.id, m, q.id, q.m) }));
+    const m = pose(it, box), w = wide(m, box), R0 = .42, near = [room, ...bars, ...[...done.values()].filter(q => q && !q.flat && q.w[0] < w[3] + R0 && q.w[3] > w[0] - R0 && q.w[2] < w[5] + R0 && q.w[5] > w[2] - R0 && q.w[1] < w[4] + .1 && q.w[4] > w[1] - .1)], ask = near.map(q => ({ q, f: world.pair(it.id, m, q.id, q.m) }));
     const base = up ? ask.filter(a => a.q === up) : ask.filter(a => a.q === room), cut = (x, y, z, L = ask, lift = 0) => L.some(a => a.f(x, y + (base.includes(a) ? lift : 0), z));
     // down until it rests on something. From a little above, so it can never start inside
     const rest = (x, z, L, from = .05, to = -.09) => { let y = from; if (cut(x, y, z, L)) return null; while (y > to && !cut(x, y - .006, z, L)) y -= .006; if (y <= to) return null; let a = y - .006, b = y; for (let k = 0; k < 5; k++) { const c = (a + b) / 2; if (cut(x, c, z, L)) a = c; else b = c; } return b; };

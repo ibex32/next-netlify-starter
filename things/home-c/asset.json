@@ -1,0 +1,104 @@
+{
+ "id": "home-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "house",
+ "seed": 623,
+ "options": {
+  "room": "room-c",
+  "storeys": 2.0,
+  "H2": 1.95,
+  "jet": 0.38,
+  "cover": "slate",
+  "rise": 3.4,
+  "wall1": "stone",
+  "wall2": "ochre",
+  "gab": "daub",
+  "frame": "square",
+  "wood": "timber/weathered",
+  "moss": 0.35,
+  "lit": 0.7,
+  "sag": 0.14
+ },
+ "size": [
+  6.82,
+  10.45,
+  6.53
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 93330,
+   "pieces": 12,
+   "mb": 3.11
+  },
+  "headset": {
+   "triangles": 3470,
+   "pieces": 12,
+   "mb": 0.21
+  },
+  "far": {
+   "triangles": 1368,
+   "pieces": 11,
+   "mb": 0.09
+  },
+  "hit": {
+   "triangles": 2964,
+   "pieces": 12,
+   "mb": 0.17
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 4.5,
+  "most": 22.0,
+  "worst": 352.6,
+  "false_most": 13.1
+ },
+ "matter": [
+  "glass/dark",
+  "glass/lit",
+  "iron/forged",
+  "plaster/ochre",
+  "roof/slate-one",
+  "stone/face",
+  "stone/face-dark",
+  "stone/face-warm",
+  "stone/mortar",
+  "timber/brown",
+  "timber/oak",
+  "timber/weathered"
+ ],
+ "home": {
+  "room": "room-c",
+  "floor": 0.33
+ },
+ "lit": [
+  [
+   -1.64,
+   3.74,
+   2.93
+  ],
+  [
+   -0.03,
+   3.91,
+   2.93
+  ],
+  [
+   -2.81,
+   3.99,
+   -1.83
+  ],
+  [
+   -2.81,
+   3.87,
+   2.12
+  ]
+ ],
+ "smoke": [
+  [
+   2.99,
+   8.86,
+   0.1
+  ]
+ ]
+}

@@ -19,7 +19,6 @@
  "from": "made",
  "uses": [
   "matter/ground/ash",
-  "matter/iron/forged",
   "matter/mud/trench",
   "matter/plaster/ochre",
   "matter/stone/face",

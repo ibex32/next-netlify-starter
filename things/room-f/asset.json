@@ -25,20 +25,20 @@
   "lit": 1.0
  },
  "size": [
-  5.75,
-  2.96,
-  6.27
+  5.77,
+  2.93,
+  6.26
  ],
  "tiers": {
   "pc": {
-   "triangles": 68960,
-   "pieces": 12,
-   "mb": 1.82
+   "triangles": 68464,
+   "pieces": 11,
+   "mb": 1.8
   },
   "headset": {
-   "triangles": 4972,
-   "pieces": 12,
-   "mb": 0.22
+   "triangles": 4852,
+   "pieces": 11,
+   "mb": 0.21
   },
   "far": {
    "triangles": 890,
@@ -52,15 +52,14 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 2.6,
+  "typical": 2.4,
   "most": 15.9,
-  "worst": 276.8,
-  "false_most": 14.8
+  "worst": 285.6,
+  "false_most": 15.3
  },
  "matter": [
   "glass/dark",
   "ground/ash",
-  "iron/forged",
   "plaster/soot",
   "stone/face",
   "stone/face-dark",
@@ -133,6 +132,7 @@
     3.015
    ],
    "w": 0.95,
+   "h": 1.86,
    "wall": "front"
   },
   "windows": [
@@ -143,7 +143,8 @@
      0.92,
      0.086
     ],
-    "w": 0.6464125162527545
+    "w": 0.6464125162527545,
+    "h": 0.669
    },
    {
     "wall": "back",
@@ -152,7 +153,8 @@
      0.92,
      -3.015
     ],
-    "w": 0.9260762698954486
+    "w": 0.9260762698954486,
+    "h": 0.669
    }
   ],
   "hearth": {

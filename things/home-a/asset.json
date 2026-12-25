@@ -1,0 +1,81 @@
+{
+ "id": "home-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "house",
+ "seed": 611,
+ "options": {
+  "room": "room-a",
+  "storeys": 1.0,
+  "cover": "thatch",
+  "rise": 2.6,
+  "wall1": "daub",
+  "gab": "daub",
+  "frame": "few",
+  "wood": "timber/weathered",
+  "moss": 0.6,
+  "lit": 0.5,
+  "sag": 0.22,
+  "tone": -0.1,
+  "bald": 0.1
+ },
+ "size": [
+  5.09,
+  7.73,
+  5.42
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 51486,
+   "pieces": 11,
+   "mb": 1.44
+  },
+  "headset": {
+   "triangles": 2332,
+   "pieces": 11,
+   "mb": 0.12
+  },
+  "far": {
+   "triangles": 856,
+   "pieces": 8,
+   "mb": 0.05
+  },
+  "hit": {
+   "triangles": 2364,
+   "pieces": 10,
+   "mb": 0.1
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.6,
+  "most": 27.7,
+  "worst": 151.7,
+  "false_most": 16.7
+ },
+ "matter": [
+  "glass/dark",
+  "iron/forged",
+  "plaster/rough",
+  "roof/thatch",
+  "stone/face",
+  "stone/face-dark",
+  "stone/face-warm",
+  "stone/mortar",
+  "timber/brown",
+  "timber/oak",
+  "timber/weathered"
+ ],
+ "home": {
+  "room": "room-a",
+  "floor": 0.33
+ },
+ "lit": [],
+ "smoke": [
+  [
+   0.19,
+   6.35,
+   -2.31
+  ]
+ ]
+}
