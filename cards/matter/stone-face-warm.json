@@ -1,0 +1,19 @@
+{
+ "id": "matter/stone/face-warm",
+ "level": "matter",
+ "name": "Warm stone face",
+ "says": "one rough stone, no joints, brown",
+ "aka": [],
+ "tags": [
+  "stone",
+  "wall"
+ ],
+ "size": [
+  1.5,
+  1.5
+ ],
+ "source": "matter/stone/face",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

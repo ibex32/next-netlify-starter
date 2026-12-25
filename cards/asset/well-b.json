@@ -19,7 +19,10 @@
  "uses": [
   "matter/roof/thatch",
   "matter/rope/hemp",
-  "matter/stone/slates",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/face-warm",
+  "matter/timber/oak-silver",
   "matter/timber/silver"
  ],
  "recipe": "forge/assets/yard.py",

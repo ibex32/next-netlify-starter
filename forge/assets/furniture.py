@@ -9,7 +9,7 @@ def life(r,what='table'):
       mat=lambda:A(W=u(r,.8,1.7),D=u(r,.6,1.2),kind=pick(r,['rush','wool','hide'])),rushes=lambda:A(W=u(r,.8,1.8),n=60+int(r.random()*90)),firewood=lambda:A(W=u(r,.45,1.),H=u(r,.25,.6)),candle=lambda:A(H=u(r,.03,.15),kind=pick(r,['stub','dish','pair'])),jar=lambda:A(H=u(r,.14,.42),fat=u(r,.55,1.05),glaze=pick(r,['clay/earthen','clay/glazed']),lid=int(r.random()<.45)),jug=lambda:A(H=u(r,.16,.30),fat=u(r,.6,.9),glaze=pick(r,['clay/earthen','clay/glazed'])),cup=lambda:A(H=u(r,.07,.12),glaze=pick(r,['clay/earthen','clay/glazed','timber/worn'])),
       platter=lambda:A(size=u(r,.11,.20),deep=u(r,.015,.07),glaze=pick(r,['clay/earthen','clay/glazed','timber/worn'])),loaf=lambda:A(size=u(r,.10,.16),cut=int(r.random()<.5)),cheese=lambda:A(size=u(r,.08,.15),cut=int(r.random()<.6)),book=lambda:A(n=1+int(r.random()*3)),boots=lambda:A(size=u(r,.9,1.1),fallen=int(r.random()<.4)),besom=lambda:A(H=u(r,1.2,1.5)),irons=lambda:A(n=2+int(r.random()*2)),cauldron=lambda:A(size=u(r,.13,.24),chain=u(r,.3,.8)),sack=lambda:A(size=u(r,.32,.5),slump=u(r,.1,.6),open=int(r.random()<.4)),onions=lambda:A(n=7+int(r.random()*9)),
       cloth=lambda:A(W=u(r,.3,.7),D=u(r,.2,.45),dye=pick(r,DYE+['cloth/linen','cloth/linen']),kind=pick(r,['fold','drape','crumple'])),hams=lambda:A(n=1+int(r.random()*3)),spindle=lambda:A(dye=pick(r,DYE)),toy=lambda:A(kind=pick(r,['horse','blocks'])))[what]()); return L
-def build(s,what='table',wood='timber/worn',wonk=.5,**o): s.wood=wood; s.board=wood if wood!='timber/weathered' else 'timber/brown'; s.mo=0; s.bald=s.patch=0; s.cover='shingle'; globals()['_'+what](s,wonk,**o)
+def build(s,what='table',wood='timber/worn',wonk=.5,**o): s.fine=True; s.wood=wood; s.board=wood if wood!='timber/weathered' else 'timber/brown'; s.mo=0; s.bald=s.patch=0; s.cover='shingle'; globals()['_'+what](s,wonk,**o)
 B=lambda s,a,b,w,h,m=None,up=(0,0,1),**k:s.beam(a,b,w,h,m or s.wood,up=up,**{**dict(segs=1,ch=.004,warp=.002),**k})
 def leg(s,x,y,h,w=.055,lean=(0,0),m=None): B(s,(x+lean[0],y+lean[1],0),(x,y,h),w,w,m,up=(0,1,0),taper=1.)
 def planks(s,x0,x1,y0,y1,z,t,n,m=None,rag=.012):
@@ -82,9 +82,9 @@ def _cupboard(s,wk,W=.9,H=1.3,D=.42,ajar=0):
     B(s,(-W/2+.02,-.012,H/2),(W/2-.02,-.012,H/2),H-.08,.02,s.board,up=(0,1,0)); planks(s,-W/2-.03,W/2+.03,-D-.03,0,H,.036,2); planks(s,-W/2+.03,W/2-.03,-D+.03,-.02,.10,.03,1); planks(s,-W/2+.03,W/2-.03,-D+.03,-.02,H*.55,.025,1); q=s.p.random(2)
     for e in(-1,1):
         o=(.35+.9*q[0]) if ajar and e>0 else 0; w=W/2-.03; c,sn=math.cos(o),math.sin(o); X=e*(W/2-.02); P=lambda t:(X-e*t*c,-D-.012-t*sn); m=2 if s.full else 1; nn=(e*-sn*0-e*sn,-c,0)
-        for i in range(m): a=P(w*(i+.5)/m); B(s,(*a,.12),(*a,H-.06),w/m-.005,.026,s.board,up=(-e*sn,-c,0))
+        for i in range(m): a=P(w*(i+.5)/m); B(s,(*a,.12),(*a,H-.06),w/m-.005,.026,s.board,up=(e*sn,-c,0))
         if s.full:
-            for z in(.24,H-.18): a,b=P(.02),P(w-.05); B(s,(a[0]-e*sn*.016,a[1]-c*.016,z),(b[0]-e*sn*.016,b[1]-c*.016,z),.035,.008,'iron/forged',up=(-e*sn,-c,0),ch=0)
+            for z in(.24,H-.18): a,b=P(.02),P(w-.05); B(s,(a[0]+e*sn*.016,a[1]-c*.016,z),(b[0]+e*sn*.016,b[1]-c*.016,z),.035,.008,'iron/forged',up=(e*sn,-c,0),ch=0)
     s.top(-W/2+.04,W/2-.04,-D+.04,-.04,H,'high')
 def _cradle(s,wk,dye='cloth/madder'):
     W,D=.44,.80
@@ -92,7 +92,7 @@ def _cradle(s,wk,dye='cloth/madder'):
     for e in(-1,1): B(s,(e*(W/2+.01),-D/2,.29),(e*(W/2+.01),D/2,.29),.26,.02,s.board,up=(e,0,.15))
     lump(s,'cloth/linen',(0,0,.27),(W/2-.02,D/2-.03,.08),2); s.sheet(dye,lambda a,b:((a-.5)*(W+.02),-D/2+.05+D*.62*b,.345+.05*math.sin(math.pi*a)+.012*noise.noise(V3((a*5,b*5,s.off)))),10,10,.7)
 def _loom(s,wk,W=1.3,H=1.8,done=.4,dye='cloth/woad'):
-    for e in(-1,1): B(s,(e*W/2,-.32,0),(e*W/2,-.02,H),.075,.075,up=(1,0,0)); s.full and B(s,(e*W/2,-.02,0),(e*W/2,-.10,H*.8),.05,.05,up=(1,0,0))
+    for e in(-1,1): B(s,(e*W/2,-.32,0),(e*W/2,-.02,H),.075,.075,up=(1,0,0)); s.t!='far' and B(s,(e*W/2,-.02,0),(e*W/2,-.10,H*.8),.05,.05,up=(1,0,0))
     B(s,(-W/2-.10,-.03,H-.03),(W/2+.10,-.03,H-.03),.09,.09); B(s,(-W/2,-.24,.62),(W/2,-.24,.62),.045,.045); y=lambda z:-.32+.30*z/H-.05; zb=H-.1-(H-.75)*done
     s.sheet(dye,lambda a,b:(-W/2+.12+(W-.24)*a,y(H-.08-(H-.08-zb)*b),H-.08-(H-.08-zb)*b),8,6,.5,flip=True); s.sheet(dye,lambda a,b:(-W/2+.12+(W-.24)*a,y(H-.08-(H-.08-zb)*b)+.006,H-.08-(H-.08-zb)*b),4,4,.5)
     n=34 if s.pc else 12 if s.full else 5
@@ -120,7 +120,7 @@ def _mat(s,wk,W=1.2,D=.8,kind='rush'):
     if s.pc: [B(s,(e*W/2,-D/2+D*i/18,.006),(e*(W/2+.05+.02*s.r.random()),-D/2+D*i/18+s.j(.02),.004),.008,.004,m,ch=0,ends=False) for e in(-1,1) for i in range(19)]
 def _rushes(s,wk,W=1.3,n=100):
     n=int(n) if s.pc else int(n)//3 if s.full else 0
-    if s.t in('far','hit'): s.sheet('straw/loose',lambda a,b:((a-.5)*W*.8,(b-.5)*W*.6,.003),1,1,1.); return
+    if s.t in('far','hit'): s.sheet('straw/loose',lambda a,b:(W*.56*b*math.cos(a*6.2832),W*.41*b*math.sin(a*6.2832),.003),10,1,1.,span=(W*3,W*.5)); return
     for i in range(n): r=W/2*math.sqrt(s.r.random()); a=s.r.random()*6.28; t=s.r.random()*3.14; L=.08+.22*s.r.random(); x,y=r*math.cos(a),r*math.sin(a)*.7; dx,dy=math.cos(t)*L/2,math.sin(t)*L/2; B(s,(x-dx,y-dy,.003+.004*s.r.random()),(x+dx,y+dy,.003+.010*s.r.random()),.0045 if s.pc else .009,.003,'straw/loose',ch=0,ends=False)
 def _firewood(s,wk,W=.7,H=.4):
     from forge.assets.yard import log; k=9 if s.pc else 5; z=0; row=0

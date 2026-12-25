@@ -1,0 +1,20 @@
+{
+ "id": "matter/timber/oak-worn",
+ "level": "matter",
+ "name": "Worn oak",
+ "says": "oak rubbed honey-pale by hands and feet",
+ "aka": [],
+ "tags": [
+  "beam",
+  "furniture",
+  "floor"
+ ],
+ "size": [
+  1.6,
+  1.6
+ ],
+ "source": "matter/timber/oak",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

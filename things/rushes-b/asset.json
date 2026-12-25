@@ -29,21 +29,21 @@
    "mb": 0.03
   },
   "far": {
-   "triangles": 2,
+   "triangles": 20,
    "pieces": 1,
    "mb": 0.0
   },
   "hit": {
-   "triangles": 2,
+   "triangles": 20,
    "pieces": 1,
    "mb": 0.0
   }
  },
  "hit_strays_mm": {
-  "typical": 4.7,
-  "most": 65.5,
-  "worst": 184.1,
-  "false_most": 17.3
+  "typical": 3.6,
+  "most": 9.3,
+  "worst": 71.2,
+  "false_most": 22.2
  },
  "matter": [
   "straw/loose"

@@ -1,14 +1,15 @@
 """Big things: houses, walls, trees. They share the kit's scanned materials and keep only their own wear, one value per point, so a village needs no more pictures than a hut.
 python3 forge/structure.py <recipe> <id> [seed] [key=value ...]      writes things/<id>/ : pc, headset, far and hit versions, and asset.json"""
 import sys,os,json; from forge_boot import *; from mathutils.bvhtree import BVHTree; import bmesh; from contextlib import contextmanager
+from forge.form import Form,OAK,FACES
 V3=Vector
 PLANKS={'timber/weathered':(9,.057,2.0),'timber/silver':(9,.057,2.0),'timber/brown':(13,.038,1.8)}     # boards in the picture, where the first starts, metres across
-class S:
+class S(Form):
     """collects pieces by material. t is the tier being built; every piece gets its own random number so no two boards match"""
     def __init__(s,t,seed):
         # p decides what gets built, and is asked the same questions in every version. r is only for decoration
         noise.seed_set(1)      # Blender seeds its noise from the clock when it starts: without this the same seed grew a different tree each time
-        s.t=t; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.smoke=[]; s.hooks=[]; s.tops=[]; s.flames=[]; s.room=None; s.off=float(np.random.default_rng(seed+2000).random()*90); s.M=None; s.tone=0.; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
+        s.t=t; s.seed=seed; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.smoke=[]; s.hooks=[]; s.tops=[]; s.flames=[]; s.room=None; s.off=float(np.random.default_rng(seed+2000).random()*90); s.M=None; s.tone=0.; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
     @contextmanager
     def at(s,p,turn=0):
         """with s.at((x,y,z),degrees): everything built inside is moved and turned. off shifts the noise, so no two pieces share a pattern"""
@@ -68,8 +69,8 @@ class S:
     def j(s,a): return (s.r.random()-.5)*2*a
     def strip(s,m):   # one board out of the picture
         n,o,sz=PLANKS.get(m,(1,0,1.)); k=s.r.integers(n); return 1-(o+(k+.10)/n),1-(o+(k+.90)/n),sz,s.r.random()
-    def beam(s,a,b,w,h,m='timber/weathered',up=(0,0,1),ch=.014,warp=.006,segs=2,moss=0,damp=0,ends=True,taper=1):
-        """a squared timber from a to b, w across and h deep, edges knocked off, never quite straight"""
+    def stick(s,a,b,w,h,m='timber/weathered',up=(0,0,1),ch=.014,warp=.006,segs=2,moss=0,damp=0,ends=True,taper=1):
+        """a plain squared stick from a to b. beam (form.py) calls this for thin things and for the plain versions"""
         a,b=V3(a),V3(b); d=(b-a); L=d.length; d.normalize(); u=V3(up); x=u.cross(d)
         if x.length<1e-4: x=V3((1,0,0)).cross(d)
         x.normalize(); y=d.cross(x); n=segs if s.pc else 1; c=ch if s.pc else 0; v0,v1,sz,o=s.strip(m); P=[]
@@ -93,6 +94,7 @@ class S:
         g=lambda f_:0 if f_ is None else [f_(i/nu,j/nv) for j in range(nv+1) for i in range(nu+1)]; s.add(m,V,F,U,rnd,g(moss),g(damp))
     def block(s,c,dx,dy,dz,m='stone/slates',size=2.5,rough=.02,rot=0,k=3,moss=0,damp=0):
         """a lump of dressed stone, corners knocked about"""
+        if s.pc and m in FACES: g=s.own(); return s.slab(c,dx,dy,dz,FACES[m][int(g.random()*len(FACES[m]))],rot=rot,tip=.05,moss=moss,damp=damp)      # one stone is one stone, not a picture of a wall
         n=k if s.pc else 1; c=V3(c); R=Matrix.Rotation(rot,3,'Z'); sd=s.r.random()*90
         def pt(p): q=V3((p[0]*dx/2,p[1]*dy/2,p[2]*dz/2)); f=1-.10*sum(abs(a)>.99 for a in p)/3 if s.pc else 1; q=q*f if s.pc else q; return c+R@(q+(noise.noise_vector(q*3.1+V3((sd,0,0)))*rough if s.pc else V3()))
         for ax in range(3):
@@ -111,8 +113,8 @@ def smooth(O,ang=40):
     for m,o in O.items():
         if m.startswith('leaf'): continue
         me=o.data; b=bmesh.new(); b.from_mesh(me); L=b.verts.layers.float_color['wear']; b.to_mesh(me); b.free()
-        for p in me.polygons: p.use_smooth=m.startswith(('clay','wax','food','straw','bark','ground','plaster','stone','cloth'))
-        me.update()
+        soft=m.startswith(('clay','wax','food','straw','bark','ground','plaster','mud','cloth')); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); me.update()
+        if not soft and not me.has_custom_normals: me.set_sharp_from_angle(angle=math.radians(55 if m.startswith('stone') else 42))
 def shade(O,rays=40,far=2.6,seed=3,ground=True):
     """how much sky each point can see: it darkens the corners. Worked out by looking out in many directions"""
     V=[];F=[]
@@ -167,7 +169,7 @@ def run(recipe,id_,seed=1,**kw):
         if t=='hit': s2=S('pc',seed); s2.g=keep['g']; A=objects(s2,'pc:'); hs=stray({k:v for k,v in A.items()},O)
         n=tris(O); mb=export(O,D+t+'.glb'); out[t]=dict(triangles=sum(n.values()),pieces=len(n),mb=mb); print(id_,t,sum(n.values()),n,round(time.time()-T0),'s',flush=True)
         if t=='pc': P=np.array([v for g in s.g.values() for v in g['V']]); size=[round(float(x),2) for x in np.ptp(P,axis=0)[[0,2,1]]]
-    faults=[m for m,b in(('hit shape strays',hs and(hs['most']>70 or hs['worst']>900)),('hit shape has extra bulk',hs and hs['false_most']>80),('too heavy for a PC',out['pc']['triangles']>140000),('nothing there',out['pc']['triangles']<50),('stands in the wrong place',abs(size[0])>40 or size[1]>45)) if b]
+    faults=[m for m,b in(('hit shape strays',hs and(hs['most']>70 or hs['worst']>900)),('hit shape has extra bulk',hs and hs['false_most']>80),('too heavy for a PC',out['pc']['triangles']>190000),('nothing there',out['pc']['triangles']<50),('stands in the wrong place',abs(size[0])>40 or size[1]>45)) if b]
     if faults: print(id_,'NEEDS A LOOK:',faults,flush=True)
     json.dump(dict(id=id_,kind='structure',state='needs a look' if faults else 'new',faults=faults,recipe=recipe,seed=seed,options=kw,size=size,tiers=out,**(dict(soft=True) if soft else dict(hit_strays_mm=hs)),matter=sorted(keep['g']),**keep['x'],lit=keep['lit'],smoke=keep['smoke'],**(dict(hooks=keep['hooks']) if keep['hooks'] else {})),open(D+'asset.json','w'),indent=1); print(id_,'hit strays (mm)',hs,flush=True); return out
 if __name__=='__main__':

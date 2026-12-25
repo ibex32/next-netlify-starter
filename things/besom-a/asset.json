@@ -12,20 +12,20 @@
   "H": 1.367
  },
  "size": [
-  0.17,
+  0.15,
   1.37,
-  0.17
+  0.16
  ],
  "tiers": {
   "pc": {
-   "triangles": 508,
+   "triangles": 516,
    "pieces": 3,
    "mb": 0.03
   },
   "headset": {
    "triangles": 204,
    "pieces": 3,
-   "mb": 0.02
+   "mb": 0.01
   },
   "far": {
    "triangles": 116,
@@ -39,15 +39,15 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 5.2,
-  "most": 37.1,
-  "worst": 71.7,
-  "false_most": 13.4
+  "typical": 5.0,
+  "most": 29.5,
+  "worst": 52.9,
+  "false_most": 5.9
  },
  "matter": [
   "rope/hemp",
   "timber/brown",
-  "timber/worn"
+  "timber/oak-worn"
  ],
  "lit": [],
  "smoke": []

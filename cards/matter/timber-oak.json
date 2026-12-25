@@ -1,0 +1,19 @@
+{
+ "id": "matter/timber/oak",
+ "level": "matter",
+ "name": "Hewn oak",
+ "says": "rough hewn old oak, split along the grain, no joins",
+ "aka": [],
+ "tags": [
+  "beam",
+  "house"
+ ],
+ "size": [
+  1.6,
+  1.6
+ ],
+ "source": "polyhaven/rough_wood",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

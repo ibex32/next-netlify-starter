@@ -20,7 +20,7 @@
   "matter/cloth/linen",
   "matter/cloth/madder",
   "matter/timber/charred",
-  "matter/timber/walnut"
+  "matter/timber/oak-dark"
  ],
  "recipe": "forge/assets/furniture.py",
  "seed": 433,

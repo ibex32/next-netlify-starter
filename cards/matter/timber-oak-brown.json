@@ -1,0 +1,19 @@
+{
+ "id": "matter/timber/oak-brown",
+ "level": "matter",
+ "name": "Brown hewn oak",
+ "says": "hewn oak kept indoors, warm brown",
+ "aka": [],
+ "tags": [
+  "beam",
+  "house"
+ ],
+ "size": [
+  1.6,
+  1.6
+ ],
+ "source": "matter/timber/oak",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

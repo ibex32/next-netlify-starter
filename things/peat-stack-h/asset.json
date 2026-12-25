@@ -26,12 +26,12 @@
   "pc": {
    "triangles": 15144,
    "pieces": 6,
-   "mb": 0.9
+   "mb": 0.47
   },
   "headset": {
    "triangles": 2212,
    "pieces": 6,
-   "mb": 0.13
+   "mb": 0.12
   },
   "far": {
    "triangles": 296,
@@ -41,7 +41,7 @@
   "hit": {
    "triangles": 2012,
    "pieces": 5,
-   "mb": 0.12
+   "mb": 0.11
   }
  },
  "hit_strays_mm": {

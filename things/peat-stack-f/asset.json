@@ -20,13 +20,13 @@
  "size": [
   2.18,
   1.54,
-  2.1
+  2.09
  ],
  "tiers": {
   "pc": {
-   "triangles": 16536,
+   "triangles": 16344,
    "pieces": 5,
-   "mb": 1.0
+   "mb": 0.52
   },
   "headset": {
    "triangles": 2104,
@@ -45,10 +45,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 2.1,
-  "most": 10.9,
+  "typical": 2.0,
+  "most": 10.6,
   "worst": 33.9,
-  "false_most": 10.0
+  "false_most": 10.1
  },
  "matter": [
   "iron/forged",

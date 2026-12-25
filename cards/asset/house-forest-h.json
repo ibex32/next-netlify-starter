@@ -24,9 +24,12 @@
  "uses": [
   "matter/iron/forged",
   "matter/roof/slate",
-  "matter/stone/mossy",
-  "matter/stone/slates",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/face-warm",
+  "matter/stone/mortar",
   "matter/timber/brown",
+  "matter/timber/oak-silver",
   "matter/timber/silver"
  ],
  "recipe": "forge/assets/house.py",

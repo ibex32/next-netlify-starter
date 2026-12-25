@@ -1,0 +1,19 @@
+{
+ "id": "matter/timber/oak-dark",
+ "level": "matter",
+ "name": "Dark old oak",
+ "says": "hewn oak gone nearly black with smoke and polish",
+ "aka": [],
+ "tags": [
+  "beam",
+  "furniture"
+ ],
+ "size": [
+  1.6,
+  1.6
+ ],
+ "source": "matter/timber/oak",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

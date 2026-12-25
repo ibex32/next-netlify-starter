@@ -20,9 +20,9 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 420,
+   "triangles": 1164,
    "pieces": 1,
-   "mb": 0.02
+   "mb": 0.04
   },
   "headset": {
    "triangles": 180,
@@ -41,10 +41,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 0.5,
-  "most": 2.0,
-  "worst": 8.6,
-  "false_most": 2.6
+  "typical": 0.3,
+  "most": 2.1,
+  "worst": 11.9,
+  "false_most": 2.2
  },
  "matter": [
   "timber/brown"

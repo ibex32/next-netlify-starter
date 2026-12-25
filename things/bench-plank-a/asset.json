@@ -15,15 +15,15 @@
   "kind": "slab"
  },
  "size": [
-  1.93,
+  1.92,
   0.47,
   0.3
  ],
  "tiers": {
   "pc": {
-   "triangles": 140,
+   "triangles": 460,
    "pieces": 1,
-   "mb": 0.01
+   "mb": 0.02
   },
   "headset": {
    "triangles": 60,
@@ -42,10 +42,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 0.4,
-  "most": 7.8,
+  "typical": 0.7,
+  "most": 6.8,
   "worst": 22.5,
-  "false_most": 2.1
+  "false_most": 1.9
  },
  "matter": [
   "timber/brown"

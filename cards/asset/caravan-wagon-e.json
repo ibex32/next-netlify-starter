@@ -26,6 +26,7 @@
   "matter/cloth/waxed",
   "matter/iron/forged",
   "matter/timber/brown",
+  "matter/timber/oak",
   "matter/timber/weathered"
  ],
  "recipe": "forge/assets/wagon.py",

@@ -1,11 +1,8 @@
 {
  "id": "cupboard-plain-d",
  "kind": "structure",
- "state": "needs a look",
- "faults": [
-  "hit shape strays",
-  "hit shape has extra bulk"
- ],
+ "state": "new",
+ "faults": [],
  "recipe": "furniture",
  "seed": 393,
  "options": {
@@ -24,9 +21,9 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 468,
+   "triangles": 1116,
    "pieces": 2,
-   "mb": 0.03
+   "mb": 0.04
   },
   "headset": {
    "triangles": 228,
@@ -45,10 +42,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 0.1,
-  "most": 88.8,
-  "worst": 180.8,
-  "false_most": 85.0
+  "typical": 0.3,
+  "most": 1.8,
+  "worst": 17.4,
+  "false_most": 1.6
  },
  "matter": [
   "iron/forged",

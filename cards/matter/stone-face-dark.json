@@ -1,0 +1,19 @@
+{
+ "id": "matter/stone/face-dark",
+ "level": "matter",
+ "name": "Dark stone face",
+ "says": "one rough stone, no joints, dark",
+ "aka": [],
+ "tags": [
+  "stone",
+  "wall"
+ ],
+ "size": [
+  1.5,
+  1.5
+ ],
+ "source": "matter/stone/face",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

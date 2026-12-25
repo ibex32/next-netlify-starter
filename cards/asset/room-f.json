@@ -21,12 +21,14 @@
   "matter/ground/ash",
   "matter/iron/forged",
   "matter/plaster/soot",
-  "matter/stone/flags",
-  "matter/stone/hewn",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/mortar",
   "matter/stone/sooted",
   "matter/timber/brown",
   "matter/timber/charred",
-  "matter/timber/worn"
+  "matter/timber/oak-brown",
+  "matter/timber/oak-worn"
  ],
  "recipe": "forge/assets/room.py",
  "seed": 489,

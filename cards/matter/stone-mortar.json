@@ -1,0 +1,19 @@
+{
+ "id": "matter/stone/mortar",
+ "level": "matter",
+ "name": "Lime mortar",
+ "says": "coarse grey mortar between stones",
+ "aka": [],
+ "tags": [
+  "stone",
+  "wall"
+ ],
+ "size": [
+  1.4,
+  1.4
+ ],
+ "source": "matter/plaster/rough",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

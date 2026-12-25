@@ -20,7 +20,7 @@
  "from": "made",
  "uses": [
   "matter/cloth/hessian",
-  "matter/timber/worn"
+  "matter/timber/oak-worn"
  ],
  "recipe": "forge/assets/furniture.py",
  "seed": 405,

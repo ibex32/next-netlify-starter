@@ -1,0 +1,62 @@
+{
+ "id": "lamp-post-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "yard",
+ "seed": 29,
+ "options": {
+  "what": "post",
+  "H": 2.7,
+  "wonk": 1.0,
+  "wood": "timber/silver",
+  "moss": 0.5
+ },
+ "size": [
+  0.62,
+  3.73,
+  0.17
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 456,
+   "pieces": 3,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 48,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 36,
+   "pieces": 2,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 48,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.3,
+  "most": 2.7,
+  "worst": 6.4,
+  "false_most": 3.7
+ },
+ "matter": [
+  "iron/forged",
+  "timber/oak-silver",
+  "timber/silver"
+ ],
+ "lit": [],
+ "smoke": [],
+ "hooks": [
+  [
+   -0.34,
+   2.86,
+   -0.03
+  ]
+ ]
+}

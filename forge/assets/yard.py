@@ -1,9 +1,9 @@
-"""What gathers round a house: log piles, fences, carts, a well, a washing line. what=logs | wattle | rail | cart | well | line | trough"""
+"""What gathers round a house: log piles, fences, carts, a well, a washing line. what=logs | wattle | rail | cart | well | line | trough | post (a lamp post, arm towards -x, lamp hangs at 2.54 m)"""
 from forge.structure import *
 pick=lambda r,a:a[int(r.random()*len(a))%len(a)]; u=lambda r,a,b,q=2:round(float(a+(b-a)*r.random()),q)
 def life(r,what='logs'):
     L=dict(what=what,wood=pick(r,['timber/weathered','timber/silver']),wonk=u(r,.2,1),moss=u(r,0,.8))
-    L.update(dict(logs=lambda:dict(W=u(r,1.4,3.8),H=u(r,.6,1.7),roof=int(r.random()<.5)),wattle=lambda:dict(W=u(r,2.2,3.4),H=u(r,.75,1.25),gap=int(r.random()<.4)),rail=lambda:dict(W=u(r,2.6,3.6),H=u(r,.9,1.2),rails=2+int(r.random()*2),gap=int(r.random()<.35)),cart=lambda:dict(W=u(r,.85,1.15),D=u(r,1.5,2.1),size=u(r,.42,.62),load=int(r.random()<.6)),well=lambda:dict(size=u(r,.6,.85),H=u(r,.7,.95),cover=pick(r,['shingle','thatch'])),line=lambda:dict(W=u(r,3.2,5.),n=2+int(r.random()*4)),trough=lambda:dict(W=u(r,1.2,2.2)))[what]()); return L
+    L.update(dict(logs=lambda:dict(W=u(r,1.4,3.8),H=u(r,.6,1.7),roof=int(r.random()<.5)),wattle=lambda:dict(W=u(r,2.2,3.4),H=u(r,.75,1.25),gap=int(r.random()<.4)),rail=lambda:dict(W=u(r,2.6,3.6),H=u(r,.9,1.2),rails=2+int(r.random()*2),gap=int(r.random()<.35)),cart=lambda:dict(W=u(r,.85,1.15),D=u(r,1.5,2.1),size=u(r,.42,.62),load=int(r.random()<.6)),well=lambda:dict(size=u(r,.6,.85),H=u(r,.7,.95),cover=pick(r,['shingle','thatch'])),line=lambda:dict(W=u(r,3.2,5.),n=2+int(r.random()*4)),trough=lambda:dict(W=u(r,1.2,2.2)),post=lambda:dict(H=2.7))[what]()); return L
 def log(s,a,b,R,sd,k,bark='bark/oak'):
     a,b=V3(a),V3(b); d=(b-a).normalized(); x=d.orthogonal().normalized(); y=d.cross(x); L=(b-a).length; V=[];U=[]; q=s.p.random(k+2)
     P=[(x*math.cos(2*math.pi*(i+q[k])/k)+y*math.sin(2*math.pi*(i+q[k])/k))*R*(.82+.32*q[i]) for i in range(k)]; V=[a+p for p in P]+[b+p for p in P]; F=[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)]
@@ -91,3 +91,7 @@ def _line(s,wonk,W=4.,n=3):
 def _trough(s,wonk,W=1.6):
     for e in(-1,1): s.beam((-W/2,e*.24,.42),(W/2,e*.24,.42),.30,.06,s.wood,up=(0,e,.25),damp=.8,moss=.5*s.mo); s.beam((e*(W/2-.03),-.22,.42),(e*(W/2-.03),.22,.42),.28,.06,s.wood,up=(e,0,0),damp=.8); s.beam((e*W*.32,-.32,.12),(e*W*.32,.32,.12),.14,.22,s.wood,damp=1,moss=.4*s.mo)
     s.beam((-W/2,0,.28),(W/2,0,.28),.44,.05,s.wood,up=(0,0,1),damp=1); s.sheet('glass/dark',lambda a,b:(-W/2+.05+(W-.1)*a,-.2+.4*b,.46),1,1,1.)
+def _post(s,wonk,H=2.7):
+    q=s.p.random(4); lx,ly=(q[0]-.5)*.10*wonk,(q[1]-.5)*.10*wonk; z=H+.36
+    s.beam((0,0,-.5),(lx,ly,z+.16+.1*q[2]),.15,.14,s.wood,up=(0,1,0),damp=.35,moss=.4*s.mo); s.beam((lx+.12,ly,z),(-.46,ly,z+.02),.09,.10,s.wood,up=(0,0,1)); s.beam((lx-.02,ly,z-.42),(-.27,ly,z-.03),.055,.06,s.wood,up=(0,1,0))
+    s.t!='far' and s.beam((-.34,ly,z-.05),(-.34,ly,z-.20),.012,.012,'iron/forged',up=(0,1,0),ch=0,segs=1); s.hook((-.34,ly,z-.20))

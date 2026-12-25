@@ -17,6 +17,7 @@
  "licence": "ours",
  "from": "made",
  "uses": [
+  "matter/timber/oak-silver",
   "matter/timber/silver"
  ],
  "recipe": "forge/assets/yard.py",

@@ -21,7 +21,7 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 714,
+   "triangles": 858,
    "pieces": 2,
    "mb": 0.02
   },
@@ -43,8 +43,8 @@
  },
  "hit_strays_mm": {
   "typical": 1.2,
-  "most": 9.2,
-  "worst": 22.7,
+  "most": 9.1,
+  "worst": 23.4,
   "false_most": 12.7
  },
  "matter": [

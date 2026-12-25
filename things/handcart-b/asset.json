@@ -18,17 +18,17 @@
  "size": [
   1.59,
   1.25,
-  2.83
+  2.84
  ],
  "tiers": {
   "pc": {
-   "triangles": 1648,
-   "pieces": 2,
-   "mb": 0.1
+   "triangles": 3072,
+   "pieces": 3,
+   "mb": 0.14
   },
   "headset": {
    "triangles": 736,
-   "pieces": 2,
+   "pieces": 3,
    "mb": 0.05
   },
   "far": {
@@ -38,18 +38,19 @@
   },
   "hit": {
    "triangles": 536,
-   "pieces": 2,
+   "pieces": 3,
    "mb": 0.04
   }
  },
  "hit_strays_mm": {
-  "typical": 0.4,
-  "most": 12.8,
-  "worst": 41.4,
-  "false_most": 12.9
+  "typical": 0.9,
+  "most": 13.3,
+  "worst": 41.6,
+  "false_most": 12.1
  },
  "matter": [
   "timber/brown",
+  "timber/oak-silver",
   "timber/silver"
  ],
  "lit": [],

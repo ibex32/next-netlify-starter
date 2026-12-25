@@ -21,7 +21,7 @@
  "uses": [
   "matter/bark/oak",
   "matter/timber/brown",
-  "matter/timber/weathered"
+  "matter/timber/oak"
  ],
  "recipe": "forge/assets/yard.py",
  "seed": 242,

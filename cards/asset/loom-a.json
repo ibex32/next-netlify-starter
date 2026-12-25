@@ -14,14 +14,15 @@
  ],
  "files": "things/loom-a/",
  "grade": "pc",
- "state": "needs a look",
+ "state": "new",
  "licence": "ours",
  "from": "made",
  "uses": [
   "matter/clay/earthen",
   "matter/cloth/linen",
   "matter/cloth/wool",
-  "matter/timber/brown"
+  "matter/timber/brown",
+  "matter/timber/oak-brown"
  ],
  "recipe": "forge/assets/furniture.py",
  "seed": 377,

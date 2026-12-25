@@ -21,7 +21,7 @@
  "from": "made",
  "uses": [
   "matter/timber/brown",
-  "matter/timber/weathered"
+  "matter/timber/oak"
  ],
  "recipe": "forge/assets/palisade.py",
  "seed": 9,

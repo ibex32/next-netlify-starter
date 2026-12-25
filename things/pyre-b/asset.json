@@ -28,7 +28,7 @@
   "pc": {
    "triangles": 39358,
    "pieces": 8,
-   "mb": 1.1
+   "mb": 1.24
   },
   "headset": {
    "triangles": 4244,
@@ -48,8 +48,8 @@
  },
  "hit_strays_mm": {
   "typical": 2.6,
-  "most": 14.6,
-  "worst": 106.8,
+  "most": 13.7,
+  "worst": 139.5,
   "false_most": 11.6
  },
  "matter": [

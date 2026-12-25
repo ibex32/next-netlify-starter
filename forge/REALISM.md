@@ -18,8 +18,10 @@ Worked from the top by each shift. Add to it whenever something in a still gives
 - [ ] Thatch and slate at arm's length.
 - [ ] Nobody lives here. No people, animals or undead yet: needs Matt's say on how they look.
 - [ ] A bank wall stops dead at its ends. Want it to tumble away into loose stones.
-- [ ] Lamp posts are plain square planks with the board joints running across them. Want round, tarred, leaning posts with a proper bracket.
+- [x] Lamp posts are plain square planks with the board joints running across them. Want round, tarred, leaning posts with a proper bracket. Done 25 December: `lamp-post-a`, `lamp-post-b`.
 - [ ] Far off, the shingle roofs in shadow go one flat brown.
 - [ ] Inside: windows want a deep sill with something on it, and a glimpse of the village outside.
 - [ ] Inside: cobwebs, soot above the hearth, worn paths on the floor, crumbs, drips of wax on the table.
 - [ ] Inside: walls want one or two hung things that aren't shelves: tools, a coat, a braid of straw.
+- [ ] Plank backs, boarded doors and panelling still use the board picture. They want the form layer too.
+- [ ] Hearth hoods are one flat side sheet. Want thickness and a hand-smoothed edge.

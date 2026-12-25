@@ -3,7 +3,6 @@
  "kind": "structure",
  "state": "needs a look",
  "faults": [
-  "hit shape strays",
   "hit shape has extra bulk"
  ],
  "recipe": "furniture",
@@ -32,21 +31,21 @@
    "mb": 0.01
   },
   "far": {
-   "triangles": 2,
+   "triangles": 20,
    "pieces": 1,
    "mb": 0.0
   },
   "hit": {
-   "triangles": 2,
+   "triangles": 20,
    "pieces": 1,
    "mb": 0.0
   }
  },
  "hit_strays_mm": {
-  "typical": 4.2,
-  "most": 94.5,
-  "worst": 190.9,
-  "false_most": 102.1
+  "typical": 3.4,
+  "most": 7.6,
+  "worst": 46.0,
+  "false_most": 116.7
  },
  "matter": [
   "straw/loose"

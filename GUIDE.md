@@ -29,6 +29,16 @@ For any chat building a story or a game for Matt. Read this first, then use what
 - `world.smoke([[x, y, z], ...])`: chimney smoke. Houses list their chimneys in `asset.json` as `smoke`.
 - Lit windows show a room with depth. No setting needed.
 
+## Depth: nothing is a picture on a box
+Matt, 25 December: stone, timber and daub have depth, and that has to be solved low in the pyramid. Two layers now do it, so everything above gets it for nothing.
+
+- **Matter.** The blue of each `_orm` picture is the height of every point, and `relief` in `kit.json` says how deep that goes in metres. `python3 forge/relief.py` works it out for a new material. `world.js` uses it to make the surface shift, hide what is behind it and shadow itself. `openWorld(..., { steps: 8 })` for a phone, 14 for a PC, 0 for off.
+- **Form** (`forge/form.py`), between matter and part. In a recipe use `s.beam` (hewn, waney, tool-marked), `s.masonry` with `s.path` (stones laid one by one round corners), `s.slab`, `s.flags`. Never wrap a wall picture round a block. Beams want a jointless wood: `timber/oak` and its colours. Set `s.fine = True` for things seen at arm's length.
+- After changing a low layer: `python3 forge/again.py all` builds everything above it again, or name the recipes.
+
+## Your own feet
+`mechanics/gait.js` gives speed, head movement and the moment each foot lands from one clock. Play them with `kit.foot`, never `kit.play`: people tune out their own steps, so they are about a sixth as loud as anybody else's. Call `kit.warm('stone', 'step')` at the first touch, or the first step is late.
+
 ## The idea
 
 Four layers, in this order:

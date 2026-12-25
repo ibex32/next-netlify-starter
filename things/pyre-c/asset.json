@@ -26,9 +26,9 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 45308,
+   "triangles": 45364,
    "pieces": 5,
-   "mb": 1.18
+   "mb": 1.32
   },
   "headset": {
    "triangles": 4440,
@@ -47,10 +47,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 2.3,
-  "most": 9.2,
-  "worst": 97.6,
-  "false_most": 8.8
+  "typical": 2.4,
+  "most": 9.5,
+  "worst": 91.6,
+  "false_most": 9.0
  },
  "matter": [
   "ground/ash",

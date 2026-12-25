@@ -15,15 +15,15 @@
   "ajar": 0.0
  },
  "size": [
-  0.8,
+  0.79,
   0.92,
   0.39
  ],
  "tiers": {
   "pc": {
-   "triangles": 468,
+   "triangles": 1068,
    "pieces": 2,
-   "mb": 0.03
+   "mb": 0.04
   },
   "headset": {
    "triangles": 228,
@@ -42,10 +42,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 0.0,
+  "typical": 0.5,
   "most": 2.3,
-  "worst": 17.9,
-  "false_most": 1.9
+  "worst": 17.4,
+  "false_most": 2.0
  },
  "matter": [
   "iron/forged",

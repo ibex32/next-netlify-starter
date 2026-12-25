@@ -14,7 +14,7 @@ def build(s,gap=3.7,T=2.5,H=6.4):
                 for z0,z1 in ([(0,H)] if not(hole[0]<c<hole[1] and s.t!='far') else [(0,hole[2]),(hole[3],H)]): s.beam(o+dx*c+V3((0,0,z0-.05*s.r.random()*s.full))+out*.02,o+dx*(c+s.j(.006)*s.pc)+V3((0,0,z1))+out*.02,w-.008*s.full,.045,'timber/weathered',up=out,ch=.004,segs=1,damp=.6 if z0<.1 else 0,ends=s.full)
                 x+=w
             for q in range(1): k=s.p.random(); s.t!='far' and s.beam(o+dx*.15+V3((0,0,1.75))+out*.07,o+dx*(T-.15)+V3((0,0,3.2))+out*.07,.16,.09,up=out,segs=2) if k<.7 else None
-        roof(s,cx,-h-.35,h+.35,h,H,2.9,.05,over=.38,moss=.5); [gable(s,cx,y,o,h,H,2.9,.05,'lit' if (o<0 and sd<0) else 'dark') if 0 else s.add('timber/brown',[V3((cx-h,y,H-.05)),V3((cx+h,y,H-.05)),V3((cx,y,H+2.75))],[(0,1,2) if o<0 else (2,1,0)],[(0,0),(0,1.2),(1.4,.6)] if o<0 else [(1.4,.6),(0,1.2),(0,0)]) for y,o in((-h,-1),(h,1))]
+        s.wood=getattr(s,'wood','timber/weathered'); s.board='timber/brown'; s.mo=.5; s.cover=getattr(s,'cover','shingle'); s.patch=s.bald=0; roof(s,cx,-h-.35,h+.35,h,H,2.9,.05,over=.38); [gable(s,cx,y,o,h,H,2.9,.05,'lit' if (o<0 and sd<0) else 'dark') if 0 else s.add('timber/brown',[V3((cx-h,y,H-.05)),V3((cx+h,y,H-.05)),V3((cx,y,H+2.75))],[(0,1,2) if o<0 else (2,1,0)],[(0,0),(0,1.2),(1.4,.6)] if o<0 else [(1.4,.6),(0,1.2),(0,0)]) for y,o in((-h,-1),(h,1))]
     L=gap/2+.3
     for y in(-.95,.95): s.beam((-L,y,3.72),(L,y,3.72),.30,.36,segs=3); s.beam((-L,y*1.12,5.0),(L,y*1.12,5.0),.12,.12,segs=2)
     n=16 if s.full else 1

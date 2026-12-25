@@ -15,15 +15,15 @@
   "H": 0.753
  },
  "size": [
-  1.12,
+  1.13,
   0.76,
   0.62
  ],
  "tiers": {
   "pc": {
-   "triangles": 392,
+   "triangles": 952,
    "pieces": 1,
-   "mb": 0.02
+   "mb": 0.04
   },
   "headset": {
    "triangles": 168,
@@ -42,13 +42,13 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 0.0,
+  "typical": 0.3,
   "most": 4.0,
   "worst": 22.4,
-  "false_most": 2.0
+  "false_most": 1.9
  },
  "matter": [
-  "timber/walnut"
+  "timber/oak-dark"
  ],
  "tops": [
   [

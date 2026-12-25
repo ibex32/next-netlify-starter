@@ -20,6 +20,7 @@
  "uses": [
   "matter/bark/oak",
   "matter/timber/brown",
+  "matter/timber/oak",
   "matter/timber/weathered"
  ],
  "recipe": "forge/assets/yard.py",

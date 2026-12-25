@@ -1,19 +1,21 @@
 {
  "id": "palisade-b",
  "kind": "structure",
+ "state": "new",
+ "faults": [],
  "recipe": "palisade",
  "seed": 9,
  "options": {},
  "size": [
-  4.23,
+  4.27,
   6.03,
-  2.89
+  2.88
  ],
  "tiers": {
   "pc": {
-   "triangles": 1832,
+   "triangles": 10784,
    "pieces": 2,
-   "mb": 0.1
+   "mb": 0.3
   },
   "headset": {
    "triangles": 552,
@@ -32,14 +34,15 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 4.2,
-  "most": 43.4,
-  "worst": 66.5,
-  "false_most": 63.9
+  "typical": 6.5,
+  "most": 25.6,
+  "worst": 43.3,
+  "false_most": 26.3
  },
  "matter": [
   "timber/brown",
-  "timber/weathered"
+  "timber/oak"
  ],
- "lit": []
+ "lit": [],
+ "smoke": []
 }

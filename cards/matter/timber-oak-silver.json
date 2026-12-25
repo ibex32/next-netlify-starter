@@ -1,0 +1,19 @@
+{
+ "id": "matter/timber/oak-silver",
+ "level": "matter",
+ "name": "Silvered hewn oak",
+ "says": "hewn oak gone silver in the weather",
+ "aka": [],
+ "tags": [
+  "beam",
+  "house"
+ ],
+ "size": [
+  1.6,
+  1.6
+ ],
+ "source": "matter/timber/oak",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

@@ -18,7 +18,10 @@
  "from": "made",
  "uses": [
   "matter/rope/hemp",
-  "matter/stone/slates",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/face-warm",
+  "matter/timber/oak",
   "matter/timber/weathered"
  ],
  "recipe": "forge/assets/yard.py",

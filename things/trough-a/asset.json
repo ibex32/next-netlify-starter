@@ -13,40 +13,41 @@
   "W": 1.78
  },
  "size": [
-  1.79,
-  0.56,
+  1.78,
+  0.57,
   0.64
  ],
  "tiers": {
   "pc": {
-   "triangles": 310,
-   "pieces": 2,
+   "triangles": 454,
+   "pieces": 3,
    "mb": 0.02
   },
   "headset": {
    "triangles": 86,
-   "pieces": 2,
+   "pieces": 3,
    "mb": 0.01
   },
   "far": {
    "triangles": 86,
-   "pieces": 2,
+   "pieces": 3,
    "mb": 0.01
   },
   "hit": {
    "triangles": 86,
-   "pieces": 2,
+   "pieces": 3,
    "mb": 0.01
   }
  },
  "hit_strays_mm": {
-  "typical": 0.2,
-  "most": 3.9,
-  "worst": 8.4,
-  "false_most": 6.2
+  "typical": 0.4,
+  "most": 2.7,
+  "worst": 9.3,
+  "false_most": 2.9
  },
  "matter": [
   "glass/dark",
+  "timber/oak-silver",
   "timber/silver"
  ],
  "lit": [],

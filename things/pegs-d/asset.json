@@ -21,9 +21,9 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 2030,
+   "triangles": 2230,
    "pieces": 2,
-   "mb": 0.05
+   "mb": 0.06
   },
   "headset": {
    "triangles": 420,
@@ -43,13 +43,13 @@
  },
  "hit_strays_mm": {
   "typical": 2.8,
-  "most": 11.2,
-  "worst": 25.6,
+  "most": 11.4,
+  "worst": 24.9,
   "false_most": 22.4
  },
  "matter": [
   "cloth/hessian",
-  "timber/worn"
+  "timber/oak-worn"
  ],
  "lit": [],
  "smoke": [],

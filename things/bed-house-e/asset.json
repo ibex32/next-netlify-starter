@@ -22,9 +22,9 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 1772,
+   "triangles": 2428,
    "pieces": 4,
-   "mb": 0.05
+   "mb": 0.07
   },
   "headset": {
    "triangles": 554,
@@ -43,16 +43,16 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 1.7,
-  "most": 26.3,
-  "worst": 105.8,
+  "typical": 1.8,
+  "most": 25.6,
+  "worst": 108.7,
   "false_most": 38.7
  },
  "matter": [
   "cloth/linen",
   "cloth/wool",
   "straw/loose",
-  "timber/worn"
+  "timber/oak-worn"
  ],
  "tops": [
   [

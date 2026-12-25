@@ -21,7 +21,7 @@
   "matter/cloth/linen",
   "matter/cloth/wool",
   "matter/straw/loose",
-  "matter/timber/worn"
+  "matter/timber/oak-worn"
  ],
  "recipe": "forge/assets/furniture.py",
  "seed": 367,

@@ -1,10 +1,8 @@
 {
  "id": "loom-b",
  "kind": "structure",
- "state": "needs a look",
- "faults": [
-  "hit shape strays"
- ],
+ "state": "new",
+ "faults": [],
  "recipe": "furniture",
  "seed": 384,
  "options": {
@@ -19,40 +17,41 @@
  "size": [
   1.79,
   1.97,
-  0.4
+  0.41
  ],
  "tiers": {
   "pc": {
-   "triangles": 1448,
-   "pieces": 4,
-   "mb": 0.06
+   "triangles": 2256,
+   "pieces": 5,
+   "mb": 0.08
   },
   "headset": {
    "triangles": 1000,
-   "pieces": 4,
+   "pieces": 5,
    "mb": 0.04
   },
   "far": {
    "triangles": 496,
-   "pieces": 4,
+   "pieces": 5,
    "mb": 0.02
   },
   "hit": {
-   "triangles": 496,
-   "pieces": 4,
+   "triangles": 520,
+   "pieces": 5,
    "mb": 0.02
   }
  },
  "hit_strays_mm": {
-  "typical": 0.0,
-  "most": 127.7,
-  "worst": 282.6,
-  "false_most": 2.1
+  "typical": 0.1,
+  "most": 57.9,
+  "worst": 160.8,
+  "false_most": 7.1
  },
  "matter": [
   "clay/earthen",
   "cloth/linen",
   "cloth/madder",
+  "timber/oak",
   "timber/weathered"
  ],
  "lit": [],

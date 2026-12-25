@@ -1,0 +1,19 @@
+{
+ "id": "matter/stone/laid",
+ "level": "matter",
+ "name": "Laid stone, far off",
+ "says": "grey laid stone wall for the distance",
+ "aka": [],
+ "tags": [
+  "stone",
+  "wall"
+ ],
+ "size": [
+  2.5,
+  2.5
+ ],
+ "source": "matter/stone/slates",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

@@ -18,7 +18,7 @@
  "from": "made",
  "uses": [
   "matter/cloth/linen",
-  "matter/timber/walnut"
+  "matter/timber/oak-dark"
  ],
  "recipe": "forge/assets/furniture.py",
  "seed": 426,

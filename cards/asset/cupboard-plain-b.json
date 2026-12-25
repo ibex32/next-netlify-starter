@@ -14,12 +14,12 @@
  ],
  "files": "things/cupboard-plain-b/",
  "grade": "pc",
- "state": "needs a look",
+ "state": "new",
  "licence": "ours",
  "from": "made",
  "uses": [
   "matter/iron/forged",
-  "matter/timber/walnut"
+  "matter/timber/oak-dark"
  ],
  "recipe": "forge/assets/furniture.py",
  "seed": 379,

@@ -1,0 +1,34 @@
+{
+ "id": "asset/lamp-post-a",
+ "level": "asset",
+ "name": "Lamp post A",
+ "aka": [
+  "lantern post",
+  "street lamp"
+ ],
+ "says": "leaning oak post with a short arm, a brace and a hook for a lantern",
+ "tags": [
+  "village",
+  "street",
+  "light"
+ ],
+ "files": "things/lamp-post-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/timber/oak",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/yard.py",
+ "seed": 11,
+ "options": {
+  "what": "post",
+  "H": 2.7,
+  "wonk": 0.9,
+  "wood": "timber/weathered",
+  "moss": 0.3
+ }
+}

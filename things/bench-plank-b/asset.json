@@ -21,7 +21,7 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 140,
+   "triangles": 340,
    "pieces": 1,
    "mb": 0.01
   },
@@ -42,13 +42,13 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 0.3,
-  "most": 2.0,
+  "typical": 0.8,
+  "most": 2.3,
   "worst": 7.6,
-  "false_most": 2.4
+  "false_most": 2.3
  },
  "matter": [
-  "timber/worn"
+  "timber/oak-worn"
  ],
  "tops": [
   [

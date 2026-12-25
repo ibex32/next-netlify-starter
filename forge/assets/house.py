@@ -42,37 +42,34 @@ def wall(s,o,dx,out,W,H,holes=(),kind='daub',frame='square'):
                 k,k2,k3,k4,k5=dice[i]; busy=any(h[0]<b and h[1]>a for h in holes)
                 if mid and not any(h[0]<(a+b)/2<h[1] and h[2]<m<h[3] for h in holes): B((a+T/2,m),(b-T/2,m),w=.13,d=.030)
                 if k<brc and not busy:
-                    z0,z1=((T,m) if k2<.6 else (m,H-T)) if mid else (T,H-T); q=(a+.12,b-.12); q=q if k3<.5 else q[::-1]; B((q[0],z0+.02),(q[1],z1-.02),w=.12,h=.12,d=.022)
-                    if k4<crs: B((q[1],z0+.02),(q[0],z1-.02),w=.12,h=.11,d=.018)
+                    z0,z1=((T,m) if k2<.6 else (m,H-T)) if mid else (T,H-T); q=(a+.12,b-.12); q=q if k3<.5 else q[::-1]; B((q[0],z0+.02),(q[1],z1-.02),w=.12,h=.12,d=.066)
+                    if k4<crs: B((q[1],z0+.02),(q[0],z1-.02),w=.12,h=.11,d=.066)
     if boards:   # upright boards, uneven at the foot
         x=0
         while x<W-.02:
             w=min(W-x,.15+.15*s.r.random()) if not far else min(W-x,1.3); c=x+w/2; hh=[h for h in holes if h[0]<c<h[1]]; gone=s.full and s.r.random()<s.bald*.05
             for z0,z1 in ([(0.03,H-.05)] if not hh else [(.03,h[2]) for h in hh if h[2]>.1]+[(h[3],H-.05) for h in hh]): gone or s.beam(P(c,z0-s.r.random()*.09*s.full,.012+s.j(.008)*s.full),P(c+s.j(.012)*s.pc,z1,.012),w-.008,.035,s.board,up=out,ch=.004,segs=1,damp=.55 if z0<.1 else 0,ends=s.full,moss=.15*s.mo)
             x+=w
-    fill=STONE.get(kind) or (s.board if boards else WALLS[kind]); n=lambda L:max(1,int(L/(.24 if s.pc else .9))); amp=.030 if stone else .016
-    for i,(a,b) in enumerate(zip(X,X[1:]) if not stone else [(0,W)]):
+    pu=np.random.default_rng(int(s.seed*31+abs(s.off)*97)%99991).random((16,3)); fill=STONE.get(kind) or (s.board if boards else WALLS[kind]); n=lambda L:max(1,int(L/((.105 if s.fine else .16) if s.pc else .24 if s.fine and s.full else .9))); amp=.030 if stone else .010
+    for i,(a,b) in enumerate(zip(X,X[1:]) if not stone else []):
         cells=[(a,b,0,H)]
         for h in holes: cells=cut(cells,h)
         bare=not boards and not stone and dice[i,4]<s.bald*.28 and len(cells)==1      # the daub has come away here
         for a_,b_,c_,d_ in cells:
-            sd=s.r.random()*50; bul=.022 if s.full and not boards and not stone else 0
-            f=lambda q,v:P(a_+(b_-a_)*q,c_+(d_-c_)*v,(-.035 if not stone else .02)-.03*bare+bul*math.sin(math.pi*q)*math.sin(math.pi*v)+(noise.noise(V3(((a_+(b_-a_)*q)*2.6+sd,(c_+(d_-c_)*v)*2.6,sd)))*amp if s.pc and not boards and 0<q<1 and 0<v<1 else 0)); mo=s.mo
-            s.sheet('timber/brown' if bare else fill,f,1 if boards else n(b_-a_),1 if boards else n(d_-c_),2.5 if stone else 2.0,(lambda q,v:mo*max(0,.55-(c_+(d_-c_)*v)*.45)) if not boards else None,(lambda q,v:max(0,.8-(c_+(d_-c_)*v)*.55)+.25*(v>.9)),uvs=(a_/2.+s.off,c_/2.),rnd=.35+.3*(.5+s.tone))
+            sd=s.off+i*3.7; dq=lambda x,z:min(x-a-T/2,b-T/2-x,z-T,H-T-z); base=(-.035 if boards else .096)-.10*bare; pil=lambda x,z:(.016*(1-math.exp(-max(0,dq(x,z))/.055))-.014+.011*noise.noise(V3((x*2.1+sd,z*2.1,sd)))+.006*noise.noise(V3((x*6+sd,z*4.4,sd+3)))) if s.full and not boards and not bare else 0
+            f=lambda q,v:(lambda x,z:P(x,z,base+pil(x,z)))(a_+(b_-a_)*q,c_+(d_-c_)*v); mo=s.mo
+            s.sheet('timber/brown' if bare else fill,f,1 if boards else n(b_-a_),1 if boards else n(d_-c_),2.5 if stone else 2.0,(lambda q,v:mo*max(0,.55-(c_+(d_-c_)*v)*.45)) if not boards else None,(lambda q,v:max(0,.8-(c_+(d_-c_)*v)*.55)+.25*(v>.9)),uvs=((a_-a)/2.+pu[i%16,0]*5,c_/2.+pu[i%16,1]*5),rnd=.30+.3*(.5+s.tone)+.14*pu[i%16,2])
             if bare and s.full:      # and the sticks show
                 for j in range(int((d_-c_-.3)/.10)): z=c_+.2+j*.10; s.beam(P(a_+.06,z,-.040+.012*(j%2)),P(b_-.06,z+s.j(.03),-.040+.012*((j+1)%2)),.030,.022,'timber/brown',up=out,ch=0,segs=1,ends=False)
     if stone:
+        s.masonry(lambda l,z,d=0:P(l,z,.02+d),W,H,fill,course=(.13,.27),long_=(.20,.58),holes=[(max(0,h[0]-.03),min(W,h[1]+.03),h[2],h[3]+(.17 if h[4]!='door' else .05)) for h in holes],moss=lambda l,z:s.mo*max(0,.55-z*.45),damp=lambda l,z:max(0,.8-z*.55))
         for h in holes: h[4]!='door' and s.beam(P(h[0]-.2,h[3]+.09,.03),P(h[1]+.2,h[3]+.09,.03),.18,.22,wd,up=out)
-        if s.full:
-            for x in(.0,W):
-                z=.12
-                for j in range(int(H/.30)): s.block(P(x+(.10 if x==0 else -.10)*(1+j%2)*.8,z+j*.30,.0),*( (.26+.16*(j%2),.10,.27) if abs(dx.x)>.5 else (.10,.26+.16*(j%2),.27)),m=fill,rough=.015)
     for x0,x1,z0,z1,k in holes: (window if k not in('door','open') else door)(s,P,out,x0,x1,z0,z1,k)
 def reveal(s,P,x0,x1,z0,z1,d0,d1,m):
     for a,b in(((x0,z0),(x1,z0)),((x1,z0),(x1,z1)),((x1,z1),(x0,z1)),((x0,z1),(x0,z0))): s.sheet(m,lambda q,v,a=a,b=b:P(a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q,d1+(d0-d1)*v),1,1,2.,None,lambda q,v:.4)
 def window(s,P,out,x0,x1,z0,z1,k):
-    F=lambda a,b,w=.075,h=.12,d=.05:s.beam(P(*a,d),P(*b,d),w,h,s.wood,up=out,ch=.008,segs=1); IN=-.09
-    F((x0-.03,z0),(x1+.03,z0),.09,.20,.07); F((x0-.03,z1),(x1+.03,z1)); F((x0,z0),(x0,z1)); F((x1,z0),(x1,z1)); w=x1-x0; sh,two,hang,dq,sty,rm=s.p.random(6); drp=(dq-.5)*.07 if hang<.35 else 0
+    F=lambda a,b,w=.075,h=.12,d=.082:s.beam(P(*a,d),P(*b,d),w,h,s.wood,up=out,ch=.008,segs=1); IN=-.09
+    F((x0-.03,z0),(x1+.03,z0),.09,.20,.09); F((x0-.03,z1),(x1+.03,z1)); F((x0,z0),(x0,z1)); F((x1,z0),(x1,z1)); w=x1-x0; sh,two,hang,dq,sty,rm=s.p.random(6); drp=(dq-.5)*.07 if hang<.35 else 0
     if k=='shut':
         s.sheet(s.board,lambda q,v:P(x0+w*q,z0+(z1-z0)*v,-.02),1,1,1.8)
         if s.t!='far':
@@ -81,7 +78,7 @@ def window(s,P,out,x0,x1,z0,z1,k):
     if k=='lit': s.light(P((x0+x1)/2,(z0+z1)/2,.12))
     s.sheet('glass/lit' if k=='lit' else 'glass/dark',lambda q,v:P(x0+w*q,z0+(z1-z0)*v,IN),1,1,1.,uvs=(10*int(rm*60)+5-w/2,0))      # the whole tens say which room it is
     if s.full:
-        reveal(s,P,x0,x1,z0,z1,.0,IN,s.wood); F(((x0+x1)/2,z0),((x0+x1)/2,z1),.045,.06,IN+.03); H=z1-z0
+        reveal(s,P,x0,x1,z0,z1,.03,IN,s.wood); F(((x0+x1)/2,z0),((x0+x1)/2,z1),.045,.06,IN+.03); H=z1-z0
         if sty<.35: F((x0,z0+H*.52),(x1,z0+H*.52),.04,.05,IN+.03)
         elif s.pc:   # leaded panes, on the slant or square
             for half in(0,1):
@@ -206,7 +203,9 @@ def gable(s,cx,y,out,half,z,rise,win='dark',fill='boards'):
         ww=min(half-x,w*(.8+.4*s.r.random()) if s.full and fill=='boards' else w); c=x+ww/2; tp=top(c)-.12; b=z-.06-.05*s.r.random()*s.full
         for a,t in ([(b,tp)] if not(hole and hole[0]<c<hole[1]) or not s.full else [(b,hole[2]),(hole[3],tp)]):
             if t-a>.05:
-                if s.t in('far','hit') or fill!='boards':
+                if fill!='boards' and s.t!='far':
+                    h=(lambda q:top(q)-.06) if t==tp else (lambda q:t); k=(max(1,int(ww/.17)),max(1,int((max(h(x),h(x+ww))-a)/.2))) if s.pc else (1,1 if s.t=='hit' else 2); g=lambda q,v:(lambda X,z:V3((cx+X,y+out*(.078+(.012*noise.noise(V3((X*2.2+s.off,z*2.2,out)))+.005*noise.noise(V3((X*6,z*5,out+s.off))) if s.full else 0)),z)))(x+ww*q,a+(h(x+ww*q)-a)*v); s.sheet(m,g,*k,2.,None,lambda q,v:.15,flip=out>0,uvs=(x/2+s.off,a/2),rnd=.35+.3*(.5+s.tone))
+                elif s.t in('far','hit') or fill!='boards':
                     X0,X1=x,x+ww; lo=a; h=(lambda q:top(q)-.06) if t==tp else (lambda q:t); V=[V3((cx+X0,y,lo)),V3((cx+X1,y,lo)),V3((cx+X1,y,h(X1))),V3((cx+X0,y,h(X0)))]; q=[(X0/2,lo/2),(X1/2,lo/2),(X1/2,h(X1)/2),(X0/2,h(X0)/2)] if fill!='boards' else [(lo/2,X0/2),(lo/2,X1/2),(h(X1)/2,X1/2),(h(X0)/2,X0/2)]; s.add(s.board if fill=='boards' else m,V,[(0,1,2,3) if out<0 else (3,2,1,0)],q if out<0 else q[::-1],rnd=None if fill=='boards' else .35+.3*(.5+s.tone))
                 else: s.beam((cx+c,y,a),(cx+c+s.j(.006),y,t),ww-.008,.034,s.board,up=o,ch=.004,segs=1,damp=.15)
         x+=ww
@@ -218,16 +217,14 @@ def gable(s,cx,y,out,half,z,rise,win='dark',fill='boards'):
         if fill!='boards': [B((q*half,z+.1),(q*half,top(q*half)-.15),.14) for q in(-.62,-.30 if hole else -.33,.30 if hole else .33,.62)]; hole or B((0,z+.1),(0,z+rise-.2),.15); [B((q*half*.95,z+.1),(q*half*.62,top(q*half*.62)-.2),.12) for q in(-1,1)]
 def chimney(s,x,y,z0,z1,w=.85,d=.70,m='stone/slates',lit=True):
     n=lambda L:max(1,int(L/.22)) if s.pc else max(1,int(L/2.2)); sd=s.p.random()*30; c=[(-w/2,-d/2),(w/2,-d/2),(w/2,d/2),(-w/2,d/2)]; nk=.55
-    for i in range(4):
-        a,b=c[i],c[(i+1)%4]; o=((a[0]+b[0])/2/(w/2) if abs(a[0]-b[0])<.01 else 0,(a[1]+b[1])/2/(d/2) if abs(a[1]-b[1])<.01 else 0)
-        def f(q,v,a=a,b=b,o=o): k=1-.16*min(1,(v-nk)/.1) if v>nk else 1; p=V3((x+(a[0]+(b[0]-a[0])*q)*k,y+(a[1]+(b[1]-a[1])*q)*k,z0+(z1-z0)*v)); g=noise.noise(p*4.3+V3((sd,0,0)))*.028 if s.pc and 0<q<1 else 0; return p+V3((o[0]*g,o[1]*g,0))
-        s.sheet(m,f,n(math.dist(a,b)),n(z1-z0),2.5,lambda q,v:s.mo*(.5*(1-v)+.35*(v>.93)),lambda q,v:.5*(1-v),uvs=(i*.31+s.off,0))
+    Q,L,T=s.path(c,True); h=z1-z0
+    def P(l,g,e=0): k=1-.16*min(1,max(0,(g/h-nk)/.1)); p=Q(l,0,e); return V3((x+p.x*k,y+p.y*k,z0+g))
+    s.masonry(P,L,h,m,turns=T,closed=True,course=(.12,.24),long_=(.18,.46),moss=lambda l,g:s.mo*(.5*(1-g/h)+.35*(g>h*.93)),damp=lambda l,g:.5*(1-g/h),dark=lambda l,g:max(0,g/h-.86)*5)
     s.block((x,y,z1+.05),w*.98,d*1.02,.12,m=m,rough=.012,moss=.5*s.mo); [s.block((x+q*w*.27,y,z1+.19),w*.22,d*.7,.18,m=m,rough=.015) for q in(-1,1)]; s.block((x,y,z1+.31),w*.92,d*.96,.07,m=m,rough=.012,moss=.6*s.mo); lit and s.smokes((x,y,z1+.42))
 def foot(s,W,D,z,deep=.95):
-    x0,y0=-W/2,-D/2; n=lambda L:max(1,int(L/.25)) if s.pc else max(1,int(L/2.5)); sd=s.r.random()*40; c=[(x0-.06,y0-.06),(-x0+.06,y0-.06),(-x0+.06,-y0+.06),(x0-.06,-y0+.06)]
-    for i in range(4):
-        a,b=V3((*c[i],0)),V3((*c[(i+1)%4],0)); o=(b-a).cross(V3((0,0,1))).normalized(); s.sheet('stone/slates',lambda q,v,a=a,b=b,o=o:a.lerp(b,q)+V3((0,0,-deep+(z+deep+.02)*v))+o*(.05*(1-v)+(noise.noise(V3((q*(b-a).length*3,v*4,sd+i)))*.03 if s.pc and 0<q<1 else 0)),n((b-a).length),max(1,n(z+deep)),2.5,lambda q,v:s.mo*(.8*(1-v)+.2),lambda q,v:1-v*.6)
-    s.sheet('stone/slates',lambda q,v:V3((c[0][0]+(c[1][0]-c[0][0])*q,c[0][1]+(c[2][1]-c[0][1])*v,z+.018)),1,1,2.5)
+    x,y=W/2+.06,D/2+.06; P,L,T=s.path([(-x,-y),(x,-y),(x,y),(-x,y)],True); hh=z+deep+.02
+    s.masonry(lambda l,h,d=0:P(l,h-deep,d+.05*(1-h/hh)),L,hh,'stone/mossy' if s.mo>.5 else 'stone/slates',turns=T,closed=True,course=(.17,.34),long_=(.24,.72),proud=.040,moss=lambda l,h:s.mo*(.8*(1-h/hh)+.2),damp=lambda l,h:1-h/hh*.6)
+    s.sheet('stone/mortar',lambda q,v:V3((-x+2*x*q,-y+2*y*v,z+.018)),1,1,1.4)
 def piles(s,W,D,z,door):
     x0,y0=-W/2,-D/2; X=split(W,1.7); Y=split(D,1.8); w0=s.wood
     for x in X:

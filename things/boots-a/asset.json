@@ -21,12 +21,12 @@
   "pc": {
    "triangles": 832,
    "pieces": 1,
-   "mb": 0.05
+   "mb": 0.02
   },
   "headset": {
    "triangles": 336,
    "pieces": 1,
-   "mb": 0.02
+   "mb": 0.01
   },
   "far": {
    "triangles": 192,

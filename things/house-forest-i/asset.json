@@ -43,35 +43,35 @@
  "size": [
   6.69,
   8.52,
-  7.27
+  7.29
  ],
  "tiers": {
   "pc": {
-   "triangles": 15066,
-   "pieces": 8,
-   "mb": 0.79
+   "triangles": 44256,
+   "pieces": 12,
+   "mb": 1.28
   },
   "headset": {
-   "triangles": 2826,
-   "pieces": 8,
-   "mb": 0.18
+   "triangles": 2836,
+   "pieces": 11,
+   "mb": 0.15
   },
   "far": {
-   "triangles": 916,
-   "pieces": 6,
+   "triangles": 938,
+   "pieces": 9,
    "mb": 0.06
   },
   "hit": {
-   "triangles": 2592,
-   "pieces": 7,
-   "mb": 0.16
+   "triangles": 2654,
+   "pieces": 10,
+   "mb": 0.12
   }
  },
  "hit_strays_mm": {
-  "typical": 2.4,
-  "most": 18.0,
-  "worst": 285.5,
-  "false_most": 15.6
+  "typical": 3.6,
+  "most": 21.8,
+  "worst": 335.5,
+  "false_most": 15.1
  },
  "matter": [
   "glass/dark",
@@ -79,8 +79,12 @@
   "iron/forged",
   "plaster/rough",
   "roof/thatch",
-  "stone/slates",
+  "stone/face",
+  "stone/face-dark",
+  "stone/face-warm",
+  "stone/mortar",
   "timber/brown",
+  "timber/oak",
   "timber/weathered"
  ],
  "lit": [

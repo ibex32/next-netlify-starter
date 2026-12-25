@@ -18,9 +18,9 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 208,
+   "triangles": 328,
    "pieces": 2,
-   "mb": 0.01
+   "mb": 0.02
   },
   "headset": {
    "triangles": 96,
@@ -40,9 +40,9 @@
  },
  "hit_strays_mm": {
   "typical": 0.0,
-  "most": 2.8,
-  "worst": 5.0,
-  "false_most": 4.5
+  "most": 0.6,
+  "worst": 1.3,
+  "false_most": 1.0
  },
  "matter": [
   "rope/hemp",
