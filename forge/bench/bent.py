@@ -101,3 +101,4 @@ def tyre(s,c,R,w,ax=(1,0,0),m='rubber/tyre',hub=OL,k=16):
             for i in range(k): a=2*math.pi*i/k; V+=[c+M_@V3((math.cos(a)*r0,math.sin(a)*r0,z0)),c+M_@V3((math.cos(a)*r1,math.sin(a)*r1,z1))]
             for i in range(k): j=(i+1)%k; f=(2*i,2*j,2*j+1,2*i+1); F.append(f[::-1] if fl else f); u=[(i*R*.4,z0),((i+1)*R*.4,z0),((i+1)*R*.4,z1+abs(r1-r0)),(i*R*.4,z1+abs(r1-r0))]; U+=u[::-1] if fl else u
             s.add(mt,V,F,U,rnd=.4)
+import forge.bench as _b; __all__=[n for n,v in list(globals().items()) if n[0]!='_' and vars(_b).get(n) is not v]      # hand out only what is made here, so the order of imports cannot swap one tool for another

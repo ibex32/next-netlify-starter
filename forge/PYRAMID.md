@@ -19,8 +19,14 @@ Each layer is made only from the ones beneath it. Work from the bottom up. When 
 1. **An asset recipe only arranges.** It decides what kind of thing this is, how big, what it is made of and what has happened to it. The making is done by forms and parts.
 2. **Never your own version of something shared.** Look first: `python3 forge.py parts wheel`. If the part is not good enough, improve the part, so that everything gets better.
 3. **One recipe never borrows from another.** What two recipes need goes on the bench.
-4. **If nothing on the bench does the job, make the part first**, then the asset. Put it in `forge/bench/` with `@part(...)` above it. Every part has a `job`. A second part for a job that is taken needs a reason, written down.
+4. **If nothing on the bench does the job, make the part first**, then the asset. Put it in `forge/bench/` with `@part(...)` above it, and one example of it in `forge/bench/samples.py`. `python3 forge.py pyramid --try` builds every part on its own, so one that leans on something its first recipe did is caught. Every part has a `job`. A second part for a job that is taken needs a reason, written down.
 5. **Every asset says what it is made of.** The builder writes it into `asset.json` and the card by itself: `uses` (matter, finish, form, part) and `shared`, how much of what somebody made came from forms and parts.
+
+## What a recipe can set
+
+Parts obey these if the recipe sets them, and have sensible defaults if it does not: `s.wood`, `s.board`, `s.cover` (surfaces), `s.mo` (moss, 0 to 1), `s.bald` and `s.patch` (how much has gone, or been mended), `s.fine` (it will be seen at arm's length).
+
+## The check
 
 `python3 forge.py pyramid` checks all this, and `forge.py check` fails on anything new that breaks it. Old faults are listed in `forge/pyramid.json` under `owed`. Pay one off whenever you can. Never add to it, and never lower `shared_least`.
 

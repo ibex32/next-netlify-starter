@@ -114,3 +114,4 @@ def slates(s,surf,U0,U1,V0,V1,cu,cv,keep,m=SL,under=True,size=5.6,lift=.05):
             Q=[surf(a_,c)+n*(lift+.02+r[0]),surf(b_,c)+n*(lift+.02+r[1]),surf(b_,d+.03)+n*(lift+r[2]*.4),surf(a_,d+.03)+n*(lift+r[3]*.4)]; u=[(a_/size+s.off,c/size),(b_/size+s.off,c/size),(b_/size+s.off,d/size),(a_/size+s.off,d/size)]
             m and s.add(m,Q if right else Q[::-1],[(0,1,2,3)],u if right else u[::-1],rnd=.42+.2*s.r.random())
             if under: Q=[surf(a_,c),surf(b_,c),surf(b_,d),surf(a_,d)]; w=[(a_/2,c/2),(b_/2,c/2),(b_/2,d/2),(a_/2,d/2)]; s.add(TI,Q[::-1] if right else Q,[(0,1,2,3)],w[::-1] if right else w,rnd=.3,damp=.5)
+import forge.bench as _b; __all__=[n for n,v in list(globals().items()) if n[0]!='_' and vars(_b).get(n) is not v]      # hand out only what is made here, so the order of imports cannot swap one tool for another

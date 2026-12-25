@@ -5,6 +5,7 @@ SIZE.update({PT:1.,'roof/thatch':5.,'ground/forest':2.35})
 @part('moss-curtain','hanging moss','Hanging moss','a curtain of hanging moss along any line',['beard'],['moss', 'forest'])
 def curtain(s,P,r,full=1.,floor=0.,long=1.):
     """hangs moss under a limb. P: (point, thickness) along it"""
+    if s.t=='hit': return      # it is soft: you walk through it
     step={'master':.16,'pc':.125,'headset':.24,'far':.62}[s.t]/max(.2,full); big={'master':1.,'pc':1.,'headset':1.15,'far':1.5}[s.t]; n_,fold=(4,.22) if s.t in('master','pc') else(2,0) if s.t=='headset' else(1,0); t=step*r.random(); run=0.; ph=r.random()*50
     for (a,ra),(b,rb) in zip(P,P[1:]):
         l=(b-a).length; d=(b-a).normalized()
@@ -108,3 +109,4 @@ def log(s,a,b,R,sd,k,bark='bark/oak'):
     for i in range(k): U+=[(i*R*.8+sd,sd),((i+1)*R*.8+sd,sd),((i+1)*R*.8+sd,sd+L),(i*R*.8+sd,sd+L)]
     s.add(bark,V,F,U,damp=.2,moss=.35*s.mo*max(0,s.r.random()-.3)); 
     for c,fl in((P,1),(P,0)): o=a if fl else b; f=tuple(range(k)); s.add('timber/brown',[o+p for p in c],[f[::-1] if fl else f],[((p.dot(x))/.9+sd,(p.dot(y))/.9+sd) for p in (c[::-1] if fl else c)])
+import forge.bench as _b; __all__=[n for n,v in list(globals().items()) if n[0]!='_' and vars(_b).get(n) is not v]      # hand out only what is made here, so the order of imports cannot swap one tool for another

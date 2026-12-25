@@ -187,3 +187,4 @@ def chimney(s,x,y,z0,z1,w=.85,d=.70,m='stone/slates',lit=True):
     def P(l,g,e=0): k=1-.16*min(1,max(0,(g/h-nk)/.1)); p=Q(l,0,e); return V3((x+p.x*k,y+p.y*k,z0+g))
     s.masonry(P,L,h,m,turns=T,closed=True,course=(.12,.24),long_=(.18,.46),moss=lambda l,g:s.mo*(.5*(1-g/h)+.35*(g>h*.93)),damp=lambda l,g:.5*(1-g/h),dark=lambda l,g:max(0,g/h-.86)*5)
     s.block((x,y,z1+.05),w*.98,d*1.02,.12,m=m,rough=.012,moss=.5*s.mo); [s.block((x+q*w*.27,y,z1+.19),w*.22,d*.7,.18,m=m,rough=.015) for q in(-1,1)]; s.block((x,y,z1+.31),w*.92,d*.96,.07,m=m,rough=.012,moss=.6*s.mo); lit and s.smokes((x,y,z1+.42))
+import forge.bench as _b; __all__=[n for n,v in list(globals().items()) if n[0]!='_' and vars(_b).get(n) is not v]      # hand out only what is made here, so the order of imports cannot swap one tool for another

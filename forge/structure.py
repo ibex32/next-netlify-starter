@@ -13,11 +13,12 @@ def mark(uid,f):
     return w
 PLANKS={'timber/weathered':(9,.057,2.0),'timber/silver':(9,.057,2.0),'timber/brown':(13,.038,1.8)}     # boards in the picture, where the first starts, metres across
 class S(Form):
-    """collects pieces by material. t is the tier being built; every piece gets its own random number so no two boards match"""
+    """collects pieces by material. t is the tier being built; every piece gets its own random number so no two boards match.
+    A recipe may set these, and the parts it borrows obey them: wood, board, cover (surfaces), mo (moss), bald and patch (how much has gone or been mended), fine (seen at arm's length), lod"""
     def __init__(s,t,seed):
         # p decides what gets built, and is asked the same questions in every version. r is only for decoration
         noise.seed_set(1)      # Blender seeds its noise from the clock when it starts: without this the same seed grew a different tree each time
-        s.t=t; s.seed=seed; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.smoke=[]; s.hooks=[]; s.tops=[]; s.flames=[]; s.room=None; s.off=float(np.random.default_rng(seed+2000).random()*90); s.M=None; s.tone=0.; s.used={}; s.deep=0; s.area={}; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
+        s.t=t; s.seed=seed; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.smoke=[]; s.hooks=[]; s.tops=[]; s.flames=[]; s.room=None; s.off=float(np.random.default_rng(seed+2000).random()*90); s.M=None; s.tone=0.; s.used={}; s.deep=0; s.area={}; s.lod=1.; s.wood='timber/weathered'; s.board='timber/brown'; s.mo=.3; s.bald=s.patch=0.; s.cover='shingle'; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
     @contextmanager
     def at(s,p,turn=0):
         """with s.at((x,y,z),degrees): everything built inside is moved and turned. off shifts the noise, so no two pieces share a pattern"""
@@ -249,11 +250,14 @@ def layers(s):
         if m.startswith(JUDGED): a+=x; b+=x*sh
     fin=[f for f,k in(('finish/moss','M'),('finish/damp','D')) if any(max(G[k],default=0)>.05 for G in s.g.values())]
     return dict(uses=sorted(set(s.used))+fin,shared=round(100*b/a) if a>.0005 else None)
+def nearest(s):
+    """a part may wear a surface only a game has. On the shelf it takes the nearest one we do have. Anything else the kit does not know is a fault"""
+    from forge.bench import shelve; K=json.load(open(ROOT+'kit.json'))['matter']; has=lambda m:m.startswith(('glass/','bark/twig')) or m.split('/',1)[1] in K.get(m.split('/')[0],{}).get('looks',{}); shelve(s,[m for m in s.g if not has(m)]); return [m for m in s.g if not has(m)]
 def run(recipe,id_,seed=1,**kw):
     R=import_module('forge.assets.'+recipe.replace('-','_')); D=ROOT+f'things/{id_}/'; os.makedirs(D,exist_ok=True); out={}; T0=time.time(); keep={}
     soft=getattr(R,'SOFT',False); hs=None      # a soft thing bends out of the way, so it has no hit shape
     for t in('pc','headset','far') if soft else('pc','headset','far','hit'):
-        fresh(); s=S(t,seed); R.build(s,**kw); right_way(s); O=objects(s); smooth(O); getattr(R,'ROUND',0) and t!='hit' and soften(O,R.ROUND)
+        fresh(); s=S(t,seed); R.build(s,**kw); odd=nearest(s); right_way(s); O=objects(s); smooth(O); getattr(R,'ROUND',0) and t!='hit' and soften(O,R.ROUND)
         if t=='pc': lay_=layers(s); keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks,x={k:v for k,v in(('tops',s.tops),('flames',s.flames),('room',s.room),('home',getattr(s,'home',None))) if v})
         if t!='hit':
             shade(O,rays=40 if t=='pc' else 32)
@@ -263,7 +267,7 @@ def run(recipe,id_,seed=1,**kw):
         if t=='hit': s2=S('pc',seed); s2.g=keep['g']; A=objects(s2,'pc:'); hs=stray({k:v for k,v in A.items()},O)
         n=tris(O); mb=export(O,D+t+'.glb'); out[t]=dict(triangles=sum(n.values()),pieces=len(n),mb=mb); print(id_,t,sum(n.values()),n,round(time.time()-T0),'s',flush=True)
         if t=='pc': P=np.array([v for g in s.g.values() for v in g['V']]); size=[round(float(x),2) for x in np.ptp(P,axis=0)[[0,2,1]]]
-    faults=[m for m,b in(('hit shape strays',hs and(hs['most']>70 or hs['worst']>900)),('hit shape has extra bulk',hs and hs['false_most']>80),('too heavy for a PC',out['pc']['triangles']>210000),('too heavy for a headset',out['headset']['triangles']>head_limit(size)),('nothing there',out['pc']['triangles']<50),('stands in the wrong place',abs(size[0])>40 or size[1]>45)) if b]
+    faults=[m for m,b in(('hit shape strays',hs and(hs['most']>70 or hs['worst']>900)),('hit shape has extra bulk',hs and hs['false_most']>80),('too heavy for a PC',out['pc']['triangles']>210000),('too heavy for a headset',out['headset']['triangles']>head_limit(size)),('wears a surface the kit does not have: '+', '.join(odd),odd),('nothing there',out['pc']['triangles']<50),('stands in the wrong place',abs(size[0])>40 or size[1]>45)) if b]
     if faults: print(id_,'NEEDS A LOOK:',faults,flush=True)
     json.dump(dict(id=id_,kind='structure',state='needs a look' if faults else 'new',faults=faults,recipe=recipe,seed=seed,options=kw,size=size,tiers=out,**(dict(soft=True) if soft else dict(hit_strays_mm=hs)),matter=sorted(keep['g']),**lay_,**keep['x'],lit=keep['lit'],smoke=keep['smoke'],**(dict(hooks=keep['hooks']) if keep['hooks'] else {})),open(D+'asset.json','w'),indent=1); print(id_,'hit strays (mm)',hs,flush=True); return out
 if __name__=='__main__':

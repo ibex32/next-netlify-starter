@@ -108,6 +108,7 @@ For the next shift:
 For the next shift:
 - **Parts before assets.** `python3 forge.py parts <word>` first. If a part is missing, make it on the bench with `@part(...)`, look at it, then write the recipe that uses it.
 - `forge/assets/wright.py` and `facing.py` have gone: they are `forge/bench/wright.py`, `stone.py` and `roof.py`. Moss, limbs, turf, straw and logs are in `growth.py`; wire, webbing, tins and tyres in `bent.py`; windows, doors, gables and ironwork in `wall.py`.
+- A rehearsal of a shift from a clean copy found that three parts did not work outside their old recipes. All 51 now build on their own in every version, and `check` tries them each time.
 - 49 old debts are in `forge/pyramid.json`. Pay one off each shift. Best first: `pyre.stone`, which clears seven pyres at once.
 - Matt has not chosen between the stoneworks. Do not restyle them or add another.
 - The check found a real fault on its first day: shared slates had no underside in the headset version. Mend faults like that in the part.

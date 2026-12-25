@@ -2,6 +2,7 @@
   python3 forge/pyramid.py                  what breaks it: run by forge.py check
   python3 forge/pyramid.py wall-field-a     one or more assets: which layers built them
   python3 forge/pyramid.py --parts [word]   everything on the bench, by the job it does
+  python3 forge/pyramid.py --try            builds every part on its own, in every version
   python3 forge/pyramid.py --fill [recipe]  works out what each asset uses again, without touching its shape. Do this after renaming or moving a part
 Three rules. A recipe never borrows from another recipe: what two need goes on the bench. A recipe never makes its own version of something on the bench.
 And most of what somebody made (stone, timber, roof, iron, plaster, clay, rope, cloth, by area) comes from forms and parts."""
@@ -42,6 +43,22 @@ def main(a):
     if paid: json.dump(LAW,open(F,'w'),indent=1,ensure_ascii=False); print('paid off:',', '.join(paid))      # a debt that has been paid cannot be run up again
     for k,w in new: print(f'BREAKS THE PYRAMID  {k}: {w}')
     S=[A['shared'] for A in things.values() if A.get('shared') is not None]; print(f'pyramid: {len(S)} built things, half of them {sorted(S)[len(S)//2] if S else 0}% shared or more; {len(O)} owed, {len(new)} new'); return 1 if new else 0
+def try_all():
+    """builds every part on its own in every version. A part must not lean on anything its first recipe did"""
+    from forge.bench import everything; from forge.bench.samples import SAMPLES; from forge.structure import S,fresh,nearest
+    P=everything(); bad=0
+    for i in P:
+        if i not in SAMPLES: print(f'CANNOT BE TRIED  part/{i}: add an example to forge/bench/samples.py'); bad+=1; continue
+        n={}
+        for t in('pc','headset','far','hit'):
+            fresh(); s=S(t,7)
+            try:
+                SAMPLES[i](s); odd=nearest(s); n[t]=sum(len(f)-2 for g in s.g.values() for f in g['F'])
+                if odd: raise ValueError('wears a surface the kit does not have: '+', '.join(odd))
+            except Exception as e: print(f'DOES NOT STAND ALONE  part/{i} ({t}): {type(e).__name__} {str(e)[:120]}'); bad+=1; break
+        else:
+            if not n['pc'] or f'part/{i}' not in s.used: print(f'MAKES NOTHING  part/{i}: {n}'); bad+=1
+    print(f'parts: {len(P)} on the bench, {len(P)-bad} stand on their own'); return bad
 def parts(q=''):
     from forge.bench import everything
     for l,L in(('form',FORMS),('part',everything().values())):
@@ -75,4 +92,4 @@ def fill(only=()):
     [print('COULD NOT BUILD',i,e) for i,e in L if e]; print(len(L),'assets say what they use'); return any(e for _,e in L)
 if __name__=='__main__':
     a=sys.argv[1:]
-    sys.exit(parts(' '.join(x for x in a if x!='--parts')) if '--parts' in a else fill([x for x in a if x!='--fill']) if '--fill' in a else main(a))
+    sys.exit(parts(' '.join(x for x in a if x!='--parts')) if '--parts' in a else try_all() if '--try' in a else fill([x for x in a if x!='--fill']) if '--fill' in a else main(a))

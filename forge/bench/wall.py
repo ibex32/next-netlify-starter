@@ -156,7 +156,7 @@ def planks(s,A,B,H,out,m=TI,w=.16,gone=0,bat=2,th=.03,dy=0):
         c=A+d*L*(i+.5)/n; short=.35*q[i,2] if q[i,1]<gone*1.4 else 0; s.beam(c+up*.01,c+up*(H-short*H+.02*q[i,2]),L/n-.008,th,m,up=out,ch=.003,segs=1,damp=.4)
     if s.t!='far':
         for k in range(bat): z=H*(k+.5)/bat; s.beam(A+out*(th*.5+.014)+up*z,B+out*(th*.5+.014)+up*(z+.02*(k%2)),.12,.028,m,up=out,ch=.003,segs=1)
-BASE=lambda P,x,z,out:P.o+P.dx*x+V3((0,0,z))
+BASE=lambda P,x,z,out:P.o+P.dx*x+V3((0,0,z)) if hasattr(P,'o') else P(x,z,0)      # the flat of the wall, without its bulges
 @part('window-farm','stone-framed farm window','Farm window','a 19th to 20th century casement in a dressed stone surround with painted shutters',['shutters'],['window', 'farm'])
 def farmwin(s,P,x0,x1,z0,z1,out,dx,mode,rm=0):
     out,dx=V3(out),V3(dx); surround(s,P,x0,x1,z0,z1,out); g=lambda x,z,d:P(x,z,1)*0+BASE(P,x,z,out)+out*d; w=x1-x0
@@ -172,3 +172,4 @@ def farmwin(s,P,x0,x1,z0,z1,out,dx,mode,rm=0):
         for sg,x,k in((-1,x0,q[0]),(1,x1,q[1])):
             if k<(.45 if broken else .06): continue
             sw=.03+.25*(q[2] if sg>0 else q[3])*(1 if broken else .5); dz=-.12*(k<.6 and broken); planks(s,g(x+sg*.05,z0-.02+dz,.06),g(x+sg*(.05+w/2),z0-.02+dz*2.2,.06+sw),H,out,m='timber/shutter',w=.13,gone=.12*broken)
+import forge.bench as _b; __all__=[n for n,v in list(globals().items()) if n[0]!='_' and vars(_b).get(n) is not v]      # hand out only what is made here, so the order of imports cannot swap one tool for another

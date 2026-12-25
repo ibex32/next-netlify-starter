@@ -1,7 +1,7 @@
 """Trees that grew somewhere hard. The limbs are grown first, then fused into one skin, so a branch leaves the trunk as a branch does.
 kind=oak: old, leaning, roots like hands. kind=fen: thin drowned alder, several stems, standing on its roots. kind=mast: straight dead conifer for the deep wood.
 kind=fir: living dark fir, boughs drooping in tiers; bare=.3 is how far up the living boughs start. leaf=oak or oak-brown puts leaves on an oak; full=.6 thins them. beard=1 hangs curtains of moss under the limbs"""
-from forge.structure import *; from forge.bench.growth import *
+from forge.bench import *; from forge.bench.growth import *
 KIND=dict(oak=dict(h=7.5,r=.62,stems=1,lean=.30,roots=10,rl=3.4,forks=4,limb=5.2,twigs=3,curl=.55,flute=.17,moss=.95),
  fen=dict(h=6.5,r=.17,stems=3,lean=.38,roots=9,rl=1.3,forks=5,limb=2.5,twigs=3,curl=.35,flute=.06,moss=.35),
  mast=dict(h=19.,r=.34,stems=1,lean=.06,roots=6,rl=1.2,forks=16,limb=2.3,twigs=1,curl=.10,flute=.07,moss=.45),

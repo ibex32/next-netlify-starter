@@ -9,7 +9,7 @@ def make(*a): return py('structure.py',*a) or py('picture.py',a[1])
 def check(*a):
     py('cards.py'); py('props.py'); py('small.py'); sp.call(['node','forge/fast.mjs']); py('find.py','--build','ours'); bad=sp.call([sys.executable,'soundforge/voices.py'])
     for t in('solid','sound','voice','mechanics','dress','fit'): bad|=sp.call(['node',f'test/{t}.test.mjs'])
-    return bad|sp.call([sys.executable,'forge/floor.py'])|sp.call([sys.executable,'forge/daylight.py','--changed'])|sp.call([sys.executable,'forge/pyramid.py'])
+    return bad|sp.call([sys.executable,'forge/floor.py'])|sp.call([sys.executable,'forge/daylight.py','--changed'])|sp.call([sys.executable,'forge/pyramid.py'])|sp.call([sys.executable,'forge/pyramid.py','--try'])
 def save(*a):
     g=lambda *x,**k:sp.run(['git',*x],text=True,capture_output=True,**k)
     if g('branch','--show-current').stdout.strip()!='kit': print('not on the kit branch: nothing pushed'); return 1
