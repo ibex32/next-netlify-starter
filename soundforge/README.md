@@ -11,9 +11,13 @@ Makes sounds for a thing from real CC0 recordings, and keeps every stage so a fa
 
 Needs: `pip install torch transformers librosa soundfile scipy matplotlib` and ffmpeg. Recordings and models are fetched when first wanted. Working files go in `/tmp/soundforge` (`SF_TMP`). Plans that made it are in `plans/`, finished takes in `sounds/gatehouse/`.
 
-State: Matt has chosen, blind, the two chains and the gate opening and shutting, 25 December 2026 (`ears.json`). The other six pass the critic but he has not judged them. Creaks that hold a steady note sound like cellos: leave them out. That the dead are silent at the gate is PROPOSED, not canon.
+State: Matt has chosen, blind, the two chains, the gate opening and shutting, and the patrol, 25 December 2026 (`ears.json`). He called the bar fake; it is being remade. The other four pass the critic but he has not judged them. Creaks that hold a steady note sound like cellos: leave them out. That the dead are silent at the gate is PROPOSED, not canon.
 
 **His ears outrank the critic.** It preferred the chain he did not, and marked down the one he called excellent. Judge a sound in its moment: one chain suited a gate opening, the other a gate closing.
+
+**Matt's bass rule:** bass makes a blow real, and it has to hang on. Measure with `remix.linger()`: aim for the low end of a landing, slam or boot to take 150 ms or more to fall 10 dB. Not for chains or creaks. Still being tested.
+
+**Footsteps:** keep one real walk in its own rhythm. Reshuffled or evenly spaced steps lost.
 
 Three ways to make a sound: `remix.py` (one or two excellent recordings, lowered and joined; the one he chose), `loop.py` (searched, layered and judged), `synth.py` (experimental: built from physics, or real clinks moved by physics; not yet good enough).
 

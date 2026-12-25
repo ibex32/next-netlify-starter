@@ -57,7 +57,7 @@
    "stiff_wind": 131
   },
   "critic": "pass",
-  "matt": "not judged yet",
+  "matt": "fake. Do not use: a new one is being tested",
   "made_from": [
    "fsd50k/104008.wav",
    "fsd50k/386111.wav",
@@ -69,24 +69,42 @@
  },
  {
   "id": "step",
-  "says": "One boot on the boards of the guard walk",
+  "says": "Boots on the boards overhead: ten steps of one real walk",
   "files": [
    "step-1.mp3",
    "step-2.mp3",
    "step-3.mp3",
-   "step-4.mp3"
+   "step-4.mp3",
+   "step-5.mp3",
+   "step-6.mp3",
+   "step-7.mp3",
+   "step-8.mp3",
+   "step-9.mp3",
+   "step-10.mp3"
   ],
   "loop": false,
-  "db_at_1m": 70,
+  "db_at_1m": 75,
   "heard_to_m": {
    "still_night": 82,
    "stiff_wind": 30
   },
-  "critic": "pass",
-  "matt": "not judged yet",
+  "matt": "excellent, blind, in the scene",
   "made_from": [
-   "fsd50k/388509.wav"
-  ]
+   "fsd50k/275252.wav"
+  ],
+  "starts_at": [
+   0.0,
+   0.654,
+   1.396,
+   2.072,
+   2.704,
+   3.599,
+   4.231,
+   4.885,
+   5.54,
+   6.238
+  ],
+  "use": "Play in order at these times, for the walker's own rhythm. Do not space them evenly."
  },
  {
   "id": "touch",

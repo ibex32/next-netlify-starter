@@ -49,6 +49,40 @@
   },
   {
    "note": "He said \"3 is the winner\" of two sets of four. Read as both; not confirmed."
+  },
+  {
+   "sound": "bar-drop, four versions",
+   "verdict": "fake, all four",
+   "fits": "the oak bar into iron",
+   "low_end_lasts_ms": [
+    110,
+    40,
+    200,
+    40
+   ],
+   "date": "2026-12-25",
+   "blind": true
+  },
+  {
+   "sound": "step (dock)",
+   "verdict": "excellent",
+   "fits": "a guard overhead",
+   "how": "one real walk on a wooden dock, lowered, in its own rhythm",
+   "low_end_lasts_ms": 270,
+   "date": "2026-12-25",
+   "blind": true,
+   "against": {
+    "heel and toe": "good",
+    "boot and boards": "too light",
+    "first version": "too light"
+   }
+  }
+ ],
+ "rules": [
+  {
+   "rule": "Bass makes it real",
+   "by": "Matt, 25 December 2026",
+   "measured": "What counts is bass that hangs on: in impacts he liked the low end takes about 270 to 300 ms to fall 10 dB, in those he called light or fake usually 40 to 110. Not yet proven, and not a rule for chains or creaks: his chain has almost none. Measure with remix.linger()."
   }
  ]
 }
