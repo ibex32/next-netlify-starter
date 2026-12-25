@@ -1,8 +1,9 @@
 const closeBy=(x,z)=>x*x+z*z<30*30;      // near enough to count the sides
 // The barn west of the north road, the house across from it. [x, z, half width, half depth, turn]
-const FARM={barn:[-13,-59,5.6,4.3,0],house:[17.5,-62.5,5.8,3.5,-.16],sty:[8.6,-71.5,2.2,1.25,1.2],yard:[14.5,-54.5,5.5,3,0]};
-function inVill(x,z){ return z<-74&&z>-124&&Math.abs(x-43)<14+(-74-z)*.36; }      // open fields up to the village on the far ridge
-function inFarm(x,z,m){ for(const k in FARM){ const [X,Z,w,d,a]=FARM[k], c=Math.cos(a),s=Math.sin(a), u=(x-X)*c-(z-Z)*s, v=(x-X)*s+(z-Z)*c; if(Math.abs(u)<w+m&&Math.abs(v)<d+m) return true; } return false; }
+const FARM={barn:[-13,-59,5.6,4.3,0],house:[17.5,-62.5,5.8,3.5,-.16],sty:[12.8,-72.2,2.2,1.25,1.2],yard:[14.5,-54.5,5.5,3,0]};
+const VHS=[[47.5,-107.2,11.7],[57.8,-105.3,5.8],[36.7,-109.1,6.4],[18.8,-103.3,8.7],[26.1,-102.8,5.3],[4.9,-110.9,8.0],[25.3,-119.9,9.5],[9.1,-122.7,8.3],[11.8,-129.2,5.3],[66.1,-92.6,8.5],[83.6,-93.5,9.8],[72.0,-110.9,7.8],[75.1,-116.5,5.2],[87.3,-111.1,8.5],[47.2,-92.0,8.9],[70.2,-123.4,7.4],[75.8,-125.9,5.0],[54.6,-121.6,8.2]];
+function inVill(x,z){ return VHS.some(h=>(h[0]-x)**2+(h[1]-z)**2<h[2]*h[2])||z<-74&&z>-124&&Math.abs(x-43)<14+(-74-z)*.36; }      // open fields up to the village on the far ridge
+function inFarm(x,z,m,built){ for(const k in FARM){ if(built&&k==='yard') continue; const [X,Z,w,d,a]=FARM[k], c=Math.cos(a),s=Math.sin(a), u=(x-X)*c-(z-Z)*s, v=(x-X)*s+(z-Z)*c; if(Math.abs(u)<w+m&&Math.abs(v)<d+m) return true; } return false; }
 // ================= the forest =================
 const paint=(w,h,f)=>{ const c=canvasTex(w,h,f); c.draw(); return c.t; };
 const RND=seeded(4411), HILL=(x,z)=>Math.hypot(x/1.12,(z-4));
@@ -20,7 +21,7 @@ const TREES=[];
   // a few of our own on the hill: enough to hide behind, enough for a shell to burst in
   for(const [x,z,k] of [[-6,-13,6],[6,1.5,2],[-12,-1,0],[13,-1,2],[-5,11,1],[10,12,6],[-19,1,2],[2,23,1],[20,2,3],[-12,12,2],[14,-11,6],[-14,-14,4],[-1,-17,3]]) TREES.push({x,z,k,s:1,a:RND(6.28),own:1});
   for(let i=0;i<330;i++){ const x=RND(-75,75),z=RND(-85,75); if(HILL(x,z)<17||bil(RD_,x,z)>0||Math.hypot(x-JX,z-JZ)<15||near(x,z,1.6)||segD(x,z,ROADS[1])[0]<5||inFarm(x,z,1.2)) continue; TREES.push({x,z,k:5,s:RND(.25,.62),a:RND(6.28),low:1}); } }
-for(let i=TREES.length-1;i>=0;i--) if(inVill(TREES[i].x,TREES[i].z)&&!TREES[i].low) TREES.splice(i,1);      // cleared after the wood is grown, so every other tree stays where it was
+for(let i=TREES.length-1;i>=0;i--) if(inVill(TREES[i].x,TREES[i].z)&&(!TREES[i].low||VHS.some(h=>Math.hypot(h[0]-TREES[i].x,h[1]-TREES[i].z)<h[2]))) TREES.splice(i,1);      // cleared after the wood is grown, so every other tree stays where it was
 for(const t of TREES){ const q=Math.abs(Math.sin(t.x*12.9898+t.z*78.233)*43758.5453)%1, near_=HILL(t.x,t.z)<46; if(t.k<3){ if(near_) t.k=[0,1,2,7,9,11,7,1][q*8|0]; else t.k=q<.15?0:q<.30?1:q<.45?2:q<.57?7:q<.65?8:q<.76?9:q<.82?10:q<.92?11:q<.96?12:13; } else if(t.k===5) t.k=q<.36?5:q<.70?14:15; if(t.k===4&&HILL(t.x,t.z)<46) t.k=3; const k=TK[t.k]; t.y=hgt(t.x,t.z)-.12; t.r=k[4]*t.s; if(!t.low&&!small(t.k)) t.w=addTrunk(t.x,t.z,t.r*1.05,k[3]*t.s*.9); }
 const swayU={t:{value:0},k:{value:.4},head:{value:v3()}};
 const treeMat=new T.MeshLambertMaterial({map:treeT,alphaTest:.42,side:T.DoubleSide}); treeMat.alphaToCoverage=true;
@@ -48,12 +49,12 @@ const slab=(P,x,z,w,h,d,ry=0,o={})=>{ const y=hgt(x,z)-.35; const [g1,g2]=wallG(
 { const P=[],PILE=[],POLE=[]; SITE.pile=PILE; SITE.poles=POLE;
   farm(); war();
   // field walls, broken where the shells found them
-  const run_=(x0,z0,x1,z1,h=.95)=>{ const L=Math.hypot(x1-x0,z1-z0),n=Math.round(L/3.1),ry=-Math.atan2(z1-z0,x1-x0); for(let i=0;i<n;i++){ if(RND()<.2) continue; const t=(i+.5)/n; slab(P,lerp(x0,x1,t),lerp(z0,z1,t),L/n/2+.05,h*RND(.6,1.05),.24,ry); } }; run_(-6,-51,-28,-48); run_(10,-52,30,-52); run_(12,-38,26,-32); run_(-8,-34,-26,-30,.85); run_(9,-62,7,-78); run_(-7,-66,-6,-80);
+  const run_=(x0,z0,x1,z1,h=.95)=>{ const L=Math.hypot(x1-x0,z1-z0),n=Math.round(L/3.1),ry=-Math.atan2(z1-z0,x1-x0); for(let i=0;i<n;i++){ if(RND()<.2) continue; const t=(i+.5)/n, hh=h*RND(.6,1.05); if([-.45,0,.45].some(q=>{ const X=lerp(x0,x1,t+q/n),Z=lerp(z0,z1,t+q/n); return inFarm(X,Z,.7,1)||taken(X,Z,.45); })) continue; slab(P,lerp(x0,x1,t),lerp(z0,z1,t),L/n/2+.05,hh,.24,ry); } }; run_(-6,-51,-28,-48); run_(11.2,-52,30,-52); run_(12,-38,26,-32); run_(-8,-34,-26,-30,.85); run_(9,-62,7,-78); run_(-7,-66,-6,-80);
   // a wayside cross, a signpost and what is left of a truck that tried
   { const x=8.4,z=-39.6,y=hgt(x,z); stain(x,z,.06,.62,.62,.7,.4); addProp('cross',propMat('cross',{mat:{metalness:.6},detail:9,tone:.45,bump:.3}),G_=>{ G_.position.set(x,y+.03,z); G_.rotation.set(.012,.06,-.03); },16); addWall(x,z,.42,1.1,.42,.06,{kind:'stone'}); }
   { const x=22,z=-45.4,y=hgt(x,z)+.1,a=.35; truck(x,y,z,a); addWall(x,z,2.9,1.7,1,a,{kind:'metal'}); }
   for(let i=0;i<5;i++) for(let k=0;k<4-Math.floor(i/2);k++){ const x=-30+k*.36+(i%2)*.18,z=-15,y=hgt(-29.5,z)+.17+i*.3; PILE.push([x,y,z,i]); } addWall(-29.4,-15,.8,1.3,1.7,0,{kind:'wood'});
   // telegraph poles down the road, wires down
-  const R=ROADS[0]; for(let i=5;i<R.length-4;i+=8){ const [x,z]=R[i], X=x+4.9,y=hgt(X,z),l=RND(-.09,.09); POLE.push([X,z,l]); addTrunk(X,z,.12,6); }
-  for(let i=0;i<14;i++){ const x=RND(-60,60),z=RND(-78,50); if(HILL(x,z)<15||bil(RD_,x,z)>0||Math.hypot(x-JX,z-JZ)<9) continue; const L=RND(3.5,7.5),a=RND(6.28),y=hgt(x,z)+.16; if(Math.hypot(x+4,z+34)<6.5||inFarm(x,z,3)) continue; FLOG.push([x,z,L,a,L>4.8]); addWall(x,z,L/2,.5,.2,a,{kind:'wood',low:1}); }     // blown-down trunks
+  const R=ROADS[0]; for(let i=5;i<R.length-4;i+=8){ const [x,z]=R[i], X=x+4.9,y=hgt(X,z),l=RND(-.09,.09); if(z<-96) continue; POLE.push([X,z,l]); addTrunk(X,z,.12,6); }
+  for(let i=0;i<14;i++){ const x=RND(-60,60),z=RND(-78,50); if(HILL(x,z)<15||bil(RD_,x,z)>0||Math.hypot(x-JX,z-JZ)<9) continue; const L=RND(3.5,7.5),a=RND(6.28),y=hgt(x,z)+.16; if(Math.hypot(x+4,z+34)<6.5||inFarm(x,z,3)) continue; if([-.55,-.3,0,.3,.55].some(q=>{ const X=x+Math.cos(a)*L*q,Z=z-Math.sin(a)*L*q; return inFarm(X,Z,.8)||taken(X,Z,.7)||walls.some(w=>w.kind==='stone'&&Math.hypot(w.x-X,w.z-Z)<w.w+.4)||TREES.some(t=>!t.low&&Math.hypot(t.x-X,t.z-Z)<.45); })) continue; FLOG.push([x,z,L,a,L>4.8]); addWall(x,z,L/2,.5,.2,a,{kind:'wood',low:1}); }     // blown-down trunks
   putAll(P); }
