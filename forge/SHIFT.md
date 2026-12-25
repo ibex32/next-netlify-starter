@@ -25,3 +25,5 @@ For a fresh session working with nobody watching. Read `GUIDE.md` first. One shi
 **Depth rule (Matt, 25 December).** Nothing is a picture wrapped on a box. Use the form layer (`forge/form.py`) for beams, stones, slabs and daub, and run `forge/relief.py` on every new material. See "Depth" in GUIDE.md.
 
 **Collision rule (Matt, 25 December).** Nothing may cut into anything else. Use `fit` indoors and `w.clear` outdoors, and keep `test/fit.test.mjs` at zero cuts.
+
+**Weigh what you add.** After placing anything new in a page, run `python3 forge.py weigh <page>`. Over budget means fix it before saving, usually with a lighter version further off, not by leaving things out.

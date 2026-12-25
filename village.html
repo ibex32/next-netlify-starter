@@ -7,9 +7,9 @@
 <div id="top"><h1>Fen village</h1><span id="views" style="display:contents"></span></div><p id="say" aria-live="polite">Raising the houses…</p>
 <script type="module">
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
-import { openKit } from './kit.js'; import { openWorld } from './world.js'; import { gait, UNDERFOOT } from './mechanics/gait.js'; import { openLand, noise, sm } from './land.js'; import { settle, banks, footprint, corners, clash } from './settle.js';
+import { openKit } from './kit.js'; import { openWorld } from './world.js'; import { thinner } from './thin.js'; import { gait, UNDERFOOT } from './mechanics/gait.js'; import { openLand, noise, sm } from './land.js'; import { settle, banks, footprint, corners, clash } from './settle.js';
 const $ = i => document.getElementById(i), say = h => $('say').innerHTML = h, gl = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); gl.setPixelRatio(Math.min(1.5, devicePixelRatio)); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; document.body.prepend(gl.domElement);
-const kit = await openKit(T, './'), S = new T.Scene(), cam = new T.PerspectiveCamera(58, innerWidth / innerHeight, .08, 1500), w = await openWorld(T, kit, S, gl);
+const kit = await openKit(T, './', { fast: true, thin: thinner(gl) }), S = new T.Scene(), cam = new T.PerspectiveCamera(58, innerWidth / innerHeight, .08, 1500), w = await openWorld(T, kit, S, gl);
 let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = a => a[Math.floor(R() * a.length)], all = (n, l) => [...l].map(x => n + '-' + x), WALL = 50, out = (x, z) => Math.hypot(x, z);
 const DOOR = 3.62 / (await w.asset('door-great')).A.size[0], DRY = all('house-forest', 'abcdefghijklmn'), PILES = all('house-fen', 'abcdef'), OAK = [...all('tree-oak', 'adef'), ...all('tree-oak-bearded', 'abc')], BROWN = all('tree-oak-brown', 'abc'), GREEN = all('tree-oak-green', 'abc'), FEN = all('tree-fen', 'abcdef'), FIR = all('tree-fir', 'abcde'), MAST = all('tree-mast', 'abcde');
 // ---------- the land: a knoll with the village on it, hills behind, a fen to the north ----------

@@ -47,6 +47,22 @@ Matt, 25 December: stone, timber and daub have depth, and that has to be solved 
 ## Cloth falls
 `forge/soft.py` drops, fills or hangs real cloth with Blender's own simulation, and the shape it settles into is the piece. In a recipe: `K = soft.sack(...)`, `soft.pillow(...)` or `soft.sheet(...)`, then `s.cloth(matter, K, at)`. Never draw a fold by hand. Weaves: `cloth/burlap`, `cloth/flax`, `cloth/homespun`, `cloth/fleece`.
 
+## Light on its feet
+
+Detail is paid for in three places: the road (megabytes), the graphics chip's memory, and drawing. Spend on what is near the eye and nowhere else.
+
+```js
+import { thinner } from './thin.js';
+const kit = await openKit(THREE, './', { small: true, fast: true, thin: thinner(renderer) });
+```
+
+- `fast`: shapes come from `fast/`, packed to a fifth or less. `forge.py check` makes them (`forge/fast.mjs`). Exact to a third of a millimetre.
+- `thin`: colour and normal pictures are squeezed as they arrive and stay squeezed, at an eighth and a quarter of the memory. ETC2 and EAC on phones and headsets, BC1 and BC5 on PCs. Pictures with holes cut in them, and `_orm`, go up as they are.
+- `w.place` brings a `pc` shape only when somebody comes near. `w.coming` says how many are on the way, and `await w.ready(camera)` waits for the first ones and works out every material before you show anything.
+- Moon shadows are thrown by one plain shape for each asset and redrawn when you have moved 4 m. If something that throws a shadow moves, call `w.reshade()`.
+- **A lamp with a shadow looks six ways, so it draws everything round it six times.** Never let one see the whole scene.
+- `python3 forge.py weigh street.html phone` measures all of it against a budget. Run it before a scene goes out.
+
 ## Nothing inside anything else
 Matt, 25 December: whatever the engine, the collision has to be good enough that assets never overlap or clip. Place things roughly, then let these make them fit. Never place by a number alone: surfaces have depth, and it changes.
 
