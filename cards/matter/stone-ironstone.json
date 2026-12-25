@@ -1,0 +1,19 @@
+{
+ "id": "matter/stone/ironstone",
+ "level": "matter",
+ "name": "Ironstone",
+ "says": "rust brown ironstone",
+ "aka": [],
+ "tags": [
+  "rock",
+  "natural"
+ ],
+ "size": [
+  2.38,
+  2.38
+ ],
+ "source": "polyhaven/rock_face",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

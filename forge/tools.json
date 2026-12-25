@@ -1,5 +1,11 @@
 [
  {
+  "id": "contract",
+  "does": "Checks the agreement between the agents: roles, cards, dials and the family tree",
+  "use": "contract",
+  "when": "after changing contract.json, families.json or a material"
+ },
+ {
   "id": "parts",
   "does": "Lists the shared forms and parts, by the job each does, with how to call them",
   "use": "parts \"wheel\"",
@@ -160,5 +166,29 @@
   "use": "import {thinner} from './thin.js'; thinner(renderer).stack(size,layers)",
   "does": "Squeezes a whole sheet of surfaces on the graphics chip, so a game can hold them four times as sharp in less memory",
   "when": "a game shares one sheet of surfaces and they look blurred up close"
+ },
+ {
+  "id": "dials.html",
+  "does": "A yard of stones and things on a phone or PC. Tap one, then turn age, moss, mud, soot, frost and the rest, change a stone's shape, or grow another of its family",
+  "use": "open dials.html",
+  "when": "choosing how something should look, or trying a new material"
+ },
+ {
+  "id": "family.js",
+  "does": "Reads a line like rock/sandstone/shelf@mossy#418 into everything it inherits, and says what it weighs, how it grips and how dull it sounds",
+  "use": "import {family} from './family.js'",
+  "when": "placing many different things of one kind"
+ },
+ {
+  "id": "rock.js",
+  "does": "Grows any natural stone from shape dials, the same every time from the same number",
+  "use": "import {rock} from './rock.js'",
+  "when": "a scene needs rocks"
+ },
+ {
+  "id": "dials.js",
+  "does": "Lays age, weathering, moss, lichen, dirt, mud, soot, damp, frost, snow, rust, rot and more over any material, live",
+  "use": "import {openDials} from './dials.js'",
+  "when": "the same asset must look different in different places"
  }
 ]

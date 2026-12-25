@@ -1,0 +1,19 @@
+{
+ "id": "matter/stone/sandstone",
+ "level": "matter",
+ "name": "Sandstone",
+ "says": "pale buff sandstone, pitted",
+ "aka": [],
+ "tags": [
+  "rock",
+  "natural"
+ ],
+ "size": [
+  1.5,
+  1.5
+ ],
+ "source": "polyhaven/rock_2",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

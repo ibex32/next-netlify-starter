@@ -1,0 +1,19 @@
+{
+ "id": "matter/stone/limestone",
+ "level": "matter",
+ "name": "Limestone",
+ "says": "pale dissolved limestone, knobbly",
+ "aka": [],
+ "tags": [
+  "rock",
+  "natural"
+ ],
+ "size": [
+  1.8,
+  1.8
+ ],
+ "source": "polyhaven/rock_boulder_dry",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

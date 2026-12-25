@@ -1,0 +1,19 @@
+{
+ "id": "matter/stone/granite-raw",
+ "level": "matter",
+ "name": "Raw granite",
+ "says": "coarse speckled grey granite, unworked",
+ "aka": [],
+ "tags": [
+  "rock",
+  "natural"
+ ],
+ "size": [
+  1.5,
+  1.5
+ ],
+ "source": "polyhaven/rock_3",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

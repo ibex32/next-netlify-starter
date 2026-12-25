@@ -2,6 +2,8 @@
 
 How everything in the forge is made. This page is the only description of it: where another page seems to differ, this one is right. Matt, 24 and 25 December 2026.
 
+This page is how things are **made**. `CONTRACT.md` is who makes which, what they hand on, and the dials every material answers to. Read both.
+
 Each layer is made only from the ones beneath it. Work from the bottom up. When something looks wrong, mend it in the **lowest** layer that is wrong, then build what stands on it again.
 
 | | Layer | What it is | Where it lives | How a recipe gets it |

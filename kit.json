@@ -313,6 +313,72 @@
      "relief": 0.012,
      "gives": 0.2,
      "pale": 2.32
+    },
+    "granite-raw": {
+     "name": "Raw granite",
+     "size": [
+      1.5,
+      1.5
+     ],
+     "from": "Poly Haven",
+     "relief": 0.012,
+     "gives": 0.24,
+     "pale": 1.75
+    },
+    "sandstone": {
+     "name": "Sandstone",
+     "size": [
+      1.5,
+      1.5
+     ],
+     "from": "Poly Haven",
+     "relief": 0.012,
+     "gives": 0.29,
+     "pale": 0.92
+    },
+    "slate-raw": {
+     "name": "Raw slate",
+     "size": [
+      2.0,
+      2.0
+     ],
+     "from": "Poly Haven",
+     "relief": 0.012,
+     "gives": 0.11,
+     "pale": 2.6
+    },
+    "limestone": {
+     "name": "Limestone",
+     "size": [
+      1.8,
+      1.8
+     ],
+     "from": "Poly Haven",
+     "relief": 0.012,
+     "gives": 0.33,
+     "pale": 0.94
+    },
+    "gritstone": {
+     "name": "Gritstone",
+     "size": [
+      1.5,
+      1.5
+     ],
+     "from": "Poly Haven",
+     "relief": 0.012,
+     "gives": 0.24,
+     "pale": 1.09
+    },
+    "ironstone": {
+     "name": "Ironstone",
+     "size": [
+      2.38,
+      2.38
+     ],
+     "from": "Poly Haven",
+     "relief": 0.012,
+     "gives": 0.13,
+     "pale": 1.8
     }
    }
   },

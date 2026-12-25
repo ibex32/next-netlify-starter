@@ -1,0 +1,19 @@
+{
+ "id": "matter/stone/slate-raw",
+ "level": "matter",
+ "name": "Raw slate",
+ "says": "dark blue grey slate splitting in sheets",
+ "aka": [],
+ "tags": [
+  "rock",
+  "natural"
+ ],
+ "size": [
+  2.0,
+  2.0
+ ],
+ "source": "polyhaven/dark_rock_02",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

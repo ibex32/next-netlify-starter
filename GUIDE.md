@@ -3,6 +3,10 @@
 For any chat building a story or a game for Matt. Read this first, then use what is here before making anything new.
 
 
+## Who does what
+
+**Read `forge/CONTRACT.md` first**: the roles, the cards they hand each other, the dials, and the family tree. `dials.html` shows the dials working.
+
 ## One front door
 
 **Making something? Read `forge/PYRAMID.md` first.**

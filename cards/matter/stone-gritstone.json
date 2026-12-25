@@ -1,0 +1,19 @@
+{
+ "id": "matter/stone/gritstone",
+ "level": "matter",
+ "name": "Gritstone",
+ "says": "hard brown grey gritstone",
+ "aka": [],
+ "tags": [
+  "rock",
+  "natural"
+ ],
+ "size": [
+  1.5,
+  1.5
+ ],
+ "source": "polyhaven/rock_08",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}
