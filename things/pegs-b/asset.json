@@ -15,40 +15,40 @@
   "dye2": "cloth/hessian"
  },
  "size": [
-  0.79,
-  0.88,
-  0.14
+  0.7,
+  0.9,
+  0.19
  ],
  "tiers": {
   "pc": {
-   "triangles": 1464,
+   "triangles": 3224,
    "pieces": 3,
-   "mb": 0.04
+   "mb": 0.07
   },
   "headset": {
-   "triangles": 276,
+   "triangles": 1091,
    "pieces": 3,
-   "mb": 0.01
+   "mb": 0.03
   },
   "far": {
-   "triangles": 276,
+   "triangles": 475,
    "pieces": 3,
-   "mb": 0.01
+   "mb": 0.02
   },
   "hit": {
-   "triangles": 276,
+   "triangles": 475,
    "pieces": 3,
-   "mb": 0.01
+   "mb": 0.02
   }
  },
  "hit_strays_mm": {
-  "typical": 2.2,
-  "most": 12.3,
-  "worst": 20.6,
-  "false_most": 23.0
+  "typical": 0.6,
+  "most": 2.3,
+  "worst": 6.1,
+  "false_most": 2.2
  },
  "matter": [
-  "cloth/hessian",
+  "cloth/burlap",
   "cloth/woad",
   "timber/weathered"
  ],

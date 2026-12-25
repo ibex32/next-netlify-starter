@@ -17,7 +17,7 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/linen",
+  "matter/cloth/flax",
   "matter/timber/oak-dark"
  ],
  "recipe": "forge/assets/furniture.py",

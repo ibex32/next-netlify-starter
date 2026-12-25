@@ -46,8 +46,8 @@
  },
  "matter": [
   "clay/earthen",
-  "cloth/hessian",
-  "cloth/linen",
+  "cloth/burlap",
+  "cloth/flax",
   "timber/brown"
  ],
  "lit": [],

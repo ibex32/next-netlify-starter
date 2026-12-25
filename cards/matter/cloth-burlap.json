@@ -1,0 +1,19 @@
+{
+ "id": "matter/cloth/burlap",
+ "level": "matter",
+ "name": "Grain sacking",
+ "says": "coarse brown jute, sound but dirty",
+ "aka": [],
+ "tags": [
+  "sack",
+  "cloth"
+ ],
+ "size": [
+  0.55,
+  0.55
+ ],
+ "source": "polyhaven/hessian_380",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

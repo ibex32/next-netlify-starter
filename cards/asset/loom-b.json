@@ -19,7 +19,7 @@
  "from": "made",
  "uses": [
   "matter/clay/earthen",
-  "matter/cloth/linen",
+  "matter/cloth/flax",
   "matter/cloth/madder",
   "matter/timber/oak",
   "matter/timber/weathered"

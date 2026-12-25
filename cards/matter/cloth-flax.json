@@ -1,0 +1,19 @@
+{
+ "id": "matter/cloth/flax",
+ "level": "matter",
+ "name": "Flax linen",
+ "says": "unbleached linen, slubby and soft",
+ "aka": [],
+ "tags": [
+  "bed",
+  "cloth"
+ ],
+ "size": [
+  0.45,
+  0.45
+ ],
+ "source": "ambientcg/Fabric036",
+ "licence": "CC0",
+ "state": "new",
+ "from": "ambientCG"
+}

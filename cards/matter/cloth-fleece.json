@@ -1,0 +1,19 @@
+{
+ "id": "matter/cloth/fleece",
+ "level": "matter",
+ "name": "Sheepskin",
+ "says": "curly fleece on a hide",
+ "aka": [],
+ "tags": [
+  "rug",
+  "cloth"
+ ],
+ "size": [
+  0.6,
+  0.6
+ ],
+ "source": "polyhaven/curly_teddy_natural",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

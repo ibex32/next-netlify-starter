@@ -19,7 +19,7 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/hessian",
+  "matter/cloth/burlap",
   "matter/cloth/woad",
   "matter/timber/weathered"
  ],

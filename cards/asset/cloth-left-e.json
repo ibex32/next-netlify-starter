@@ -20,7 +20,7 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/linen"
+  "matter/cloth/flax"
  ],
  "recipe": "forge/assets/furniture.py",
  "seed": 471,

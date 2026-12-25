@@ -19,9 +19,9 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/hessian",
+  "matter/cloth/burlap",
+  "matter/cloth/homespun",
   "matter/cloth/woad",
-  "matter/cloth/wool",
   "matter/timber/brown"
  ],
  "recipe": "forge/assets/furniture.py",

@@ -49,8 +49,8 @@
  },
  "matter": [
   "clay/earthen",
-  "cloth/linen",
-  "cloth/wool",
+  "cloth/flax",
+  "cloth/homespun",
   "timber/brown",
   "timber/oak-brown"
  ],

@@ -1,0 +1,20 @@
+{
+ "id": "matter/cloth/homespun",
+ "level": "matter",
+ "name": "Homespun wool",
+ "says": "thick undyed wool, brown sheep and grey",
+ "aka": [],
+ "tags": [
+  "cloak",
+  "blanket",
+  "cloth"
+ ],
+ "size": [
+  0.5,
+  0.5
+ ],
+ "source": "ambientcg/Fabric045",
+ "licence": "CC0",
+ "state": "new",
+ "from": "ambientCG"
+}

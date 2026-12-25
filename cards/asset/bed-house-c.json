@@ -18,8 +18,8 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/hessian",
-  "matter/cloth/linen",
+  "matter/cloth/burlap",
+  "matter/cloth/flax",
   "matter/straw/loose",
   "matter/timber/brown",
   "matter/timber/oak-brown",

@@ -3,7 +3,7 @@
 and the builder uses it to push shapes in and out. python3 forge/relief.py [look ...]"""
 import os,sys,json,glob,numpy as np,cv2
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
-DEEP={'timber':.006,'timber/oak':.016,'timber/oak-brown':.016,'timber/oak-silver':.016,'timber/oak-dark':.012,'timber/oak-worn':.010,'timber/charred':.010,'stone':.012,'stone/slates':.035,'stone/field':.035,'stone/mossy':.03,'stone/cobble':.03,'stone/flags':.012,'stone/face':.022,'stone/face-dark':.022,'stone/face-warm':.022,'stone/mortar':.010,'plaster':.007,'mud':.022,'bark':.014,'roof/shingle':.016,'roof/thatch':.03,'roof/slate':.014,'roof/slate-one':.004,'ground':.02,'moss':.02,'straw':.012,'cloth/hessian':.002,'cloth/sack':.002,'food/crust':.004,'clay':.0015,'snow':.012,'sand':.012}
+DEEP={'timber':.006,'timber/oak':.016,'timber/oak-brown':.016,'timber/oak-silver':.016,'timber/oak-dark':.012,'timber/oak-worn':.010,'timber/charred':.010,'stone':.012,'stone/slates':.035,'stone/field':.035,'stone/mossy':.03,'stone/cobble':.03,'stone/flags':.012,'stone/face':.022,'stone/face-dark':.022,'stone/face-warm':.022,'stone/mortar':.010,'plaster':.007,'mud':.022,'bark':.014,'roof/shingle':.016,'roof/thatch':.03,'roof/slate':.014,'roof/slate-one':.004,'ground':.02,'moss':.02,'straw':.012,'cloth/hessian':.002,'cloth/burlap':.0015,'cloth/homespun':.003,'cloth/fleece':.016,'cloth/flax':.001,'cloth/sack':.002,'food/crust':.004,'clay':.0015,'snow':.012,'sand':.012}
 FINE={'roof/shingle':16,'roof/slate':16,'roof/thatch':7}      # pictures of whole roofs: keep the steps between tiles, forget the slow swell of the roof
 def height(n,k0=2.2):
     """Frankot and Chellappa: the smoothest surface whose slopes match, and it still tiles"""

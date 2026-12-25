@@ -18,8 +18,8 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/linen",
-  "matter/cloth/wool",
+  "matter/cloth/flax",
+  "matter/cloth/homespun",
   "matter/straw/loose",
   "matter/timber/oak-worn"
  ],

@@ -66,6 +66,9 @@ class S(Form):
         for i in range(n):
             for j in range(w-1): b=i*w+j; F.append((b,b+1,b+w+1,b+w))
         o=(u*.8+V3(out)).normalized() if out is not None else u; s.add(m,V,F,[U[i] for f in F for i in f],rnd,sky=sky,N=[o]*len(V))
+    def cloth(s,m,K,at=(0,0,0),size=.6,light=.35,rnd=None):
+        """a fall from soft.py, set down here. The lighter versions are the same fall with fewer points"""
+        from forge import soft; n=sum(len(f)-2 for f in K[1]); V,F,U=soft.thin(K,n if s.pc else max(120,int(n*light)) if s.full else 220); s.add(m,[V3(v)+V3(at) for v in V],F,[(u/size,w/size) for u,w in U],rnd)
     def j(s,a): return (s.r.random()-.5)*2*a
     def strip(s,m):   # one board out of the picture
         n,o,sz=PLANKS.get(m,(1,0,1.)); k=s.r.integers(n); return 1-(o+(k+.10)/n),1-(o+(k+.90)/n),sz,s.r.random()

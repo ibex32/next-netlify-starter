@@ -19,8 +19,8 @@
  "from": "made",
  "uses": [
   "matter/clay/earthen",
-  "matter/cloth/hessian",
-  "matter/cloth/linen",
+  "matter/cloth/burlap",
+  "matter/cloth/flax",
   "matter/timber/brown"
  ],
  "recipe": "forge/assets/furniture.py",

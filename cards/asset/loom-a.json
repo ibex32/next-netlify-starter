@@ -19,8 +19,8 @@
  "from": "made",
  "uses": [
   "matter/clay/earthen",
-  "matter/cloth/linen",
-  "matter/cloth/wool",
+  "matter/cloth/flax",
+  "matter/cloth/homespun",
   "matter/timber/brown",
   "matter/timber/oak-brown"
  ],

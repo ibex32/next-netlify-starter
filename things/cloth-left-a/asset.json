@@ -15,37 +15,37 @@
   "kind": "crumple"
  },
  "size": [
-  0.48,
-  0.08,
+  0.43,
+  0.11,
   0.41
  ],
  "tiers": {
   "pc": {
-   "triangles": 576,
+   "triangles": 1680,
+   "pieces": 1,
+   "mb": 0.04
+  },
+  "headset": {
+   "triangles": 587,
    "pieces": 1,
    "mb": 0.01
   },
-  "headset": {
-   "triangles": 112,
-   "pieces": 1,
-   "mb": 0.0
-  },
   "far": {
-   "triangles": 112,
+   "triangles": 219,
    "pieces": 1,
-   "mb": 0.0
+   "mb": 0.01
   },
   "hit": {
-   "triangles": 112,
+   "triangles": 219,
    "pieces": 1,
-   "mb": 0.0
+   "mb": 0.01
   }
  },
  "hit_strays_mm": {
-  "typical": 3.5,
-  "most": 13.1,
-  "worst": 29.0,
-  "false_most": 10.1
+  "typical": 2.2,
+  "most": 7.2,
+  "worst": 14.9,
+  "false_most": 6.4
  },
  "matter": [
   "cloth/woad"

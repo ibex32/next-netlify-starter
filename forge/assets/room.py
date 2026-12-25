@@ -29,6 +29,8 @@ def build(s,kind='cottage',W=4.4,D=5.,H=2.2,floor='boards',wall1='daub',low='non
                 if low=='boards': n=max(1,int((b-a)/.17)) if s.full else 1; [s.beam(P(a+(b-a)*(i+.5)/n,c,.138),P(a+(b-a)*(i+.5)/n,d,.138),(b-a)/n-.005,.022,s.board,up=out,segs=1,ch=.003) for i in range(n)]
                 else: s.masonry(lambda l,z,e=0,a=a,c=c:P(a+l,c+z,.118+e),b-a,d-c,course=(.10,.19),long_=(.15,.40),proud=.022)
                 s.beam(P(a,d+.02,.125),P(b,d+.02,.125),.05,.085,up=out,segs=1)
+    for sd,c,ww in wins:      # the sill is deep enough to put things on
+        o,dx,out=[V3(v) for v in Wl[sd][:3]]; a,b=o+dx*(c-ww/2+.05)-out*.05,o+dx*(c+ww/2-.05)+out*.17; s.top(min(a.x,b.x),max(a.x,b.x),min(a.y,b.y),max(a.y,b.y),wz[0]+.05,'sill')
     # beams, and the boards of the floor above
     n=max(2,int(D/joist)); z=H; big=W>4.3; Z=lambda y:z-sag*math.sin(math.pi*(y-y0)/D); by=[]
     for i in range(n): y=y0+D*(i+.5)/n; by.append(round(-y,2)); s.beam((x0,y,Z(y)-.02+s.j(.006)*s.full),(-x0,y,Z(y)-.02+s.j(.006)*s.full),.13+.03*s.r.random(),.17,wood,up=(0,0,1),segs=3,ch=.012)

@@ -36,6 +36,9 @@ Matt, 25 December: stone, timber and daub have depth, and that has to be solved 
 - **Form** (`forge/form.py`), between matter and part. In a recipe use `s.beam` (hewn, waney, tool-marked), `s.masonry` with `s.path` (stones laid one by one round corners), `s.slab`, `s.flags`. Never wrap a wall picture round a block. Beams want a jointless wood: `timber/oak` and its colours. Set `s.fine = True` for things seen at arm's length.
 - After changing a low layer: `python3 forge/again.py all` builds everything above it again, or name the recipes.
 
+## Cloth falls
+`forge/soft.py` drops, fills or hangs real cloth with Blender's own simulation, and the shape it settles into is the piece. In a recipe: `K = soft.sack(...)`, `soft.pillow(...)` or `soft.sheet(...)`, then `s.cloth(matter, K, at)`. Never draw a fold by hand. Weaves: `cloth/burlap`, `cloth/flax`, `cloth/homespun`, `cloth/fleece`.
+
 ## Nothing inside anything else
 Matt, 25 December: whatever the engine, the collision has to be good enough that assets never overlap or clip. Place things roughly, then let these make them fit. Never place by a number alone: surfaces have depth, and it changes.
 

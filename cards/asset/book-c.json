@@ -17,7 +17,7 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/linen",
+  "matter/cloth/flax",
   "matter/cloth/madder",
   "matter/timber/charred",
   "matter/timber/oak-dark"

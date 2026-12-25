@@ -78,3 +78,5 @@ For the next shift:
 
 **25 December, collisions and roofs.** Giving daub its depth moved the wall face 10 cm in, but the set designer and the shutters still measured from the old one: about 26 cuts a room. Added `pair` to `solid.js`, `fit.js`, `w.clear` and `test/fit.test.mjs`. Now none in 300 rooms, and only meant joins in the village. Small boards had one line of their picture stretched across them, so ceilings looked painted: mended in `form.py`. Slate roofs are now laid slate by slate, and thatch is laid in coats.
 **25 December, bar and boots.** Matt chose the dock walk for the patrol (excellent) and called all four bars fake. His bass rule is in `soundforge/README.md`.
+
+**25 December, soft things.** Sacks, pillows, blankets, cloaks and dropped cloths now come from a cloth simulation (`soft.py`), with four better weaves. Windowsills hold things, tall shelves keep clear of windows, and each window looks out on the village at night.

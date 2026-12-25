@@ -18,7 +18,7 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/wool"
+  "matter/cloth/fleece"
  ],
  "recipe": "forge/assets/furniture.py",
  "seed": 409,

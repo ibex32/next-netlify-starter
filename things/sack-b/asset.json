@@ -14,40 +14,40 @@
   "open": 0.0
  },
  "size": [
-  0.53,
-  0.66,
-  0.46
+  0.6,
+  0.3,
+  0.61
  ],
  "tiers": {
   "pc": {
-   "triangles": 712,
+   "triangles": 2800,
    "pieces": 2,
-   "mb": 0.02
+   "mb": 0.07
   },
   "headset": {
-   "triangles": 200,
+   "triangles": 1017,
    "pieces": 2,
-   "mb": 0.01
+   "mb": 0.03
   },
   "far": {
-   "triangles": 92,
-   "pieces": 2,
+   "triangles": 220,
+   "pieces": 1,
    "mb": 0.01
   },
   "hit": {
-   "triangles": 92,
-   "pieces": 2,
+   "triangles": 220,
+   "pieces": 1,
    "mb": 0.01
   }
  },
  "hit_strays_mm": {
-  "typical": 14.3,
-  "most": 44.9,
-  "worst": 100.0,
-  "false_most": 30.8
+  "typical": 5.0,
+  "most": 15.0,
+  "worst": 36.0,
+  "false_most": 10.8
  },
  "matter": [
-  "cloth/hessian",
+  "cloth/burlap",
   "rope/hemp"
  ],
  "lit": [],

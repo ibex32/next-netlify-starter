@@ -1,7 +1,7 @@
 """Everything inside a house that people made, used and wore out. what= picks the kind; life() decides size, make and what has happened to it.
 A piece says where things get put down (s.top) and hung (s.hook), so the set designer can use it. Wall pieces have their back at y=+0 and face -y."""
-from forge.structure import *
-pick=lambda r,a:a[int(r.random()*len(a))%len(a)]; u=lambda r,a,b,q=3:round(float(a+(b-a)*r.random()),q); WOOD=['timber/worn','timber/brown','timber/weathered','timber/walnut']; DYE=['cloth/madder','cloth/woad','cloth/wool','cloth/hessian']
+from forge.structure import *; from forge import soft
+pick=lambda r,a:a[int(r.random()*len(a))%len(a)]; u=lambda r,a,b,q=3:round(float(a+(b-a)*r.random()),q); WOOD=['timber/worn','timber/brown','timber/weathered','timber/walnut']; WEAVE={'cloth/hessian':'cloth/burlap','cloth/wool':'cloth/homespun','cloth/linen':'cloth/flax'}; DYE=['cloth/madder','cloth/woad','cloth/wool','cloth/hessian']
 def life(r,what='table'):
     L=dict(what=what,wood=pick(r,WOOD),wonk=u(r,.2,1)); A=lambda **k:k
     L.update(dict(table=lambda:A(kind=pick(r,['trestle','plank','board']),W=u(r,1.1,2.4),D=u(r,.6,.9),H=u(r,.68,.76)),bench=lambda:A(W=u(r,.9,2.2),D=u(r,.24,.34),H=u(r,.40,.47),kind=pick(r,['slab','legs'])),chair=lambda:A(W=u(r,.42,.52),H=u(r,.84,1.12),kind=pick(r,['ladder','plank','arm'])),bed=lambda:A(W=u(r,.85,1.4),D=u(r,1.75,2.0),kind=pick(r,['low','box','posts']),dye=pick(r,DYE),made=int(r.random()<.45)),shelf=lambda:A(W=u(r,.6,1.7),n=1+int(r.random()*3),D=u(r,.16,.26)),
@@ -9,7 +9,9 @@ def life(r,what='table'):
       mat=lambda:A(W=u(r,.8,1.7),D=u(r,.6,1.2),kind=pick(r,['rush','wool','hide'])),rushes=lambda:A(W=u(r,.8,1.8),n=60+int(r.random()*90)),firewood=lambda:A(W=u(r,.45,1.),H=u(r,.25,.6)),candle=lambda:A(H=u(r,.03,.15),kind=pick(r,['stub','dish','pair'])),jar=lambda:A(H=u(r,.14,.42),fat=u(r,.55,1.05),glaze=pick(r,['clay/earthen','clay/glazed']),lid=int(r.random()<.45)),jug=lambda:A(H=u(r,.16,.30),fat=u(r,.6,.9),glaze=pick(r,['clay/earthen','clay/glazed'])),cup=lambda:A(H=u(r,.07,.12),glaze=pick(r,['clay/earthen','clay/glazed','timber/worn'])),
       platter=lambda:A(size=u(r,.11,.20),deep=u(r,.015,.07),glaze=pick(r,['clay/earthen','clay/glazed','timber/worn'])),loaf=lambda:A(size=u(r,.10,.16),cut=int(r.random()<.5)),cheese=lambda:A(size=u(r,.08,.15),cut=int(r.random()<.6)),book=lambda:A(n=1+int(r.random()*3)),boots=lambda:A(size=u(r,.9,1.1),fallen=int(r.random()<.4)),besom=lambda:A(H=u(r,1.2,1.5)),irons=lambda:A(n=2+int(r.random()*2)),cauldron=lambda:A(size=u(r,.13,.24),chain=u(r,.3,.8)),sack=lambda:A(size=u(r,.32,.5),slump=u(r,.1,.6),open=int(r.random()<.4)),onions=lambda:A(n=7+int(r.random()*9)),
       cloth=lambda:A(W=u(r,.3,.7),D=u(r,.2,.45),dye=pick(r,DYE+['cloth/linen','cloth/linen']),kind=pick(r,['fold','drape','crumple'])),hams=lambda:A(n=1+int(r.random()*3)),spindle=lambda:A(dye=pick(r,DYE)),toy=lambda:A(kind=pick(r,['horse','blocks'])))[what]()); return L
-def build(s,what='table',wood='timber/worn',wonk=.5,**o): s.fine=True; s.wood=wood; s.board=wood if wood!='timber/weathered' else 'timber/brown'; s.mo=0; s.bald=s.patch=0; s.cover='shingle'; globals()['_'+what](s,wonk,**o)
+def build(s,what='table',wood='timber/worn',wonk=.5,**o):
+    for k,v in o.items(): o[k]=WEAVE.get(v,v) if isinstance(v,str) else v      # older names for cloth, new weaves
+    s.fine=True; s.wood=wood; s.board=wood if wood!='timber/weathered' else 'timber/brown'; s.mo=0; s.bald=s.patch=0; s.cover='shingle'; globals()['_'+what](s,wonk,**o)
 B=lambda s,a,b,w,h,m=None,up=(0,0,1),**k:s.beam(a,b,w,h,m or s.wood,up=up,**{**dict(segs=1,ch=.004,warp=.002),**k})
 def leg(s,x,y,h,w=.055,lean=(0,0),m=None): B(s,(x+lean[0],y+lean[1],0),(x,y,h),w,w,m,up=(0,1,0),taper=1.)
 def planks(s,x0,x1,y0,y1,z,t,n,m=None,rag=.012):
@@ -61,12 +63,15 @@ def _bed(s,wk,W=1.1,D=1.9,kind='low',dye='cloth/madder',made=1):
     k=(12,18) if s.pc else (6,8); N=lambda x,y,f=3.:noise.noise(V3((x*f+s.off,y*f,s.off)))
     edge=lambda a,b:min(1,min(a,1-a,b*1.6,(1-b)*1.6)/.07)**.5 if 0<a<1 and 0<b<1 else 0
     mz=lambda a,b:h-.05+.17*edge(a,b)+.035*N(a*W,b*D)*edge(a,b)-.04*math.exp(-((a-.5)**2/.05+(b-.6)**2/.08)); w,d=W-.05,D-.08
-    s.sheet('cloth/linen',lambda a,b:(-w/2+w*a,-d/2+d*b,mz(a,b)),k[0],k[1],.9); s.full and [s.sheet('straw/loose',lambda a,b,e=e:(e*(w/2-.02*b),-d/2+.05+(d-.4)*a,h-.10+.10*b+.02*N(a*4,b)),6,2,.8,flip=e<0) for e in(-1,1)]
-    top=.70 if made else .52; push=0 if made else .25   # the blanket, pulled up or thrown back
-    def bl(a,b):
-        x=-w/2-.05+(w+.1)*a; y=-d/2+.02+d*top*b; aa=min(1,max(0,(x+w/2)/w)); bb=(y+d/2)/d; z=mz(min(.985,max(.015,aa)),min(.98,max(.02,bb)))+.028+.022*N(x,y,5)*(1 if s.full else 0); f=max(0,abs(x)-w/2+.02)/.07; z-=f*(.20+.05*N(y,1.)); z+=push*.42*max(0,(b-.72)/.28)**2*(1-.5*abs(a-.5)); y+=push*.20*math.sin(a*5+q[0]*6)*b*b; return (x,y,z)
-    s.sheet(dye,bl,k[0]+4,k[1],.8); s.sheet(dye,lambda a,b:V3(bl(a,b))-V3((0,0,.014)),k[0],k[1]//2,.8,flip=True)
-    for i in range(1+(W>1.15)): x=0 if W<=1.15 else (i-.5)*W*.46; lump(s,'cloth/linen',(x+.03*(q[2]-.5),D/2-.27,h+.17),(min(.27,W*.36),.17,.075),i+3,(12,8),.5,.18,4)
+    s.sheet('cloth/flax',lambda a,b:(-w/2+w*a,-d/2+d*b,mz(a,b)),k[0],k[1],.9); s.full and [s.sheet('straw/loose',lambda a,b,e=e:(e*(w/2-.02*b),-d/2+.05+(d-.4)*a,h-.10+.10*b+.02*N(a*4,b)),6,2,.8,flip=e<0) for e in(-1,1)]
+    # the blanket falls on the mattress that is there. Thrown back, it lands in the heap somebody left
+    P=[(-w/2+w*i/12,-d/2+d*j/20,mz(i/12,j/20)) for j in range(21) for i in range(13)]; mat=(P,[(j*13+i,j*13+i+1,(j+1)*13+i+1,(j+1)*13+i) for j in range(20) for i in range(12)]); hh=.24 if kind=='box' else .16
+    T=[mat]+[soft.box(e*W/2-.015,e*W/2+.015,-D/2,D/2,h-.06-hh/2,h-.06+hh/2) for e in(-1,1)]+[soft.box(-W/2-.04,W/2+.04,f*D/2-.02,f*D/2+.02,0,.52 if f<0 else .80) for f in(-1,1)]+[soft.box(-3,3,-3,3,-.4,0)]
+    bw,bl=W+.34,d*(.74 if made else .72); ln=1. if made else .60; y0=-d/2+.03; sd=int(W*1000+D*100)%997
+    K=soft.sheet(bw,bl,lambda u,v:(-bw/2+bw*u,y0+bl*ln*v,h+.20+(0 if made else .09+.09*math.sin(v*17+u*2.2+q[0]*6)*v+.05*math.sin(u*9+q[1]*6)*v)),T,step=.032,seed=sd,frames=48,mass=.12,bend=.6,stiff=12); s.cloth(dye,K,size=.8)
+    n=1+(W>1.15)
+    for i in range(n):
+        x=0 if n==1 else (i-.5)*W*.48; pw=min(.56,(W-.16)/n); K=soft.pillow(pw,.34,.9,[([(a-x,b-(d/2-.24),c) for a,b,c in P],mat[1])],seed=i+3,z=float(mz(.5,.88))+.05); s.cloth('cloth/flax',K,(x,d/2-.24,0),.5,.4)
     s.top(-W/2+.12,W/2-.12,-D/2+.15,D*.05,h+.15,'bed')
 def _shelf(s,wk,W=1.1,n=2,D=.2):
     for i in range(int(n)):
@@ -90,13 +95,13 @@ def _cradle(s,wk,dye='cloth/madder'):
     W,D=.44,.80
     for f in(-1,1): B(s,(0,f*D/2,.16),(0,f*D/2,.52 if f>0 else .44),W,.022,s.board,up=(0,f,0)); [B(s,(-.26+.13*i,f*(D/2-.06),.035+.05*abs(i-1.5)**1.6*.35),(-.26+.13*(i+1),f*(D/2-.06),.035+.05*abs(i-.5)**1.6*.35),.035,.06) for i in range(4)]; B(s,(0,f*(D/2-.06),.05),(0,f*(D/2-.06),.18),.2,.03,up=(0,1,0))
     for e in(-1,1): B(s,(e*(W/2+.01),-D/2,.29),(e*(W/2+.01),D/2,.29),.26,.02,s.board,up=(e,0,.15))
-    lump(s,'cloth/linen',(0,0,.27),(W/2-.02,D/2-.03,.08),2); s.sheet(dye,lambda a,b:((a-.5)*(W+.02),-D/2+.05+D*.62*b,.345+.05*math.sin(math.pi*a)+.012*noise.noise(V3((a*5,b*5,s.off)))),10,10,.7)
+    lump(s,'cloth/flax',(0,0,.27),(W/2-.02,D/2-.03,.08),2); s.sheet(dye,lambda a,b:((a-.5)*(W+.02),-D/2+.05+D*.62*b,.345+.05*math.sin(math.pi*a)+.012*noise.noise(V3((a*5,b*5,s.off)))),10,10,.7)
 def _loom(s,wk,W=1.3,H=1.8,done=.4,dye='cloth/woad'):
     for e in(-1,1): B(s,(e*W/2,-.32,0),(e*W/2,-.02,H),.075,.075,up=(1,0,0)); s.t!='far' and B(s,(e*W/2,-.02,0),(e*W/2,-.10,H*.8),.05,.05,up=(1,0,0))
     B(s,(-W/2-.10,-.03,H-.03),(W/2+.10,-.03,H-.03),.09,.09); B(s,(-W/2,-.24,.62),(W/2,-.24,.62),.045,.045); y=lambda z:-.32+.30*z/H-.05; zb=H-.1-(H-.75)*done
     s.sheet(dye,lambda a,b:(-W/2+.12+(W-.24)*a,y(H-.08-(H-.08-zb)*b),H-.08-(H-.08-zb)*b),8,6,.5,flip=True); s.sheet(dye,lambda a,b:(-W/2+.12+(W-.24)*a,y(H-.08-(H-.08-zb)*b)+.006,H-.08-(H-.08-zb)*b),4,4,.5)
     n=34 if s.pc else 12 if s.full else 5
-    for i in range(n): x=-W/2+.13+(W-.26)*i/(n-1); B(s,(x,y(zb),zb),(x+s.j(.006),y(.28),.30),.004 if s.pc else .010,.004,'cloth/linen',up=(0,1,0),ch=0,ends=False)
+    for i in range(n): x=-W/2+.13+(W-.26)*i/(n-1); B(s,(x,y(zb),zb),(x+s.j(.006),y(.28),.30),.004 if s.pc else .010,.004,'cloth/flax',up=(0,1,0),ch=0,ends=False)
     m=11 if s.full else 5
     for i in range(m): x=-W/2+.14+(W-.28)*i/(m-1); s.lathe('clay/earthen',[(.012,0),(.042,.012),(.048,.035),(.040,.06),(.012,.07)],(x,y(.28)+s.j(.01),.21+s.j(.012)),10)
 def _herbs(s,wk,kind='oak-brown',n=2):
@@ -104,18 +109,18 @@ def _herbs(s,wk,kind='oak-brown',n=2):
         q=s.p.random(4); x=(i-(n-1)/2)*.17; L=.30+.16*q[0]; B(s,(x,0,0),(x,0,-.09),.006,.006,'rope/hemp',up=(0,1,0),ch=0); m=16 if s.pc else 7 if s.full else 4
         for k in range(m): a=2*math.pi*(k+q[1])/m; sp=.12+.22*s.r.random(); s.spray('leaf/'+kind,(x,0,-.07),(math.cos(a)*sp,math.sin(a)*sp,-1),(math.cos(a),math.sin(a),.2),L*(.7+.4*s.r.random()),k%4,.55,.0,.2,2,sky=.8)
         s.lathe('rope/hemp',[(.016,-.10),(.022,-.09),(.022,-.075),(.014,-.065)],(x,0,0),8)
-def _pegs(s,wk,W=1.,n=3,dye='cloth/wool',dye2='cloth/madder'):
-    B(s,(-W/2,-.014,0),(W/2,-.014,0),.085,.028,up=(0,-1,0)); n=int(n); D=[dye,dye2,'cloth/hessian']; q=s.p.random((5,5))
+def _pegs(s,wk,W=1.,n=3,dye='cloth/homespun',dye2='cloth/madder'):
+    B(s,(-W/2,-.014,0),(W/2,-.014,0),.085,.028,up=(0,-1,0)); n=int(n); D=[dye,dye2,'cloth/burlap']; q=s.p.random((5,5))
     for i in range(n):
         x=-W/2+W*(i+.5)/n; B(s,(x,-.02,0),(x,-.11,.03),.022,.022,up=(0,0,1),ch=.004); s.hook((x,-.09,-.01))
         if q[i,0]<.72:   # a cloak on it
-            L=.75+.55*q[i,1]; w=.15+.12*q[i,2]; k=(18,14) if s.pc else (8,6)
-            def f(a,b): sp=w*(.22+.85*b**.6); t=(a-.5)*2; fold=.028*math.sin(a*19+q[i,3]*9)*min(1,b*3); return (x+sp*t+.03*math.sin(b*3+i)*b,-.035-(.085*(1-t*t)**.5 if abs(t)<1 else 0)*(1-.35*b)-fold,.02-L*b+.02*math.sin(a*8+i)*b)
-            s.sheet(D[i%3],f,*k,.8); s.sheet(D[i%3],lambda a,b:V3(f(a,b))+V3((0,.006,0)),k[0]//2,k[1]//2,.8,flip=True)
+            L=.75+.55*q[i,1]; cw=.62+.38*q[i,2]; ph=q[i,3]*9
+            K=soft.sheet(cw,L,lambda u,v:((u-.5)*cw*(.34+.22*v),-.075-.035*math.sin(u*19+ph)*(.4+.6*v)-.05*(1-(2*u-1)**2),.035-abs(u-.5)*.10-L*v*.98),[soft.box(-2,2,0,1,-3,1),soft.box(-.012,.012,-.11,0,-.01,.022)],step=.030,seed=int(cw*1000)+i,frames=45,mass=.12,bend=.5,pins=lambda u,v:1 if v<.05 and abs(u-.5)<.10 else 0); s.cloth(D[i%3],K,(x,0,0),.8)
 def _mat(s,wk,W=1.2,D=.8,kind='rush'):
-    m=dict(rush='straw/loose',wool='cloth/madder',hide='cloth/wool')[kind]; N=lambda x,y:noise.noise(V3((x*3+s.off,y*3,1)))
+    m=dict(rush='straw/loose',wool='cloth/madder',hide='cloth/fleece')[kind]; N=lambda x,y:noise.noise(V3((x*3+s.off,y*3,1)))
     if kind=='hide':
-        k=(28,8) if s.pc else (14,4) if s.full else (10,2); f=lambda a,b:(lambda t,r:(math.cos(t)*r*W/2*(1+.22*math.cos(4*t+.8)+.08*math.sin(7*t+s.off)),math.sin(t)*r*D/2*(1+.22*math.cos(4*t+.8)),.012+.010*N(t,r)*(r<.97)+(.012 if r<.9 else 0)))(a*2*math.pi,1-b); s.sheet(m,f,*k,.6,span=(W*2,D/2)); return
+        k=(28,8) if s.pc else (14,4) if s.full else (10,2); f=lambda a,b:(lambda t,r:(math.cos(t)*r*W/2*(1+.22*math.cos(4*t+.8)+.08*math.sin(7*t+s.off)),math.sin(t)*r*D/2*(1+.22*math.cos(4*t+.8)),.012+.010*N(t,r)*(r<.97)+(.012 if r<.9 else 0)))(a*2*math.pi,1-b); 
+        V=[V3(f(i/k[0],j/k[1])) for j in range(k[1]+1) for i in range(k[0]+1)]; w=k[0]+1; F=[(j*w+i,j*w+i+1,(j+1)*w+i+1,(j+1)*w+i) for j in range(k[1]) for i in range(k[0])]; s.add(m,V,F,[(V[q].x/.6+s.off,V[q].y/.6) for g in F for q in g]); return
     s.sheet(m,lambda a,b:(-W/2+W*a+.03*N(b*D,2)*(1 if a in(0,1) else 0),-D/2+D*b,.010+.007*N(a*W,b*D)+(.02*max(0,(a-.9)/.1)**2*max(0,(b-.85)/.15) if s.full else 0)),12 if s.pc else 5,8 if s.pc else 4,.7 if kind!='wool' else .8)
     if s.pc: [B(s,(e*W/2,-D/2+D*i/18,.006),(e*(W/2+.05+.02*s.r.random()),-D/2+D*i/18+s.j(.02),.004),.008,.004,m,ch=0,ends=False) for e in(-1,1) for i in range(19)]
 def _rushes(s,wk,W=1.3,n=100):
@@ -153,8 +158,8 @@ def _loaf(s,wk,size=.13,cut=0):
     f=lambda a,b:(lambda d:(V3((d.x*size,d.y*size,.002+d.z*size*.62))*(1+.06*N(d)-(.09 if s.full else 0)*max(0,1-min(abs(d.x),abs(d.y))/.09)*(d.z>.3))) if not cut or d.x<.42 else V3((.42*size,d.y*size*(1+.06*N(d)),.002+d.z*size*.60)))(V3((math.cos(a*6.283)*math.cos(b*1.5708),math.sin(a*6.283)*math.cos(b*1.5708),math.sin(b*1.5708))))
     s.sheet('food/crust',f,30 if s.pc else 12 if s.full else 8,12 if s.pc else 5 if s.full else 3,.35,span=(size*6.28,size*1.6)); 
     if cut:
-        k=12 if s.pc else 6; h=.9*size; s.sheet('cloth/linen',lambda a,b:(.425*size,(a-.5)*2*h*math.cos(b*1.45),.004+math.sin(b*1.45)*size*.53),k,5,.3); q=s.p.random(3)
-        for i in range(2): x=size*(.75+.35*i); s.lathe('food/crust',[(size*.62,0),(size*.66,.006),(size*.62,.012)],(x,(q[i]-.5)*.06,.001+.012*i),16,.35); s.lathe('cloth/linen',[(size*.62,.012),(0,.012)],(x,(q[i]-.5)*.06,.001+.012*i),16,.3)
+        k=12 if s.pc else 6; h=.9*size; s.sheet('cloth/flax',lambda a,b:(.425*size,(a-.5)*2*h*math.cos(b*1.45),.004+math.sin(b*1.45)*size*.53),k,5,.3); q=s.p.random(3)
+        for i in range(2): x=size*(.75+.35*i); s.lathe('food/crust',[(size*.62,0),(size*.66,.006),(size*.62,.012)],(x,(q[i]-.5)*.06,.001+.012*i),16,.35); s.lathe('cloth/flax',[(size*.62,.012),(0,.012)],(x,(q[i]-.5)*.06,.001+.012*i),16,.3)
 def _cheese(s,wk,size=.12,cut=1):
     H=size*.7; A=2*math.pi*(.78 if cut else 1); k=26 if s.pc else 12 if s.full else 8; P=[(0,0),(size*.95,0),(size,H*.12),(size,H*.86),(size*.93,H),(0,H)]
     s.sheet('food/cheese',lambda a,b:(lambda r:(math.cos(a*A)*r[0],math.sin(a*A)*r[0],r[1]))(P[int(round(b*5))]),k,5,.4,span=(size*6,size*3))
@@ -163,7 +168,7 @@ def _book(s,wk,n=1):
     z=0; q=s.p.random((3,4))
     for i in range(int(n)):
         w,d,h=.15+.05*q[i,0],.21+.06*q[i,1],.025+.035*q[i,2]
-        with s.at((0,0,z),(q[i,3]-.5)*50*(i>0)): B(s,(-w/2,0,h/2),(w/2-.004,0,h/2),d-.012,h-.010,'cloth/linen',ch=0); c=['timber/walnut','cloth/madder','timber/charred'][i%3]; [B(s,(-w/2-.004,0,zz),(w/2,0,zz),d,.005,c,ch=.001) for zz in(.003,h-.003)]; B(s,(-w/2-.006,-d/2,h/2),(-w/2-.006,d/2,h/2),.008,h,c,ch=.002)
+        with s.at((0,0,z),(q[i,3]-.5)*50*(i>0)): B(s,(-w/2,0,h/2),(w/2-.004,0,h/2),d-.012,h-.010,'cloth/flax',ch=0); c=['timber/walnut','cloth/madder','timber/charred'][i%3]; [B(s,(-w/2-.004,0,zz),(w/2,0,zz),d,.005,c,ch=.001) for zz in(.003,h-.003)]; B(s,(-w/2-.006,-d/2,h/2),(-w/2-.006,d/2,h/2),.008,h,c,ch=.002)
         z+=h+.001
 def _boots(s,wk,size=1.,fallen=0):
     for i in(0,1):
@@ -192,29 +197,29 @@ def _cauldron(s,wk,size=.18,chain=.5):      # hangs from z=0
     R=size; k=10 if s.pc else 6; P=[V3((math.cos(math.pi*i/k)*R*.96,0,z-R*.55+math.sin(math.pi*i/k)*R*.56)) for i in range(k+1)]; s.tube('iron/forged',P,.011,.011)
     b=z-R*.55; s.lathe('iron/forged',[(0,b-R*1.12),(R*.55,b-R*1.04),(R*.92,b-R*.72),(R,b-R*.38),(R*.90,b-R*.08),(R*.96,b),(R*1.02,b+.008),(R*.95,b+.010),(R*.84,b-R*.08),(R*.90,b-R*.35)],(0,0,0),26); s.lathe('mud/trench',[(R*.9,b-R*.24),(0,b-R*.22)],(0,0,0),14); [B(s,(math.cos(t)*R*.6,math.sin(t)*R*.6,b-R*1.0),(math.cos(t)*R*.72,math.sin(t)*R*.72,b-R*1.28),.022,.022,'iron/forged',up=(0,1,0)) for t in(.5,2.6,4.7)]
 def _sack(s,wk,size=.4,slump=.3,open=0):
-    R=size*.52; H=size*1.25; N=lambda a,b:noise.noise(V3((math.cos(a*6.283)*1.6+s.off,math.sin(a*6.283)*1.6,b*2.4)))
-    prof=lambda b:(R*(1.02-.10*(1-b)**6-.30*max(0,b-.62)/.38) if b<.93 or open else R*(.72-3.6*(b-.93)))
-    def f(a,b): r=prof(b)*(1+.10*N(a,b)); z=H*b*(1-.18*slump); return (math.cos(a*6.283)*r+slump*.12*b*b,math.sin(a*6.283)*r*.86,max(0,z+.02*N(a+3,b)))
-    k=(22,14) if s.pc else (10,6) if s.full else (8,4); s.sheet('cloth/hessian',f,*k,.45,span=(R*6.28,H)); 
-    if open: s.sheet('straw/loose',lambda a,b:(math.cos(a*6.283)*R*.70*(1-b)+slump*.10,math.sin(a*6.283)*R*.60*(1-b),H*(1-.18*slump)*.90+.05*b),12,3,.5); s.sheet('cloth/hessian',lambda a,b:V3(f(a,1-.12*b))*.985,k[0],2,.45,flip=True)
-    else: s.lathe('rope/hemp',[(R*.50,H*(1-.18*slump)*.94),(R*.56,H*(1-.18*slump)*.955),(R*.50,H*(1-.18*slump)*.97)],(slump*.108,0,0),12); s.full and s.sheet('cloth/hessian',lambda a,b:(math.cos(a*6.283)*R*(.40+.35*b)*(1+.2*N(a,9))+slump*.12,math.sin(a*6.283)*R*(.35+.3*b),H*(1-.18*slump)*(.96+.13*b)),12,2,.4)
+    R=size*.46; H=size*1.55; sd=int(size*1000)%97+int(slump*100); W='cloth/burlap'
+    if open:
+        K=soft.sack(R,H*.86,1,False,seed=sd,fill=.6,things=[soft.box(-2,2,-2,2,-.3,0),soft.lump(R*.93,H*.60)]); s.cloth(W,K,size=.55); P=soft.row(K,R,H*.86,.62); k=len(P); m=P.mean(0); s.sheet('straw/loose',lambda a,b:tuple(m+(P[int(round(a*k))%k]-m)*.985*(1-b)+np.array([0,0,.045*b])),k if s.pc else 9,3,.5); return
+    K=soft.sack(R,H,.80,True,seed=sd,lean=slump*.12,fill=1-.55*slump); s.cloth(W,K,size=.55)
+    if s.full:      # the cord goes round the neck wherever the neck has ended up
+        P=soft.row(K,R,H,.80); m=P.mean(0); Q=[tuple(m+(p-m)*1.06) for p in P[::3]]; [s.stick(a,b,.011,.011,'rope/hemp',ch=.002,warp=0,segs=1,ends=False) for a,b in zip(Q,Q[1:]+Q[:1])]
 def _onions(s,wk,n=11):
     L=.055*n*.62; B(s,(0,0,.05),(0,0,-L),.016,.016,'straw/loose',up=(0,1,0),segs=3); q=s.p.random((18,4))
     for i in range(int(n)): a=i*2.4; r=.036; R=.026+.012*q[i,0]; lump(s,'food/crust' if q[i,1]<.75 else 'food/cheese',(math.cos(a)*r,math.sin(a)*r,-L*(i+.5)/n),(R,R,R*.88),i,(9,6),.2,.05,rnd=.4+.5*q[i,2]); s.pc and B(s,(math.cos(a)*r,math.sin(a)*r,-L*(i+.5)/n+R*.8),(0,0,-L*(i+.5)/n+.05),.006,.006,'straw/loose',ch=0,ends=False)
-def _cloth(s,wk,W=.45,D=.3,dye='cloth/linen',kind='fold'):
+def _cloth(s,wk,W=.45,D=.3,dye='cloth/flax',kind='fold'):
     N=lambda x,y,f=4:noise.noise(V3((x*f+s.off,y*f,s.off*2)))
     if kind=='fold':
         for i in range(3): z=.012+.020*i; k=.97-.03*i; s.sheet(dye,lambda a,b:(-W/2*k+W*k*a,-D/2*k+D*k*b,z+.008*N(a,b)+.004),6,5,.6); [s.sheet(dye,lambda a,b,e=e:((-W/2*k+W*k*a),e*(D/2*k+.006*math.sin(math.pi*b)),z-.012+.018*b),6,2,.6,flip=e>0) for e in(-1,1)]; [s.sheet(dye,lambda a,b,e=e:(e*W/2*k,(-D/2*k+D*k*a),z-.012+.018*b),4,1,.6,flip=e<0) for e in(-1,1)]
     elif kind=='drape':      # over an edge at y=0: half lies flat, half hangs
-        k=(12,14) if s.pc else (6,6); f=lambda a,b:(-W/2+W*a+.02*N(b,3),(D*.9*(.45-b) if b<.45 else -.008-.012*(1+math.sin(a*14+s.off)))+0,(.006+.006*N(a,b) if b<.45 else .004-(b-.45)*D*1.7+.012*N(a,b))); s.sheet(dye,f,*k,.6,flip=True); s.sheet(dye,lambda a,b:V3(f(a,b))-V3((0,-.003,.003)),k[0]//2,k[1]//2,.6)
+        L=D*1.9; K=soft.sheet(W,L,lambda u,v:(-W/2+W*u,L*(.44-v)+.02*math.sin(u*5),.012+.01*math.sin(u*9+v*5)),[soft.box(-2,2,0,2,-.03,0)],step=.022,seed=int(W*1000),frames=45,mass=.10,bend=.4,pins=lambda u,v:.6 if v<.06 else 0); s.cloth(dye,K,size=.6)
     else:
-        k=(18,16) if s.pc else (8,7); f=lambda a,b:(lambda e:(W*.75*(a-.5)*(1+.2*N(b,1)),D*.9*(b-.5)*(1+.2*N(a,5)),.003+e*(.045+.05*abs(N(a,b,5))+.04*N(a,b,9))))(max(0,1-max(abs(a-.5),abs(b-.5))*2)**.45); s.sheet(dye,f,*k,.6)
+        q=s.p.random(3)*6; X,Y=W*1.15,D*1.5; K=soft.sheet(X,Y,lambda u,v:((u-.5)*X*.62,(v-.5)*Y*.62,.10+.055*math.sin(u*11+q[0]+v*3)+.05*math.sin(v*13+q[1]+u*4)),[soft.box(-2,2,-2,2,-.3,0)],step=.022,seed=int(W*1000),frames=40,mass=.08,bend=.35); s.cloth(dye,K,size=.6)
 def _hams(s,wk,n=2):
     for i in range(int(n)):
         q=s.p.random(4); x=(i-(n-1)/2)*.24; L=.30+.12*q[0]; B(s,(x,0,0),(x,0,-.14),.007,.007,'rope/hemp',up=(0,1,0),ch=0); k=(14,12) if s.pc else (8,6)
         f=lambda a,b:(lambda t,r:(x+math.cos(t)*r*1.0,math.sin(t)*r*.72,-.12-L*b))(a*6.283,.020+.085*math.sin(math.pi*min(1,b*.96+.02)**1.9)*(1+.06*noise.noise(V3((a*4,b*4,i+s.off))))); s.sheet('clay/earthen' if i%2 else 'food/crust',f,*k,.4,span=(.5,L),rnd=.15)
-def _spindle(s,wk,dye='cloth/wool'): 
-    with s.at((0,0,0)): B(s,(-.13,0,.03),(.13,.02,.018),.008,.008); s.lathe('clay/earthen',[(.004,-.0),(.02,.004),(.02,.014),(.004,.018)],(.09,.012,.012),12); lump(s,dye,(-.02,.004,.03),(.055,.026,.026),1,(12,7),.3); lump(s,'cloth/linen',(-.20,.06,.035),(.085,.07,.036),4,(12,8),.3,.4,8)
+def _spindle(s,wk,dye='cloth/homespun'): 
+    with s.at((0,0,0)): B(s,(-.13,0,.03),(.13,.02,.018),.008,.008); s.lathe('clay/earthen',[(.004,-.0),(.02,.004),(.02,.014),(.004,.018)],(.09,.012,.012),12); lump(s,dye,(-.02,.004,.03),(.055,.026,.026),1,(12,7),.3); lump(s,'cloth/flax',(-.20,.06,.035),(.085,.07,.036),4,(12,8),.3,.4,8)
 def _toy(s,wk,kind='horse'):
     if kind=='blocks':
         q=s.p.random((4,3)); [B(s,((i-1.5)*.055+.02*q[i,0],-.02,.018+.036*(i==3)),((i-1.5)*.055+.02*q[i,0],.016,.018+.036*(i==3)),.036,.036,ch=.003) for i in range(4)]; return

@@ -16,40 +16,40 @@
   "made": 1.0
  },
  "size": [
-  1.42,
+  1.43,
   0.8,
   1.98
  ],
  "tiers": {
   "pc": {
-   "triangles": 2620,
+   "triangles": 8472,
    "pieces": 4,
-   "mb": 0.08
+   "mb": 0.19
   },
   "headset": {
-   "triangles": 624,
+   "triangles": 2857,
    "pieces": 4,
-   "mb": 0.03
+   "mb": 0.07
   },
   "far": {
-   "triangles": 532,
+   "triangles": 883,
    "pieces": 3,
-   "mb": 0.02
+   "mb": 0.03
   },
   "hit": {
-   "triangles": 532,
+   "triangles": 883,
    "pieces": 3,
-   "mb": 0.02
+   "mb": 0.03
   }
  },
  "hit_strays_mm": {
-  "typical": 1.9,
+  "typical": 0.8,
   "most": 25.2,
-  "worst": 111.0,
-  "false_most": 41.6
+  "worst": 88.6,
+  "false_most": 38.9
  },
  "matter": [
-  "cloth/linen",
+  "cloth/flax",
   "cloth/woad",
   "straw/loose",
   "timber/oak-dark"
