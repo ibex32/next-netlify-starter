@@ -28,6 +28,7 @@ C['earth']=pic(M+'mud-churned_c.webp',84,.7,1.1); B['earth']=nor(M+'mud-churned_
 C['bark']=pic(M+'bark-fir_c.webp',72,.8,1.3); B['bark']=nor(M+'bark-fir_n.webp')
 sp=rg.random((N,N)).astype(np.float32); sp=cv2.GaussianBlur(sp,(0,0),1.0); sp=(sp-sp.mean())/sp.std(); q=fbm(2,7,.6,12); C['granite']=(np.array([146,146,144])*(1+.10*sp+.28*(q-.5))[...,None]); B['granite']=bump(sp*.05+q,3)
 C['wool']=pic(M+'cloth-wool_c.webp',96,1.,.8); B['wool']=nor(M+'cloth-wool_n.webp')
+C['oak']=pic(M+'timber-oak_c.webp',112,.6,1.15); B['oak']=nor(M+'timber-oak_n.webp')
 # painted signs, 2 across and 4 down
 im=Image.new('RGB',(N,N),(70,74,52)); d=ImageDraw.Draw(im); import glob
 F=[f for f in glob.glob('/usr/share/fonts/**/*.ttf',recursive=True)]; f_=lambda n:next((f for f in F if n in f),F[0]); bold=f_('DejaVuSansCondensed-Bold') if any('DejaVuSansCondensed-Bold' in f for f in F) else f_('Bold')

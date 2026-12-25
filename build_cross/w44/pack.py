@@ -4,13 +4,13 @@ from forge.structure import *; from importlib import import_module
 LAY=json.load(open('/home/claude/w44/layers.json')); IX={k:i for i,k in enumerate(LAY)}; TINT=json.load(open('/home/claude/w44/tint.json'))
 b64=lambda a:base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
 def piece(rec,seed=1,tier='headset',ground=True,flakes=True,**kw):
-    R=import_module('forge.assets.'+rec); fresh(); s=S(tier,seed); s.game=1; R.build(s,**kw); O=objects(s); smooth(O); shade(O,rays=36,ground=ground); V=[];F=[]
+    R=import_module('forge.assets.'+rec); fresh(); s=S(tier,seed); s.game=1; R.build(s,**kw); O=objects(s); smooth(O); soften(O,getattr(R,'ROUND',44)); shade(O,rays=36,ground=ground); V=[];F=[]
     for m,o in O.items(): b=len(V); V+=[v.co.copy() for v in o.data.vertices]; F+=[tuple(b+i for i in p.vertices) for p in o.data.polygons]
     T=BVHTree.FromPolygons(V,F,epsilon=0); DD=[V3((math.cos(a)*r,math.sin(a)*r,1)).normalized() for r,n in((0,1),(.35,4),(.8,5)) for a in[i*6.28/n+.3 for i in range(n)]]
     P_=[];N_=[];U_=[];C_=[];I_=[];b=0
     for m,o in O.items():
         me=o.data; me.calc_loop_triangles(); vi=np.array([l.vertex_index for l in me.loops]); N=np.array([n.vector[:] for n in me.corner_normals]); U=np.array([u.uv[:] for u in me.uv_layers['UVMap'].data]); W=np.array([c.color[:] for c in me.color_attributes['wear'].data]); P=np.array([v.co[:] for v in me.vertices]); L=np.array([t.loops[:] for t in me.loop_triangles])
-        U=U-np.floor(U.min(0)); K=np.round(np.concatenate([P[vi],N,U],1),3); q,ix,inv=np.unique(K,axis=0,return_index=True,return_inverse=True); v=vi[ix]; n=N[ix]; p=P[v]; w=W[v]
+        U=U-np.floor(U.min(0)); K=np.round(np.concatenate([P[vi],np.round(N,2),U],1),4 if np.abs(P).max()<2 else 3); q,ix,inv=np.unique(K,axis=0,return_index=True,return_inverse=True); v=vi[ix]; n=N[ix]; p=P[v]; w=W[v]
         sn=np.zeros(len(v))
         for i in range(len(v)):
             if n[i][2]<.12: continue
