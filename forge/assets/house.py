@@ -269,7 +269,7 @@ def body(s,W,D,z,H1,H2,storeys,jet,rise,sag,o,front=True,back=True,rback=0,spike
                 for x in k: s.t!='far' and s.beam((-hw+x,y-e*.75,z2+.09),(-hw+x,y+e*.10,z2+.09),.15,.18,s.wood,segs=1,up=(0,0,1))
                 if s.full:
                     for x in(-hw+.12,0,hw-.12): s.beam((x,y-e*(jet+.03),z2-.62),(x,y-e*.05,z2+.02),.12,.14,s.wood,segs=2,up=(1,0,0))
-        s.sheet(s.board,lambda q,v:V3((-hw+2*hw*q,-hd+2*hd*v,z2+.03)),1,1,2.,flip=True); z2+=.18; w2,d2=2*hw,2*hd
+        s.sheet(s.board,lambda q,v:V3((-hw+2*hw*q,-hd+2*hd*v,z2+.03)),1,1,2.,flip=True); jet>.12 and s.sheet(s.board,lambda q,v:V3((-hw+2*hw*q,-hd-.04+(2*hd+.08)*v,z2+.190)),1,1,2.,uvs=(.31,.67)); z2+=.18; w2,d2=2*hw,2*hd      # and the floor on top of the joists, or you see in between their ends
         for i,(a,b,c,L,on) in enumerate((((-hw,-hd,z2),(1,0,0),(0,-1,0),w2,front),((hw,hd,z2),(-1,0,0),(0,1,0),w2,back),((-hw,hd,z2),(0,-1,0),(-1,0,0),d2,True),((hw,-hd,z2),(0,1,0),(1,0,0),d2,True))):
             h=openings(s,L,H2,.9 if i==0 else .55,lit*(1.2 if i==0 else .7),shut,lo=.70)
             if on: wall(s,a,b,c,L,H2,h,F2,fr)

@@ -75,6 +75,8 @@ const kit = await openKit(THREE, './', { small: true, fast: true, thin: thinner(
 - `w.place` brings a `pc` shape only when somebody comes near. `w.coming` says how many are on the way, and `await w.ready(camera)` waits for the first ones and works out every material before you show anything.
 - Moon shadows are thrown by one plain shape for each asset and redrawn when you have moved 4 m. If something that throws a shadow moves, call `w.reshade()`.
 - **A lamp with a shadow looks six ways, so it draws everything round it six times.** Never let one see the whole scene.
+- **Never write a number into a shader if it can be a uniform.** Each different number makes the phone compile the whole thing again. Taking the depth of each surface out of the source cut the lane from 110 programs to 62.
+- `street.html` has a governor worth copying: fewer dots when it is slow, then no carved depth, and both back when there is time. Tap the title on the page to see frames a second, sharpness, how long each part of loading took, and the graphics chip.
 - `python3 forge.py weigh street.html phone` measures all of it against a budget. Run it before a scene goes out.
 
 ## Nothing inside anything else

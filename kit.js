@@ -28,6 +28,7 @@ let unpacker; const unpack = () => unpacker ??= import('./lib/meshopt.js').then(
 /** small: the lighter pictures. fast: the packed shapes, a fifth of the size. thin: thinner(renderer) from thin.js, so pictures stay squeezed in the graphics chip's memory */
 export async function openKit(THREE, base = './', { small = false, most = 0, fast = false, thin = null } = {}) {
   const T = THREE, url = p => base + p, data = await fetch(url('kit.json')).then(r => { if (!r.ok) throw new Error('kit.json: ' + r.status); return r.json(); }), TL = new T.TextureLoader(), cache = new Map(), W = { value: new T.Vector3() };
+  const forget = p => cache.delete('g' + p);
   const once = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
   
   /** A picture. squeeze: 'c' or 'n' keeps it squeezed in memory if this kit has a thinner and the picture allows it (not for pictures with holes cut in them) */
@@ -82,5 +83,5 @@ export async function openKit(THREE, base = './', { small = false, most = 0, fas
   const foot = (m, land, U) => play(m, 'step', { gain: land.gain * U.gain, rate: land.rate, dull: U.dull * (land.soft ? .7 : 1) });
   const strike = (a, b, force = .5, at) => { a = data.matter[a]?.sounds || a; b = data.matter[b]?.sounds || b; for (const s of pair(a, b, force)) play(s.matter, s.action, { by: s.by, gain: s.gain, at }); };
   const V = new T.Vector3(), Q = new T.Vector3(); const ears = cam => { if (!ac?.listener.positionX) return; const l = ac.listener; cam.getWorldPosition(V); l.positionX.value = V.x; l.positionY.value = V.y; l.positionZ.value = V.z; cam.getWorldDirection(Q); l.forwardX.value = Q.x; l.forwardY.value = Q.y; l.forwardZ.value = Q.z; };
-  return { data, hear, tex, glb, url, once, NOISE, material, weathered, uv, gritty, box, ball, mesh, thing, person, light, weather, wake, warm, play, foot, strike, ears };
+  return { data, hear, tex, glb, url, once, NOISE, material, weathered, uv, gritty, box, ball, mesh, thing, person, light, thin, forget, weather, wake, warm, play, foot, strike, ears };
 }

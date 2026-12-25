@@ -44,15 +44,20 @@ gp=A32(D['ground']['p'],np.float32).reshape(-1,3); gi=A32(D['ground']['i'],np.ui
 for d in D['doors']: add(A32(d['p'],np.float32).reshape(-1,3)[A32(d['i'],np.uint32)],(.12,.09,.06))
 P=np.concatenate(TR); A=F(np.concatenate(AL)); C.scene(len(P),ptr(F(P))); C.solidity(ptr(np.concatenate(SO_)),len(P)); say(len(P),'triangles,',len(D['stand']),'things,',len(D['lit']),'lit windows,',len(D['posts']),'lamps on posts')
 hr=D['hour']; amb=hr['amb']*2.2; sky=F([*(np.array(hr['top'])*amb),*(np.array(hr['hor'])*amb),*D['moon'],*(np.array(hr['moon'])*amb)]); moon=F([*D['moon'],*(np.array(hr['moon'])*hr['key'])])
-W=F([[*q,.22] for q in D['lit']]); WC=F(np.repeat([[1.5,.80,.36]],len(W),0)); L=F([[*q[0],.10] for q in D['posts']]); LC=F([np.array(q[1])*q[2]*9 for q in D['posts']])
+W=F([[*q,.16] for q in D['lit']]); WN=np.zeros((len(W),3),np.float32); C.outward(len(W),ptr(W),ptr(WN)); W[:,:3]+=WN*.22; WC=F(np.repeat([[1.5,.80,.36]],len(W),0)); L=F([[*q[0],.10] for q in D['posts']]); LC=F([np.array(q[1])*q[2]*9 for q in D['posts']])
 NX,NZ=int((X1-X0)/CELL),int((Z1-Z0)/CELL); y0=float(gp[(np.abs(gp[:,0])<X1)&(gp[:,2]>Z0)&(gp[:,2]<Z1),1].min())-.2; NY=int(TALL/CELL); gx,gy,gz=[a+(np.arange(n)+.5)*CELL for a,n in((X0,NX),(y0,NY),(Z0,NZ))]; pos=np.stack(np.meshgrid(gz,gy,gx,indexing='ij'),-1)[...,::-1].reshape(-1,3)
 from scipy.interpolate import LinearNDInterpolator,griddata
 near=(np.abs(gp[:,0])<X1+3)&(gp[:,2]>Z0-3)&(gp[:,2]<Z1+3); hgt=griddata(gp[near][:,[0,2]],gp[near][:,1],(pos[:,0].reshape(NZ,NY,NX)[:,0],pos[:,2].reshape(NZ,NY,NX)[:,0]),method='linear'); up=pos[:,1].reshape(NZ,NY,NX)>hgt[:,None]+.03; do=np.flatnonzero(up.reshape(-1)); o=np.zeros((len(pos),17),np.float32); o[:,16]=1; q=np.zeros((len(do),17),np.float32); spp=48 if fast else 160; say(f'{NX} x {NY} x {NZ} points, {len(do)} of them in the air, {spp} looks each')
-C.in_air(len(do),ptr(F(pos[do])),ptr(A),len(L),ptr(L),ptr(LC),len(W),ptr(W),ptr(WC),ptr(sky),ptr(moon),spp,ptr(q)); o[do]=q; say('done')
+C.in_air(len(do),ptr(F(pos[do])),ptr(A),len(L),ptr(L),ptr(LC),len(W),ptr(W),ptr(WN),ptr(WC),ptr(sky),ptr(moon),spp,ptr(q)); o[do]=q; say('done')
 for M in foot:      # shut inside a house is not out of doors
     pass
 bad=(o[:,16]>.5)|((o[:,12]<=.004)&(o[:,13:16].sum(1)<.05)); V=o[:,:16].reshape(NZ,NY,NX,16); bad=bad.reshape(NZ,NY,NX); say(f'{bad.mean()*100:.0f}% underground, walled in or buried'); ix=ndimage.distance_transform_edt(bad,return_distances=False,return_indices=True); V=V[tuple(ix)]; V=np.stack([ndimage.gaussian_filter(V[...,i],.8 if i<13 else .35) for i in range(16)],-1)
 lum=lambda a:a@[.3,.59,.11]; sc=[float(np.percentile(V[...,a:a+3],99.9))*1.1+1e-6 for a in(0,6)]; enc=lambda a,s:np.clip(np.sqrt(np.clip(a/s,0,1))*255+.5,0,255); lean=lambda d,l:np.clip((d/np.maximum(l[...,None],1e-6)/2.2*.5+.5)*255+.5,0,255); B=np.zeros((NZ,5*NY,NX,4),np.uint8)
 B[:,0:NY,:,:3]=enc(V[...,:3],sc[0]); B[:,0:NY,:,3]=np.clip(V[...,12]*2*255,0,255); B[:,NY:2*NY,:,:3]=lean(V[...,3:6],lum(V[...,:3])); B[:,2*NY:3*NY,:,:3]=enc(V[...,6:9],sc[1]); B[:,3*NY:4*NY,:,:3]=lean(V[...,9:12],lum(V[...,6:9])); B[:,4*NY:,:,:3]=enc(V[...,13:16],1.)
+# rounded off where no eye would know, which more than halves it on the road
+q=lambda a,k:np.clip(np.round(a.astype(float)/k)*k,0,255).astype(np.uint8)
+for c in(0,2): B[:,c*NY:(c+1)*NY]=q(B[:,c*NY:(c+1)*NY],3)
+for c in(1,3): B[:,c*NY:(c+1)*NY]=q(ndimage.gaussian_filter(B[:,c*NY:(c+1)*NY].astype(float),(.8,.8,.8,0)),10)
+B[:,4*NY:]=q(B[:,4*NY:],8)
 open(OUT+'air.bin.gz','wb').write(gzip.compress(B.tobytes(),9,mtime=0)); json.dump(dict(size=[NX,NY,NZ],cell=CELL,at=[X0,y0,Z0],scale=sc,posts=len(L)),open(OUT+'air.json','w')); say('written',f"{os.path.getsize(OUT+'air.bin.gz')/1e6:.1f} MB", f'{B.nbytes/1e6:.0f} MB in memory','scale',sc)
 im=np.concatenate([np.clip((V[:,4+0,:,:3]/sc[0])**.45,0,1),np.clip((V[:,4,:,6:9]/sc[1])**.45,0,1),np.clip(V[:,4,:,13:16],0,1)],1); cv2.imwrite('/tmp/air.png',(im[...,::-1]*255).astype(np.uint8).repeat(5,0).repeat(5,1))
