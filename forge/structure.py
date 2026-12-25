@@ -134,6 +134,28 @@ def right_way(s):
                 o=len(G['V']); L=len(G['N'])==len(G['V']) and own; [G[z].append(G[z][i]) for i in f for z in 'VRMDA']; [G['N'].append(tuple(-x for x in G['N'][i])) for i in f] if L else 0; F.append((o,)+tuple(o+i for i in range(1,len(f)))[::-1]); U+=u[:1]+u[1:][::-1]; n[1]+=1      # starts at the same corner, so it splits into the same triangles
         G['F'],G['U']=F,U
     if n[0]+n[1]: print('  turned the right way out',n[0],' given a back',n[1],flush=True)
+def head_limit(size):
+    """the most triangles a headset version may have, by how long the thing is. A Quest 2 draws about half a million in all"""
+    L=json.load(open(ROOT+'forge/budget.json'))['headset']; return next(n for m,n in L if max(abs(v) for v in size)<=m)
+def grime(O):
+    """where dirt gathers out of doors, 0 to 1 for each point: splashed up from the ground, and run down below sills, eaves and anything else that sticks out. Matt, 25 December 2026: the barn was a little too clean"""
+    V=[];F=[];Z=[]
+    for m,o in O.items():
+        if m.startswith(('glass','leaf','straw')): continue
+        b=len(V); V+=[v.co.copy() for v in o.data.vertices]; F+=[tuple(b+i for i in p.vertices) for p in o.data.polygons]
+    if not V or max(v.z for v in V)<1.5: return {}
+    T=BVHTree.FromPolygons(V,F,epsilon=0); up=V3((0,0,1)); G={}
+    for m,o in O.items():
+        me=o.data; A=np.zeros(len(me.vertices),np.float32)
+        if m.startswith(('stone','plaster','timber','brick')):
+            for i,v in enumerate(me.vertices):
+                n=v.normal; z=max(0,v.co.z); a=.95*math.exp(-z/.42)
+                if abs(n.z)<.55:
+                    f=V3((n.x,n.y,0)).normalized(); d=T.ray_cast(v.co+f*.055+up*.01,up,1.15)[3]
+                    if d is not None: a=max(a,.66*(1-d/1.15))
+                A[i]=a
+        G[m]=A
+    return G
 def objects(s,tag=''):
     O={}
     for m,G in s.g.items():
@@ -215,11 +237,14 @@ def run(recipe,id_,seed=1,**kw):
     for t in('pc','headset','far') if soft else('pc','headset','far','hit'):
         fresh(); s=S(t,seed); R.build(s,**kw); right_way(s); O=objects(s); smooth(O); getattr(R,'ROUND',0) and t!='hit' and soften(O,R.ROUND)
         if t=='pc': keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks,x={k:v for k,v in(('tops',s.tops),('flames',s.flames),('room',s.room),('home',getattr(s,'home',None))) if v})
-        if t!='hit': shade(O,rays=40 if t=='pc' else 32)
+        if t!='hit':
+            shade(O,rays=40 if t=='pc' else 32)
+            if getattr(R,'GRIME',1):
+                for m_,g_ in grime(O).items(): c_=O[m_].data.color_attributes['wear']; w_=np.empty(len(g_)*4,np.float32); c_.data.foreach_get('color',w_); w_=w_.reshape(-1,4); w_[:,3]=np.maximum(w_[:,3],g_*.8); c_.data.foreach_set('color',w_.ravel())
         if t=='hit': s2=S('pc',seed); s2.g=keep['g']; A=objects(s2,'pc:'); hs=stray({k:v for k,v in A.items()},O)
         n=tris(O); mb=export(O,D+t+'.glb'); out[t]=dict(triangles=sum(n.values()),pieces=len(n),mb=mb); print(id_,t,sum(n.values()),n,round(time.time()-T0),'s',flush=True)
         if t=='pc': P=np.array([v for g in s.g.values() for v in g['V']]); size=[round(float(x),2) for x in np.ptp(P,axis=0)[[0,2,1]]]
-    faults=[m for m,b in(('hit shape strays',hs and(hs['most']>70 or hs['worst']>900)),('hit shape has extra bulk',hs and hs['false_most']>80),('too heavy for a PC',out['pc']['triangles']>210000),('nothing there',out['pc']['triangles']<50),('stands in the wrong place',abs(size[0])>40 or size[1]>45)) if b]
+    faults=[m for m,b in(('hit shape strays',hs and(hs['most']>70 or hs['worst']>900)),('hit shape has extra bulk',hs and hs['false_most']>80),('too heavy for a PC',out['pc']['triangles']>210000),('too heavy for a headset',out['headset']['triangles']>head_limit(size)),('nothing there',out['pc']['triangles']<50),('stands in the wrong place',abs(size[0])>40 or size[1]>45)) if b]
     if faults: print(id_,'NEEDS A LOOK:',faults,flush=True)
     json.dump(dict(id=id_,kind='structure',state='needs a look' if faults else 'new',faults=faults,recipe=recipe,seed=seed,options=kw,size=size,tiers=out,**(dict(soft=True) if soft else dict(hit_strays_mm=hs)),matter=sorted(keep['g']),**keep['x'],lit=keep['lit'],smoke=keep['smoke'],**(dict(hooks=keep['hooks']) if keep['hooks'] else {})),open(D+'asset.json','w'),indent=1); print(id_,'hit strays (mm)',hs,flush=True); return out
 if __name__=='__main__':

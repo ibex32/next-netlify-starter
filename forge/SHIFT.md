@@ -37,3 +37,5 @@ For a fresh session working with nobody watching. Read `GUIDE.md` first. One shi
 5. **Look from arm's length as well as from the shelf camera**, in the light it will be used in.
 
 **Snags (Matt, 25 December).** When the forge itself gets in your way, write it in `forge/SNAGS.md`, and give the top open one a turn when you can.
+
+**Size and sharpness (Matt, 25 December).** A headset version has a limit by size, in `forge/budget.json`; `floor` and `pack` both check it. After any trim, open the comparison picture: numbers pass on a wall that has turned into blocks. A game's shared sheet holds each surface at 1024 or more, squeezed with `thin.stack`. Ship packs with `pack.py --small`. Judge pictures at 1600 dots wide or more. Buildings get dirt from `grime()` in `structure.py`; set `GRIME=0` in a recipe that should be clean.

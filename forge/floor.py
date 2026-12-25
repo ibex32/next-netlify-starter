@@ -65,9 +65,16 @@ def things(only=()):
         if d is None: continue
         r=look(f[:-6],d); r.pop('metal',None); r['dot']=round(d,2); lim={**FLOOR['all'],**FLOOR['matter'].get(A.get('matter') if isinstance(A.get('matter'),str) else '',{})}; lim['dot_most']=T['dot_most_grit'] if A.get('grit') else T['dot_most_big'] if max(A['size'])>T['big'] else T['dot_most']
         yield f'thing/{i}'+('' if n=='m0' else '/'+n),r,judge(r,lim,None,FLOOR['plain'].get('thing/'+i,()))
+def weights(only=()):
+    """headset versions that are too heavy to have several of about"""
+    B=json.load(open(R+'forge/budget.json'))
+    for f in sorted(glob.glob(R+'things/*/asset.json')):
+        i=f.split('/')[-2]; A=json.load(open(f)); t=(A.get('tiers') or {}).get('headset')
+        if (only and i not in only) or not t: continue
+        n=t['triangles']; m=next(q for s,q in B['headset'] if max(abs(v) for v in A['size'])<=s); yield 'weight/'+i,dict(triangles=n),([f'{n:,} triangles for a headset, at most {m:,}'] if n>m else [])
 def main(a):
     only=[x for x in a if not x.startswith('--')]; owed=FLOOR['owed']; new=0; ok=0; old=[]
-    for i,r,bad in [*matters(only),*(things([x.replace('thing/','') for x in only]))]:
+    for i,r,bad in [*matters(only),*(things([x.replace('thing/','') for x in only])),*weights([x.split('/')[-1] for x in only])]:
         if only: print(i,' '.join(f'{k} {v:g}' for k,v in r.items()),'| BELOW: '+'; '.join(bad) if bad else '| passes')
         if not bad: ok+=1; (print(f'{i} is on the owed list but passes now: take it off') if i in owed else 0); continue
         if '--owe' in a: owed[i]='; '.join(bad); continue

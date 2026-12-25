@@ -445,7 +445,12 @@
 "rec": "ardennes",
 "what": "hamlet",
 "seed": 4,
-"lod": 1
+"lod": 1,
+"only": [
+2,
+7,
+9
+]
 },
 "waggon_h": {
 "rec": "ardennes",

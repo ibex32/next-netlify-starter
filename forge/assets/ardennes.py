@@ -225,7 +225,7 @@ def _house(s,W=11.6,D=7.0,eave=4.35,rise=3.1,**o):
         s.beam((x0+.4,0,eave-.05),(-x0-.4,0,eave-.05),.2,.24,TI,segs=2); [s.beam((x0+1.2+i*1.15,y0+.4,eave-.12),(x0+1.2+i*1.15,-y0-.4,eave-.12),.13,.17,TI if i<7 else CH,up=(1,0,0),segs=1) for i in range(9)]
         q=s.p.random((26,3)); rubble(s,[(3.4+2.9*a,y0-.3-1.9*b**1.4,.02+.16*(1-b)) for a,b,c in q],hi=.40)
         for i in range(30): a,b,c=s.r.random(3); s.block((1.8+4.6*a,y0-.4-2.1*b,.03+.02*c),.27,.19,.016,m=SL,size=5.6,rough=.004,rot=c*3,k=1)
-        s.beam((4.0,y0-1.9,.08),(5.3,y0-.35,.95),.10,.14,CH); s.beam((2.6,y0-1.3,.08),(5.2,y0-1.7,.16),.10,.13,CH); planks(s,(3.2,y0-1.75,.05),(3.65,y0-1.65,.03),1.0,(.1,-1,.2),m='timber/shutter',w=.13)
+        s.beam((4.0,y0-1.9,-.30),(5.3,y0-.35,.95),.10,.14,CH); s.beam((2.6,y0-1.3,-.22),(5.2,y0-1.7,-.14),.10,.13,CH); planks(s,(3.2,y0-.62,-.30),(3.65,y0-.56,-.30),1.05,(.1,-1,.35),m='timber/shutter',w=.13)      # it came off its hinge and leans where it fell; the ground is lower here than the floor
     # a lean-to against the west gable, for wood and tools
     with s.at((x0-1.25,.7,0)):
         lw,ld=2.5,3.6; rag(s,(-lw/2,-ld/2,0),(1,0,0),(0,-1,0),lw,lambda x:1.75+.36*x,.35,[(.9,1.75,-.1,1.75)]); rag(s,(-lw/2,ld/2,0),(0,-1,0),(-1,0,0),ld,lambda y:1.75,.35); rag(s,(lw/2,ld/2,0),(-1,0,0),(0,1,0),lw,lambda x:1.75+.36*(lw-x),.35)
@@ -404,6 +404,7 @@ def _hamlet(s,**o):
     top=V3((-6.4+.21,.14,th+14.2)); s.beam(top,top+V3((0,0,2.3)),.10,.10,'iron/forged',segs=1); s.beam(top+V3((-.55,0,1.45)),top+V3((.55,0,1.45)),.09,.09,'iron/forged',segs=1); turned(s,[(.02,0),(.22,.12),(.24,.26),(.02,.42)],top+V3((0,0,-.05)),'iron/forged',8); s.block(top+V3((.12,0,2.45)),.62,.05,.34,m='iron/forged',rough=.02,k=1)
     # houses, no two alike: where, how big, which way, what of, and whether the war has been in
     for i,(x,y,w,d,h,r,a,m,hip,hurt) in enumerate(((-23,-9,11,7,4.6,3.3,.12,LI,0,0),(-38,-4,9.5,6.6,4.2,3.1,-.35,ST,.28,0),(-19.5,8,12.5,7.4,4.4,3.6,.05,ST,0,1),(-36,8.5,10,7,4.9,3.0,1.35,LI,0,0),(25.5,-11,10.5,7,4.7,3.2,-.10,LI,.3,0),(42.5,-7,13,8,4.0,3.9,.32,ST,0,0),(28,8,9,6.6,4.4,3.1,1.25,LI,0,0),(43,11,10.5,7,4.6,3.3,-.2,LI,.25,1),(7,-15,11.5,7,4.8,3.2,.06,LI,0,0),(24,20,8.5,6,3.9,2.9,.6,ST,0,0),(9,15.5,10,6.8,4.5,3.2,.2,ST,0,0))):
+        if o.get('only') is not None and i not in o['only']: continue
         nw=int(w/2.3); win=[(sd,-w/2+1.35+k*(w-2.7)/(nw-1),z) for sd in(-1,1) for z in(1.55,3.55) for k in range(nw) if not(z<2 and k==nw//2)]; wall(x,y,w,d,h,a,m,0 if hip else r,win)
         with s.at((x,y,0),a): s.block((-w/2+1.35+(nw//2)*(w-2.7)/(nw-1),-d/2-.03,1.0),1.1,.12,2.2,m='timber/shutter',rough=0,k=1)
         if not hurt: roof(x,y,w,d,h,r,a,hip=hip)

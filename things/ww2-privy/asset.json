@@ -20,9 +20,9 @@
    "mb": 0.14
   },
   "headset": {
-   "triangles": 1118,
+   "triangles": 740,
    "pieces": 3,
-   "mb": 0.07
+   "mb": 0.05
   },
   "far": {
    "triangles": 168,
@@ -30,16 +30,16 @@
    "mb": 0.01
   },
   "hit": {
-   "triangles": 1118,
+   "triangles": 740,
    "pieces": 3,
-   "mb": 0.07
+   "mb": 0.05
   }
  },
  "hit_strays_mm": {
-  "typical": 0.7,
-  "most": 5.2,
-  "worst": 18.7,
-  "false_most": 4.7
+  "typical": 1.0,
+  "most": 11.3,
+  "worst": 50.2,
+  "false_most": 7.7
  },
  "matter": [
   "roof/slate-one",

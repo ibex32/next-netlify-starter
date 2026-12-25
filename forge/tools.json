@@ -1,26 +1,152 @@
 [
-{"id": "find", "use": "find \"a jeep\" [--look] [--level matter|part|asset|tool] [--ours]", "does": "finds anything by meaning, ours and 5,000 free things outside. --look judges by picture", "when": "always first, before making anything"},
-{"id": "plan", "use": "plan \"needles\" \"dark fir\" ...", "does": "says for each need whether we have it, can fetch it, or must make it", "when": "starting an asset or a scene"},
-{"id": "family", "use": "family house house-forest 8 style=forest", "does": "plans variants that are as unlike each other as possible and queues them", "when": "you need more than one of something"},
-{"id": "alike", "use": "alike house", "does": "measures how close each one is to its nearest relation and names the clones", "when": "after building variants"},
-{"id": "make", "use": "make house my-id 12 storeys=2 cover=thatch", "does": "builds one asset at every level of detail, with an exact touch shape, and its picture", "when": "you want one thing"},
-{"id": "bring", "use": "bring wooden_barrels_01 barrel --pc 9000 --matter timber", "does": "fetches a free Poly Haven scan and steps it down for games", "when": "find shows a good one outside"},
-{"id": "matter", "use": "matter polyhaven/reed_roof_04 roof/thatch --size 5 --name Thatch", "does": "brings in a surface, or recolours one we have", "when": "a material or colour is missing"},
-{"id": "master", "use": "master field-car front 40 1440", "does": "near-photo render, slow", "when": "stills, covers, film"},
-{"id": "night", "use": "night --minutes 30", "does": "works through the queue of variants and scans unattended", "when": "after family, or overnight"},
-{"id": "stills", "use": "stills village.html street,roofs", "does": "photographs a 3D page without a screen", "when": "checking any scene or game"},
-{"id": "trial", "use": "stills \"forge/trial.html?put=root-arch-a:0:0:0&view=0,1.6,7,0,2,0&wood=1\" 0", "does": "stands any asset on real ground in the real viewer and photographs it from walking height", "when": "before passing anything: the shelf picture hides faults"},
-{"id": "floor", "use": "floor thing/ww2-sherman iron/olive", "does": "measures every surface and fails what would look like plastic or blur in the hand", "when": "after painting or bringing in anything"},
-{"id": "pack", "use": "pack forge/games/standto walla,heap --out kit.json --sheet kit_c.webp", "does": "packs pieces for a game on one shared sheet, then measures how sharp they really arrive", "when": "putting forge pieces into a game"},
-{"id": "compare", "use": "compare ww2-barn", "does": "pictures PC and headset versions side by side, whole and at arm's length", "when": "before passing anything: the shelf picture only shows PC"},
-{"id": "daylight", "use": "daylight ww2-barn", "does": "looks at a piece from every side for holes, chinks and surfaces facing the wrong way", "when": "after building anything solid"},
-{"id": "check", "use": "check", "does": "rebuilds the cards, search index and pictures list, then runs the tests", "when": "before saving"},
-{"id": "save", "use": "save \"what changed\"", "does": "commits, takes in other people's work, pushes to the kit branch only", "when": "finished"},
-{"id": "weigh", "use": "weigh [street.html|village.html] [phone|pc]", "does": "What a scene costs to load, hold and draw, against a budget for a phone or a PC", "when": "before a scene goes out, and after anything big is added"},
-{"id": "sound", "use": "sound find \"a heavy door slamming\" | sound loop gate-shut --rounds 3 | sound export <folder>", "does": "makes sounds for a thing from 5,866 free recordings, judges them harshly and keeps every stage. sound alone prints the guide", "when": "a thing, place or story needs a voice"},
-{"id": "soundbatch", "use": "sound batch village | sound audition village <folder>", "does": "makes background sounds in bulk: finds, cuts, bins, ranks and ships them, then draws a random sample for Matt to hear", "when": "a place needs many ordinary sounds"},
-{"id": "voices", "use": "sound voices", "does": "gives every asset its voice card and says which are silent or still missing a sound; voice.js plays them", "when": "an asset is added, or does something new"},
-{"id": "light", "use": "light <seed> [name] [--fast]", "does": "The top of the pyramid: works out the light of a finished room beforehand, with everything bouncing off everything, and packs it for a phone", "when": "a room or scene is settled and nothing big in it will move"},
-{"id": "airlight", "use": "airlight <page> [name] [--fast]", "does": "Works out the light of a place out of doors and keeps it in the air, so whatever stands or walks there can take it", "when": "the houses, trees and lamps of a place are settled"},
-{"id": "flag", "use": "import {flag} from './flag.js'", "does": "a \"that broke it\" button: one press notes which sounds were playing, how far off, and when", "when": "a game or story is being played for real"}
+ {
+  "id": "find",
+  "use": "find \"a jeep\" [--look] [--level matter|part|asset|tool] [--ours]",
+  "does": "finds anything by meaning, ours and 5,000 free things outside. --look judges by picture",
+  "when": "always first, before making anything"
+ },
+ {
+  "id": "plan",
+  "use": "plan \"needles\" \"dark fir\" ...",
+  "does": "says for each need whether we have it, can fetch it, or must make it",
+  "when": "starting an asset or a scene"
+ },
+ {
+  "id": "family",
+  "use": "family house house-forest 8 style=forest",
+  "does": "plans variants that are as unlike each other as possible and queues them",
+  "when": "you need more than one of something"
+ },
+ {
+  "id": "alike",
+  "use": "alike house",
+  "does": "measures how close each one is to its nearest relation and names the clones",
+  "when": "after building variants"
+ },
+ {
+  "id": "make",
+  "use": "make house my-id 12 storeys=2 cover=thatch",
+  "does": "builds one asset at every level of detail, with an exact touch shape, and its picture",
+  "when": "you want one thing"
+ },
+ {
+  "id": "bring",
+  "use": "bring wooden_barrels_01 barrel --pc 9000 --matter timber",
+  "does": "fetches a free Poly Haven scan and steps it down for games",
+  "when": "find shows a good one outside"
+ },
+ {
+  "id": "matter",
+  "use": "matter polyhaven/reed_roof_04 roof/thatch --size 5 --name Thatch",
+  "does": "brings in a surface, or recolours one we have",
+  "when": "a material or colour is missing"
+ },
+ {
+  "id": "master",
+  "use": "master field-car front 40 1440",
+  "does": "near-photo render, slow",
+  "when": "stills, covers, film"
+ },
+ {
+  "id": "night",
+  "use": "night --minutes 30",
+  "does": "works through the queue of variants and scans unattended",
+  "when": "after family, or overnight"
+ },
+ {
+  "id": "stills",
+  "use": "stills village.html street,roofs",
+  "does": "photographs a 3D page without a screen",
+  "when": "checking any scene or game"
+ },
+ {
+  "id": "trial",
+  "use": "stills \"forge/trial.html?put=root-arch-a:0:0:0&view=0,1.6,7,0,2,0&wood=1\" 0",
+  "does": "stands any asset on real ground in the real viewer and photographs it from walking height",
+  "when": "before passing anything: the shelf picture hides faults"
+ },
+ {
+  "id": "floor",
+  "use": "floor thing/ww2-sherman iron/olive",
+  "does": "measures every surface and fails what would look like plastic or blur in the hand",
+  "when": "after painting or bringing in anything"
+ },
+ {
+  "id": "pack",
+  "use": "pack forge/games/standto walla,heap --out kit.json --sheet kit_c.webp",
+  "does": "packs pieces for a game on one shared sheet, then measures how sharp they really arrive",
+  "when": "putting forge pieces into a game"
+ },
+ {
+  "id": "compare",
+  "use": "compare ww2-barn",
+  "does": "pictures PC and headset versions side by side, whole and at arm's length",
+  "when": "before passing anything: the shelf picture only shows PC"
+ },
+ {
+  "id": "daylight",
+  "use": "daylight ww2-barn",
+  "does": "looks at a piece from every side for holes, chinks and surfaces facing the wrong way",
+  "when": "after building anything solid"
+ },
+ {
+  "id": "check",
+  "use": "check",
+  "does": "rebuilds the cards, search index and pictures list, then runs the tests",
+  "when": "before saving"
+ },
+ {
+  "id": "save",
+  "use": "save \"what changed\"",
+  "does": "commits, takes in other people's work, pushes to the kit branch only",
+  "when": "finished"
+ },
+ {
+  "id": "weigh",
+  "use": "weigh [street.html|village.html] [phone|pc]",
+  "does": "What a scene costs to load, hold and draw, against a budget for a phone or a PC",
+  "when": "before a scene goes out, and after anything big is added"
+ },
+ {
+  "id": "sound",
+  "use": "sound find \"a heavy door slamming\" | sound loop gate-shut --rounds 3 | sound export <folder>",
+  "does": "makes sounds for a thing from 5,866 free recordings, judges them harshly and keeps every stage. sound alone prints the guide",
+  "when": "a thing, place or story needs a voice"
+ },
+ {
+  "id": "soundbatch",
+  "use": "sound batch village | sound audition village <folder>",
+  "does": "makes background sounds in bulk: finds, cuts, bins, ranks and ships them, then draws a random sample for Matt to hear",
+  "when": "a place needs many ordinary sounds"
+ },
+ {
+  "id": "voices",
+  "use": "sound voices",
+  "does": "gives every asset its voice card and says which are silent or still missing a sound; voice.js plays them",
+  "when": "an asset is added, or does something new"
+ },
+ {
+  "id": "light",
+  "use": "light <seed> [name] [--fast]",
+  "does": "The top of the pyramid: works out the light of a finished room beforehand, with everything bouncing off everything, and packs it for a phone",
+  "when": "a room or scene is settled and nothing big in it will move"
+ },
+ {
+  "id": "airlight",
+  "use": "airlight <page> [name] [--fast]",
+  "does": "Works out the light of a place out of doors and keeps it in the air, so whatever stands or walks there can take it",
+  "when": "the houses, trees and lamps of a place are settled"
+ },
+ {
+  "id": "flag",
+  "use": "import {flag} from './flag.js'",
+  "does": "a \"that broke it\" button: one press notes which sounds were playing, how far off, and when",
+  "when": "a game or story is being played for real"
+ },
+ {
+  "id": "thin.stack",
+  "use": "import {thinner} from './thin.js'; thinner(renderer).stack(size,layers)",
+  "does": "Squeezes a whole sheet of surfaces on the graphics chip, so a game can hold them four times as sharp in less memory",
+  "when": "a game shares one sheet of surfaces and they look blurred up close"
+ }
 ]

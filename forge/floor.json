@@ -127,6 +127,8 @@
   "thing/rock-dark": "gloss 0.012, at least 0.05",
   "thing/rock-flat": "gloss 0.008, at least 0.05",
   "thing/settle-carved": "dot 2.53, at most 2",
-  "thing/shield/m1": "bump 0.027, at least 0.03"
+  "thing/shield/m1": "bump 0.027, at least 0.03",
+  "weight/boulder": "26,611 triangles for a headset, at most 15,000",
+  "weight/ww2-jeep": "21,018 triangles for a headset, at most 15,000"
  }
 }

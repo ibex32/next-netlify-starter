@@ -20,9 +20,9 @@
    "mb": 7.99
   },
   "headset": {
-   "triangles": 47548,
+   "triangles": 29806,
    "pieces": 11,
-   "mb": 2.56
+   "mb": 1.47
   },
   "far": {
    "triangles": 1468,
@@ -30,16 +30,16 @@
    "mb": 0.07
   },
   "hit": {
-   "triangles": 47548,
+   "triangles": 29806,
    "pieces": 11,
-   "mb": 2.42
+   "mb": 1.45
   }
  },
  "hit_strays_mm": {
-  "typical": 2.0,
-  "most": 26.1,
+  "typical": 3.5,
+  "most": 30.4,
   "worst": 325.2,
-  "false_most": 24.2
+  "false_most": 27.7
  },
  "matter": [
   "ground/ash",

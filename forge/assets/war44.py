@@ -272,9 +272,9 @@ def _plasma(s,**o):
     pipe(s,[(.0,.02,1.13),(.03,.0,1.10),(.055,0,1.05)],.003,'cloth/cord',5); pipe(s,[(.055,0,.868),(.062,-.01,.74),(.10,-.06,.52),(.13,-.12,.30),(.22,-.20,.18),(.31,-.25,.16)],.0038,'cloth/blood',5)
 def _can(s,**o): spun(s,[(0,.002),(.035,.001),(.0375,.003),(.0365,.006),(.0365,.036),(.0358,.038),(.0365,.040),(.0365,.052),(.0358,.054),(.0365,.056),(.0365,.103),(.0378,.106),(.0370,.108),(.0352,.105),(.0350,.03),(0,.028)],'iron/tin',12,n=1,size=.3); s.sheet('iron/tin',lambda u,v:(lambda a:V3((math.cos(a)*.034*v,.036+(.034+math.sin(a)*.034*v)*.62,.108+(.034+math.sin(a)*.034*v)*.78)))(u*6.2832),20 if s.pc else 8,2,.3,span=(.2,.03)); s.sheet('iron/tin',lambda u,v:(lambda a:V3((math.cos(a)*.034*v,.0365+(.034+math.sin(a)*.034*v)*.62,.1075+(.034+math.sin(a)*.034*v)*.78)))(u*6.2832),20 if s.pc else 8,2,.3,span=(.2,.03),flip=True)
 def _pack(s,**o):
-    n=11 if s.pc else 4; soft(s,(0,0,.175),.30,.165,.35,CA,.045,.018,.013,.6,n); soft(s,(0,-.012,.315),.305,.185,.085,CA,.035,.006,.009,.6,n)      # the bag and its flap
+    n=10 if s.pc else 4; soft(s,(0,0,.175),.30,.165,.35,CA,.045,.018,.013,.6,n); soft(s,(0,-.012,.315),.305,.185,.085,CA,.035,.006,.009,.6,n)      # the bag and its flap
     soft(s,(0,-.105,.125),.215,.075,.165,CA,.028,.012,.008,.6,n); soft(s,(0,-.112,.198),.222,.080,.032,CA,.014,.002,.004,.6,n)
-    k,m_=(26,22) if s.pc else (10,6)      # the blanket, rolled and tied on top
+    k,m_=(24,18) if s.pc else (10,6)      # the blanket, rolled and tied on top
     def f(u,v): a=u*6.2832; x=(v-.5)*.40; r=.062*(1+.09*nz(math.cos(a)*2,math.sin(a)*2,x*9+s.off)-.16*sum(math.exp(-((x-q)/.016)**2) for q in(-.09,.09))); return V3((x,.010+math.cos(a)*r*1.1,.400+math.sin(a)*r))
     s.sheet('cloth/wool',f,k,m_,.5,span=(.40,.40),flip=False)
     for e in(0,1):
@@ -298,6 +298,6 @@ def _crate(s,open=0,W=.47,D=.23,H=.20,**o):
         [b((-W/2+.1,D/2+.12+y*.4,.03+.02*(y>0)),(W/2+.13,D/2+.18+y*.6,.02),D*.32,.018) for y in(0,.16)]; [soft(s,(-W/2+.075+i*.080,(-.047 if j else .047),H*.50),.073,.086,H*.72,'paper/card',.003,.001,.001,.4,4 if s.pc else 2,turn=s.j(4)) for i in range(5) for j in(0,1) if (i,j) not in((1,0),(4,1))]
 def _wicker(s,**o):
     for i in range(3):
-        k=16 if s.pc else 8; f=lambda u,v,i=i:V3((i*.17+.01*i*v+math.cos(u*6.2832)*(.078+.0035*math.sin(u*6.2832*k/2)*math.sin(v*90)),-.36+.72*v,.085+math.sin(u*6.2832)*(.078+.0035*math.sin(u*6.2832*k/2)*math.sin(v*90)))); s.sheet('roof/thatch',f,k*2 if s.pc else 9,40 if s.pc else 1,.35,span=(.72,.5),flip=True)
+        k=16 if s.pc else 8; f=lambda u,v,i=i:V3((i*.17+.01*i*v+math.cos(u*6.2832)*(.078+.0035*math.sin(u*6.2832*k/2)*math.sin(v*90)),-.36+.72*v,.085+math.sin(u*6.2832)*(.078+.0035*math.sin(u*6.2832*k/2)*math.sin(v*90)))); s.sheet('roof/thatch',f,k*2 if s.pc else 9,36 if s.pc else 1,.35,span=(.72,.5),flip=True)
         for k_ in(0,1): c=lambda y:(i*.17+.01*i*k_,y,.085); y=-.36+.72*k_; e=1 if k_ else -1; tube(s,c(y-e*.05),c(y+e*.012),.0845,TI,10,size=.6); pipe(s,[(c(0)[0]-.03,y+e*.012,.085),(c(0)[0],y+e*.045,.085),(c(0)[0]+.03,y+e*.012,.085)],.005,'cloth/cord',5)
 def build(s,what='jeep',lod=1.,**o): s.lod=lod if s.t=='headset' else 1.; s.mo=0; s.bald=0; s.full=s.full or s.t=='hit'; eased(s); globals()['_'+what](s,**o); shelve(s)
