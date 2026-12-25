@@ -114,3 +114,5 @@ For the next shift:
 - The check found a real fault on its first day: shared slates had no underside in the headset version. Mend faults like that in the part.
 
 **25 December, late: privy, pigsty, roofs.** The privy got hinges, a latch, the heart in the door, a seat, mending boards and stones under it. Pigsty: the headset version no longer spends stones on the dark insides, which paid for smaller ones outside. Look at a piece from where the player stands before choosing what to improve: the plan was village walls nobody can see, and the real fault was the roofs.
+
+**25 December, night: the anvil became a workbench.** Matt wanted somewhere to explore assets by light, detail and physics, so `anvil.html` grew instead of a second tool being built. Code in `anvil.js`, physics in `tumble.js`. `props.json` now carries `uses` and `shared`. Lessons: a thin bright line under a pot was shadow leaking through a one-sided shape, so on the anvil both sides throw shadows. The split between two versions found a real fault in its first hour (dark plaster, see SNAGS), which no number had caught.

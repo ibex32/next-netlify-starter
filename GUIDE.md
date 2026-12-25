@@ -21,7 +21,14 @@ For any chat building a story or a game for Matt. Read this first, then use what
 
 ## The anvil
 
-`anvil.html#<name>` puts one object on its own: every version, its touch shape, its light, its sounds, a drop test with real physics, and Matt's notes. Look at anything new there before saving it.
+`anvil.html#<name>` is the workbench. Look at anything new there before saving it.
+
+- **Light:** seven lights, from workshop to a torch in your hand. Drag the light round, skim it sideways to see bumps, walk it round, and set strength, wet and mist. Stand the thing on flagstones, boards, mud, forest floor or snow.
+- **Detail:** every version, a line to slide across between two of them, the distance a player would see it from, and the surface, shape and wear shown one at a time. The facts say which forms, parts and finishes it used.
+- **Physics:** pick it up and throw it, drop, push, tip the ground till it goes, stack three, drop a heap of twelve, shower it with balls, or drop it on something else.
+- **Family:** lines up its brothers, or everything from the same recipe, with the triangles added up. This is where clones and odd ones out show.
+- **Sound** and **Notes:** each note remembers the light and version it was made in. "Copy a link to this view" gives an address that opens on exactly what you see, such as `anvil.html#jug-a?light=fire&az=40&el=12&show=bumps&v=headset&tab=light`.
+- The physics is in `tumble.js`, and any page can use it: `openTumble(THREE)` then `begin`, `add`, `ball`, `grab`, `step`.
 
 ## Natural ground and villages
 

@@ -4,7 +4,7 @@ Materials, objects, people, sounds and behaviour for making VR stories and games
 
 - `village.html`: walk a fen village at night. For a PC.
 - `inside.html`: step inside a furnished house. For a phone.
-- `anvil.html`: one object at a time: turn it, hear it, drop it.
+- `anvil.html`: the workbench. One object or its whole family: any light, any version, real physics, its sounds, and notes.
 - `shelf.html`: every asset, with search.
 - `index.html`: materials, light, weather and sounds.
 

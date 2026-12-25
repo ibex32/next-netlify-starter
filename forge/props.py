@@ -7,7 +7,7 @@ for f in sorted(glob.glob(R+'things/*/asset.json')):
     A=json.load(open(f)); i=A['id']
     if i not in L: continue
     o=dict(kind=A['kind'],box=box(R+f'things/{i}/pc.glb'),name=L[i]['name'],tags=L[i]['tags'],says=L[i]['says'],t={k:v['triangles'] for k,v in A['tiers'].items()})
-    for k in('matter','materials','grit','pictures','soft','tops','hooks','flames','room','hit_strays_mm','recipe','seed','options','faults','smoke','lit'):
+    for k in('matter','materials','grit','pictures','soft','tops','hooks','flames','room','hit_strays_mm','recipe','seed','options','faults','smoke','lit','uses','shared'):
         if A.get(k): o[k]=A[k]
     O[i]=o
 json.dump(O,open(R+'props.json','w'),separators=(',',':'),ensure_ascii=False); print(len(O),'props',os.path.getsize(R+'props.json')//1024,'KB')
