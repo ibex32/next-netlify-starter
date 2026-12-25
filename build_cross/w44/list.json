@@ -1,1 +1,689 @@
-{"barn": {"rec": "ardennes", "what": "barn", "seed": 3, "lod": 1.8}, "house": {"rec": "ardennes", "what": "house", "seed": 5, "lod": 2.4}, "pigsty": {"rec": "ardennes", "what": "pigsty", "seed": 2, "lod": 2}, "privy": {"rec": "ardennes", "what": "privy", "seed": 2}, "waggon": {"rec": "ardennes", "what": "waggon", "seed": 4, "tier": "headset"}, "heap": {"rec": "ardennes", "what": "heap", "seed": 2}, "gate": {"rec": "ardennes", "what": "gate", "seed": 2}, "gateh": {"rec": "ardennes", "what": "gate", "seed": 3, "hang": 1}, "butt": {"rec": "ardennes", "what": "butt", "seed": 1}, "ladder": {"rec": "ardennes", "what": "ladder", "seed": 1}, "chutel": {"rec": "war44", "what": "chute", "seed": 2, "lie": 1, "lod": 1.5}, "chuteh": {"rec": "war44", "what": "chute", "seed": 3, "lie": 0, "ground": false, "lod": 2}, "canister": {"rec": "war44", "what": "canister", "seed": 1}, "grave": {"rec": "war44", "what": "grave", "seed": 1}, "graveb": {"rec": "war44", "what": "grave", "seed": 7}, "marker": {"rec": "war44", "what": "marker", "seed": 1, "tier": "headset"}, "helmet": {"rec": "war44", "what": "helmet", "seed": 1, "tier": "headset"}, "steelhelm": {"rec": "war44", "what": "steelhelm", "seed": 1}, "garand": {"rec": "war44", "what": "garand", "seed": 1}, "kar": {"rec": "war44", "what": "kar", "seed": 1}, "crate": {"rec": "war44", "what": "crate", "seed": 2, "tier": "headset"}, "crateo": {"rec": "war44", "what": "crate", "seed": 3, "open": 1, "tier": "headset"}, "tin": {"rec": "war44", "what": "tin", "seed": 1, "tier": "headset"}, "tino": {"rec": "war44", "what": "tin", "seed": 2, "open": 1, "tier": "headset"}, "tubes": {"rec": "war44", "what": "tubes", "seed": 1, "tier": "headset"}, "jerry": {"rec": "war44", "what": "jerry", "seed": 1, "tier": "headset"}, "wicker": {"rec": "war44", "what": "wicker", "seed": 1}, "wire": {"rec": "war44", "what": "wire", "seed": 2}, "enamela": {"rec": "war44", "what": "enamel", "seed": 1, "cell": 0}, "enamelb": {"rec": "war44", "what": "enamel", "seed": 2, "cell": 1}, "boardm": {"rec": "war44", "what": "board", "seed": 1, "c": 0, "r": 1}, "boardc": {"rec": "war44", "what": "board", "seed": 2, "c": 1, "r": 1}, "boarda": {"rec": "war44", "what": "board", "seed": 3, "c": 0, "r": 2}, "tele": {"rec": "war44", "what": "tele", "seed": 1, "tier": "headset"}, "reel": {"rec": "war44", "what": "reel", "seed": 1, "tier": "headset"}, "stove": {"rec": "war44", "what": "stove", "seed": 1, "tier": "headset"}, "shelter": {"rec": "war44", "what": "halfshelter", "seed": 2, "tier": "headset"}, "cover": {"rec": "war44", "what": "cover", "seed": 2, "tier": "headset"}, "coverb": {"rec": "war44", "what": "cover", "seed": 5, "n": 4, "L": 1.9, "tier": "headset"}, "bags": {"rec": "war44", "what": "sandbags", "seed": 2, "tier": "headset"}, "kbox": {"rec": "war44", "what": "kbox", "seed": 1, "tier": "headset"}, "boots": {"rec": "war44", "what": "boots", "seed": 1, "tier": "headset"}, "letters": {"rec": "war44", "what": "letters", "seed": 1, "tier": "headset"}, "cards": {"rec": "war44", "what": "cards", "seed": 1, "tier": "headset"}, "basin": {"rec": "war44", "what": "basin", "seed": 1, "tier": "headset"}, "stretcher": {"rec": "war44", "what": "stretcher", "seed": 1, "tier": "headset"}, "plasma": {"rec": "war44", "what": "plasma", "seed": 1, "tier": "headset"}, "ration": {"rec": "war44", "what": "can", "seed": 1, "tier": "headset"}, "pack": {"rec": "war44", "what": "pack", "seed": 1, "tier": "headset"}, "crate_h": {"rec": "war44", "what": "crate", "seed": 2, "tier": "pc"}, "crateo_h": {"rec": "war44", "what": "crate", "seed": 3, "open": 1, "tier": "pc"}, "tin_h": {"rec": "war44", "what": "tin", "seed": 1, "tier": "pc"}, "tino_h": {"rec": "war44", "what": "tin", "seed": 2, "open": 1, "tier": "pc"}, "tubes_h": {"rec": "war44", "what": "tubes", "seed": 1, "tier": "pc"}, "jerry_h": {"rec": "war44", "what": "jerry", "seed": 1, "tier": "pc"}, "tele_h": {"rec": "war44", "what": "tele", "seed": 1, "tier": "pc"}, "reel_h": {"rec": "war44", "what": "reel", "seed": 1, "tier": "pc"}, "stove_h": {"rec": "war44", "what": "stove", "seed": 1, "tier": "pc"}, "shelter_h": {"rec": "war44", "what": "halfshelter", "seed": 2, "tier": "pc"}, "cover_h": {"rec": "war44", "what": "cover", "seed": 2, "tier": "pc"}, "coverb_h": {"rec": "war44", "what": "cover", "seed": 5, "n": 4, "L": 1.9, "tier": "pc"}, "bags_h": {"rec": "war44", "what": "sandbags", "seed": 2, "tier": "pc"}, "kbox_h": {"rec": "war44", "what": "kbox", "seed": 1, "tier": "pc"}, "boots_h": {"rec": "war44", "what": "boots", "seed": 1, "tier": "pc"}, "letters_h": {"rec": "war44", "what": "letters", "seed": 1, "tier": "pc"}, "cards_h": {"rec": "war44", "what": "cards", "seed": 1, "tier": "pc"}, "basin_h": {"rec": "war44", "what": "basin", "seed": 1, "tier": "pc"}, "stretcher_h": {"rec": "war44", "what": "stretcher", "seed": 1, "tier": "pc"}, "plasma_h": {"rec": "war44", "what": "plasma", "seed": 1, "tier": "pc"}, "ration_h": {"rec": "war44", "what": "can", "seed": 1, "tier": "pc"}, "pack_h": {"rec": "war44", "what": "pack", "seed": 1, "tier": "pc"}, "helmet_h": {"rec": "war44", "what": "helmet", "seed": 1, "tier": "pc"}, "marker_h": {"rec": "war44", "what": "marker", "seed": 1, "tier": "pc"}, "hamlet": {"rec": "ardennes", "what": "hamlet", "seed": 4, "lod": 1}, "waggon_h": {"rec": "ardennes", "what": "waggon", "seed": 4, "tier": "pc"}, "heap_h": {"rec": "ardennes", "what": "heap", "seed": 2, "tier": "pc"}, "gate_h": {"rec": "ardennes", "what": "gate", "seed": 2, "tier": "pc"}, "gateh_h": {"rec": "ardennes", "what": "gate", "seed": 3, "hang": 1, "tier": "pc"}, "butt_h": {"rec": "ardennes", "what": "butt", "seed": 1, "tier": "pc"}, "canister_h": {"rec": "war44", "what": "canister", "seed": 1, "tier": "pc"}, "grave_h": {"rec": "war44", "what": "grave", "seed": 1, "tier": "pc"}, "graveb_h": {"rec": "war44", "what": "grave", "seed": 7, "tier": "pc"}, "steelhelm_h": {"rec": "war44", "what": "steelhelm", "seed": 1, "tier": "pc"}, "garand_h": {"rec": "war44", "what": "garand", "seed": 1, "tier": "pc"}, "kar_h": {"rec": "war44", "what": "kar", "seed": 1, "tier": "pc"}, "wicker_h": {"rec": "war44", "what": "wicker", "seed": 1, "tier": "pc"}, "wire_h": {"rec": "war44", "what": "wire", "seed": 2, "tier": "pc"}, "enamela_h": {"rec": "war44", "what": "enamel", "seed": 1, "cell": 0, "tier": "pc"}, "enamelb_h": {"rec": "war44", "what": "enamel", "seed": 2, "cell": 1, "tier": "pc"}, "boardm_h": {"rec": "war44", "what": "board", "seed": 1, "c": 0, "r": 1, "tier": "pc"}, "boardc_h": {"rec": "war44", "what": "board", "seed": 2, "c": 1, "r": 1, "tier": "pc"}, "boarda_h": {"rec": "war44", "what": "board", "seed": 3, "c": 0, "r": 2, "tier": "pc"}, "pigsty_h": {"rec": "ardennes", "what": "pigsty", "seed": 2, "tier": "pc"}, "privy_h": {"rec": "ardennes", "what": "privy", "seed": 2, "tier": "pc"}, "ladder_h": {"rec": "ardennes", "what": "ladder", "seed": 1, "tier": "pc"}}
+{
+"barn": {
+"rec": "ardennes",
+"what": "barn",
+"seed": 3,
+"lod": 1.8
+},
+"house": {
+"rec": "ardennes",
+"what": "house",
+"seed": 5,
+"lod": 2.4
+},
+"pigsty": {
+"rec": "sty",
+"seed": 2,
+"tier": "far"
+},
+"privy": {
+"rec": "ardennes",
+"what": "privy",
+"seed": 2
+},
+"waggon": {
+"rec": "ardennes",
+"what": "waggon",
+"seed": 4,
+"tier": "headset"
+},
+"heap": {
+"rec": "midden",
+"seed": 2,
+"W": 3.6,
+"D": 2.7,
+"H": 1.1,
+"fork": 1,
+"tier": "far"
+},
+"gate": {
+"rec": "ardennes",
+"what": "gate",
+"seed": 2
+},
+"gateh": {
+"rec": "ardennes",
+"what": "gate",
+"seed": 3,
+"hang": 1
+},
+"butt": {
+"rec": "ardennes",
+"what": "butt",
+"seed": 1
+},
+"ladder": {
+"rec": "ardennes",
+"what": "ladder",
+"seed": 1
+},
+"chutel": {
+"rec": "war44",
+"what": "chute",
+"seed": 2,
+"lie": 1,
+"lod": 1.5
+},
+"chuteh": {
+"rec": "war44",
+"what": "chute",
+"seed": 3,
+"lie": 0,
+"ground": false,
+"lod": 2
+},
+"canister": {
+"rec": "war44",
+"what": "canister",
+"seed": 1
+},
+"grave": {
+"rec": "war44",
+"what": "grave",
+"seed": 1
+},
+"graveb": {
+"rec": "war44",
+"what": "grave",
+"seed": 7
+},
+"marker": {
+"rec": "war44",
+"what": "marker",
+"seed": 1,
+"tier": "headset"
+},
+"helmet": {
+"rec": "war44",
+"what": "helmet",
+"seed": 1,
+"tier": "headset"
+},
+"steelhelm": {
+"rec": "war44",
+"what": "steelhelm",
+"seed": 1
+},
+"garand": {
+"rec": "war44",
+"what": "garand",
+"seed": 1
+},
+"kar": {
+"rec": "war44",
+"what": "kar",
+"seed": 1
+},
+"crate": {
+"rec": "war44",
+"what": "crate",
+"seed": 2,
+"tier": "headset"
+},
+"crateo": {
+"rec": "war44",
+"what": "crate",
+"seed": 3,
+"open": 1,
+"tier": "headset"
+},
+"tin": {
+"rec": "war44",
+"what": "tin",
+"seed": 1,
+"tier": "headset"
+},
+"tino": {
+"rec": "war44",
+"what": "tin",
+"seed": 2,
+"open": 1,
+"tier": "headset"
+},
+"tubes": {
+"rec": "war44",
+"what": "tubes",
+"seed": 1,
+"tier": "headset"
+},
+"jerry": {
+"rec": "war44",
+"what": "jerry",
+"seed": 1,
+"tier": "headset"
+},
+"wicker": {
+"rec": "war44",
+"what": "wicker",
+"seed": 1
+},
+"wire": {
+"rec": "war44",
+"what": "wire",
+"seed": 2
+},
+"enamela": {
+"rec": "war44",
+"what": "enamel",
+"seed": 1,
+"cell": 0
+},
+"enamelb": {
+"rec": "war44",
+"what": "enamel",
+"seed": 2,
+"cell": 1
+},
+"boardm": {
+"rec": "war44",
+"what": "board",
+"seed": 1,
+"c": 0,
+"r": 1
+},
+"boardc": {
+"rec": "war44",
+"what": "board",
+"seed": 2,
+"c": 1,
+"r": 1
+},
+"boarda": {
+"rec": "war44",
+"what": "board",
+"seed": 3,
+"c": 0,
+"r": 2
+},
+"tele": {
+"rec": "war44",
+"what": "tele",
+"seed": 1,
+"tier": "headset"
+},
+"reel": {
+"rec": "war44",
+"what": "reel",
+"seed": 1,
+"tier": "headset"
+},
+"stove": {
+"rec": "war44",
+"what": "stove",
+"seed": 1,
+"tier": "headset"
+},
+"shelter": {
+"rec": "war44",
+"what": "halfshelter",
+"seed": 2,
+"tier": "headset"
+},
+"cover": {
+"rec": "war44",
+"what": "cover",
+"seed": 2,
+"tier": "headset"
+},
+"coverb": {
+"rec": "war44",
+"what": "cover",
+"seed": 5,
+"n": 4,
+"L": 1.9,
+"tier": "headset"
+},
+"bags": {
+"rec": "war44",
+"what": "sandbags",
+"seed": 2,
+"tier": "headset"
+},
+"kbox": {
+"rec": "war44",
+"what": "kbox",
+"seed": 1,
+"tier": "headset"
+},
+"boots": {
+"rec": "war44",
+"what": "boots",
+"seed": 1,
+"tier": "headset"
+},
+"letters": {
+"rec": "war44",
+"what": "letters",
+"seed": 1,
+"tier": "headset"
+},
+"cards": {
+"rec": "war44",
+"what": "cards",
+"seed": 1,
+"tier": "headset"
+},
+"basin": {
+"rec": "war44",
+"what": "basin",
+"seed": 1,
+"tier": "headset"
+},
+"stretcher": {
+"rec": "war44",
+"what": "stretcher",
+"seed": 1,
+"tier": "headset"
+},
+"plasma": {
+"rec": "war44",
+"what": "plasma",
+"seed": 1,
+"tier": "headset"
+},
+"ration": {
+"rec": "war44",
+"what": "can",
+"seed": 1,
+"tier": "headset"
+},
+"pack": {
+"rec": "war44",
+"what": "pack",
+"seed": 1,
+"tier": "headset"
+},
+"crate_h": {
+"rec": "war44",
+"what": "crate",
+"seed": 2,
+"tier": "pc"
+},
+"crateo_h": {
+"rec": "war44",
+"what": "crate",
+"seed": 3,
+"open": 1,
+"tier": "pc"
+},
+"tin_h": {
+"rec": "war44",
+"what": "tin",
+"seed": 1,
+"tier": "pc"
+},
+"tino_h": {
+"rec": "war44",
+"what": "tin",
+"seed": 2,
+"open": 1,
+"tier": "pc"
+},
+"tubes_h": {
+"rec": "war44",
+"what": "tubes",
+"seed": 1,
+"tier": "pc"
+},
+"jerry_h": {
+"rec": "war44",
+"what": "jerry",
+"seed": 1,
+"tier": "pc"
+},
+"tele_h": {
+"rec": "war44",
+"what": "tele",
+"seed": 1,
+"tier": "pc"
+},
+"reel_h": {
+"rec": "war44",
+"what": "reel",
+"seed": 1,
+"tier": "pc"
+},
+"stove_h": {
+"rec": "war44",
+"what": "stove",
+"seed": 1,
+"tier": "pc"
+},
+"shelter_h": {
+"rec": "war44",
+"what": "halfshelter",
+"seed": 2,
+"tier": "pc"
+},
+"cover_h": {
+"rec": "war44",
+"what": "cover",
+"seed": 2,
+"tier": "pc"
+},
+"coverb_h": {
+"rec": "war44",
+"what": "cover",
+"seed": 5,
+"n": 4,
+"L": 1.9,
+"tier": "pc"
+},
+"bags_h": {
+"rec": "war44",
+"what": "sandbags",
+"seed": 2,
+"tier": "pc"
+},
+"kbox_h": {
+"rec": "war44",
+"what": "kbox",
+"seed": 1,
+"tier": "pc"
+},
+"boots_h": {
+"rec": "war44",
+"what": "boots",
+"seed": 1,
+"tier": "pc"
+},
+"letters_h": {
+"rec": "war44",
+"what": "letters",
+"seed": 1,
+"tier": "pc"
+},
+"cards_h": {
+"rec": "war44",
+"what": "cards",
+"seed": 1,
+"tier": "pc"
+},
+"basin_h": {
+"rec": "war44",
+"what": "basin",
+"seed": 1,
+"tier": "pc"
+},
+"stretcher_h": {
+"rec": "war44",
+"what": "stretcher",
+"seed": 1,
+"tier": "pc"
+},
+"plasma_h": {
+"rec": "war44",
+"what": "plasma",
+"seed": 1,
+"tier": "pc"
+},
+"ration_h": {
+"rec": "war44",
+"what": "can",
+"seed": 1,
+"tier": "pc"
+},
+"pack_h": {
+"rec": "war44",
+"what": "pack",
+"seed": 1,
+"tier": "pc"
+},
+"helmet_h": {
+"rec": "war44",
+"what": "helmet",
+"seed": 1,
+"tier": "pc"
+},
+"marker_h": {
+"rec": "war44",
+"what": "marker",
+"seed": 1,
+"tier": "pc"
+},
+"hamlet": {
+"rec": "ardennes",
+"what": "hamlet",
+"seed": 4,
+"lod": 1
+},
+"waggon_h": {
+"rec": "ardennes",
+"what": "waggon",
+"seed": 4,
+"tier": "pc"
+},
+"heap_h": {
+"rec": "midden",
+"seed": 2,
+"W": 3.6,
+"D": 2.7,
+"H": 1.1,
+"fork": 1,
+"tier": "headset"
+},
+"gate_h": {
+"rec": "ardennes",
+"what": "gate",
+"seed": 2,
+"tier": "pc"
+},
+"gateh_h": {
+"rec": "ardennes",
+"what": "gate",
+"seed": 3,
+"hang": 1,
+"tier": "pc"
+},
+"butt_h": {
+"rec": "ardennes",
+"what": "butt",
+"seed": 1,
+"tier": "pc"
+},
+"canister_h": {
+"rec": "war44",
+"what": "canister",
+"seed": 1,
+"tier": "pc"
+},
+"grave_h": {
+"rec": "war44",
+"what": "grave",
+"seed": 1,
+"tier": "pc"
+},
+"graveb_h": {
+"rec": "war44",
+"what": "grave",
+"seed": 7,
+"tier": "pc"
+},
+"steelhelm_h": {
+"rec": "war44",
+"what": "steelhelm",
+"seed": 1,
+"tier": "pc"
+},
+"garand_h": {
+"rec": "war44",
+"what": "garand",
+"seed": 1,
+"tier": "pc"
+},
+"kar_h": {
+"rec": "war44",
+"what": "kar",
+"seed": 1,
+"tier": "pc"
+},
+"wicker_h": {
+"rec": "war44",
+"what": "wicker",
+"seed": 1,
+"tier": "pc"
+},
+"wire_h": {
+"rec": "war44",
+"what": "wire",
+"seed": 2,
+"tier": "pc"
+},
+"enamela_h": {
+"rec": "war44",
+"what": "enamel",
+"seed": 1,
+"cell": 0,
+"tier": "pc"
+},
+"enamelb_h": {
+"rec": "war44",
+"what": "enamel",
+"seed": 2,
+"cell": 1,
+"tier": "pc"
+},
+"boardm_h": {
+"rec": "war44",
+"what": "board",
+"seed": 1,
+"c": 0,
+"r": 1,
+"tier": "pc"
+},
+"boardc_h": {
+"rec": "war44",
+"what": "board",
+"seed": 2,
+"c": 1,
+"r": 1,
+"tier": "pc"
+},
+"boarda_h": {
+"rec": "war44",
+"what": "board",
+"seed": 3,
+"c": 0,
+"r": 2,
+"tier": "pc"
+},
+"pigsty_h": {
+"rec": "sty",
+"seed": 2,
+"tier": "headset"
+},
+"privy_h": {
+"rec": "ardennes",
+"what": "privy",
+"seed": 2,
+"tier": "pc"
+},
+"ladder_h": {
+"rec": "ardennes",
+"what": "ladder",
+"seed": 1,
+"tier": "pc"
+},
+"walla": {
+"rec": "drystone",
+"seed": 3,
+"what": "run",
+"L": 2.8,
+"H": 0.95,
+"tier": "far"
+},
+"walla_h": {
+"rec": "drystone",
+"seed": 3,
+"what": "run",
+"L": 2.8,
+"H": 0.95,
+"tier": "headset"
+},
+"wallb": {
+"rec": "drystone",
+"seed": 8,
+"what": "run",
+"L": 2.8,
+"H": 0.95,
+"tier": "far"
+},
+"wallb_h": {
+"rec": "drystone",
+"seed": 8,
+"what": "run",
+"L": 2.8,
+"H": 0.95,
+"tier": "headset"
+},
+"wallc": {
+"rec": "drystone",
+"seed": 21,
+"what": "run",
+"L": 2.8,
+"H": 0.95,
+"tier": "far"
+},
+"wallc_h": {
+"rec": "drystone",
+"seed": 21,
+"what": "run",
+"L": 2.8,
+"H": 0.95,
+"tier": "headset"
+},
+"wallf": {
+"rec": "drystone",
+"seed": 5,
+"what": "fall",
+"L": 2.8,
+"H": 0.95,
+"tier": "far"
+},
+"wallf_h": {
+"rec": "drystone",
+"seed": 5,
+"what": "fall",
+"L": 2.8,
+"H": 0.95,
+"tier": "headset"
+},
+"wallg": {
+"rec": "drystone",
+"seed": 11,
+"what": "gap",
+"L": 2.8,
+"H": 0.95,
+"tier": "far"
+},
+"wallg_h": {
+"rec": "drystone",
+"seed": 11,
+"what": "gap",
+"L": 2.8,
+"H": 0.95,
+"tier": "headset"
+},
+"walls": {
+"rec": "drystone",
+"seed": 14,
+"what": "stub",
+"L": 2.8,
+"H": 0.95,
+"tier": "far"
+},
+"walls_h": {
+"rec": "drystone",
+"seed": 14,
+"what": "stub",
+"L": 2.8,
+"H": 0.95,
+"tier": "headset"
+},
+"spill": {
+"rec": "drystone",
+"seed": 2,
+"what": "spill",
+"tier": "headset"
+}
+}
