@@ -1,0 +1,51 @@
+{
+ "id": "asset/pyre-a",
+ "level": "asset",
+ "name": "Pyre A",
+ "aka": [
+  "funeral pyre",
+  "burning platform",
+  "cremation",
+  "bonfire",
+  "hearth"
+ ],
+ "says": "ash-burners' pyre: split cordwood stacked crosswise on an iron grate over a stone hearth with a raking hole, or a village one on rough stones. Some ready to light, some half built, some burnt out to ash and charred ends, one swept. Wood only, never peat. PROPOSED: the round hearth and the iron corner posts",
+ "tags": [
+  "ash-burners",
+  "fire",
+  "ash",
+  "ritual",
+  "aschehafen"
+ ],
+ "files": "things/pyre-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak",
+  "matter/ground/ash",
+  "matter/iron/forged",
+  "matter/stone/hewn",
+  "matter/stone/sooted",
+  "matter/timber/brown",
+  "matter/timber/charred",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/pyre.py",
+ "seed": 295,
+ "options": {
+  "form": "block",
+  "state": "laid",
+  "W": 3.25,
+  "D": 1.56,
+  "H": 0.53,
+  "high": 0.81,
+  "steps": "back",
+  "posts": 1.0,
+  "age": 0.38,
+  "ash": 0.76,
+  "tools": 1.0,
+  "moss": 0.42
+ }
+}

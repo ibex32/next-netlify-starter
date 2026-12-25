@@ -1,0 +1,65 @@
+{
+ "id": "pyre-e",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "pyre",
+ "seed": 323,
+ "options": {
+  "form": "field",
+  "state": "laid",
+  "W": 2.13,
+  "D": 1.48,
+  "H": 0.52,
+  "high": 1.23,
+  "steps": "none",
+  "posts": 1.0,
+  "age": 0.21,
+  "ash": 0.43,
+  "tools": 0.0,
+  "moss": 0.39
+ },
+ "size": [
+  3.96,
+  2.32,
+  2.9
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 26452,
+   "pieces": 6,
+   "mb": 0.71
+  },
+  "headset": {
+   "triangles": 6016,
+   "pieces": 6,
+   "mb": 0.2
+  },
+  "far": {
+   "triangles": 2992,
+   "pieces": 5,
+   "mb": 0.08
+  },
+  "hit": {
+   "triangles": 6496,
+   "pieces": 6,
+   "mb": 0.21
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.3,
+  "most": 21.8,
+  "worst": 170.1,
+  "false_most": 15.5
+ },
+ "matter": [
+  "bark/oak",
+  "ground/ash",
+  "stone/hewn",
+  "timber/brown",
+  "timber/charred",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

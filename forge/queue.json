@@ -88,14 +88,24 @@
    "id": "pyre",
    "what": "ash-burner pyre platform: stacked cordwood on a stone hearth, iron grate, ash apron",
    "why": "Canon: only burning to ash ends the dead",
-   "state": "taken",
-   "since": "2026-12-25T03:06Z"
+   "state": "done",
+   "made": [
+    "pyre-a",
+    "pyre-b",
+    "pyre-c",
+    "pyre-d",
+    "pyre-e",
+    "pyre-f",
+    "pyre-g"
+   ],
+   "note": "pyre.py. split() makes cordwood, stone() dressed blocks, heap() anything that lies in a heap"
   },
   {
    "id": "peat-stack",
    "what": "cut peat stacked to dry in a herringbone, with a thatch or board cap",
    "why": "Fen country fuel. Moorrand refuses it on doctrine, so keep it to the fen side",
-   "state": "waiting"
+   "state": "taken",
+   "since": "2026-12-25T03:21Z"
   },
   {
    "id": "well",
@@ -2774,6 +2784,181 @@
    "state": "done",
    "made": [
     "caravan-wagon-h"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "pyre",
+   "id": "pyre-a",
+   "seed": 295,
+   "options": {
+    "form": "block",
+    "state": "laid",
+    "W": 3.25,
+    "D": 1.56,
+    "H": 0.53,
+    "high": 0.81,
+    "steps": "back",
+    "posts": 1,
+    "age": 0.38,
+    "ash": 0.76,
+    "tools": 1,
+    "moss": 0.42
+   },
+   "state": "done",
+   "made": [
+    "pyre-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "pyre",
+   "id": "pyre-b",
+   "seed": 302,
+   "options": {
+    "form": "round",
+    "state": "part",
+    "W": 2.21,
+    "D": 1.18,
+    "H": 0.94,
+    "high": 0.76,
+    "steps": "end",
+    "posts": 0,
+    "age": 0.46,
+    "ash": 0.58,
+    "tools": 0,
+    "moss": 0.4
+   },
+   "state": "done",
+   "made": [
+    "pyre-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "pyre",
+   "id": "pyre-c",
+   "seed": 309,
+   "options": {
+    "form": "block",
+    "state": "spent",
+    "W": 2.8,
+    "D": 1.18,
+    "H": 0.95,
+    "high": 1.02,
+    "steps": "end",
+    "posts": 1,
+    "age": 0.87,
+    "ash": 0.92,
+    "tools": 0,
+    "moss": 0.01
+   },
+   "state": "done",
+   "made": [
+    "pyre-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "pyre",
+   "id": "pyre-d",
+   "seed": 316,
+   "options": {
+    "form": "round",
+    "state": "spent",
+    "W": 2.22,
+    "D": 1.59,
+    "H": 0.84,
+    "high": 0.76,
+    "steps": "back",
+    "posts": 0,
+    "age": 0.84,
+    "ash": 0.5,
+    "tools": 1,
+    "moss": 0.05
+   },
+   "state": "done",
+   "made": [
+    "pyre-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "pyre",
+   "id": "pyre-e",
+   "seed": 323,
+   "options": {
+    "form": "field",
+    "state": "laid",
+    "W": 2.13,
+    "D": 1.48,
+    "H": 0.52,
+    "high": 1.23,
+    "steps": "none",
+    "posts": 1,
+    "age": 0.21,
+    "ash": 0.43,
+    "tools": 0,
+    "moss": 0.39
+   },
+   "state": "done",
+   "made": [
+    "pyre-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "pyre",
+   "id": "pyre-f",
+   "seed": 330,
+   "options": {
+    "form": "field",
+    "state": "spent",
+    "W": 2.41,
+    "D": 1.18,
+    "H": 0.76,
+    "high": 0.74,
+    "steps": "back",
+    "posts": 1,
+    "age": 0.9,
+    "ash": 0.97,
+    "tools": 1,
+    "moss": 0.04
+   },
+   "state": "done",
+   "made": [
+    "pyre-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "pyre",
+   "id": "pyre-g",
+   "seed": 337,
+   "options": {
+    "form": "block",
+    "state": "swept",
+    "W": 2.3,
+    "D": 1.5,
+    "H": 0.6,
+    "high": 1.19,
+    "steps": "back",
+    "posts": 0,
+    "age": 0.84,
+    "ash": 0.43,
+    "tools": 1,
+    "moss": 0.39
+   },
+   "state": "done",
+   "made": [
+    "pyre-g"
    ],
    "note": ""
   }

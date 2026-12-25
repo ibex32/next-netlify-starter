@@ -1,0 +1,22 @@
+{
+ "id": "matter/ground/ash",
+ "level": "matter",
+ "name": "Wood ash",
+ "says": "pale grey wood ash with bits of charcoal in it",
+ "aka": [],
+ "tags": [
+  "ash",
+  "fire",
+  "pyre",
+  "hearth",
+  "ground"
+ ],
+ "size": [
+  1.6,
+  1.6
+ ],
+ "licence": "ours",
+ "state": "new",
+ "recipe": "recipes/ash.py",
+ "from": "made"
+}

@@ -67,6 +67,14 @@
       2.0
      ],
      "from": "made"
+    },
+    "charred": {
+     "name": "Charred timber",
+     "size": [
+      1.0,
+      1.0
+     ],
+     "from": "made"
     }
    }
   },
@@ -110,6 +118,22 @@
      "size": [
       1.5,
       1.5
+     ],
+     "from": "Poly Haven"
+    },
+    "sooted": {
+     "name": "Sooted stone",
+     "size": [
+      1.6,
+      1.6
+     ],
+     "from": "made"
+    },
+    "hewn": {
+     "name": "Hewn stone",
+     "size": [
+      1.6,
+      1.6
      ],
      "from": "Poly Haven"
     }
@@ -515,6 +539,14 @@
       3
      ],
      "from": "Poly Haven"
+    },
+    "ash": {
+     "name": "Wood ash",
+     "size": [
+      1.6,
+      1.6
+     ],
+     "from": "made"
     }
    }
   }

@@ -61,9 +61,9 @@ class S:
         if ends:
             for R,fl in((P[0],1),(P[-1],0)): i0=len(V); V+=R; f=tuple(i0+i for i in range(k)); F.append(f[::-1] if fl else f); U+=[(o+.02*math.cos(i),v0+(v1-v0)*(.5+.4*math.sin(i*6.28/k))) for i in range(k)]
         s.add(m,V,F,U,moss=moss,damp=damp)
-    def sheet(s,m,fn,nu,nv,size,moss=None,damp=None,flip=False,rnd=None,uvs=None):
-        """a surface: fn(u,v) gives a point. The picture is laid on in metres"""
-        P=[[V3(fn(i/nu,j/nv)) for i in range(nu+1)] for j in range(nv+1)]; V=[p for r in P for p in r]; du=(P[0][-1]-P[0][0]).length; dv=(P[-1][0]-P[0][0]).length; o=s.r.random(2) if uvs is None else uvs; W=nu+1; F=[];U=[]
+    def sheet(s,m,fn,nu,nv,size,moss=None,damp=None,flip=False,rnd=None,uvs=None,span=None):
+        """a surface: fn(u,v) gives a point. The picture is laid on in metres. span: how far round and how far up it is, for closed lumps whose edges meet"""
+        P=[[V3(fn(i/nu,j/nv)) for i in range(nu+1)] for j in range(nv+1)]; V=[p for r in P for p in r]; du=(P[0][-1]-P[0][0]).length; dv=(P[-1][0]-P[0][0]).length; du,dv=span or(du,dv); o=s.r.random(2) if uvs is None else uvs; W=nu+1; F=[];U=[]
         for j in range(nv):
             for i in range(nu): f=(j*W+i,j*W+i+1,(j+1)*W+i+1,(j+1)*W+i); f=f[::-1] if flip else f; F.append(f); U+=[(o[0]+du*(q%W)/nu/size,o[1]+dv*(q//W)/nv/size) for q in f]
         g=lambda f_:0 if f_ is None else [f_(i/nu,j/nv) for j in range(nv+1) for i in range(nu+1)]; s.add(m,V,F,U,rnd,g(moss),g(damp))

@@ -1,0 +1,21 @@
+{
+ "id": "matter/stone/sooted",
+ "level": "matter",
+ "name": "Sooted stone",
+ "says": "hewn stone blackened by fire and smoke",
+ "aka": [],
+ "tags": [
+  "stone",
+  "fire",
+  "hearth",
+  "pyre"
+ ],
+ "size": [
+  1.6,
+  1.6
+ ],
+ "source": "matter/stone/hewn",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "matter/timber/charred",
+ "level": "matter",
+ "name": "Charred timber",
+ "says": "burnt black timber cracked into scales, grey ash in the cracks",
+ "aka": [],
+ "tags": [
+  "burnt",
+  "fire",
+  "charcoal",
+  "pyre"
+ ],
+ "size": [
+  1.0,
+  1.0
+ ],
+ "licence": "ours",
+ "state": "new",
+ "recipe": "recipes/ash.py",
+ "from": "made"
+}

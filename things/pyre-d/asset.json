@@ -1,0 +1,71 @@
+{
+ "id": "pyre-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "pyre",
+ "seed": 316,
+ "options": {
+  "form": "round",
+  "state": "spent",
+  "W": 2.22,
+  "D": 1.59,
+  "H": 0.84,
+  "high": 0.76,
+  "steps": "back",
+  "posts": 0.0,
+  "age": 0.84,
+  "ash": 0.5,
+  "tools": 1.0,
+  "moss": 0.05
+ },
+ "size": [
+  4.02,
+  2.17,
+  4.2
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 39354,
+   "pieces": 6,
+   "mb": 1.03
+  },
+  "headset": {
+   "triangles": 3912,
+   "pieces": 6,
+   "mb": 0.15
+  },
+  "far": {
+   "triangles": 1964,
+   "pieces": 5,
+   "mb": 0.1
+  },
+  "hit": {
+   "triangles": 4880,
+   "pieces": 6,
+   "mb": 0.18
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.7,
+  "most": 13.5,
+  "worst": 36.5,
+  "false_most": 12.3
+ },
+ "matter": [
+  "ground/ash",
+  "iron/forged",
+  "stone/hewn",
+  "stone/sooted",
+  "timber/brown",
+  "timber/charred"
+ ],
+ "lit": [],
+ "smoke": [
+  [
+   0.0,
+   1.38,
+   -0.0
+  ]
+ ]
+}

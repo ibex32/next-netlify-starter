@@ -1,0 +1,21 @@
+{
+ "id": "matter/stone/hewn",
+ "level": "matter",
+ "name": "Hewn stone",
+ "says": "plain grey tooled stone without joints, for blocks, steps, flags and kerbs",
+ "aka": [],
+ "tags": [
+  "stone",
+  "block",
+  "step",
+  "floor"
+ ],
+ "size": [
+  1.6,
+  1.6
+ ],
+ "source": "polyhaven/rock_08",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

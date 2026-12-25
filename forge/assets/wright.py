@@ -56,7 +56,7 @@ def sack(s,c,L=.6,W=.36,H=.24,turn=0,m='cloth/hessian',slump=.5,seed=0.):
     nu,nv=(18,10) if s.pc else (10,5) if s.full or s.t=='hit' else (6,3); p=lambda a,e:math.copysign(abs(a)**e,a); a=math.radians(turn); off=V3((s.off+seed*9,seed*5,0))
     def fn(u,v):
         f=2*math.pi*u; t=(v-.5)*math.pi; ce=p(math.cos(t),.55); x,y,z=p(math.cos(f),.55)*ce,p(math.sin(f),.62)*ce,p(math.sin(t),.8); ear=abs(x*y)**2; q=V3((x*L/2*(1+.10*ear),y*W/2*(1+.12*ear),(z*(1-.42*abs(x)**3)*(1-.12*ear)+1)*H/2)); q.z=max(q.z*(1-slump*.18*(1-abs(z))),0) if z<0 else q.z; n=noise.noise_vector(q*5+off)*.030+noise.noise_vector(q*13+off)*.010; q+=V3((n.x,n.y,n.z*.7 if z>-.6 else 0)); return V3(c)+V3((q.x*math.cos(a)-q.y*math.sin(a),q.x*math.sin(a)+q.y*math.cos(a),q.z))
-    s.sheet(m,fn,nu,nv,SIZE[m])
+    s.sheet(m,fn,nu,nv,SIZE[m],span=(L+W+H,W+H))
 def crate(s,c,L=.6,W=.4,H=.36,turn=0,m='timber/brown'):
     with s.at(c,turn):
         if not s.full: s.beam((-L/2,0,H/2),(L/2,0,H/2),W,H,m,ch=0,segs=1); return
@@ -69,5 +69,5 @@ def bale(s,c,L=.7,W=.42,H=.34,turn=0,m='cloth/wool',seed=0.):
     """cloth or fleeces roped into a block, pinched in where the rope goes round"""
     a=math.radians(turn); nu,nv=(28,12) if s.pc else (10,5) if s.full or s.t=='hit' else (4,3); off=V3((s.off+seed*7,3,seed)); p=lambda a,e:math.copysign(abs(a)**e,a); at=lambda q:V3(c)+V3((q.x*math.cos(a)-q.y*math.sin(a),q.x*math.sin(a)+q.y*math.cos(a),q.z)); pin=lambda x:1-.09*sum(math.exp(-((x-t*L)/.035)**2) for t in(-.27,.27))
     def fn(u,v): f=2*math.pi*u; t=(v-.5)*math.pi; ce=p(math.cos(t),.3); x=p(math.cos(f),.35)*ce*L/2; k=pin(x); q=V3((x,p(math.sin(f),.35)*ce*W/2*k,(p(math.sin(t),.35)*k+1)*H/2)); return at(q+noise.noise_vector(q*6+off)*.018)
-    s.sheet(m,fn,nu,nv,SIZE[m])
+    s.sheet(m,fn,nu,nv,SIZE[m],span=(L+W+H,W+H))
     if s.pc: [tube(s,'rope/hemp',[at(V3((t*L,p(math.sin(f),.35)*W/2*.95,(p(-math.cos(f),.35)*.95+1)*H/2))) for f in [2*math.pi*i/20 for i in range(21)]],circle(.010,5),up=(1,0,0),loop=True) for t in(-.27,.27)]
