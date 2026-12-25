@@ -1,0 +1,20 @@
+{
+ "id": "matter/leaf/reedmace-dry",
+ "level": "matter",
+ "name": "Reedmace, winter",
+ "says": "strap leaves and brown poker heads of reedmace in winter straw, cut round",
+ "aka": [],
+ "tags": [
+  "fen",
+  "plant",
+  "water",
+  "cutout"
+ ],
+ "size": [
+  4.0,
+  4.0
+ ],
+ "files": "materials/leaf-reedmace-dry_*.webp",
+ "licence": "ours",
+ "from": "made"
+}

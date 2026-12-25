@@ -1,0 +1,20 @@
+{
+ "id": "matter/leaf/reed-dry",
+ "level": "matter",
+ "name": "Reed, winter",
+ "says": "tall reed stalks with folded leaves and purple-brown plumes in winter straw, cut round",
+ "aka": [],
+ "tags": [
+  "fen",
+  "plant",
+  "water",
+  "cutout"
+ ],
+ "size": [
+  1.8,
+  1.8
+ ],
+ "files": "materials/leaf-reed-dry_*.webp",
+ "licence": "ours",
+ "from": "made"
+}

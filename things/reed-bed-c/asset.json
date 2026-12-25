@@ -1,0 +1,43 @@
+{
+ "id": "reed-bed-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "reed-bed",
+ "seed": 14,
+ "options": {
+  "kind": "sedge",
+  "tall": 0.95,
+  "wide": 1.2
+ },
+ "size": [
+  2.92,
+  1.62,
+  2.34
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1254,
+   "pieces": 3,
+   "mb": 0.05
+  },
+  "headset": {
+   "triangles": 342,
+   "pieces": 3,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 171,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "soft": true,
+ "matter": [
+  "leaf/sedge",
+  "leaf/sedge-dry",
+  "roof/thatch"
+ ],
+ "lit": [],
+ "smoke": []
+}

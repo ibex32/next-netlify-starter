@@ -333,6 +333,60 @@
      ],
      "cut": true,
      "from": "made"
+    },
+    "reed": {
+     "name": "Reed",
+     "size": [
+      1.8,
+      1.8
+     ],
+     "cut": true,
+     "from": "made"
+    },
+    "reed-dry": {
+     "name": "Reed, winter",
+     "size": [
+      1.8,
+      1.8
+     ],
+     "cut": true,
+     "from": "made"
+    },
+    "reedmace": {
+     "name": "Reedmace",
+     "size": [
+      4.0,
+      4.0
+     ],
+     "cut": true,
+     "from": "made"
+    },
+    "reedmace-dry": {
+     "name": "Reedmace, winter",
+     "size": [
+      4.0,
+      4.0
+     ],
+     "cut": true,
+     "from": "made"
+    },
+    "sedge": {
+     "name": "Sedge",
+     "size": [
+      2.0,
+      2.0
+     ],
+     "cut": true,
+     "from": "made"
+    },
+    "sedge-dry": {
+     "name": "Sedge, winter",
+     "size": [
+      2.0,
+      2.0
+     ],
+     "cut": true,
+     "from": "made"
     }
    }
   },

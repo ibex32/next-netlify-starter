@@ -1,0 +1,40 @@
+{
+ "id": "asset/reed-bed-e",
+ "level": "asset",
+ "name": "Reed clump E",
+ "aka": [
+  "reeds",
+  "bulrush",
+  "cattail",
+  "reedmace",
+  "sedge",
+  "tussock",
+  "rushes"
+ ],
+ "says": "clump of fen plants for the water's edge, soft to push through: tall plumed reeds, reedmace with brown poker heads, or a sedge tussock, in green or winter straw",
+ "tags": [
+  "fen",
+  "water",
+  "plant",
+  "marsh"
+ ],
+ "files": "things/reed-bed-e/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/leaf/reedmace-dry"
+ ],
+ "recipe": "forge/assets/reed-bed.py",
+ "seed": 283,
+ "options": {
+  "kind": "reedmace",
+  "dry": 1.0,
+  "wide": 2.11,
+  "tall": 1.95,
+  "many": 1.32,
+  "blown": 0.44,
+  "flat": 0.35
+ }
+}

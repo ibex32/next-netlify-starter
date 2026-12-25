@@ -1,0 +1,42 @@
+{
+ "id": "reed-bed-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "reed-bed",
+ "seed": 8,
+ "options": {
+  "kind": "reedmace",
+  "tall": 2.0,
+  "wide": 1.5
+ },
+ "size": [
+  3.19,
+  2.54,
+  3.32
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 972,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 288,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 100,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "soft": true,
+ "matter": [
+  "bark/twig",
+  "leaf/reedmace"
+ ],
+ "lit": [],
+ "smoke": []
+}

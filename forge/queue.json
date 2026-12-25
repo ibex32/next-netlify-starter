@@ -55,8 +55,17 @@
    "id": "reed-bed",
    "what": "clump of tall reeds, three kinds, soft",
    "why": "Fen edge",
-   "state": "taken",
-   "since": "2026-12-25T01:16Z"
+   "state": "done",
+   "made": [
+    "reed-bed-a",
+    "reed-bed-b",
+    "reed-bed-c",
+    "reed-bed-d",
+    "reed-bed-e",
+    "reed-bed-f",
+    "reed-bed-g",
+    "reed-bed-h"
+   ]
   },
   {
    "id": "caravan-wagon",
@@ -2401,6 +2410,86 @@
    "state": "done",
    "made": [
     "willow-pollard-g"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "reed-bed",
+   "id": "reed-bed-e",
+   "seed": 283,
+   "options": {
+    "kind": "reedmace",
+    "dry": 1,
+    "wide": 2.11,
+    "tall": 1.95,
+    "many": 1.32,
+    "blown": 0.44,
+    "flat": 0.35
+   },
+   "state": "done",
+   "made": [
+    "reed-bed-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "reed-bed",
+   "id": "reed-bed-f",
+   "seed": 284,
+   "options": {
+    "kind": "sedge",
+    "dry": 1,
+    "wide": 1.3,
+    "tall": 0.92,
+    "many": 1.3,
+    "blown": 0.4,
+    "flat": 0.35
+   },
+   "state": "done",
+   "made": [
+    "reed-bed-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "reed-bed",
+   "id": "reed-bed-g",
+   "seed": 291,
+   "options": {
+    "kind": "sedge",
+    "dry": 1,
+    "wide": 0.67,
+    "tall": 1.12,
+    "many": 0.73,
+    "blown": 0.42,
+    "flat": 0.03
+   },
+   "state": "done",
+   "made": [
+    "reed-bed-g"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "reed-bed",
+   "id": "reed-bed-h",
+   "seed": 286,
+   "options": {
+    "kind": "reed",
+    "dry": 1,
+    "wide": 2.35,
+    "tall": 2.6,
+    "many": 1.33,
+    "blown": 0.42,
+    "flat": 0.35
+   },
+   "state": "done",
+   "made": [
+    "reed-bed-h"
    ],
    "note": ""
   }

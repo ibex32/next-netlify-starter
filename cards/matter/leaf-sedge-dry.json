@@ -1,0 +1,20 @@
+{
+ "id": "matter/leaf/sedge-dry",
+ "level": "matter",
+ "name": "Sedge, winter",
+ "says": "fountains of fine sedge blades in winter straw, cut round",
+ "aka": [],
+ "tags": [
+  "fen",
+  "plant",
+  "water",
+  "cutout"
+ ],
+ "size": [
+  2.0,
+  2.0
+ ],
+ "files": "materials/leaf-sedge-dry_*.webp",
+ "licence": "ours",
+ "from": "made"
+}

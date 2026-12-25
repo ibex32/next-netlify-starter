@@ -2,7 +2,8 @@
 leaf/fir: 0.95 m sprays, from the needle scans in Poly Haven's fir_tree_01. leaf/oak, leaf/oak-brown: 0.5 m twigs, from ambientCG LeafSet016 and LeafSet012. All CC0.
 leaf/beard: 1.2 m curtains of hanging moss, drawn here strand by strand; it grows from the whole bottom edge, so point it down.
 leaf/willow: 0.7 m wands of narrow willow leaf, drawn here leaf by leaf.
-python3 recipes/leaves.py [fir] [oak] [oak-brown] [beard] [willow] [bark]       pictures are fetched into $KIT_DL"""
+leaf/reed, reedmace, sedge, and -dry for winter: fen plants, drawn here. reed: two lengths of stalk that join end to end (0.9 m), a plume, a snapped one. reedmace: two bunches of strap leaves (2 m), a brown head, a burst one. sedge: four tussocks (1 m).
+python3 recipes/leaves.py [reeds] [fir] [oak] [oak-brown] [beard] [willow] [bark]       pictures are fetched into $KIT_DL"""
 import os,sys,json,io,math,zipfile,urllib.request,numpy as np,cv2
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; DL=os.environ.get('KIT_DL','/home/claude/dl/models/'); UA={'User-Agent':'RuddlerKit/1.0 (personal project)'}; N=1024
@@ -129,13 +130,79 @@ def willow():
         for p,an,l in J: P,W=lance(p,an,l*PX,(.0105+.0045*r.random())*PX,r,.55); under=r.random()<.24; g=.70+.55*r.random(); blade(s,P,W*(.55+.45*r.random()),(pale if under else green)*g*np.array([.9+.2*r.random(),1,.85+.35*r.random()]),twist=r.random()*.6)
         S.append(s)
     save(S,'willow')
+GREEN=dict(leaf=(.235,.420,.345),stem=(.27,.45,.42),dead=(.33,.50,.57)); DRY=dict(leaf=(.375,.545,.635),stem=(.34,.52,.62),dead=(.26,.38,.46))
+def reed(name,C,plume,dry):
+    """common reed. Its leaves come off alternately, stand up, then fold over in the wind and all blow one way"""
+    r=np.random.default_rng(61+dry); S=[]; PX=N/.90; leaf,stem_,dead=[np.array(C[k]) for k in('leaf','stem','dead')]
+    def stalk(s,X,w=7.5):
+        X=np.array(X,float); blade(s,X,np.full(len(X),w/2),stem_*(.80+.25*r.random()),rib=1.35,shade=.2,vary=.28)
+        for t in np.linspace(.12,.88,4): i=int(t*(len(X)-1)); d=X[i+1]-X[i]; d/=np.linalg.norm(d); blade(s,[X[i]-d*3,X[i],X[i]+d*3],[w*.62]*3,stem_*.62,rib=1,shade=0)
+    def leaf_(s,p,an,l,tone=1.,limp=0.):
+        c=leaf if r.random()>(.55 if dry else .14) else dead; P,W=lance(p,an,l*PX,(.020+.011*r.random())*PX*(.6 if dry else 1),r,0,n=20,belly=.28); t=np.linspace(0,1,20); w=(1 if an>0 else -1); k=(1.0+1.5*r.random()+limp)*(1.25 if dry else 1); A=an+w*k*np.clip(t-.18,0,1)**1.5*(.5+.9*r.random()); A=np.clip(A,-2.75,2.75); st=l*PX/19; P=np.array(p,float)+np.concatenate([[[0,0]],np.cumsum(np.stack([np.sin(A[1:]),-np.cos(A[1:])],1)*st,0)]); blade(s,P,W*(.55+.45*r.random()),c*(.62+.62*r.random())*tone*np.array([.9+.2*r.random(),1,.92+.16*r.random()]),twist=r.random()*1.3,vary=.24)
+    for q in range(4):
+        s=Sheet(); x=N/2; y=N-1; T=np.linspace(0,1,24); wob=lambda a:np.sin(T*3.14)*a*(r.random()-.5)
+        if q<2: J=[(t,(1 if i%2 else -1)*(.42+.35*r.random()),.30+.24*r.random()) for i,t in enumerate(np.linspace(.03,.60,6-q)+.05*r.random(6-q))]; X=np.stack([x+wob(26),y-T*(N-1)],1)
+        elif q==2: J=[(.02,-.5,.36),(.13,.42,.33),(.26,-.36,.26)]; b=.20+.12*r.random(); X=np.stack([x+b*np.clip(T-.35,0,1)**2*N*.75,y-T*N*.80],1)
+        else: J=[(.05,.6,.40),(.18,-.7,.42),(.34,.5,.36),(.42,-.5,.30)]; k=.52; X=np.concatenate([np.stack([x+np.linspace(0,14,14),y-np.linspace(0,k*N,14)],1),np.stack([x+14+np.linspace(8,.27*N,10),y-k*N+np.linspace(2,.20*N,10)**1.0],1)])
+        at=lambda t:X[min(len(X)-1,int(t*(len(X)-1)))]; bk=[j for j in J if r.random()<.5]
+        for t,an,l in bk: leaf_(s,at(t),an,l,.8,q==3)
+        stalk(s,X)
+        for t,an,l in J:
+            if (t,an,l) not in bk: leaf_(s,at(t),an,l,1.,q==3)
+        if q==2:      # the plume: wisps off a nodding stem, all hanging to the lee
+            pc=np.array(plume); B=[]
+            for i in range(120): t=.50+.50*(i+r.random())/120; f=1-((t-.50)/.50); B.append((t,(1 if r.random()<.70 else -1),(.055+.125*f**.7*min(1,(1-f)*4+.3))*(.5+.7*r.random())))
+            r.shuffle(B)
+            for t,sd,l in B:      # each wisp starts up along the stem, then its own weight lays it over
+                p=at(t); a=.18+sd*(.10+.30*r.random()); g=.55+.75*r.random(); n=max(5,int(l*PX/7)); P=[np.array(p,float)]; turn=(.045+.075*r.random())*(1 if r.random()<.8 else -.6)
+                for i in range(n): a+=turn+r.normal()*.03; P.append(P[-1]+np.array([math.sin(a),-math.cos(a)])*7)
+                P=np.array(P); blade(s,P,np.linspace(1.1,.5,len(P)),pc*g*.85,rib=1,shade=.05)
+                for i in range(2,len(P)):
+                    for _ in range(2): d=a*(i/n)+.15+r.normal()*.30; ll=8+13*r.random(); q0=P[i]+r.normal(size=2)*1.6; e=q0+np.array([math.sin(d),-math.cos(d)])*ll; blade(s,[q0,(q0+e)/2,e],[.5,1.1+.7*r.random(),.35],pc*g*(.75+.6*r.random()),rib=1,shade=.05)
+        S.append(s)
+    save(S,name)
+def reedmace(name,C,dry):
+    """strap leaves that rise straight from the mud, and the brown head like a poker"""
+    r=np.random.default_rng(71+dry); S=[]; PX=N/2.; leaf,stem_,dead=[np.array(C[k]) for k in('leaf','stem','dead')]
+    for q in range(2):
+        s=Sheet(); n=13-2*q; J=sorted([(i,r.random()) for i in range(n)],key=lambda j:j[1])
+        for i,_ in J:
+            u=(i+.5)/n*2-1; l=(1.15+.78*r.random())*(1-.12*abs(u)); an=u*.17+r.normal()*.03; m=26; T=np.linspace(0,1,m); A=an+u*.35*T**2+r.normal()*.10*T; kn=r.random()<(.45 if dry else .16)
+            if kn: k=.45+.4*r.random(); A=np.where(T>k,A+np.sign(u+.01)*(1.6+.9*r.random()),A)      # snapped over
+            P=np.array([N/2+u*.10*PX,N-1.])+np.concatenate([[[0,0]],np.cumsum(np.stack([np.sin(A[1:]),-np.cos(A[1:])],1)*l*PX/(m-1),0)]); W=(.0085+.0035*r.random())*PX*np.where(T<.7,1,((1-T)/.3)**.7)*(.8+.2*np.sin(T*9+i)); c=leaf if r.random()>(.4 if dry else .12) else dead; blade(s,P,np.maximum(W,.5),c*(.60+.62*r.random())*np.array([.92+.16*r.random(),1,.92+.2*r.random()]),twist=.4+r.random(),vary=.26)
+        S.append(s)
+    PX=N/.8
+    for q in range(2):
+        s=Sheet(); T=np.linspace(0,1,20); b=(r.random()-.5)*50; x=lambda t:N/2+b*t*t; top=.50 if q==0 else .46; Y=lambda h:N-1-h*PX; X=np.stack([x(T*top/.75),[Y(h) for h in T*top]],1); blade(s,X,np.full(20,4.6),stem_*.85,rib=1.3,shade=0,vary=.3); L=.165; Z=np.linspace(0,1,22); H=np.stack([x((top+Z*L)/.75),[Y(top+z*L) for z in Z]],1); W=.0135*PX*np.minimum(1,np.minimum(Z,1-Z)*9+.45)**.6; brown=np.array([.085,.135,.215])*(1.25 if dry else 1)
+        blade(s,H,W,brown,rib=1.12,shade=0,vary=.36)
+        for _ in range(1500): z=r.random(); o=r.normal()*.5; k=int(z*21); p=H[k]+np.array([o*W[k]*.95,0]); blade(s,[p,p+[r.normal(),-5-4*r.random()]],[.9,.5],brown*(.75+.75*r.random())*(1-.35*max(0,o)),rib=1,shade=0) if abs(o)<1 else None
+        e=np.stack([x((top+L+Z*.10)/.75),[Y(top+L+z*.10) for z in Z]],1); blade(s,e,np.linspace(4.,1.,22),stem_*(.9 if not dry else .8),rib=1,shade=0)
+        if q==1:      # gone to seed: the fluff bursts out of one side
+            fl=np.array([.50,.60,.66])
+            for _ in range(2600): z=.10+.75*r.random(); k=int(z*21); p=H[k]+np.array([r.normal()*W[k]*.7+W[k]*.45,r.normal()*6]); a=r.normal()*.8+.9; l=8+26*r.random()**2; blade(s,[p,p+np.array([math.sin(a),-math.cos(a)*.6+.3])*l],[1.1,.5],fl*(.55+.6*r.random()),rib=1,shade=.03)
+        S.append(s)
+    save(S,name)
+def sedge(name,C,dry):
+    """a tussock: fine blades that fountain out and lie over"""
+    r=np.random.default_rng(83+dry); S=[]; PX=N/1.; leaf,stem_,dead=[np.array(C[k]) for k in('leaf','stem','dead')]
+    for q,(n,spread,tall) in enumerate([(74,.95,.86),(60,.75,.94),(82,1.25,.74),(50,.60,.97)]):
+        s=Sheet(); J=[(r.normal()*.52,r.random()) for _ in range(n)]
+        for i,(u,z) in enumerate(J):
+            u=max(-1.1,min(1.1,u)); old=i<n*(.65 if dry else .35); l=tall*(.55+.5*r.random())*(1-.15*abs(u)); m=20; T=np.linspace(0,1,m); A=u*spread*.55+np.sign(u+r.normal()*.1)*(.55+1.5*r.random())*T**2.1*(1.25 if old else .8); P=np.array([N/2+u*.05*PX+r.normal()*9,N-1.])+np.concatenate([[[0,0]],np.cumsum(np.stack([np.sin(A[1:]),-np.cos(A[1:])],1)*l*PX/(m-1),0)]); W=np.maximum(.6,(.0028+.0020*r.random())*PX*np.where(T<.5,1,((1-T)/.5)**.7)); c=dead if old else leaf; blade(s,P,W,c*(.50+.70*r.random())*np.array([.9+.2*r.random(),1,.92+.2*r.random()]),twist=r.random(),vary=.2,shade=.22)
+            if q in(1,3) and not old and r.random()<.28:
+                for k in(12,14,16): p=P[k]; e=p+np.array([r.normal()*5+6,8.]); blade(s,[p,(p+e)/2+[2,0],e],[1.5,4.2,1.],np.array([.10,.16,.22])*(.8+.6*r.random()),rib=1,shade=.1)
+        S.append(s)
+    save(S,name)
+def reeds():
+    for d,x in((GREEN,''),(DRY,'-dry')): k=int(bool(x)); reed('reed'+x,d,(.40,.50,.57) if k else (.21,.245,.315),k); reedmace('reedmace'+x,d,k); sedge('sedge'+x,d,k)
 def bark():
     for k,o,q in(('bark_diff','c',84),('bark_nor_gl','n',88),('bark_arm','orm',80)): i=cv2.resize(haven('fir_tree_01',k,'jpg'),(N,N),interpolation=cv2.INTER_AREA); cv2.imwrite(f'{R}materials/bark-fir_{o}.webp',i,[cv2.IMWRITE_WEBP_QUALITY,q])
 if __name__=='__main__':
-    w=sys.argv[1:] or['fir','oak','oak-brown','beard','willow','bark']
+    w=sys.argv[1:] or['fir','oak','oak-brown','beard','willow','reeds','bark']
     if 'fir' in w: fir()
     if 'oak' in w: oak('oak','LeafSet016',(.55,.63,.64),.66,11)
     if 'oak-brown' in w: oak('oak-brown','LeafSet012',(.55,.60,.68),.85,23)
     if 'beard' in w: beard()
     if 'willow' in w: willow()
+    if 'reeds' in w: reeds()
     if 'bark' in w: bark()

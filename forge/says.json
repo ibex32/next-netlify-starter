@@ -870,5 +870,24 @@
 "tree",
 "village"
 ]
+],
+"reed-bed": [
+"Reed clump",
+"clump of fen plants for the water's edge, soft to push through: tall plumed reeds, reedmace with brown poker heads, or a sedge tussock, in green or winter straw",
+[
+"reeds",
+"bulrush",
+"cattail",
+"reedmace",
+"sedge",
+"tussock",
+"rushes"
+],
+[
+"fen",
+"water",
+"plant",
+"marsh"
+]
 ]
 }

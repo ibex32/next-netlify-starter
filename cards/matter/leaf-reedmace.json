@@ -1,0 +1,20 @@
+{
+ "id": "matter/leaf/reedmace",
+ "level": "matter",
+ "name": "Reedmace",
+ "says": "strap leaves and brown poker heads of reedmace in summer green, cut round",
+ "aka": [],
+ "tags": [
+  "fen",
+  "plant",
+  "water",
+  "cutout"
+ ],
+ "size": [
+  4.0,
+  4.0
+ ],
+ "files": "materials/leaf-reedmace_*.webp",
+ "licence": "ours",
+ "from": "made"
+}

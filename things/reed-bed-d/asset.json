@@ -1,0 +1,42 @@
+{
+ "id": "reed-bed-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "reed-bed",
+ "seed": 25,
+ "options": {
+  "dry": 1.0,
+  "tall": 2.3,
+  "flat": 0.3,
+  "blown": 0.35
+ },
+ "size": [
+  4.14,
+  3.03,
+  4.46
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1368,
+   "pieces": 1,
+   "mb": 0.06
+  },
+  "headset": {
+   "triangles": 294,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 94,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "soft": true,
+ "matter": [
+  "leaf/reed-dry"
+ ],
+ "lit": [],
+ "smoke": []
+}

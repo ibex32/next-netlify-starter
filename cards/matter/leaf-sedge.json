@@ -1,0 +1,20 @@
+{
+ "id": "matter/leaf/sedge",
+ "level": "matter",
+ "name": "Sedge",
+ "says": "fountains of fine sedge blades in summer green, cut round",
+ "aka": [],
+ "tags": [
+  "fen",
+  "plant",
+  "water",
+  "cutout"
+ ],
+ "size": [
+  2.0,
+  2.0
+ ],
+ "files": "materials/leaf-sedge_*.webp",
+ "licence": "ours",
+ "from": "made"
+}
