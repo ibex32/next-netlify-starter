@@ -61,3 +61,7 @@ Made here rather than recorded: the ringing in your ears, the push of air from a
 Ground, bark, walls and plants
 - Poly Haven (CC0): forrest_ground_03, castle_wall_slates, grass_medium_02, dry_branches_medium_01. https://polyhaven.com
 - The Ruddler kit (CC0): fir bark, stony mud. Firs, bare brush, bracken, stumps, signs and fences were made for this game.
+
+Crossroads farm, wreckage and hole kit (25 Dec 2026): modelled for this game with the Ruddler forge. Surfaces in art/kit_c.webp are from Poly Haven (CC0) scans held in the forge, plus castle_wall_slates (Poly Haven, CC0); signs drawn for this game.
+
+Crows and wings (25 Dec 2026), all CC0 from Freesound by way of FSD50K: 56234 by Q.K., 54973 by davidworksonline, 275466 by adharca, 244976 to 244979 by ani_music.
