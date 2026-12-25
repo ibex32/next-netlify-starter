@@ -7,13 +7,15 @@ Worked from the top by each shift. Add to it whenever something in a still gives
 - [x] Bare trees. Firs and leafed oaks.
 - [x] Windows like stickers. Rooms with depth behind the glass.
 - [x] No smoke, nothing left lying about.
-- [ ] Lanes: now churned mud and stones, but the ruts, the water in them and the cobbles in the square barely show. Add hoof and boot marks too.
+- [x] Lanes. Cart ruts with squeezed-up edges and standing water, an older pair that wandered, trodden dents (`land.track`). The square's cobbles were looked at up close and are fine.
 - [ ] Banks are plain earth. Want roots, turf lips hanging over the edge, dry stone retaining walls and a few steps cut in.
 - [ ] Yards are thin. Paths worn from door to lane, kitchen beds, middens, straw, puddles under the eaves.
 - [ ] House walls meet the ground on a clean line. Want splash marks, weeds, leaning stones.
-- [ ] Fen: reeds, tussocks, dead wood in the water, scum at the edge, mist lying in bands.
+- [ ] Fen: reeds, tussocks and willows now exist (`reed-bed`, `willow-pollard`) but `village.html` does not use them yet. Also dead wood in the water, scum at the edge, mist lying in bands.
 - [ ] Far hills need a tree line that breaks up, and one or two distant lights.
 - [ ] The palisade is too regular. Different lengths, repairs, a sag, moss on the north side.
 - [ ] Forest floor: needle litter under firs, leaf drifts in hollows, saplings, trees that have fallen on each other.
 - [ ] Thatch and slate at arm's length.
 - [ ] Nobody lives here. No people, animals or undead yet: needs Matt's say on how they look.
+- [ ] Lamp posts are plain square planks with the board joints running across them. Want round, tarred, leaning posts with a proper bracket.
+- [ ] Far off, the shingle roofs in shadow go one flat brown.

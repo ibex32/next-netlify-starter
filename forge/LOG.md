@@ -20,3 +20,17 @@ For the next shift:
 - `village.html` was left alone. It still has only bare trees: swapping some `tree-mast` for `tree-fir` near the path is the obvious next thing, if Matt wants it. Not tried on a real graphics card yet.
 - Next in the queue: `root-arch`.
 **24 December, last thing.** Matt asked for natural ground, centralised tools and a loop on realism. Made `forge.py` (one front door), `land.js`, `settle.js`, smoke, rooms behind windows, `stills.py`, `REALISM.md`. The village is rebuilt on a hill with 39 houses.
+
+**25 December 2026, first shift (three recipes, 21 assets).** Made: oaks grown into arches over a path, `root-arch-a` to `g`; pollarded willows, `willow-pollard-a` to `d`, `f`, `g`; fen plants, `reed-bed-a` to `h` (a, d, h tall reeds; b, e reedmace; c, f, g sedge tussocks). New matter: willow bark, willow leaves, reeds, reedmace and sedge, the last three in summer and winter dress. Lanes in `world.js` now have ruts, water and trodden dents.
+
+Turned down: `willow-pollard-e` (two lumps on top like ears: a toy). Changed after looking: arch crowns like pom-poms, willow knuckles like potatoes on sticks, side shoots like thorns, reed plumes that looked like broad leaves from ten metres, a tussock in a plant pot, footprints like a biscuit cutter. A bolder version of the square's cobbles was tried and undone: worse than what was there.
+
+For the next shift:
+- `forge/trial.html` is new. It stands anything on real ground in the real viewer: `put=id:x:z:turn:size`, `view=`, `wood=1`, `pond=1`. Most faults above only showed there.
+- Every arch can be walked through: at least 2.7 m of headroom. `root-arch-a`, `b`, `e` and `g` are over 2.3 m wide between the legs at body height, `c` and `d` about 1.9 m. The path runs through along z.
+- `tree.py` now lends its parts: `fuse()` melts limbs into one skin, `twigs()`, `bearded()`. Checked: `tree-oak-bearded-a` rebuilds exactly the same.
+- `recipes/leaves.py` has `blade()` for drawing any long leaf.
+- Reeds cost about 1,500 triangles or fewer a clump, so plant them thickly. They start 0.3 m below the ground, so they can stand in shallow water. Turn neighbours much the same way: the wind has them all over to one side.
+- `variety.py alike` cannot judge soft things (no hit shape), so the reeds were compared by eye.
+- Not tried on a real graphics card: the lanes' new relief adds work for every pixel of road.
+- Next in the queue: `caravan-wagon`.

@@ -1,6 +1,6 @@
 // Ground that was never flat: hills, rolls, hummocks and hollows, terraces dug for houses, lanes worn into the slope.
 //   const land = openLand({ seed: 7, hills: [{ x, z, r, h }], fen: (x, z) => 0..1, roll: (x, z) => 0..1, lanes: [{ w: 1.6, pts: [[x, z], ...] }], flats: [{ x, z, r, y }] })
-//   land.height(x, z)  land.slope(x, z)  land.path(x, z)  land.wet(x, z)  land.shade(x, z)  land.lane(x, z) -> { d, h, i, t }  land.terrace({ x, z, turn, box }) before drawing
+//   land.height(x, z)  land.slope(x, z)  land.path(x, z)  land.track(x, z)  land.wet(x, z)  land.shade(x, z)  land.lane(x, z) -> { d, h, i, t }  land.terrace({ x, z, turn, box }) before drawing
 export const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 export function noise(seed = 1) {
   const h = (x, z) => { let n = Math.imul(x | 0, 374761393) + Math.imul(z | 0, 668265263) + Math.imul(seed, 1274126177); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; };
@@ -21,7 +21,9 @@ export function openLand({ seed = 7, water = -.95, hills = [], roll = () => 1, f
   const height = (x, z) => { let h = wild(x, z), s = 0, t = 0, m = 0; const add = (w, y) => { if (w > 0) { const q = w; w = w * w * (.4 + .6 * w); s += w * y; t += w; m = Math.max(m, q); } }; for (const p of near(x, z)) add(1 - sm(.25, p.soft, out(p, x, z)), p.y); for (const f of flats) add(1 - sm(f.r, f.r + 7, Math.hypot(x - f.x, z - f.z)), f.y); for (let j = 0; j < L.length; j++) { const l = lane(x, z, 6.5, j); if (!l) continue; const rut = .085 * Math.exp(-(((l.d - .72) / .17) ** 2)) * (.5 + .5 * C(x / 3, z / 3, 1)), crown = -.10 * (1 - sm(l.w * .6, l.w * 1.5, l.d)); add((1 - sm(l.w, l.w + 4, l.d)) * .98, l.h + crown - rut + small * .035 * C(x / .9, z / .9, 1)); } if (t > 0) h = mix(h, s / t, m); return Math.max(water, h); };
   const slope = (x, z, e = .7) => Math.hypot(height(x + e, z) - height(x - e, z), height(x, z + e) - height(x, z - e)) / (2 * e);
   const path = (x, z) => { const l = lane(x, z, 7), a = l ? sm(l.w + 1.7 + .9 * C(x / 2.7, z / 2.7, 2), l.w * .35, l.d) : 0; let y = 0; for (const p of near(x, z)) y = Math.max(y, .62 * sm(2.4, .2, out(p, x, z) + .7 * C(x / 1.9, z / 1.9, 2))); return Math.max(a, y); };
+  // where you are on a lane, for ruts and prints: [metres off its middle, metres along it, how much of a lane it is]. Fades where two lanes meet, so neither one's ruts cut across the other
+  const track = (x, z) => { let b = null, d2 = 99; for (let j = 0; j < L.length; j++) { const l = lane(x, z, 4.5, j); if (!l) continue; if (!b || l.d < b.d) { if (b) d2 = b.d; b = l; } else d2 = Math.min(d2, l.d); } return b ? [b.d * b.side, b.s * 1.2 + b.i * 37, sm(b.w + 1.5, b.w * .7, b.d) * sm(.25, 1.6, d2 - b.d) * sm(.7, 1.15, b.w)] : [9, 0, 0]; };
   const wet = (x, z) => { const h = height(x, z), dip = h - (height(x + 2.2, z) + height(x - 2.2, z) + height(x, z + 2.2) + height(x, z - 2.2)) / 4; const l = lane(x, z, 2.2), rut = l && l.w > 1 ? .75 * Math.exp(-(((l.d - .72) / .26) ** 2)) * sm(.05, .42, C(x / 5 + 3, z / 5, 2)) * sm(.20, .07, slope(x, z, 1.4)) : 0; return Math.max(rut, sm(water + .30, water + .02, h), .62 * sm(-.03, -.16, dip) * sm(.16, .05, slope(x, z, 1.4))); };
   const shade = (x, z) => { let s = 0; for (const p of near(x, z)) s = Math.max(s, .85 * sm(1.5, 0, out(p, x, z))); const h = height(x, z), dip = (height(x + 3, z) + height(x - 3, z) + height(x, z + 3) + height(x, z - 3)) / 4 - h; return Math.min(1, s + .5 * sm(.05, .8, dip)); };
-  return { height, slope, path, wet, shade, lane, terrace, wild, lanes: L, pads, water, out };
+  return { height, slope, path, track, wet, shade, lane, terrace, wild, lanes: L, pads, water, out };
 }

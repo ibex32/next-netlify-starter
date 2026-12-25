@@ -11,7 +11,7 @@ For any chat building a story or a game for Matt. Read this first, then use what
 
 ## Natural ground and villages
 
-- `land.js`: `openLand({ seed, hills, roll, fen, lanes, flats })` gives `height`, `slope`, `path`, `wet`, `shade`. Never use flat ground: even a yard has a fall to it. Pass its functions to `world.ground(...)`.
+- `land.js`: `openLand({ seed, hills, roll, fen, lanes, flats })` gives `height`, `slope`, `path`, `wet`, `shade`. Never use flat ground: even a yard has a fall to it. Pass its functions to `world.ground(...)`; `track: land.track` cuts cart ruts, puddles and prints along the lanes.
 - `settle.js`: `settle(world, land, { bag, R, inside, skip, lanes })` grows houses along the lanes and digs a terrace for each.
 - `world.smoke([[x, y, z], ...])`: chimney smoke. Houses list their chimneys in `asset.json` as `smoke`.
 - Lit windows show a room with depth. No setting needed.
@@ -87,7 +87,7 @@ The library is a pyramid. Each level is built from the one below, and every item
 2. Search by meaning (`find.py "something to dig with"`) and by picture (`--look`). Labels lie: the best word match for khaki canvas was highlighter yellow.
 3. Two shelves are indexed: ours, and 5,143 free (CC0) items on Poly Haven and ambientCG. Fetch one with `forge/bring.py`.
 4. Make only the gap, and add it to the library with a card.
-5. Look at it. `forge/picture.py` takes its picture.
+5. Look at it. `forge/picture.py` takes its picture. `forge/trial.html` stands it on real ground at walking height (`forge.py stills "forge/trial.html?put=..."`).
 
 **Three ways to make a thing**
 
