@@ -1,0 +1,20 @@
+{
+ "id": "matter/cloth/hessian",
+ "level": "matter",
+ "name": "Old sacking",
+ "says": "dull brown coarse sacking, dirty from use",
+ "aka": [],
+ "tags": [
+  "cloth",
+  "wagon",
+  "sack"
+ ],
+ "size": [
+  1.2,
+  1.2
+ ],
+ "source": "matter/cloth/sack",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

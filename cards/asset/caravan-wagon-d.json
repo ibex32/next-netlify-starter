@@ -1,0 +1,57 @@
+{
+ "id": "asset/caravan-wagon-d",
+ "level": "asset",
+ "name": "Caravan wagon D",
+ "aka": [
+  "covered wagon",
+  "trade cart",
+  "waggon",
+  "tilt wagon",
+  "wrecked wagon"
+ ],
+ "says": "heavy trade wagon or cart with iron-tyred wheels: canvas cover on hoops, a roped load, a boarded box with a barred hatch, or a wreck with a wheel off and its load on the ground. Has a hook for a lantern. PROPOSED: the boarded kind",
+ "tags": [
+  "caravan",
+  "road",
+  "trade",
+  "vehicle",
+  "aschehafen"
+ ],
+ "files": "things/caravan-wagon-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/waxed",
+  "matter/iron/forged",
+  "matter/rope/hemp",
+  "matter/timber/brown",
+  "matter/timber/silver"
+ ],
+ "recipe": "forge/assets/wagon.py",
+ "seed": 308,
+ "options": {
+  "kind": "lashed",
+  "axles": 2.0,
+  "L": 2.74,
+  "deep": 0.9,
+  "pole": "down",
+  "roof": "round",
+  "size": 1.06,
+  "height": 0.93,
+  "bows": 4.0,
+  "wood": "timber/silver",
+  "cloth": "cloth/waxed",
+  "front": "open",
+  "back": "open",
+  "rolled": 1.0,
+  "patches": 3.0,
+  "steer": 14.0,
+  "load": 0.73,
+  "slack": 1.04,
+  "barrel": 0.0,
+  "spare": 1.0,
+  "mud": 0.98
+ }
+}

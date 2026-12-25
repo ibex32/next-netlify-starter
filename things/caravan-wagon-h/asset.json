@@ -1,0 +1,83 @@
+{
+ "id": "caravan-wagon-h",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "wagon",
+ "seed": 336,
+ "options": {
+  "kind": "bare",
+  "axles": 2.0,
+  "L": 4.3,
+  "deep": 0.42,
+  "pole": "off",
+  "roof": "round",
+  "size": 1.04,
+  "height": 0.98,
+  "bows": 6.0,
+  "wood": "timber/weathered",
+  "cloth": "cloth/waxed",
+  "front": "open",
+  "back": "open",
+  "rolled": -1.0,
+  "patches": 3.0,
+  "steer": -16.0,
+  "load": 0.99,
+  "slack": 0.72,
+  "barrel": 0.0,
+  "spare": 0.0,
+  "mud": 0.96
+ },
+ "size": [
+  1.85,
+  2.66,
+  4.99
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 18748,
+   "pieces": 8,
+   "mb": 0.98
+  },
+  "headset": {
+   "triangles": 5484,
+   "pieces": 7,
+   "mb": 0.31
+  },
+  "far": {
+   "triangles": 2576,
+   "pieces": 7,
+   "mb": 0.15
+  },
+  "hit": {
+   "triangles": 3156,
+   "pieces": 7,
+   "mb": 0.18
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.5,
+  "most": 20.3,
+  "worst": 441.7,
+  "false_most": 16.7
+ },
+ "matter": [
+  "cloth/hessian",
+  "cloth/tilt",
+  "cloth/waxed",
+  "cloth/wool",
+  "iron/forged",
+  "rope/hemp",
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": [],
+ "hooks": [
+  [
+   0.52,
+   2.14,
+   2.62
+  ]
+ ]
+}

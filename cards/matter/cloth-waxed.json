@@ -1,0 +1,20 @@
+{
+ "id": "matter/cloth/waxed",
+ "level": "matter",
+ "name": "Waxed canvas",
+ "says": "dark brown waxed canvas, stained, for wagon covers and tarpaulins",
+ "aka": [],
+ "tags": [
+  "cloth",
+  "wagon",
+  "sack"
+ ],
+ "size": [
+  2.4,
+  2.4
+ ],
+ "source": "matter/cloth/sail",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

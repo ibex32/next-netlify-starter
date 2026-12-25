@@ -22,3 +22,4 @@
 | Reed thatch, stone slates, limewash | Poly Haven, reed_roof_04, roof_slates_03, painted_plaster_wall | CC0 |
 | Willow bark | Poly Haven, bark_willow, greyed | CC0 |
 | Willow leaves, reeds, reedmace, sedge | Drawn here, `recipes/leaves.py` | Matt's |
+| Wagon cloth, waxed canvas, old sacking | Made here from our own sailcloth and sacking, `recipes/tilt.py` | Matt's, or as the sacking above |

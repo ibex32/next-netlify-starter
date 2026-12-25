@@ -8,7 +8,7 @@ class S:
     def __init__(s,t,seed):
         # p decides what gets built, and is asked the same questions in every version. r is only for decoration
         noise.seed_set(1)      # Blender seeds its noise from the clock when it starts: without this the same seed grew a different tree each time
-        s.t=t; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.smoke=[]; s.off=float(np.random.default_rng(seed+2000).random()*90); s.M=None; s.tone=0.; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
+        s.t=t; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.smoke=[]; s.hooks=[]; s.off=float(np.random.default_rng(seed+2000).random()*90); s.M=None; s.tone=0.; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
     @contextmanager
     def at(s,p,turn=0):
         """with s.at((x,y,z),degrees): everything built inside is moved and turned. off shifts the noise, so no two pieces share a pattern"""
@@ -18,10 +18,13 @@ class S:
     def world(s,p): return s.M@V3(p) if s.M else V3(p)
     def light(s,p): q=s.world(p); s.lit.append([round(q.x,2),round(q.z,2),round(-q.y,2)])
     def smokes(s,p): q=s.world(p); s.smoke.append([round(q.x,2),round(q.z,2),round(-q.y,2)])
+    def hook(s,p):
+        """a place to hang something: a lantern, a sign. Written to asset.json as hooks"""
+        q=s.world(p); s.hooks.append([round(q.x,2),round(q.z,2),round(-q.y,2)])
     def warp(s,f):
         """bends the whole thing after it is built, the same way in every version, so what you touch still fits what you see"""
         for G in s.g.values(): G['V']=[tuple(f(V3(v))) for v in G['V']]
-        for L in(s.lit,s.smoke):
+        for L in(s.lit,s.smoke,s.hooks):
             for q in L: p=f(V3((q[0],-q[2],q[1]))); q[:]=[round(p.x,2),round(p.z,2),round(-p.y,2)]
     def add(s,m,V,F,U,rnd=None,moss=0,damp=0,sky=1.,N=None):
         if s.M: V=[s.M@V3(v) for v in V]; N=None if N is None else [s.M.to_3x3()@V3(n) for n in N]
@@ -84,7 +87,7 @@ def smooth(O,ang=40):
     for m,o in O.items():
         if m.startswith('leaf'): continue
         me=o.data; b=bmesh.new(); b.from_mesh(me); L=b.verts.layers.float_color['wear']; b.to_mesh(me); b.free()
-        for p in me.polygons: p.use_smooth=m.startswith(('bark','ground','plaster','stone'))
+        for p in me.polygons: p.use_smooth=m.startswith(('bark','ground','plaster','stone','cloth'))
         me.update()
 def shade(O,rays=40,far=2.6,seed=3,ground=True):
     """how much sky each point can see: it darkens the corners. Worked out by looking out in many directions"""
@@ -135,13 +138,13 @@ def run(recipe,id_,seed=1,**kw):
     soft=getattr(R,'SOFT',False); hs=None      # a soft thing bends out of the way, so it has no hit shape
     for t in('pc','headset','far') if soft else('pc','headset','far','hit'):
         fresh(); s=S(t,seed); R.build(s,**kw); O=objects(s); smooth(O)
-        if t=='pc': keep=dict(g=s.g,lit=s.lit,smoke=s.smoke)
+        if t=='pc': keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks)
         if t!='hit': shade(O,rays=40 if t=='pc' else 32)
         if t=='hit': s2=S('pc',seed); s2.g=keep['g']; A=objects(s2,'pc:'); hs=stray({k:v for k,v in A.items()},O)
         n=tris(O); mb=export(O,D+t+'.glb'); out[t]=dict(triangles=sum(n.values()),pieces=len(n),mb=mb); print(id_,t,sum(n.values()),n,round(time.time()-T0),'s',flush=True)
         if t=='pc': P=np.array([v for g in s.g.values() for v in g['V']]); size=[round(float(x),2) for x in np.ptp(P,axis=0)[[0,2,1]]]
     faults=[m for m,b in(('hit shape strays',hs and(hs['most']>70 or hs['worst']>900)),('hit shape has extra bulk',hs and hs['false_most']>80),('too heavy for a PC',out['pc']['triangles']>140000),('nothing there',out['pc']['triangles']<50),('stands in the wrong place',abs(size[0])>40 or size[1]>45)) if b]
     if faults: print(id_,'NEEDS A LOOK:',faults,flush=True)
-    json.dump(dict(id=id_,kind='structure',state='needs a look' if faults else 'new',faults=faults,recipe=recipe,seed=seed,options=kw,size=size,tiers=out,**(dict(soft=True) if soft else dict(hit_strays_mm=hs)),matter=sorted(keep['g']),lit=keep['lit'],smoke=keep['smoke']),open(D+'asset.json','w'),indent=1); print(id_,'hit strays (mm)',hs,flush=True); return out
+    json.dump(dict(id=id_,kind='structure',state='needs a look' if faults else 'new',faults=faults,recipe=recipe,seed=seed,options=kw,size=size,tiers=out,**(dict(soft=True) if soft else dict(hit_strays_mm=hs)),matter=sorted(keep['g']),lit=keep['lit'],smoke=keep['smoke'],**(dict(hooks=keep['hooks']) if keep['hooks'] else {})),open(D+'asset.json','w'),indent=1); print(id_,'hit strays (mm)',hs,flush=True); return out
 if __name__=='__main__':
     a=sys.argv[1:]; run(a[0],a[1],int(a[2]) if len(a)>2 and '=' not in a[2] else 1,**{k:(float(v) if v.replace('.','',1).replace('-','',1).isdigit() else v) for k,v in(x.split('=') for x in a if '=' in x)})

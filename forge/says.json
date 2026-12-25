@@ -889,5 +889,23 @@
 "plant",
 "marsh"
 ]
+],
+"caravan-wagon": [
+"Caravan wagon",
+"heavy trade wagon or cart with iron-tyred wheels: canvas cover on hoops, a roped load, a boarded box with a barred hatch, or a wreck with a wheel off and its load on the ground. Has a hook for a lantern. PROPOSED: the boarded kind",
+[
+"covered wagon",
+"trade cart",
+"waggon",
+"tilt wagon",
+"wrecked wagon"
+],
+[
+"caravan",
+"road",
+"trade",
+"vehicle",
+"aschehafen"
+]
 ]
 }

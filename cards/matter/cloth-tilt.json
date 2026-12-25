@@ -1,0 +1,20 @@
+{
+ "id": "matter/cloth/tilt",
+ "level": "matter",
+ "name": "Wagon cloth",
+ "says": "old grey-brown canvas, rain-streaked and grimy, for wagon tilts and awnings",
+ "aka": [],
+ "tags": [
+  "cloth",
+  "wagon",
+  "sack"
+ ],
+ "size": [
+  2.4,
+  2.4
+ ],
+ "source": "matter/cloth/sail",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

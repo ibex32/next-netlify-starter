@@ -1,0 +1,82 @@
+{
+ "id": "caravan-wagon-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "wagon",
+ "seed": 287,
+ "options": {
+  "kind": "wreck",
+  "axles": 2.0,
+  "L": 3.84,
+  "deep": 0.42,
+  "pole": "off",
+  "roof": "pitched",
+  "size": 1.07,
+  "height": 1.05,
+  "bows": 5.0,
+  "wood": "timber/weathered",
+  "cloth": "cloth/tilt",
+  "front": "drawn",
+  "back": "drawn",
+  "rolled": -1.0,
+  "patches": 3.0,
+  "steer": 15.0,
+  "load": 0.37,
+  "slack": 0.41,
+  "barrel": 0.0,
+  "spare": 0.0,
+  "mud": 0.58
+ },
+ "size": [
+  3.18,
+  3.02,
+  6.18
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 29052,
+   "pieces": 7,
+   "mb": 1.07
+  },
+  "headset": {
+   "triangles": 7258,
+   "pieces": 6,
+   "mb": 0.32
+  },
+  "far": {
+   "triangles": 2574,
+   "pieces": 5,
+   "mb": 0.14
+  },
+  "hit": {
+   "triangles": 5398,
+   "pieces": 5,
+   "mb": 0.21
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.0,
+  "most": 14.4,
+  "worst": 160.3,
+  "false_most": 13.5
+ },
+ "matter": [
+  "cloth/hessian",
+  "cloth/tilt",
+  "cloth/waxed",
+  "iron/forged",
+  "rope/hemp",
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": [],
+ "hooks": [
+  [
+   1.08,
+   1.5,
+   2.72
+  ]
+ ]
+}

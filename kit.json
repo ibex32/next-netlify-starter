@@ -162,6 +162,30 @@
       0.6
      ],
      "from": "Stand To"
+    },
+    "waxed": {
+     "name": "Waxed canvas",
+     "size": [
+      2.4,
+      2.4
+     ],
+     "from": "made"
+    },
+    "tilt": {
+     "name": "Wagon cloth",
+     "size": [
+      2.4,
+      2.4
+     ],
+     "from": "made"
+    },
+    "hessian": {
+     "name": "Old sacking",
+     "size": [
+      1.2,
+      1.2
+     ],
+     "from": "made"
     }
    }
   },

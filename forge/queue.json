@@ -71,14 +71,25 @@
    "id": "caravan-wagon",
    "what": "heavy covered trade wagon, high wheels, iron tyres, canvas tilt, lantern hook",
    "why": "Canon: caravans are the lifeline; the prologue needs one. Parts to reuse: rolled-canvas, lantern, bolt",
-   "state": "taken",
-   "since": "2026-12-25T02:46Z"
+   "state": "done",
+   "made": [
+    "caravan-wagon-a",
+    "caravan-wagon-b",
+    "caravan-wagon-c",
+    "caravan-wagon-d",
+    "caravan-wagon-e",
+    "caravan-wagon-f",
+    "caravan-wagon-g",
+    "caravan-wagon-h"
+   ],
+   "note": "wagon.py. The joints, wheels, barrels, sacks and bales are in wright.py for anything else to use"
   },
   {
    "id": "pyre",
    "what": "ash-burner pyre platform: stacked cordwood on a stone hearth, iron grate, ash apron",
    "why": "Canon: only burning to ash ends the dead",
-   "state": "waiting"
+   "state": "taken",
+   "since": "2026-12-25T03:06Z"
   },
   {
    "id": "peat-stack",
@@ -2491,6 +2502,278 @@
    "state": "done",
    "made": [
     "reed-bed-h"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wagon",
+   "id": "caravan-wagon-a",
+   "seed": 287,
+   "options": {
+    "kind": "wreck",
+    "axles": 2,
+    "L": 3.84,
+    "deep": 0.42,
+    "pole": "off",
+    "roof": "pitched",
+    "size": 1.07,
+    "height": 1.05,
+    "bows": 5,
+    "wood": "timber/weathered",
+    "cloth": "cloth/tilt",
+    "front": "drawn",
+    "back": "drawn",
+    "rolled": -1,
+    "patches": 3,
+    "steer": 15.0,
+    "load": 0.37,
+    "slack": 0.41,
+    "barrel": 0,
+    "spare": 0,
+    "mud": 0.58
+   },
+   "state": "done",
+   "made": [
+    "caravan-wagon-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wagon",
+   "id": "caravan-wagon-b",
+   "seed": 294,
+   "options": {
+    "kind": "lashed",
+    "axles": 2,
+    "L": 3.45,
+    "deep": 0.56,
+    "pole": "prop",
+    "roof": "round",
+    "size": 0.92,
+    "height": 1.22,
+    "bows": 5,
+    "wood": "timber/silver",
+    "cloth": "cloth/waxed",
+    "front": "open",
+    "back": "drawn",
+    "rolled": 1,
+    "patches": 4,
+    "steer": -6.0,
+    "load": 0.86,
+    "slack": 0.81,
+    "barrel": 1,
+    "spare": 1,
+    "mud": 0.54
+   },
+   "state": "done",
+   "made": [
+    "caravan-wagon-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wagon",
+   "id": "caravan-wagon-c",
+   "seed": 301,
+   "options": {
+    "kind": "boarded",
+    "axles": 2,
+    "L": 3.0,
+    "deep": 0.56,
+    "pole": "off",
+    "roof": "pitched",
+    "size": 1.08,
+    "height": 1.22,
+    "bows": 6,
+    "wood": "timber/silver",
+    "cloth": "cloth/waxed",
+    "front": "drawn",
+    "back": "drawn",
+    "rolled": 1,
+    "patches": 1,
+    "steer": 12.0,
+    "load": 0.41,
+    "slack": 1.02,
+    "barrel": 1,
+    "spare": 1,
+    "mud": 0.76
+   },
+   "state": "done",
+   "made": [
+    "caravan-wagon-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wagon",
+   "id": "caravan-wagon-d",
+   "seed": 308,
+   "options": {
+    "kind": "lashed",
+    "axles": 2,
+    "L": 2.74,
+    "deep": 0.9,
+    "pole": "down",
+    "roof": "round",
+    "size": 1.06,
+    "height": 0.93,
+    "bows": 4,
+    "wood": "timber/silver",
+    "cloth": "cloth/waxed",
+    "front": "open",
+    "back": "open",
+    "rolled": 1,
+    "patches": 3,
+    "steer": 14.0,
+    "load": 0.73,
+    "slack": 1.04,
+    "barrel": 0,
+    "spare": 1,
+    "mud": 0.98
+   },
+   "state": "done",
+   "made": [
+    "caravan-wagon-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wagon",
+   "id": "caravan-wagon-e",
+   "seed": 315,
+   "options": {
+    "kind": "boarded",
+    "axles": 1,
+    "L": 2.36,
+    "deep": 0.9,
+    "pole": "shafts",
+    "roof": "round",
+    "size": 0.99,
+    "height": 1.22,
+    "bows": 4,
+    "wood": "timber/weathered",
+    "cloth": "cloth/tilt",
+    "front": "drawn",
+    "back": "open",
+    "rolled": 1,
+    "patches": 3,
+    "steer": 8.0,
+    "load": 0.71,
+    "slack": 0.57,
+    "barrel": -1,
+    "spare": 0,
+    "mud": 0.42
+   },
+   "state": "done",
+   "made": [
+    "caravan-wagon-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wagon",
+   "id": "caravan-wagon-f",
+   "seed": 322,
+   "options": {
+    "kind": "tilt",
+    "axles": 2,
+    "L": 4.01,
+    "deep": 0.56,
+    "pole": "down",
+    "roof": "pitched",
+    "size": 0.97,
+    "height": 0.95,
+    "bows": 6,
+    "wood": "timber/silver",
+    "cloth": "cloth/tilt",
+    "front": "open",
+    "back": "open",
+    "rolled": -1,
+    "patches": 0,
+    "steer": -13.0,
+    "load": 0.96,
+    "slack": 0.79,
+    "barrel": -1,
+    "spare": 0,
+    "mud": 0.54
+   },
+   "state": "done",
+   "made": [
+    "caravan-wagon-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wagon",
+   "id": "caravan-wagon-g",
+   "seed": 329,
+   "options": {
+    "kind": "tilt",
+    "axles": 1,
+    "L": 2.41,
+    "deep": 0.42,
+    "pole": "shafts",
+    "roof": "round",
+    "size": 1.04,
+    "height": 1.12,
+    "bows": 5,
+    "wood": "timber/weathered",
+    "cloth": "cloth/waxed",
+    "front": "open",
+    "back": "drawn",
+    "rolled": 1,
+    "patches": 0,
+    "steer": -3.0,
+    "load": 0.54,
+    "slack": 1.12,
+    "barrel": 1,
+    "spare": 1,
+    "mud": 0.34
+   },
+   "state": "done",
+   "made": [
+    "caravan-wagon-g"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wagon",
+   "id": "caravan-wagon-h",
+   "seed": 336,
+   "options": {
+    "kind": "bare",
+    "axles": 2,
+    "L": 4.3,
+    "deep": 0.42,
+    "pole": "off",
+    "roof": "round",
+    "size": 1.04,
+    "height": 0.98,
+    "bows": 6,
+    "wood": "timber/weathered",
+    "cloth": "cloth/waxed",
+    "front": "open",
+    "back": "open",
+    "rolled": -1,
+    "patches": 3,
+    "steer": -16.0,
+    "load": 0.99,
+    "slack": 0.72,
+    "barrel": 0,
+    "spare": 0,
+    "mud": 0.96
+   },
+   "state": "done",
+   "made": [
+    "caravan-wagon-h"
    ],
    "note": ""
   }
