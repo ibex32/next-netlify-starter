@@ -16,7 +16,7 @@ def main(name,D,about=None):
         x=ear.load(D+f)
         if len(x)<1500 or np.abs(x).max()<1e-3: continue
         x=sosfiltfilt(HP,x).astype(np.float32); a=int(np.argmax(np.abs(x)>np.abs(x).max()*.03)); m=A.get(os.path.splitext(os.path.basename(f))[0],{})
-        P.append(dict(id=k,**({'says':(m['title']+' | '+' '.join(m['tags']))[:160],'by':m.get('uploader','')} if m else {}),**ear.measure(x))); B.append(x[a:a+ear.SR*10])
+        P.append(dict(id=k,**({'says':(m['title']+' | '+' '.join(m['tags']))[:160],'by':m.get('uploader',''),**({'lic':'by'} if '/by/' in m.get('license','') else {})} if m else {}),**ear.measure(x))); B.append(x[a:a+ear.SR*10])
         if len(B)==8: flush()
         if i%400==0: save() if V and not B else None; print(i,len(F),flush=True)
     flush(); save(); print('shelf holds',len(C))

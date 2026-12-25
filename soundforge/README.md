@@ -11,12 +11,18 @@ Makes sounds for a thing from real CC0 recordings, and keeps every stage so a fa
 
 Needs: `pip install torch transformers librosa soundfile scipy matplotlib` and ffmpeg. Recordings and models are fetched when first wanted. Working files go in `/tmp/soundforge` (`SF_TMP`). Plans that made it are in `plans/`, finished takes in `sounds/gatehouse/`.
 
-State: eight of nine gatehouse sounds pass the critic, the chain does not. **Matt has not judged them yet.** That the dead are silent at the gate is PROPOSED, not canon.
+State: Matt has judged the two chains, blind, on 25 December 2026 (`ears.json`). The other eight pass the critic but he has not judged them. That the dead are silent at the gate is PROPOSED, not canon.
+
+**His ears outrank the critic.** It preferred the chain he did not, and marked down the one he called excellent. Judge a sound in its moment: one chain suited a gate opening, the other a gate closing.
+
+Three ways to make a sound: `remix.py` (one or two excellent recordings, lowered and joined; the one he chose), `loop.py` (searched, layered and judged), `synth.py` (experimental: built from physics, or real clinks moved by physics; not yet good enough).
+
+Free only: CC0, or CC BY with the credit in `CREDITS.md`. In `index/shelf.json`, `"lic":"by"` marks those that need one.
 
 Learned on the gatehouse, 25 December 2026:
 - Start from one excellent recording and make each layer earn its place. Stacking first made most sounds worse.
 - Record sixteen takes, keep the few that are clean and differ.
 - Two judges that disagree are worth more than one that is sure. One loved a groan the other called music.
 - Test the critic before believing it. The first version rejected every real gate.
-- A missing ingredient cannot be looped into existence: there is no heavy iron chain on the shelf.
+- If the search says something is missing, look again by title. It passed over a 750 kg chain hoist.
 - FSD50K (Zenodo 4060432) holds 19,873 CC0 clips with a licence each. BigSoundBank asks machines not to fetch its audio, so we do not.

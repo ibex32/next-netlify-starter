@@ -54,3 +54,5 @@ For the next shift:
 **25 December, morning.** Matt asked for an anvil and a set designer. Made `anvil.html`, `inside.html`, `inside.js`, `dress.js`, `furniture.py` (32 kinds), `room.py` (8 rooms), `props.json`, `small/` for phones, fire and candle flames in `world.js`, and 27 household scans. The view from above found the designer's worst bug (bare walls): use it.
 
 **25 December, sound.** Matt asked for a sound forge, tried on the gatehouse. Added `soundforge/`, `forge.py sound` and `sounds/gatehouse/`. Eight of nine sounds pass the critic; the chain fails, as no heavy iron chain is on the shelf. Matt has not judged any of them, so do not use them as finished. PROPOSED: the dead make no vocal sound at the gate.
+
+**25 December, chains.** Matt chose by ear, blind: a remix of two real recordings for the gate opening, the first version for it closing. Added `soundforge/remix.py`, `synth.py`, `ears.json` and 773 credit-only recordings to the sound shelf. One needs a credit: see `CREDITS.md`.

@@ -76,29 +76,6 @@
   ]
  },
  {
-  "id": "chain",
-  "says": "A chain pulled through its iron ring and let fall",
-  "files": [
-   "chain-1.mp3",
-   "chain-2.mp3",
-   "chain-3.mp3",
-   "chain-4.mp3"
-  ],
-  "loop": false,
-  "db_at_1m": 82,
-  "heard_to_m": {
-   "still_night": 133,
-   "stiff_wind": 53
-  },
-  "critic": "fail: layering made it worse than its best ingredient (0.512 against 0.620); two takes are nearly the same (1.00 alike in shape)",
-  "matt": "not judged yet",
-  "made_from": [
-   "fsd50k/189224.wav",
-   "fsd50k/386129.wav",
-   "fsd50k/386215.wav"
-  ]
- },
- {
   "id": "step",
   "says": "One boot on the boards of the guard walk",
   "files": [
@@ -210,6 +187,46 @@
    "fsd50k/182912.wav",
    "fsd50k/182921.wav",
    "fsd50k/352421.wav"
+  ]
+ },
+ {
+  "id": "chain-open",
+  "says": "A chain hauled as the gate swings open",
+  "files": [
+   "chain-open-1.mp3",
+   "chain-open-2.mp3",
+   "chain-open-3.mp3"
+  ],
+  "loop": false,
+  "db_at_1m": 82,
+  "heard_to_m": {
+   "still_night": 137,
+   "stiff_wind": 55
+  },
+  "matt": "excellent, for a gate opening (take 1; takes 2 and 3 not heard yet)",
+  "made_from": [
+   "fsd50k/135448.wav",
+   "fsd50k/386213.wav",
+   "fsd50k/386218.wav"
+  ]
+ },
+ {
+  "id": "chain-shut",
+  "says": "A chain run through and let fall as the gate closes",
+  "files": [
+   "chain-shut-1.mp3"
+  ],
+  "loop": false,
+  "db_at_1m": 82,
+  "heard_to_m": {
+   "still_night": 133,
+   "stiff_wind": 53
+  },
+  "matt": "may work in context, for a gate closing",
+  "made_from": [
+   "fsd50k/189224.wav",
+   "fsd50k/386129.wav",
+   "fsd50k/386215.wav"
   ]
  }
 ]

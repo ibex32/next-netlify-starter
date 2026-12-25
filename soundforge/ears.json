@@ -1,0 +1,23 @@
+{
+ "about": "What Matt heard. This outranks the critic. A verdict belongs to a moment: the same chain can be right for a gate opening and wrong for one closing.",
+ "heard": [
+  {
+   "sound": "chain-open-1",
+   "verdict": "excellent, really sounds real",
+   "fits": "a gate swinging open",
+   "how": "two real recordings, lowered and joined",
+   "critic": 0.48,
+   "date": "2026-12-25",
+   "blind": true
+  },
+  {
+   "sound": "chain-shut-1",
+   "verdict": "may work better in context",
+   "fits": "a gate closing",
+   "how": "fence rattle and struck angle iron, layered",
+   "critic": 0.51,
+   "date": "2026-12-25",
+   "blind": true
+  }
+ ]
+}
