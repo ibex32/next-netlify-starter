@@ -50,5 +50,9 @@
   "straw/loose"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam"
+ ],
+ "shared": null
 }

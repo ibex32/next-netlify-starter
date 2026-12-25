@@ -16,44 +16,54 @@
   "load": 1.0
  },
  "size": [
-  1.31,
-  1.26,
+  1.53,
+  1.27,
   2.79
  ],
  "tiers": {
   "pc": {
-   "triangles": 3464,
+   "triangles": 4094,
    "pieces": 4,
-   "mb": 0.16
+   "mb": 0.21
   },
   "headset": {
-   "triangles": 960,
+   "triangles": 1574,
+   "pieces": 4,
+   "mb": 0.09
+  },
+  "far": {
+   "triangles": 946,
    "pieces": 4,
    "mb": 0.06
   },
-  "far": {
-   "triangles": 544,
-   "pieces": 3,
-   "mb": 0.03
-  },
   "hit": {
-   "triangles": 760,
+   "triangles": 1028,
    "pieces": 4,
-   "mb": 0.05
+   "mb": 0.06
   }
  },
  "hit_strays_mm": {
-  "typical": 1.7,
-  "most": 38.3,
-  "worst": 130.0,
-  "false_most": 32.9
+  "typical": 1.1,
+  "most": 35.9,
+  "worst": 104.4,
+  "false_most": 34.9
  },
  "matter": [
   "bark/oak",
+  "iron/forged",
   "timber/brown",
-  "timber/oak",
   "timber/weathered"
  ],
+ "uses": [
+  "form/beam",
+  "part/bent-length",
+  "part/log",
+  "part/swept-rings",
+  "part/turned",
+  "part/wheel-spoked",
+  "finish/damp"
+ ],
+ "shared": 100,
  "lit": [],
  "smoke": []
 }

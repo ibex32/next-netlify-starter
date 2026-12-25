@@ -19,8 +19,10 @@
  "from": "made",
  "uses": [
   "matter/timber/oak-brown",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 366,
  "options": {

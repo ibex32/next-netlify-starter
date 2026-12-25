@@ -21,8 +21,11 @@
  "uses": [
   "matter/cloth/burlap",
   "matter/cloth/woad",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "form/cloth"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 391,
  "options": {

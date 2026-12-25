@@ -1,0 +1,21 @@
+{
+ "id": "part/roof-slates-broken",
+ "level": "part",
+ "name": "Broken slate roof",
+ "aka": [
+  "ruined roof",
+  "shelled roof"
+ ],
+ "says": "slates on a roof that has been hit: each its own up close, cells of them further off, boards beneath, ragged holes",
+ "tags": [
+  "roof",
+  "slate",
+  "ruin"
+ ],
+ "job": "slate roof with holes in it",
+ "call": "from forge.bench.roof import slates;  slates(s, surf, U0, U1, V0, V1, cu, cv, keep, m='roof/slate', under=True, size=5.6, lift=0.05)",
+ "recipe": "forge/bench/roof.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

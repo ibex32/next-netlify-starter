@@ -54,5 +54,12 @@
   "mud/turf"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/swept-rings",
+  "part/turf",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": null
 }

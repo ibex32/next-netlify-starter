@@ -17,19 +17,25 @@ Matt, 25 December 2026: use only the forge, and flag anything that gets in the w
 - [x] **Packed games were fat.** `pack.py` now squeezes with `pack_small.mjs`: 17 MB became 7, of which about 1 MB is needed to start.
 - [x] **A shared sheet was a sixteenth as detailed as the shelf.** Stand To squeezed 2048 surfaces to 512 to save memory, so buildings looked crisp on the shelf and blurred in the game. `thin.stack()` in `thin.js` holds a whole sheet at 1024 in less memory than 512 took before.
 - [x] **Everything came out too clean.** `grime()` in `structure.py` works out where dirt gathers (splashed up from the ground, run down below sills and eaves) and every building gets it.
+- [x] **The pyramid was not written down, or enforced.** The guide told it three ways, the shift page never mentioned parts, and the only parts were for a 1940s car. So every recipe made its own: five wheels, four slate roofs, six ways to lay stone. Now `PYRAMID.md`, a bench of 51 shared parts (`bench/`), a card on every asset saying what it is made of, and `forge.py pyramid`, which fails anything new that goes its own way.
+- [x] **Nothing listed which recipes use the old ways.** `forge/pyramid.json` does, under `owed`.
 
 ## Open
 
 - [ ] **Two versions of every surface.** A game with one shared sheet needs its own copy of each surface and its own colours (`games/standto/tint.json`), so what you approve on the shelf is not quite what ships. Want one sheet the forge makes itself, from its own materials.
 - [ ] **Versions can disagree.** A recipe that rolls its dice a different number of times in the light version puts things in different places. The rule is written down, but nothing tests it. Want a check that lays the versions over each other.
 - [ ] **Footings.** Pieces assume flat ground, so a building on a slope shows its underside. Want every building to carry half a metre of footing, or a way to ask how steep the ground is.
-- [ ] **Old recipes use the old ways.** The barn and farmhouse now have laid stone and single slates (`facing.py`). The village (`ww2-village`) and the privy still do not. Nothing lists which recipes break the Depth rule.
+- [ ] **Old recipes use the old ways.** The barn and farmhouse now have laid stone and single slates. The village (`ww2-village`) and the privy still do not. `forge/pyramid.json` lists all the old debts: the pyres are the biggest.
 - [ ] **Bark is one flat scan.** No relief for trunks at arm's length in a game, and no birch, beech or cut log ends.
 - [ ] **`again.py` does not know about games.** Change a recipe and the game's copy goes stale without a word.
-
-
 - [ ] **The shelf picture does not show dirt.** It draws the surface but not the wear painted on it, so a grimy barn still looks clean there. The anvil page does show it.
 - [ ] **The sheet for a game is still made by hand.** `games/standto/sheet.py` picks each surface and its strength one by one.
 - [ ] **Nothing says how a piece meets the ground.** The game had to add its own dark patch under each thing. Pieces should carry one.
 - [ ] **Dry stone on a slope shows snow through its lowest joint.** The headset version has wide gaps between courses, and sloping ground passes through one. The footing course wants to be one solid band.
 - [ ] **Trimming to the limit can spoil a piece.** The pigsty's yard walls turned into stacks of blocks and every number still passed. Look at the comparison picture after any trim.
+- [ ] **The form layer mostly vanishes in the headset version.** On a PC a house has laid stones; in the headset it has a photograph of stones on a flat wall. Of 273 built things, 221 use no form at all there. Want a lighter version of each form instead of none, and a budget to go with it.
+- [ ] **Shelf pictures go stale.** On 25 December, 226 were older than the thing they show, and the shelf, the look search and the clone check all judge by picture. `again.py` should take the picture again itself.
+- [ ] **Nothing is ever marked passed.** The state exists and no asset has it, so nobody can tell what Matt has approved.
+- [ ] **A gap can pass the daylight check.** `wall-field-a` has a clear line of sky under its cope stones and scores 0.11 against a limit of 0.22.
+- [ ] **Two ways of slating.** `roof()` lays its own (`roof-slates-house`). It should use `slated`, but that changes ten houses and their baked light, so do it when they are next built.
+- [ ] **Stand To still wears its own pump, plough, pram, case, chair, churn and milestone** (its `guns/yard.py`), and its own truck. They want making here.

@@ -17,8 +17,12 @@
  "from": "made",
  "uses": [
   "matter/iron/olive",
-  "matter/iron/steel"
+  "matter/iron/steel",
+  "form/beam",
+  "part/cord",
+  "part/cushion"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

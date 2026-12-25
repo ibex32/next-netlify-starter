@@ -50,5 +50,10 @@
   "timber/walnut"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/turned-smooth",
+  "part/webbing"
+ ],
+ "shared": 36
 }

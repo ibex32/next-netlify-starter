@@ -22,8 +22,22 @@
   "matter/iron/forged",
   "matter/timber/brown",
   "matter/timber/oak-silver",
-  "matter/timber/silver"
+  "matter/timber/silver",
+  "form/beam",
+  "part/door",
+  "part/gable",
+  "part/iron-ring",
+  "part/iron-strap",
+  "part/lead-strip",
+  "part/reveal",
+  "part/roof",
+  "part/roof-shingles",
+  "part/wall-timber",
+  "part/window",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 99,
  "recipe": "forge/assets/house.py",
  "seed": 236,
  "options": {

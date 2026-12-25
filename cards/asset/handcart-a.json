@@ -19,10 +19,19 @@
  "from": "made",
  "uses": [
   "matter/bark/oak",
+  "matter/iron/forged",
   "matter/timber/brown",
-  "matter/timber/oak",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "part/bent-length",
+  "part/log",
+  "part/swept-rings",
+  "part/turned",
+  "part/wheel-spoked",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/yard.py",
  "seed": 239,
  "options": {

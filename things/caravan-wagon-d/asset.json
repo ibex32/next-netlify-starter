@@ -77,5 +77,14 @@
    2.08,
    1.84
   ]
- ]
+ ],
+ "uses": [
+  "form/beam",
+  "part/bent-length",
+  "part/swept-rings",
+  "part/turned",
+  "part/wheel-spoked",
+  "finish/damp"
+ ],
+ "shared": 77
 }

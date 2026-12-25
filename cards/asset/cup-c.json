@@ -19,8 +19,11 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/timber/worn"
+  "matter/timber/worn",
+  "form/strap",
+  "form/turned"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 427,
  "options": {

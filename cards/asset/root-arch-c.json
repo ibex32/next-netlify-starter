@@ -22,8 +22,13 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/bark/oak"
+  "matter/bark/oak",
+  "part/limbs-fused",
+  "part/twigs",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": null,
  "recipe": "forge/assets/root-arch.py",
  "seed": 21,
  "options": {

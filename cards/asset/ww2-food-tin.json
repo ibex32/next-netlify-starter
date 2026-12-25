@@ -15,8 +15,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/iron/steel"
+  "matter/iron/steel",
+  "part/turned-smooth"
  ],
+ "shared": 88,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

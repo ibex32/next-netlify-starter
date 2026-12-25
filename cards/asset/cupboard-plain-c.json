@@ -20,8 +20,10 @@
  "uses": [
   "matter/iron/forged",
   "matter/timber/brown",
-  "matter/timber/oak-brown"
+  "matter/timber/oak-brown",
+  "form/beam"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 386,
  "options": {

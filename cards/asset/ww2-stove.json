@@ -18,8 +18,13 @@
  "uses": [
   "matter/iron/rust",
   "matter/iron/steel",
-  "matter/timber/walnut"
+  "matter/timber/walnut",
+  "form/beam",
+  "part/cord",
+  "part/rod",
+  "part/turned-smooth"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

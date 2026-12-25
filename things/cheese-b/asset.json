@@ -50,5 +50,7 @@
   "wax/tallow"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [],
+ "shared": null
 }

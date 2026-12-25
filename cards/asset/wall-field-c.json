@@ -22,8 +22,14 @@
   "matter/stone/face",
   "matter/stone/face-dark",
   "matter/stone/hewn",
-  "matter/stone/sooted"
+  "matter/stone/sooted",
+  "part/stone",
+  "part/stone-wall-dry",
+  "part/stones-fallen",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/drystone.py",
  "seed": 5,
  "options": {

@@ -50,5 +50,10 @@
   "timber/brown"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/log",
+  "finish/damp"
+ ],
+ "shared": 100
 }

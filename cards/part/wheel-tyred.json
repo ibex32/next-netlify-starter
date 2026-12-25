@@ -1,0 +1,19 @@
+{
+ "id": "part/wheel-tyred",
+ "level": "part",
+ "name": "Tyred wheel",
+ "aka": [
+  "tire"
+ ],
+ "says": "a road wheel with a rubber tyre, 1940s",
+ "tags": [
+  "wheel",
+  "1940s"
+ ],
+ "job": "wheel with a rubber tyre",
+ "call": "from forge.bench.bent import tyre;  tyre(s, c, R, w, ax=(1, 0, 0), m='rubber/tyre', hub='iron/olive', k=16)",
+ "recipe": "forge/bench/bent.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

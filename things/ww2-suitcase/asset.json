@@ -47,5 +47,9 @@
   "cloth/wool"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam"
+ ],
+ "shared": 50
 }

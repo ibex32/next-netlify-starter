@@ -17,8 +17,10 @@
  "from": "made",
  "uses": [
   "matter/paint/signs",
-  "matter/timber/brown"
+  "matter/timber/brown",
+  "form/beam"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

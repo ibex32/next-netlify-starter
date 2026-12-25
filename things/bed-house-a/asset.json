@@ -65,5 +65,10 @@
   ]
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "form/cloth"
+ ],
+ "shared": 74
 }

@@ -46,5 +46,9 @@
   "timber/weathered"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/turned-metal"
+ ],
+ "shared": 100
 }

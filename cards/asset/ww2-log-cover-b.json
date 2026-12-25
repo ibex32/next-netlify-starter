@@ -19,6 +19,7 @@
   "matter/mud/churned",
   "matter/timber/brown"
  ],
+ "shared": 0,
  "recipe": "forge/assets/war44.py",
  "seed": 5,
  "options": {

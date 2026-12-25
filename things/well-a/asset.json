@@ -56,5 +56,14 @@
   "timber/weathered"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "form/slab",
+  "part/roof",
+  "part/roof-shingles",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100
 }

@@ -56,5 +56,13 @@
   "mud/turf"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/leaf-spray",
+  "part/swept-rings",
+  "part/turf",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": null
 }

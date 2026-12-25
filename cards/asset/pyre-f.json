@@ -26,8 +26,12 @@
   "matter/ground/ash",
   "matter/stone/hewn",
   "matter/stone/sooted",
-  "matter/timber/charred"
+  "matter/timber/charred",
+  "part/bent-length",
+  "part/swept-rings",
+  "finish/damp"
  ],
+ "shared": 2,
  "recipe": "forge/assets/pyre.py",
  "seed": 330,
  "options": {

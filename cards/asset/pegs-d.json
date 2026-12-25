@@ -20,8 +20,11 @@
  "from": "made",
  "uses": [
   "matter/cloth/burlap",
-  "matter/timber/oak-worn"
+  "matter/timber/oak-worn",
+  "form/beam",
+  "form/cloth"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 405,
  "options": {

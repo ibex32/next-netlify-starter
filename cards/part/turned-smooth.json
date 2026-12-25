@@ -1,0 +1,19 @@
+{
+ "id": "part/turned-smooth",
+ "level": "part",
+ "name": "Smooth pressed shell",
+ "aka": [
+  "helmet",
+  "bowl"
+ ],
+ "says": "a smooth thin shell from its outline, lined inside, round or oval: a helmet, a basin, a cup",
+ "tags": [
+  "metal"
+ ],
+ "job": "smooth pressed shell",
+ "call": "from forge.bench.bent import spun;  spun(s, prof, m, k, ov=(1, 1), c=(0, 0, 0), n=3, size=0.5, inner=None, thick=0.004, crease=())",
+ "recipe": "forge/bench/bent.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

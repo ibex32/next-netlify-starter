@@ -1,0 +1,18 @@
+{
+ "id": "part/stone-squared",
+ "level": "part",
+ "name": "Squared stone",
+ "aka": [
+  "ashlar"
+ ],
+ "says": "a stone a mason has squared, flat faces and knocked edges",
+ "tags": [
+  "stone"
+ ],
+ "job": "squared upright stone",
+ "call": "from forge.bench.stone import squared;  squared(s, c, X, a, b, h, m, rough=0.26)",
+ "recipe": "forge/bench/stone.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

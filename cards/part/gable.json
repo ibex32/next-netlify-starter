@@ -1,0 +1,20 @@
+{
+ "id": "part/gable",
+ "level": "part",
+ "name": "Gable end",
+ "aka": [
+  "gable wall"
+ ],
+ "says": "the end wall under a pitched roof, boarded or framed",
+ "tags": [
+  "wall",
+  "roof",
+  "house"
+ ],
+ "job": "gable end",
+ "call": "from forge.bench.wall import gable;  gable(s, cx, y, out, half, z, rise, win='dark', fill='boards')",
+ "recipe": "forge/bench/wall.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

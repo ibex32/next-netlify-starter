@@ -30,8 +30,15 @@
   "matter/stone/sooted",
   "matter/timber/brown",
   "matter/timber/charred",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "part/bent-length",
+  "part/swept-rings",
+  "part/turned",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 20,
  "recipe": "forge/assets/pyre.py",
  "seed": 302,
  "options": {

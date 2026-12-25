@@ -18,8 +18,10 @@
  "uses": [
   "matter/iron/steel",
   "matter/paint/signs",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam"
  ],
+ "shared": 52,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

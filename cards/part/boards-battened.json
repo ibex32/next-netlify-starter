@@ -1,0 +1,21 @@
+{
+ "id": "part/boards-battened",
+ "level": "part",
+ "name": "Battened boards",
+ "aka": [
+  "shutter",
+  "gate",
+  "barn door"
+ ],
+ "says": "upright boards held by battens: a gate, a shutter, a barn door, some gone",
+ "tags": [
+  "timber",
+  "door"
+ ],
+ "job": "boarded leaf",
+ "call": "from forge.bench.wall import planks;  planks(s, A, B, H, out, m='timber/weathered', w=0.16, gone=0, bat=2, th=0.03, dy=0)",
+ "recipe": "forge/bench/wall.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

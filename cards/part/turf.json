@@ -1,0 +1,20 @@
+{
+ "id": "part/turf",
+ "level": "part",
+ "name": "Cut turf",
+ "aka": [
+  "peat",
+  "sod"
+ ],
+ "says": "one spade-cut turf or peat, crumbled at the corners",
+ "tags": [
+  "peat",
+  "ground"
+ ],
+ "job": "cut turf",
+ "call": "from forge.bench.growth import turf;  turf(s, c, X, Y, Z, l=0.3, w=0.135, h=0.105, rnd=None, damp=0, moss=0, seed=None, m='mud/turf', rough=0.013)",
+ "recipe": "forge/bench/growth.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

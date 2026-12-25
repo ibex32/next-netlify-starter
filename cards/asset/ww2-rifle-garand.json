@@ -16,8 +16,14 @@
  "from": "made",
  "uses": [
   "matter/iron/forged",
-  "matter/timber/walnut"
+  "matter/timber/walnut",
+  "form/beam",
+  "part/carved-length",
+  "part/cord",
+  "part/rod",
+  "part/webbing"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

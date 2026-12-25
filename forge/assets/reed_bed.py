@@ -2,7 +2,7 @@
 kind=reed: common reed, over head height, with plumes. kind=reedmace: strap leaves and brown poker heads. kind=sedge: a tussock on its own stool, knee to waist high.
 dry=1 is the winter dress: straw, snapped stems, burst heads. wide: metres across. many: how thick it stands. blown: how far the wind has it over, always towards +x, so turn neighbours the same way. flat: the share that something has trodden or the wind has broken"""
 from forge.structure import *
-from forge.assets.tree import skin
+from forge.bench.growth import skin
 SOFT=True
 def build(s,kind='reed',dry=0,wide=1.8,tall=2.7,many=1.,blown=.18,flat=.06,size=1.):
     seed=int(s.p.integers(1,9999)); r=np.random.default_rng(seed); x_='-dry' if int(dry) else ''; every=dict(master=1,pc=1,headset=2,far=5)[s.t]; fat=dict(master=1.,pc=1.,headset=1.4,far=2.3)[s.t]; near=s.t in('master','pc'); fold=.12 if near else 0; dim=.62 if s.t=='far' else 1.; R=wide/2; ph=r.random()*50

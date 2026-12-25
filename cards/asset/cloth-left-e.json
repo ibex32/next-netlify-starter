@@ -22,6 +22,7 @@
  "uses": [
   "matter/cloth/flax"
  ],
+ "shared": 0,
  "recipe": "forge/assets/furniture.py",
  "seed": 471,
  "options": {

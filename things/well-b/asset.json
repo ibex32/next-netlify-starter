@@ -57,5 +57,13 @@
   "timber/silver"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "form/slab",
+  "part/roof",
+  "part/roof-thatch",
+  "finish/damp"
+ ],
+ "shared": 100
 }

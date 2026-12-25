@@ -1,0 +1,19 @@
+{
+ "id": "part/sack-lying",
+ "level": "part",
+ "name": "Sack lying down",
+ "aka": [
+  "grain sack"
+ ],
+ "says": "a full sack on its side, ends pulled in",
+ "tags": [
+  "cloth",
+  "store"
+ ],
+ "job": "full sack lying down",
+ "call": "from forge.bench.wright import sack;  sack(s, c, L=0.6, W=0.36, H=0.24, turn=0, m='cloth/hessian', slump=0.5, seed=0.0)",
+ "recipe": "forge/bench/wright.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

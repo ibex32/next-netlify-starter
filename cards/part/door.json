@@ -1,0 +1,19 @@
+{
+ "id": "part/door",
+ "level": "part",
+ "name": "Door",
+ "aka": [
+  "doorway"
+ ],
+ "says": "a plank door in its frame with iron straps and a ring",
+ "tags": [
+  "door",
+  "house"
+ ],
+ "job": "plank door in a frame",
+ "call": "from forge.bench.wall import door;  door(s, P, out, x0, x1, z0, z1, k)",
+ "recipe": "forge/bench/wall.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

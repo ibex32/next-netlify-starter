@@ -17,8 +17,10 @@
  "uses": [
   "matter/cloth/sail",
   "matter/cloth/waxed",
-  "matter/cloth/wool"
+  "matter/cloth/wool",
+  "form/beam"
  ],
+ "shared": 50,
  "recipe": "forge/assets/ardennes.py",
  "seed": 1,
  "options": {

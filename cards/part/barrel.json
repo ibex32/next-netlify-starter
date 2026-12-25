@@ -1,0 +1,20 @@
+{
+ "id": "part/barrel",
+ "level": "part",
+ "name": "Barrel",
+ "aka": [
+  "cask",
+  "tub"
+ ],
+ "says": "a coopered barrel of staves with iron hoops, open or shut",
+ "tags": [
+  "timber",
+  "store"
+ ],
+ "job": "barrel",
+ "call": "from forge.bench.wright import barrel;  barrel(s, c, H=0.62, r=0.21, A=(0, 0, 1), damp=0.2, open_=False)",
+ "recipe": "forge/bench/wright.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "finish/soot",
+ "level": "finish",
+ "name": "Soot",
+ "aka": [],
+ "says": "smoke and scorching round given points",
+ "tags": [
+  "wear"
+ ],
+ "call": "from forge.bench.finish import soot",
+ "recipe": "forge/bench/finish.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

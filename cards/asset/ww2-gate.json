@@ -17,8 +17,11 @@
  "from": "made",
  "uses": [
   "matter/timber/oak",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/ardennes.py",
  "seed": 2,
  "options": {

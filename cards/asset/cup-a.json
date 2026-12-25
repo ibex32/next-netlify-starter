@@ -19,8 +19,11 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/clay/earthen"
+  "matter/clay/earthen",
+  "form/strap",
+  "form/turned"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 413,
  "options": {

@@ -22,8 +22,15 @@
   "matter/bark/oak",
   "matter/timber/brown",
   "matter/timber/oak-silver",
-  "matter/timber/silver"
+  "matter/timber/silver",
+  "form/beam",
+  "part/log",
+  "part/roof",
+  "part/roof-shingles",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/yard.py",
  "seed": 249,
  "options": {

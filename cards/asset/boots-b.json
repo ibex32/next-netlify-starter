@@ -20,6 +20,7 @@
  "uses": [
   "matter/timber/walnut"
  ],
+ "shared": 0,
  "recipe": "forge/assets/furniture.py",
  "seed": 436,
  "options": {

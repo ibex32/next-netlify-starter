@@ -21,8 +21,15 @@
  "from": "made",
  "uses": [
   "matter/bark/oak",
-  "matter/leaf/beard"
+  "matter/leaf/beard",
+  "part/limbs-fused",
+  "part/moss-curtain",
+  "part/moss-on-limbs",
+  "part/twigs",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": null,
  "recipe": "forge/assets/tree.py",
  "seed": 5,
  "options": {

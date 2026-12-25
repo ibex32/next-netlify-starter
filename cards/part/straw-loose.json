@@ -1,0 +1,20 @@
+{
+ "id": "part/straw-loose",
+ "level": "part",
+ "name": "Loose straw",
+ "aka": [
+  "hay",
+  "litter"
+ ],
+ "says": "loose stalks of straw, flattened and bent",
+ "tags": [
+  "straw",
+  "ground"
+ ],
+ "job": "loose straw",
+ "call": "from forge.bench.growth import straws;  straws(s, z, W, D, n, at=None)",
+ "recipe": "forge/bench/growth.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

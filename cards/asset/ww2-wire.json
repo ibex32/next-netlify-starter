@@ -17,8 +17,10 @@
  "from": "made",
  "uses": [
   "matter/iron/rust",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 2,
  "options": {

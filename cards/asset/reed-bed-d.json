@@ -24,8 +24,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/leaf/reed-dry"
+  "matter/leaf/reed-dry",
+  "form/leaf-spray"
  ],
+ "shared": null,
  "recipe": "forge/assets/reed-bed.py",
  "seed": 25,
  "options": {

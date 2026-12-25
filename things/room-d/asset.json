@@ -184,5 +184,17 @@
    1.21,
    0.51
   ]
- ]
+ ],
+ "uses": [
+  "form/beam",
+  "form/slab",
+  "form/stonework",
+  "part/door",
+  "part/log",
+  "part/reveal",
+  "part/wall-timber",
+  "part/window",
+  "finish/damp"
+ ],
+ "shared": 99
 }

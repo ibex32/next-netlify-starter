@@ -20,8 +20,10 @@
  "uses": [
   "matter/food/cheese",
   "matter/food/crust",
-  "matter/straw/loose"
+  "matter/straw/loose",
+  "form/beam"
  ],
+ "shared": null,
  "recipe": "forge/assets/furniture.py",
  "seed": 441,
  "options": {

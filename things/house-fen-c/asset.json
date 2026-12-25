@@ -94,5 +94,21 @@
    5.56,
    -0.74
   ]
- ]
+ ],
+ "uses": [
+  "form/beam",
+  "part/door",
+  "part/gable",
+  "part/iron-ring",
+  "part/iron-strap",
+  "part/lead-strip",
+  "part/reveal",
+  "part/roof",
+  "part/roof-shingles",
+  "part/wall-timber",
+  "part/window",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 99
 }

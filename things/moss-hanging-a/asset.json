@@ -33,5 +33,9 @@
   "leaf/beard"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/moss-curtain"
+ ],
+ "shared": null
 }

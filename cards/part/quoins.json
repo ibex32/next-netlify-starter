@@ -1,0 +1,19 @@
+{
+ "id": "part/quoins",
+ "level": "part",
+ "name": "Corner stones",
+ "aka": [
+  "quoin"
+ ],
+ "says": "long and short dressed stones up the corner of a wall",
+ "tags": [
+  "stone",
+  "wall"
+ ],
+ "job": "corner stones",
+ "call": "from forge.bench.stone import quoins;  quoins(s, x, y, z1, sx, sy, m='stone/hewn', z0=-0.1)",
+ "recipe": "forge/bench/stone.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

@@ -17,8 +17,15 @@
  "uses": [
   "matter/cloth/sack",
   "matter/cloth/tilt",
-  "matter/iron/steel"
+  "matter/iron/steel",
+  "form/beam",
+  "part/carved-length",
+  "part/cord",
+  "part/cushion",
+  "part/rod",
+  "part/webbing"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

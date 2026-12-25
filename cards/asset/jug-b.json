@@ -19,8 +19,11 @@
  "from": "made",
  "uses": [
   "matter/clay/glazed",
-  "matter/timber/charred"
+  "matter/timber/charred",
+  "form/strap",
+  "form/turned"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 416,
  "options": {

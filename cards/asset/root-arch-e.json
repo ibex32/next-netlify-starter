@@ -24,8 +24,17 @@
  "uses": [
   "matter/bark/oak",
   "matter/leaf/beard",
-  "matter/leaf/oak-brown"
+  "matter/leaf/oak-brown",
+  "form/leaf-spray",
+  "part/leaves",
+  "part/limbs-fused",
+  "part/moss-curtain",
+  "part/moss-on-limbs",
+  "part/twigs",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": null,
  "recipe": "forge/assets/root-arch.py",
  "seed": 270,
  "options": {

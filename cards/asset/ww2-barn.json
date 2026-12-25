@@ -27,8 +27,21 @@
   "matter/stone/slates",
   "matter/timber/charred",
   "matter/timber/oak",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "form/slab",
+  "part/boards-battened",
+  "part/quoins",
+  "part/roof-slates",
+  "part/roof-slates-broken",
+  "part/stone",
+  "part/stone-facing",
+  "part/stone-squared",
+  "part/wall-broken-top",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 66,
  "recipe": "forge/assets/ardennes.py",
  "seed": 3,
  "options": {

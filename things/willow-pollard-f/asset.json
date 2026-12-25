@@ -54,5 +54,12 @@
   "leaf/willow"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/leaf-spray",
+  "part/limbs-fused",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": null
 }

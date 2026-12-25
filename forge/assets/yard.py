@@ -1,15 +1,9 @@
 """What gathers round a house: log piles, fences, carts, a well, a washing line. what=logs | wattle | rail | cart | well | line | trough | post (a lamp post, arm towards -x, lamp hangs at 2.54 m)"""
-from forge.structure import *
+from forge.structure import *; from forge.bench.growth import log; from forge.bench.wright import wheel as spoked
 pick=lambda r,a:a[int(r.random()*len(a))%len(a)]; u=lambda r,a,b,q=2:round(float(a+(b-a)*r.random()),q)
 def life(r,what='logs'):
     L=dict(what=what,wood=pick(r,['timber/weathered','timber/silver']),wonk=u(r,.2,1),moss=u(r,0,.8))
     L.update(dict(logs=lambda:dict(W=u(r,1.4,3.8),H=u(r,.6,1.7),roof=int(r.random()<.5)),wattle=lambda:dict(W=u(r,2.2,3.4),H=u(r,.75,1.25),gap=int(r.random()<.4)),rail=lambda:dict(W=u(r,2.6,3.6),H=u(r,.9,1.2),rails=2+int(r.random()*2),gap=int(r.random()<.35)),cart=lambda:dict(W=u(r,.85,1.15),D=u(r,1.5,2.1),size=u(r,.42,.62),load=int(r.random()<.6)),well=lambda:dict(size=u(r,.6,.85),H=u(r,.7,.95),cover=pick(r,['shingle','thatch'])),line=lambda:dict(W=u(r,3.2,5.),n=2+int(r.random()*4)),trough=lambda:dict(W=u(r,1.2,2.2)),post=lambda:dict(H=2.7))[what]()); return L
-def log(s,a,b,R,sd,k,bark='bark/oak'):
-    a,b=V3(a),V3(b); d=(b-a).normalized(); x=d.orthogonal().normalized(); y=d.cross(x); L=(b-a).length; V=[];U=[]; q=s.p.random(k+2)
-    P=[(x*math.cos(2*math.pi*(i+q[k])/k)+y*math.sin(2*math.pi*(i+q[k])/k))*R*(.82+.32*q[i]) for i in range(k)]; V=[a+p for p in P]+[b+p for p in P]; F=[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)]
-    for i in range(k): U+=[(i*R*.8+sd,sd),((i+1)*R*.8+sd,sd),((i+1)*R*.8+sd,sd+L),(i*R*.8+sd,sd+L)]
-    s.add(bark,V,F,U,damp=.2,moss=.35*s.mo*max(0,s.r.random()-.3)); 
-    for c,fl in((P,1),(P,0)): o=a if fl else b; f=tuple(range(k)); s.add('timber/brown',[o+p for p in c],[f[::-1] if fl else f],[((p.dot(x))/.9+sd,(p.dot(y))/.9+sd) for p in (c[::-1] if fl else c)])
 def build(s,what='logs',wood='timber/weathered',wonk=.5,moss=.4,**o):
     s.mo=moss; s.wood=wood; s.board='timber/brown'; s.bald=s.patch=0; g=globals()['_'+what]; g(s,wonk,**o)
 def _logs(s,wonk,W=2.4,H=1.2,roof=1):
@@ -26,7 +20,7 @@ def _logs(s,wonk,W=2.4,H=1.2,roof=1):
         z+=.155; row+=1
     for a in(-1,1): [s.beam((a*(W/2+.06),b*dep*.36,-.35),(a*(W/2+.06+.06*wonk),b*dep*.36,H+(.15 if not roof else .42 if b<0 else .62)),.10,.10,s.wood,up=(0,1,0),damp=.4) for b in(-1,1)]
     if roof:
-        from forge.assets.house import roof as R_
+        from forge.bench.roof import roof as R_
         s.cover='shingle'
         with s.at((0,.62,0),-90): R_(s,0,-W/2-.3,W/2+.3,1.25,H+.38,.42,.03,over=.10,sides=(1,),spike=False,ridge=False)
 def _wattle(s,wonk,W=2.8,H=1.0,gap=0):
@@ -49,15 +43,9 @@ def _rail(s,wonk,W=3.,H=1.05,rails=3,gap=0):
     for j in range(int(rails)):
         z=H*(.30+.62*j/max(1,rails-1)); a,b=d[j][:2]; drop=gap and j==rails-1
         s.beam((-W/2-.12,-.07,z+(a-.5)*.08),(W/2+.12,-.07,(z+(b-.5)*.10) if not drop else .06),.045,.12,s.wood,up=(0,-1,0),segs=3,warp=.02,moss=.3*s.mo)
-def wheel(s,c,R,ax,tilt=0,n=12):
-    c=V3(c); k=16 if s.full else 8; V3p=lambda a,r:c+V3((0,math.cos(a)*r,math.sin(a)*r))
-    for i in range(k): a,b=2*math.pi*i/k,2*math.pi*(i+1)/k; s.beam(V3p(a,R-.035),V3p(b,R-.035),.055,.075,s.wood,up=(1,0,0),ch=.004,segs=1,ends=False,damp=.5); s.full and s.beam(V3p(a,R+.004),V3p(b,R+.004),.052,.010,'timber/weathered',up=(1,0,0),ch=0,segs=1,ends=False,rnd=None) if 0 else None
-    if s.t=='far': return
-    for i in range(n): a=2*math.pi*(i+.3)/n; s.beam(V3p(a,.05),V3p(a,R-.06),.030,.045,s.wood,up=(1,0,0),ch=.004,segs=1,ends=False)
-    s.beam(c-V3((.10,0,0)),c+V3((.10,0,0)),.15,.15,s.wood,ch=.03,segs=1)
 def _cart(s,wonk,W=1.,D=1.8,size=.5,load=1):
     R=size; tip=.16; Z=lambda y,z=0:R+.10+z+(y)*math.tan(-tip)*-1; q=s.p.random(8)
-    for e in(-1,1): wheel(s,(e*(W/2+.12),0,R),R,1)
+    for e in(-1,1): spoked(s,(e*(W/2+.12),0,R),R,(e,0,0),n=10,wood=s.wood,width=.06,dish=.05)
     s.beam((-W/2-.2,0,R),(W/2+.2,0,R),.07,.07,s.wood)
     for e in(-1,1): s.beam((e*W*.42,-D/2-1.25,Z(-D/2-1.25)-.02),(e*W*.46,D/2,Z(D/2)),.07,.09,s.wood,segs=3)
     n=7 if s.full else 1
@@ -71,7 +59,7 @@ def _cart(s,wonk,W=1.,D=1.8,size=.5,load=1):
         for i in range(14):
             a=s.p.random(4); r_=.06+.05*a[0]; x=(a[1]-.5)*(W-.3); z=Z(0,.13+.05*(i//5)*2.2); log(s,(x,-D*.38+a[2]*.2,z+(-D*.4)*math.tan(tip)),(x+(a[3]-.5)*.2,D*.40-a[2]*.2,z+(D*.4)*math.tan(tip)),r_,s.r.random()*3,k)
 def _well(s,wonk,size=.7,H=.85,cover='shingle'):
-    from forge.assets.house import roof as R_
+    from forge.bench.roof import roof as R_
     n=11; s.cover=cover
     for j in range(int(H/.24)):
         for i in range(n): a=2*math.pi*(i+.5*(j%2))/n; s.block((math.cos(a)*size,math.sin(a)*size,.10+j*.24),.30,2*math.pi*size/n*1.10,.25,rot=a,rough=.022,moss=(.7-.2*j)*s.mo,damp=.7-.2*j)

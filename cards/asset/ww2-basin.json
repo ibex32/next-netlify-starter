@@ -17,8 +17,10 @@
  "uses": [
   "matter/iron/olive",
   "matter/iron/steel",
-  "matter/snow/fresh"
+  "matter/snow/fresh",
+  "part/turned-smooth"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

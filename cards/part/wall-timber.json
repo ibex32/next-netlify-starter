@@ -1,0 +1,20 @@
+{
+ "id": "part/wall-timber",
+ "level": "part",
+ "name": "House wall",
+ "aka": [
+  "wattle and daub",
+  "half-timber"
+ ],
+ "says": "a house wall between posts: daub, limewash, boards or stone, with windows and doors in it",
+ "tags": [
+  "wall",
+  "house"
+ ],
+ "job": "timber framed or boarded wall",
+ "call": "from forge.bench.wall import wall;  wall(s, o, dx, out, W, H, holes=(), kind='daub', frame='square')",
+ "recipe": "forge/bench/wall.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

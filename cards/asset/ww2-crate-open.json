@@ -18,8 +18,13 @@
  "uses": [
   "matter/cloth/sack",
   "matter/iron/forged",
-  "matter/timber/brown"
+  "matter/timber/brown",
+  "form/beam",
+  "part/cord",
+  "part/cushion",
+  "part/rod"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 3,
  "options": {

@@ -52,5 +52,11 @@
   "timber/weathered"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100
 }

@@ -47,5 +47,13 @@
   "bark/twig",
   "leaf/fir"
  ],
- "lit": []
+ "lit": [],
+ "uses": [
+  "form/leaf-spray",
+  "part/limbs-fused",
+  "part/twigs",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": null
 }

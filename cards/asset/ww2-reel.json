@@ -17,8 +17,11 @@
  "uses": [
   "matter/iron/olive",
   "matter/iron/steel",
-  "matter/timber/brown"
+  "matter/timber/brown",
+  "part/cord",
+  "part/rod"
  ],
+ "shared": 14,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

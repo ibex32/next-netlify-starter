@@ -42,5 +42,12 @@
  "matter": [
   "bark/oak",
   "bark/twig"
- ]
+ ],
+ "uses": [
+  "part/limbs-fused",
+  "part/twigs",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": null
 }

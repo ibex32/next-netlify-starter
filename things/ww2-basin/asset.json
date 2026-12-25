@@ -47,5 +47,9 @@
   "snow/fresh"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/turned-smooth"
+ ],
+ "shared": 100
 }

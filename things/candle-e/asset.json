@@ -58,5 +58,10 @@
   ]
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "form/turned"
+ ],
+ "shared": null
 }

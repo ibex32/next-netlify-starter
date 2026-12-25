@@ -25,8 +25,14 @@
  "from": "made",
  "uses": [
   "matter/bark/fir",
-  "matter/leaf/fir"
+  "matter/leaf/fir",
+  "form/leaf-spray",
+  "part/limbs-fused",
+  "part/twigs",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": null,
  "recipe": "forge/assets/tree.py",
  "seed": 46,
  "options": {

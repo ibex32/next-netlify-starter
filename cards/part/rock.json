@@ -1,0 +1,19 @@
+{
+ "id": "part/rock",
+ "level": "part",
+ "name": "Loose rock",
+ "aka": [
+  "boulder"
+ ],
+ "says": "a loose stone with flats knocked off it",
+ "tags": [
+  "stone",
+  "ground"
+ ],
+ "job": "loose rock",
+ "call": "from forge.bench.wright import rock;  rock(s, c, r, m='stone/hewn', flat=0.9, moss=0, damp=0.2)",
+ "recipe": "forge/bench/wright.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

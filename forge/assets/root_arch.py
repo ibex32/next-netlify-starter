@@ -1,7 +1,7 @@
 """Two old oaks grown into an arch over a path. The path runs through it towards you, down the middle of x = 0. Walk under it: the way is clear up to about `tall` less the thickness of the wood.
 kind=crossed: they lean in, twist past each other and carry on up. kind=grafted: they meet and one crown grows from the join. kind=bowed: one tree fell right over, rooted its head on the far side, and new trunks rose from its back.
 kind=uneven: an old giant holds up a thin young one. gap: clear width at the ground. cords: how many ropes of wood each trunk is made of. dead=1: one side has lost its crown. beard, leaf and full are as in tree.py"""
-from forge.structure import *; from forge.assets.tree import fuse,twigs,bearded,leaves
+from forge.structure import *; from forge.bench.growth import fuse,twigs,bearded,leaves
 K=dict(curl=.55,flute=.15,moss=.90)
 WANT=dict(master=260000,pc=62000,headset=13000,far=2100,hit=24000)
 def curve(C,n):
@@ -82,7 +82,7 @@ def build(s,kind='crossed',gap=2.6,tall=3.6,thick=.42,cords=4,turns=.6,skew=.5,c
     elif leaf and s.t=='far': leaves(s,E+T,seed,'leaf/'+leaf,full)
     if beard: bearded(s,[P for P in L if P[0][0].z>clear*.8] ,k,seed,beard,floor=1.75); 
     if beard and s.t!='hit':      # and under the arch itself, where the wet gathers
-        from forge.assets.moss import curtain
+        from forge.bench.growth import curtain
         q=np.random.default_rng(seed+51)
         for P in L[:cords+1]:
             u=[p for p in P if p[0].z>tall*.72 and abs(p[0].x)<w*1.1]

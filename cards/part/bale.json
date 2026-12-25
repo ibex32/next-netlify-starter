@@ -1,0 +1,19 @@
+{
+ "id": "part/bale",
+ "level": "part",
+ "name": "Roped bale",
+ "aka": [
+  "bundle"
+ ],
+ "says": "cloth or fleeces roped into a block",
+ "tags": [
+  "cloth",
+  "trade"
+ ],
+ "job": "roped bale",
+ "call": "from forge.bench.wright import bale;  bale(s, c, L=0.7, W=0.42, H=0.34, turn=0, m='cloth/wool', seed=0.0)",
+ "recipe": "forge/bench/wright.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

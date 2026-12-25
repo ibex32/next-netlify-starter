@@ -20,8 +20,15 @@
  "from": "made",
  "uses": [
   "matter/bark/oak",
-  "matter/leaf/oak-brown"
+  "matter/leaf/oak-brown",
+  "form/leaf-spray",
+  "part/leaves",
+  "part/limbs-fused",
+  "part/twigs",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": null,
  "recipe": "forge/assets/tree.py",
  "seed": 12,
  "options": {

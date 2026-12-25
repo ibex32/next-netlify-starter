@@ -1,5 +1,5 @@
 """The gate of a settlement: two timber towers, a walk between them, great doors under it. Outside faces -y. The doors are their own part."""
-from forge.assets.house import *
+from forge.bench import *; from forge.bench.wall import *; from forge.bench.roof import roof
 def build(s,gap=3.7,T=2.5,H=6.4):
     for sd in(-1,1):
         cx=sd*(gap/2+T/2); x0=cx-T/2; h=T/2

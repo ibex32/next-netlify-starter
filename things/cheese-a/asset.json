@@ -49,5 +49,7 @@
   "food/cheese"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [],
+ "shared": null
 }

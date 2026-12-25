@@ -20,8 +20,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/woad"
+  "matter/cloth/woad",
+  "form/cloth"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 443,
  "options": {

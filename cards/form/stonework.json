@@ -1,0 +1,19 @@
+{
+ "id": "form/stonework",
+ "level": "form",
+ "name": "Laid stonework",
+ "aka": [
+  "masonry",
+  "stone wall",
+  "mortared wall"
+ ],
+ "says": "a mortared wall laid stone by stone along any plan, round corners, with holes left for windows",
+ "tags": [
+  "form"
+ ],
+ "call": "s.masonry(P,length,height,matter,holes=...)  with P,L,T=s.path(points)",
+ "recipe": "forge/form.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

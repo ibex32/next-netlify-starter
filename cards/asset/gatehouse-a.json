@@ -22,8 +22,15 @@
   "matter/iron/forged",
   "matter/timber/brown",
   "matter/timber/oak",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "part/iron-strap",
+  "part/roof",
+  "part/roof-shingles",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 98,
  "recipe": "forge/assets/gatehouse.py",
  "seed": 6,
  "options": {}

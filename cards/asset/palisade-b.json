@@ -21,8 +21,12 @@
  "from": "made",
  "uses": [
   "matter/timber/brown",
-  "matter/timber/oak"
+  "matter/timber/oak",
+  "form/beam",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/palisade.py",
  "seed": 9,
  "options": {}

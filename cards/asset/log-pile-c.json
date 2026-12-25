@@ -21,8 +21,13 @@
  "uses": [
   "matter/bark/oak",
   "matter/timber/brown",
-  "matter/timber/oak"
+  "matter/timber/oak",
+  "form/beam",
+  "part/log",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/yard.py",
  "seed": 242,
  "options": {

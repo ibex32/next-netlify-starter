@@ -1,0 +1,15 @@
+{
+ "id": "finish/moss",
+ "level": "finish",
+ "name": "Moss",
+ "aka": [],
+ "says": "moss growing where it is damp and faces the sky",
+ "tags": [
+  "wear"
+ ],
+ "call": "moss=0 to 1 on anything laid",
+ "recipe": "forge/structure.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

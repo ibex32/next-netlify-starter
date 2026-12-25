@@ -21,6 +21,7 @@
   "matter/food/cheese",
   "matter/wax/tallow"
  ],
+ "shared": null,
  "recipe": "forge/assets/furniture.py",
  "seed": 431,
  "options": {

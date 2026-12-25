@@ -20,8 +20,12 @@
   "matter/cloth/tilt",
   "matter/cloth/wool",
   "matter/iron/olive",
-  "matter/timber/brown"
+  "matter/timber/brown",
+  "part/cord",
+  "part/rod",
+  "part/webbing"
  ],
+ "shared": 24,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

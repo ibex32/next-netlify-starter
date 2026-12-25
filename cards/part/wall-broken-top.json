@@ -1,0 +1,19 @@
+{
+ "id": "part/wall-broken-top",
+ "level": "part",
+ "name": "Broken wall top",
+ "aka": [
+  "ruin"
+ ],
+ "says": "loose stones along the top of a wall that has come down",
+ "tags": [
+  "stone",
+  "ruin"
+ ],
+ "job": "broken wall top",
+ "call": "from forge.bench.stone import heads;  heads(s, P, dx, out, W, top, T, full, seed=0, step=0.26)",
+ "recipe": "forge/bench/stone.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

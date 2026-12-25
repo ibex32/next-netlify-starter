@@ -42,5 +42,9 @@
   "leaf/reedmace-dry"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/leaf-spray"
+ ],
+ "shared": null
 }

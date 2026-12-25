@@ -1,0 +1,19 @@
+{
+ "id": "part/moss-on-limbs",
+ "level": "part",
+ "name": "Moss under limbs",
+ "aka": [
+  "lichen"
+ ],
+ "says": "hanging moss under the limbs of a tree",
+ "tags": [
+  "tree",
+  "moss"
+ ],
+ "job": "moss under limbs",
+ "call": "from forge.bench.growth import bearded;  bearded(s, L, k, seed, beard, floor=0.9)",
+ "recipe": "forge/bench/growth.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

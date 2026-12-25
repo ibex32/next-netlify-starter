@@ -75,5 +75,23 @@
    7.56,
    0.05
   ]
- ]
+ ],
+ "uses": [
+  "form/beam",
+  "form/slab",
+  "form/stonework",
+  "part/chimney",
+  "part/door",
+  "part/gable",
+  "part/iron-strap",
+  "part/lead-strip",
+  "part/reveal",
+  "part/roof",
+  "part/roof-thatch",
+  "part/wall-timber",
+  "part/window",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 93
 }

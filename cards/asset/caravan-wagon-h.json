@@ -31,8 +31,19 @@
   "matter/rope/hemp",
   "matter/timber/brown",
   "matter/timber/oak",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "part/bale",
+  "part/barrel",
+  "part/bent-length",
+  "part/crate",
+  "part/sack-lying",
+  "part/swept-rings",
+  "part/turned",
+  "part/wheel-spoked",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/wagon.py",
  "seed": 336,
  "options": {

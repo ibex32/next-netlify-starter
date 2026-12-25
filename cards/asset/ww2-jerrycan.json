@@ -15,8 +15,13 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/iron/olive"
+  "matter/iron/olive",
+  "form/beam",
+  "part/cord",
+  "part/cushion",
+  "part/rod"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

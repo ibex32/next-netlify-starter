@@ -1,0 +1,19 @@
+{
+ "id": "part/roof-shingles",
+ "level": "part",
+ "name": "Shingles",
+ "aka": [
+  "shakes"
+ ],
+ "says": "split wooden shingles laid one at a time, some gone, some mended",
+ "tags": [
+  "roof",
+  "timber"
+ ],
+ "job": "shingles on a slope",
+ "call": "from forge.bench.roof import shingle;  shingle(s, surf, nrm, MOS, sd, y0, y1, L, slope, P2)",
+ "recipe": "forge/bench/roof.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

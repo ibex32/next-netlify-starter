@@ -26,8 +26,16 @@
   "matter/mud/turf",
   "matter/stone/hewn",
   "matter/timber/brown",
-  "matter/timber/silver"
+  "matter/timber/silver",
+  "form/beam",
+  "part/bent-length",
+  "part/rock",
+  "part/swept-rings",
+  "part/turf",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/peat.py",
  "seed": 309,
  "options": {

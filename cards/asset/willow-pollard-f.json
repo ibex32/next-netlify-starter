@@ -22,8 +22,13 @@
  "from": "made",
  "uses": [
   "matter/bark/willow",
-  "matter/leaf/willow"
+  "matter/leaf/willow",
+  "form/leaf-spray",
+  "part/limbs-fused",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": null,
  "recipe": "forge/assets/willow.py",
  "seed": 284,
  "options": {

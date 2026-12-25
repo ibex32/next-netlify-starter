@@ -24,8 +24,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/leaf/reedmace"
+  "matter/leaf/reedmace",
+  "form/leaf-spray"
  ],
+ "shared": null,
  "recipe": "forge/assets/reed-bed.py",
  "seed": 8,
  "options": {

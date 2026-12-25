@@ -23,8 +23,11 @@
   "matter/straw/loose",
   "matter/timber/brown",
   "matter/timber/oak-brown",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "form/cloth"
  ],
+ "shared": 77,
  "recipe": "forge/assets/furniture.py",
  "seed": 374,
  "options": {

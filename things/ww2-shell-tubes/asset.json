@@ -46,5 +46,9 @@
   "iron/olive"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/rod"
+ ],
+ "shared": 100
 }

@@ -1,5 +1,5 @@
 """A door on its own, so it can swing. Hinge at the origin, the leaf runs along +x, the room is on the +y side (three.js: -z)."""
-from forge.structure import *; from forge.assets.house import iron,ring
+from forge.bench import *; from forge.bench.wall import iron,ring
 u=lambda r,a,b,q=2:round(float(a+(b-a)*r.random()),q)
 def life(r): return dict(H=1.86,W=.925,wood=['timber/weathered','timber/brown','timber/worn'][int(r.random()*3)],style=['ledged','braced','plain'][int(r.random()*3)])
 def build(s,H=1.86,W=.925,wood='timber/weathered',style='ledged'):

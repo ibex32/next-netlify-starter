@@ -21,8 +21,11 @@
   "matter/clay/earthen",
   "matter/cloth/burlap",
   "matter/cloth/flax",
-  "matter/timber/brown"
+  "matter/timber/brown",
+  "form/beam",
+  "form/turned"
  ],
+ "shared": 12,
  "recipe": "forge/assets/furniture.py",
  "seed": 451,
  "options": {

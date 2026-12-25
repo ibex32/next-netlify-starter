@@ -19,8 +19,10 @@
  "from": "made",
  "uses": [
   "matter/rope/hemp",
-  "matter/timber/brown"
+  "matter/timber/brown",
+  "form/beam"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 459,
  "options": {

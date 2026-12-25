@@ -1,0 +1,20 @@
+{
+ "id": "part/roof",
+ "level": "part",
+ "name": "Pitched roof",
+ "aka": [
+  "gable roof",
+  "lean-to"
+ ],
+ "says": "a sagging pitched roof with kicked eaves, in shingle, slate or thatch, with its ridge and rafters",
+ "tags": [
+  "roof",
+  "house"
+ ],
+ "job": "pitched roof",
+ "call": "from forge.bench.roof import roof;  roof(s, cx, y0, y1, half, z, rise, sag=0.14, over=0.45, flare=0.3, sides=(-1, 1), spike=True, ridge=True, cover=None)",
+ "recipe": "forge/bench/roof.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

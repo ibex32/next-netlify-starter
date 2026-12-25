@@ -20,8 +20,12 @@
  "uses": [
   "matter/iron/forged",
   "matter/timber/oak-silver",
-  "matter/timber/silver"
+  "matter/timber/silver",
+  "form/beam",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/yard.py",
  "seed": 29,
  "options": {

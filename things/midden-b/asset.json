@@ -50,5 +50,10 @@
   "straw/rotten"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/straw-loose",
+  "finish/damp"
+ ],
+ "shared": null
 }

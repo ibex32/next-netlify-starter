@@ -21,8 +21,11 @@
   "matter/cloth/flax",
   "matter/cloth/woad",
   "matter/straw/loose",
-  "matter/timber/oak-dark"
+  "matter/timber/oak-dark",
+  "form/beam",
+  "form/cloth"
  ],
+ "shared": 74,
  "recipe": "forge/assets/furniture.py",
  "seed": 360,
  "options": {

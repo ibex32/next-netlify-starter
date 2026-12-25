@@ -51,5 +51,9 @@
   "straw/loose"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/cloth"
+ ],
+ "shared": 100
 }

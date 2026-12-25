@@ -1,0 +1,20 @@
+{
+ "id": "part/window",
+ "level": "part",
+ "name": "Window",
+ "aka": [
+  "casement",
+  "shutter"
+ ],
+ "says": "a timber window with leaded panes, lit, dark, shuttered or open",
+ "tags": [
+  "window",
+  "house"
+ ],
+ "job": "casement window",
+ "call": "from forge.bench.wall import window;  window(s, P, out, x0, x1, z0, z1, k)",
+ "recipe": "forge/bench/wall.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

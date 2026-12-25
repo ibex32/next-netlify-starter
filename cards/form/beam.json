@@ -1,0 +1,20 @@
+{
+ "id": "form/beam",
+ "level": "form",
+ "name": "Beam",
+ "aka": [
+  "timber",
+  "plank",
+  "post",
+  "board"
+ ],
+ "says": "a timber somebody squared by hand: waney corners, tool marks, a slight bow. Any board, post, rail or stick",
+ "tags": [
+  "form"
+ ],
+ "call": "s.beam(a,b,width,height,matter,up=...)",
+ "recipe": "forge/form.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

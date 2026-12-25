@@ -47,5 +47,12 @@
   "timber/brown"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/cord",
+  "part/rod",
+  "part/webbing"
+ ],
+ "shared": 100
 }

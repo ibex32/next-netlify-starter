@@ -49,5 +49,10 @@
   "timber/weathered"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/rod"
+ ],
+ "shared": 19
 }

@@ -16,8 +16,10 @@
  "from": "made",
  "uses": [
   "matter/cloth/sack",
-  "matter/cloth/sail"
+  "matter/cloth/sail",
+  "form/beam"
  ],
+ "shared": 1,
  "recipe": "forge/assets/war44.py",
  "seed": 3,
  "options": {

@@ -36,5 +36,9 @@
  "matter": [
   "leaf/beard"
  ],
- "lit": []
+ "lit": [],
+ "uses": [
+  "part/moss-curtain"
+ ],
+ "shared": null
 }

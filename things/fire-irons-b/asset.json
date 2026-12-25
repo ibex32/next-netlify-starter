@@ -48,5 +48,10 @@
   "iron/forged"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "form/turned"
+ ],
+ "shared": 100
 }

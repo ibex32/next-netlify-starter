@@ -23,8 +23,15 @@
   "matter/ground/forest",
   "matter/leaf/sedge",
   "matter/leaf/sedge-dry",
-  "matter/stone/hewn"
+  "matter/stone/hewn",
+  "form/leaf-spray",
+  "part/bent-length",
+  "part/rock",
+  "part/swept-rings",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/bank.py",
  "seed": 322,
  "options": {

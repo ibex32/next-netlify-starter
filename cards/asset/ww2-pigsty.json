@@ -11,7 +11,7 @@
  ],
  "files": "things/ww2-pigsty/",
  "grade": "pc",
- "state": "needs a look",
+ "state": "new",
  "licence": "ours",
  "from": "made",
  "uses": [
@@ -23,8 +23,18 @@
   "matter/stone/hewn",
   "matter/stone/sooted",
   "matter/straw/loose",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "part/roof-slates",
+  "part/stone",
+  "part/stone-wall-dry",
+  "part/stones-fallen",
+  "part/straw-loose",
+  "finish/moss",
+  "finish/damp",
+  "finish/grime"
  ],
+ "shared": 100,
  "recipe": "forge/assets/sty.py",
  "seed": 2,
  "options": {}

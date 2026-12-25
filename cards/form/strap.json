@@ -1,0 +1,17 @@
+{
+ "id": "form/strap",
+ "level": "form",
+ "name": "Bent strap",
+ "aka": [
+  "handle"
+ ],
+ "says": "a bent strap or handle in one skin",
+ "tags": [
+  "form"
+ ],
+ "call": "s.tube(matter,path,width,thickness)",
+ "recipe": "forge/form.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

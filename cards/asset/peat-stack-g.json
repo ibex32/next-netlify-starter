@@ -22,8 +22,13 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/mud/turf"
+  "matter/mud/turf",
+  "part/swept-rings",
+  "part/turf",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": null,
  "recipe": "forge/assets/peat.py",
  "seed": 344,
  "options": {

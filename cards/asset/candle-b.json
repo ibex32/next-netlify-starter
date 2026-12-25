@@ -19,8 +19,11 @@
  "from": "made",
  "uses": [
   "matter/timber/charred",
-  "matter/wax/tallow"
+  "matter/wax/tallow",
+  "form/beam",
+  "form/turned"
  ],
+ "shared": null,
  "recipe": "forge/assets/furniture.py",
  "seed": 405,
  "options": {

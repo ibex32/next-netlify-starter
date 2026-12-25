@@ -18,8 +18,12 @@
   "matter/cloth/sack",
   "matter/cloth/tilt",
   "matter/cloth/wool",
-  "matter/iron/forged"
+  "matter/iron/forged",
+  "form/beam",
+  "part/cushion",
+  "part/webbing"
  ],
+ "shared": 82,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

@@ -50,5 +50,9 @@
   "rope/hemp"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam"
+ ],
+ "shared": 8
 }

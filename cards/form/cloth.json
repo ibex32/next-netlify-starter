@@ -1,0 +1,19 @@
+{
+ "id": "form/cloth",
+ "level": "form",
+ "name": "Fallen cloth",
+ "aka": [
+  "fabric",
+  "sack",
+  "blanket"
+ ],
+ "says": "real cloth dropped, filled or hung by simulation: sacks, pillows, blankets, cloaks",
+ "tags": [
+  "form"
+ ],
+ "call": "K=soft.sack(...) or soft.sheet(...); s.cloth(matter,K,at)",
+ "recipe": "forge/form.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

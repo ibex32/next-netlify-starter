@@ -128,7 +128,7 @@ def _rushes(s,wk,W=1.3,n=100):
     if s.t in('far','hit'): s.sheet('straw/loose',lambda a,b:(W*.56*b*math.cos(a*6.2832),W*.41*b*math.sin(a*6.2832),.003),10,1,1.,span=(W*3,W*.5)); return
     for i in range(n): r=W/2*math.sqrt(s.r.random()); a=s.r.random()*6.28; t=s.r.random()*3.14; L=.08+.22*s.r.random(); x,y=r*math.cos(a),r*math.sin(a)*.7; dx,dy=math.cos(t)*L/2,math.sin(t)*L/2; B(s,(x-dx,y-dy,.003+.004*s.r.random()),(x+dx,y+dy,.003+.010*s.r.random()),.0045 if s.pc else .009,.003,'straw/loose',ch=0,ends=False)
 def _firewood(s,wk,W=.7,H=.4):
-    from forge.assets.yard import log; k=9 if s.pc else 5; z=0; row=0
+    from forge.bench.growth import log; k=9 if s.pc else 5; z=0; row=0
     while z<H:
         x=-W/2+.05*(row%2)+row*.012
         while x<W/2-row*.02: q=s.p.random(4); R=.030+.032*q[0]; log(s,(x+R,-.19+.05*q[1],z+R),(x+R+.02*(q[2]-.5),.19+.05*q[1],z+R),R,s.r.random()*3,k); x+=R*2.05

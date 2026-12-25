@@ -1,7 +1,7 @@
 """The ash-burners' pyre: a stone hearth with a raking hole, an iron grate over it, and split cordwood laid crosswise. Never any peat: their doctrine forbids it.
 form = block (dressed stone), round (a drum of stone) or field (a village pyre on rough stones, no iron). state = laid (ready), part (still being stacked, wood beside it), spent (burnt out, still smoking) or swept (grate bare, ash raked out).
 Nobody lies on it: what goes on top is the story's business. The flat boards on top of a laid one are 0.55 m wide."""
-from forge.assets.wright import *
+from forge.bench import *; from forge.bench.wright import *
 pick=lambda r,a:a[int(r.random()*len(a))%len(a)]; u=lambda r,a,b,q=2:round(float(a+(b-a)*r.random()),q); ST='stone/hewn'; SO='stone/sooted'; ASH='ground/ash'; CH='timber/charred'; FT=.36; SIZE.update({ST:1.6,SO:1.6,ASH:1.6,CH:1.})
 def life(r,form=None):
     f=form or pick(r,['block','block','round','field']); return dict(form=f,state=pick(r,['laid','part','spent','swept']) if f!='field' else pick(r,['laid','spent']),W=u(r,2.1,3.3),D=u(r,1.15,1.6),H=u(r,.42,.95),high=u(r,.6,1.25),steps=pick(r,['end','back','none']),posts=int(r.random()*2),age=u(r,.2,1.),ash=u(r,.4,1.),tools=int(r.random()<.7),moss=u(r,0,.5))

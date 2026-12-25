@@ -20,8 +20,11 @@
   "matter/snow/fresh",
   "matter/stone/hewn",
   "matter/timber/oak",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "part/rod"
  ],
+ "shared": 19,
  "recipe": "forge/assets/ardennes.py",
  "seed": 2,
  "options": {

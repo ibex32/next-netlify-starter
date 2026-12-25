@@ -1,0 +1,21 @@
+{
+ "id": "part/opening-surround",
+ "level": "part",
+ "name": "Stone surround",
+ "aka": [
+  "lintel",
+  "sill"
+ ],
+ "says": "dressed stones round a window or door, with a lintel and sill",
+ "tags": [
+  "stone",
+  "window",
+  "door"
+ ],
+ "job": "stone surround",
+ "call": "from forge.bench.stone import surround;  surround(s, P, x0, x1, z0, z1, out, sill=True, m='stone/hewn')",
+ "recipe": "forge/bench/stone.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

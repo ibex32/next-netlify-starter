@@ -18,8 +18,13 @@
  "uses": [
   "matter/iron/forged",
   "matter/timber/brown",
-  "matter/timber/oak-brown"
+  "matter/timber/oak-brown",
+  "form/beam",
+  "part/iron-ring",
+  "part/iron-strap",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/doorleaf.py",
  "seed": 5,
  "options": {

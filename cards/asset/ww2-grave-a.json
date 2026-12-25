@@ -19,8 +19,13 @@
   "matter/cloth/sack",
   "matter/iron/olive",
   "matter/iron/steel",
-  "matter/mud/churned"
+  "matter/mud/churned",
+  "form/beam",
+  "part/cord",
+  "part/turned-smooth",
+  "part/webbing"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

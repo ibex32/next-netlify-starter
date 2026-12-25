@@ -16,8 +16,11 @@
  "from": "made",
  "uses": [
   "matter/cloth/sack",
-  "matter/iron/olive"
+  "matter/iron/olive",
+  "part/turned-smooth",
+  "part/webbing"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

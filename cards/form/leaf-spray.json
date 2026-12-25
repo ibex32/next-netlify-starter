@@ -1,0 +1,17 @@
+{
+ "id": "form/leaf-spray",
+ "level": "form",
+ "name": "Leaf spray",
+ "aka": [
+  "foliage"
+ ],
+ "says": "a cut-out spray of leaves, needles or moss growing from a twig",
+ "tags": [
+  "form"
+ ],
+ "call": "s.spray(matter,at,direction,up,length,cell)",
+ "recipe": "forge/form.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

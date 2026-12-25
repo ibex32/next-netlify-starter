@@ -45,5 +45,9 @@
   "cloth/sack"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/cord"
+ ],
+ "shared": 1
 }

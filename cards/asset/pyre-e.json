@@ -28,8 +28,14 @@
   "matter/stone/hewn",
   "matter/timber/brown",
   "matter/timber/charred",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "part/bent-length",
+  "part/swept-rings",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 11,
  "recipe": "forge/assets/pyre.py",
  "seed": 323,
  "options": {

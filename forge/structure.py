@@ -2,14 +2,22 @@
 python3 forge/structure.py <recipe> <id> [seed] [key=value ...]      writes things/<id>/ : pc, headset, far and hit versions, and asset.json"""
 import sys,os,json; from forge_boot import *; from mathutils.bvhtree import BVHTree; import bmesh; from contextlib import contextmanager
 from forge.form import Form,OAK,FACES
-V3=Vector
+V3=Vector; from mathutils.geometry import area_tri as _tri; import functools
+def mark(uid,f):
+    """says that this is a shared tool: what it lays is counted as shared, and the asset's card names it"""
+    @functools.wraps(f)
+    def w(s,*a,**k):
+        s.used[uid]=s.used.get(uid,0)+1; s.deep+=1
+        try: return f(s,*a,**k)
+        finally: s.deep-=1
+    return w
 PLANKS={'timber/weathered':(9,.057,2.0),'timber/silver':(9,.057,2.0),'timber/brown':(13,.038,1.8)}     # boards in the picture, where the first starts, metres across
 class S(Form):
     """collects pieces by material. t is the tier being built; every piece gets its own random number so no two boards match"""
     def __init__(s,t,seed):
         # p decides what gets built, and is asked the same questions in every version. r is only for decoration
         noise.seed_set(1)      # Blender seeds its noise from the clock when it starts: without this the same seed grew a different tree each time
-        s.t=t; s.seed=seed; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.smoke=[]; s.hooks=[]; s.tops=[]; s.flames=[]; s.room=None; s.off=float(np.random.default_rng(seed+2000).random()*90); s.M=None; s.tone=0.; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
+        s.t=t; s.seed=seed; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.smoke=[]; s.hooks=[]; s.tops=[]; s.flames=[]; s.room=None; s.off=float(np.random.default_rng(seed+2000).random()*90); s.M=None; s.tone=0.; s.used={}; s.deep=0; s.area={}; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
     @contextmanager
     def at(s,p,turn=0):
         """with s.at((x,y,z),degrees): everything built inside is moved and turned. off shifts the noise, so no two pieces share a pattern"""
@@ -53,6 +61,7 @@ class S(Form):
             for q in L: p=f(V3((q[0],-q[2],q[1]))); q[:]=[round(p.x,2),round(p.z,2),round(-p.y,2)]
     def add(s,m,V,F,U,rnd=None,moss=0,damp=0,sky=1.,N=None):
         if s.M: V=[s.M@V3(v) for v in V]; N=None if N is None else [s.M.to_3x3()@V3(n) for n in N]
+        if s.pc: k_=(m,s.deep>0); s.area[k_]=s.area.get(k_,0.)+sum(_tri(V[f[0]],V[f[i]],V[f[i+1]]) for f in F for i in range(1,len(f)-1))
         G=s.g.setdefault(m,dict(V=[],F=[],U=[],R=[],M=[],D=[],A=[],N=[])); b=len(G['V']); G['V']+=[tuple(v) for v in V]; G['F']+=[tuple(b+i for i in f) for f in F]; G['U']+=U; k=min(1,max(0,(s.r.random()*.8+.1 if s.tone else s.r.random())+s.tone)) if rnd is None else rnd; G['R']+=[k]*len(V); G['M']+=[moss]*len(V) if np.isscalar(moss) else list(moss); G['D']+=[damp]*len(V) if np.isscalar(damp) else list(damp); G['A']+=[sky]*len(V) if np.isscalar(sky) else list(sky)
         if N is not None: G['N']+=[tuple(n) for n in N]
     def spray(s,m,a,d,up,L,cell,wide=1.,sag=0.,fold=.25,n=2,out=None,sky=1.,rnd=None):
@@ -103,6 +112,7 @@ class S(Form):
             for sg in(-1,1):
                 def fn(u,v,ax=ax,sg=sg): p=[0,0,0]; p[ax]=sg; p[(ax+1)%3]=(u*2-1)*sg; p[(ax+2)%3]=v*2-1; return pt(p)
                 s.sheet(m,fn,n,n,size,(lambda u,v:moss) if moss else None,(lambda u,v:damp) if damp else None)
+for k_,u_ in dict(beam='form/beam',masonry='form/stonework',slab='form/slab',flags='form/flagstones',cloth='form/cloth',lathe='form/turned',tube='form/strap',spray='form/leaf-spray').items(): setattr(S,k_,mark(u_,getattr(S,k_)))
 def split(L,step): n=max(1,round(L/step)); return [i/n*L for i in range(n+1)]
 TWO=('leaf','glass','bark/twig','straw/loose')
 def right_way(s):
@@ -231,21 +241,30 @@ def stray(A,B,n=6000,seed=1):
     a,b=soup(A),soup(B); Ta,Tb=BVHTree.FromPolygons(*a),BVHTree.FromPolygons(*b); PA=pts(*a,n,Ta); d=np.array([Tb.find_nearest(V3(p))[3] for p in PA])*1000; e=np.array([Ta.find_nearest(V3(p))[3] for p in pts(*b,n,Tb)])*1000
     if os.environ.get('WHY'): P=PA; [print('   off by',int(d[i]),'mm at',np.round(P[i],2)) for i in np.argsort(-d)[:12]]
     return dict(typical=round(float(np.median(d)),1),most=round(float(np.percentile(d,95)),1),worst=round(float(d.max()),1),false_most=round(float(np.percentile(e,95)),1))
+JUDGED=('stone','timber','roof','iron','plaster','clay','rope','cloth')      # surfaces somebody makes. What grows, lies or is eaten is let off
+def layers(s):
+    """what the pyramid has to say about a built piece: which forms, parts and finishes it used, and how much of what was made (by area) came from them"""
+    a=b=0.
+    for (m,sh),x in s.area.items():
+        if m.startswith(JUDGED): a+=x; b+=x*sh
+    fin=[f for f,k in(('finish/moss','M'),('finish/damp','D')) if any(max(G[k],default=0)>.05 for G in s.g.values())]
+    return dict(uses=sorted(set(s.used))+fin,shared=round(100*b/a) if a>.0005 else None)
 def run(recipe,id_,seed=1,**kw):
     R=import_module('forge.assets.'+recipe.replace('-','_')); D=ROOT+f'things/{id_}/'; os.makedirs(D,exist_ok=True); out={}; T0=time.time(); keep={}
     soft=getattr(R,'SOFT',False); hs=None      # a soft thing bends out of the way, so it has no hit shape
     for t in('pc','headset','far') if soft else('pc','headset','far','hit'):
         fresh(); s=S(t,seed); R.build(s,**kw); right_way(s); O=objects(s); smooth(O); getattr(R,'ROUND',0) and t!='hit' and soften(O,R.ROUND)
-        if t=='pc': keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks,x={k:v for k,v in(('tops',s.tops),('flames',s.flames),('room',s.room),('home',getattr(s,'home',None))) if v})
+        if t=='pc': lay_=layers(s); keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks,x={k:v for k,v in(('tops',s.tops),('flames',s.flames),('room',s.room),('home',getattr(s,'home',None))) if v})
         if t!='hit':
             shade(O,rays=40 if t=='pc' else 32)
             if getattr(R,'GRIME',1):
-                for m_,g_ in grime(O).items(): c_=O[m_].data.color_attributes['wear']; w_=np.empty(len(g_)*4,np.float32); c_.data.foreach_get('color',w_); w_=w_.reshape(-1,4); w_[:,3]=np.maximum(w_[:,3],g_*.8); c_.data.foreach_set('color',w_.ravel())
+                Gr=grime(O); t=='pc' and Gr and lay_['uses'].append('finish/grime')
+                for m_,g_ in Gr.items(): c_=O[m_].data.color_attributes['wear']; w_=np.empty(len(g_)*4,np.float32); c_.data.foreach_get('color',w_); w_=w_.reshape(-1,4); w_[:,3]=np.maximum(w_[:,3],g_*.8); c_.data.foreach_set('color',w_.ravel())
         if t=='hit': s2=S('pc',seed); s2.g=keep['g']; A=objects(s2,'pc:'); hs=stray({k:v for k,v in A.items()},O)
         n=tris(O); mb=export(O,D+t+'.glb'); out[t]=dict(triangles=sum(n.values()),pieces=len(n),mb=mb); print(id_,t,sum(n.values()),n,round(time.time()-T0),'s',flush=True)
         if t=='pc': P=np.array([v for g in s.g.values() for v in g['V']]); size=[round(float(x),2) for x in np.ptp(P,axis=0)[[0,2,1]]]
     faults=[m for m,b in(('hit shape strays',hs and(hs['most']>70 or hs['worst']>900)),('hit shape has extra bulk',hs and hs['false_most']>80),('too heavy for a PC',out['pc']['triangles']>210000),('too heavy for a headset',out['headset']['triangles']>head_limit(size)),('nothing there',out['pc']['triangles']<50),('stands in the wrong place',abs(size[0])>40 or size[1]>45)) if b]
     if faults: print(id_,'NEEDS A LOOK:',faults,flush=True)
-    json.dump(dict(id=id_,kind='structure',state='needs a look' if faults else 'new',faults=faults,recipe=recipe,seed=seed,options=kw,size=size,tiers=out,**(dict(soft=True) if soft else dict(hit_strays_mm=hs)),matter=sorted(keep['g']),**keep['x'],lit=keep['lit'],smoke=keep['smoke'],**(dict(hooks=keep['hooks']) if keep['hooks'] else {})),open(D+'asset.json','w'),indent=1); print(id_,'hit strays (mm)',hs,flush=True); return out
+    json.dump(dict(id=id_,kind='structure',state='needs a look' if faults else 'new',faults=faults,recipe=recipe,seed=seed,options=kw,size=size,tiers=out,**(dict(soft=True) if soft else dict(hit_strays_mm=hs)),matter=sorted(keep['g']),**lay_,**keep['x'],lit=keep['lit'],smoke=keep['smoke'],**(dict(hooks=keep['hooks']) if keep['hooks'] else {})),open(D+'asset.json','w'),indent=1); print(id_,'hit strays (mm)',hs,flush=True); return out
 if __name__=='__main__':
     a=sys.argv[1:]; run(a[0],a[1],int(a[2]) if len(a)>2 and '=' not in a[2] else 1,**{k:(float(v) if v.replace('.','',1).replace('-','',1).isdigit() else v) for k,v in(x.split('=') for x in a if '=' in x)})

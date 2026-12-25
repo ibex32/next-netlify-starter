@@ -48,5 +48,11 @@
   "iron/forged"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/cushion",
+  "part/webbing"
+ ],
+ "shared": 82
 }

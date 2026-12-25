@@ -49,5 +49,12 @@
   "stone/hewn"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/stone",
+  "part/stones-fallen",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100
 }

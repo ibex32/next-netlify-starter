@@ -1,0 +1,18 @@
+{
+ "id": "part/turned-metal",
+ "level": "part",
+ "name": "Turned metal",
+ "aka": [
+  "spun"
+ ],
+ "says": "a round metal thing from its outline: a churn, a drum, a cap",
+ "tags": [
+  "metal"
+ ],
+ "job": "turned metal",
+ "call": "from forge.bench.bent import lathed;  lathed(s, prof, c=(0, 0, 0), m='iron/forged', k=12, size=0.8, sm=1)",
+ "recipe": "forge/bench/bent.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

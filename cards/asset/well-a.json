@@ -22,8 +22,15 @@
   "matter/stone/face-dark",
   "matter/stone/face-warm",
   "matter/timber/oak",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "form/slab",
+  "part/roof",
+  "part/roof-shingles",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/yard.py",
  "seed": 242,
  "options": {

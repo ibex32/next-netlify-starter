@@ -27,8 +27,15 @@
   "matter/iron/forged",
   "matter/timber/brown",
   "matter/timber/oak",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "part/bent-length",
+  "part/swept-rings",
+  "part/turned",
+  "part/wheel-spoked",
+  "finish/damp"
  ],
+ "shared": 87,
  "recipe": "forge/assets/wagon.py",
  "seed": 315,
  "options": {

@@ -1,5 +1,17 @@
 [
  {
+  "id": "parts",
+  "does": "Lists the shared forms and parts, by the job each does, with how to call them",
+  "use": "parts \"wheel\"",
+  "when": "before writing any recipe: use these, never your own version"
+ },
+ {
+  "id": "pyramid",
+  "does": "Checks that recipes are made from shared forms and parts, and shows which layers built an asset",
+  "use": "pyramid handcart-a",
+  "when": "after building anything new, and before saving"
+ },
+ {
   "id": "find",
   "use": "find \"a jeep\" [--look] [--level matter|part|asset|tool] [--ours]",
   "does": "finds anything by meaning, ours and 5,000 free things outside. --look judges by picture",

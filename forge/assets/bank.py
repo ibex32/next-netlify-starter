@@ -1,8 +1,7 @@
 """What holds a bank up beside a lane, two metres at a time. Its top line is at height H; everything below the ground in front is simply buried, so one piece suits any rise up to H.
 kind = wall (dry stone, leaning back, turf over the top), lip (cut earth with a turf edge hanging over and roots showing) or steps (slabs set into the bank).
 It faces +z, towards the lane. land.cut() shapes the ground to it."""
-from forge.assets.wright import *
-from forge.assets.peat import turf
+from forge.bench import *; from forge.bench.wright import *; from forge.bench.growth import turf
 pick=lambda r,a:a[int(r.random()*len(a))%len(a)]; u=lambda r,a,b,q=2:round(float(a+(b-a)*r.random()),q); ST='stone/hewn'; EA='ground/forest'; SIZE.update({ST:1.6,EA:2.35}); X_,Y_,Z_=V3((1,0,0)),V3((0,1,0)),V3((0,0,1))
 def life(r,kind=None): return dict(kind=kind or pick(r,['wall','wall','lip','steps']),coarse=u(r,.75,1.35),moss=u(r,.25,1.),bulge=u(r,0,.09),roots=u(r,.3,1.))
 def build(s,kind='wall',L=2.,H=1.5,coarse=1.,moss=.6,bulge=.04,roots=.6):

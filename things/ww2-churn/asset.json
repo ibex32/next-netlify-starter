@@ -45,5 +45,10 @@
   "iron/steel"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/turned-metal"
+ ],
+ "shared": 100
 }

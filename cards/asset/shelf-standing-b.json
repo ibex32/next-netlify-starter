@@ -18,8 +18,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/timber/oak-brown"
+  "matter/timber/oak-brown",
+  "form/beam"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 376,
  "options": {

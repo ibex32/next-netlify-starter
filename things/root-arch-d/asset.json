@@ -51,5 +51,14 @@
   "leaf/oak-brown"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/leaf-spray",
+  "part/leaves",
+  "part/limbs-fused",
+  "part/twigs",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": null
 }

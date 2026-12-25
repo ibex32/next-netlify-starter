@@ -1,0 +1,19 @@
+{
+ "id": "part/moss-curtain",
+ "level": "part",
+ "name": "Hanging moss",
+ "aka": [
+  "beard"
+ ],
+ "says": "a curtain of hanging moss along any line",
+ "tags": [
+  "moss",
+  "forest"
+ ],
+ "job": "hanging moss",
+ "call": "from forge.bench.growth import curtain;  curtain(s, P, r, full=1.0, floor=0.0, long=1.0)",
+ "recipe": "forge/bench/growth.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

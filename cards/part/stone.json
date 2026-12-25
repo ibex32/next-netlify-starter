@@ -1,0 +1,21 @@
+{
+ "id": "part/stone",
+ "level": "part",
+ "name": "One stone",
+ "aka": [
+  "rock",
+  "block",
+  "boulder"
+ ],
+ "says": "a single split or squared stone in one skin, corners knocked off, no two alike",
+ "tags": [
+  "stone",
+  "wall"
+ ],
+ "job": "single stone",
+ "call": "from forge.bench.stone import stone;  stone(s, c, X, Y, Z, l, w, h, m, skip=(), rnd=None, moss=0, damp=0, rough=1.0)",
+ "recipe": "forge/bench/stone.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

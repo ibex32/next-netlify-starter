@@ -80,5 +80,18 @@
    2.14,
    2.62
   ]
- ]
+ ],
+ "uses": [
+  "form/beam",
+  "part/bale",
+  "part/barrel",
+  "part/bent-length",
+  "part/crate",
+  "part/sack-lying",
+  "part/swept-rings",
+  "part/turned",
+  "part/wheel-spoked",
+  "finish/damp"
+ ],
+ "shared": 100
 }

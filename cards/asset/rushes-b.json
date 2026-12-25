@@ -17,8 +17,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/straw/loose"
+  "matter/straw/loose",
+  "form/beam"
  ],
+ "shared": null,
  "recipe": "forge/assets/furniture.py",
  "seed": 400,
  "options": {

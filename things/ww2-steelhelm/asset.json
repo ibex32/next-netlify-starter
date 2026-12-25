@@ -46,5 +46,9 @@
   "iron/forged"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/rod"
+ ],
+ "shared": 1
 }

@@ -61,5 +61,13 @@
   "timber/charred"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/bent-length",
+  "part/swept-rings",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 24
 }

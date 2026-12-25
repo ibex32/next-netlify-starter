@@ -16,8 +16,11 @@
  "from": "made",
  "uses": [
   "matter/cloth/sack",
-  "matter/cloth/tilt"
+  "matter/cloth/tilt",
+  "form/beam",
+  "part/cord"
  ],
+ "shared": 17,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

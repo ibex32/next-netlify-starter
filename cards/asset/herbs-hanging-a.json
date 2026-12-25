@@ -19,8 +19,12 @@
  "from": "made",
  "uses": [
   "matter/leaf/oak-brown",
-  "matter/rope/hemp"
+  "matter/rope/hemp",
+  "form/beam",
+  "form/leaf-spray",
+  "form/turned"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 379,
  "options": {

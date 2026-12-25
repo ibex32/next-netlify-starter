@@ -66,5 +66,12 @@
    1.49,
    -0.0
   ]
- ]
+ ],
+ "uses": [
+  "form/beam",
+  "part/bent-length",
+  "part/swept-rings",
+  "finish/damp"
+ ],
+ "shared": 21
 }

@@ -60,5 +60,11 @@
   "timber/weathered"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "form/slab",
+  "part/turned-metal"
+ ],
+ "shared": 20
 }

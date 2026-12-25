@@ -48,5 +48,14 @@
   "bark/twig",
   "leaf/oak-brown"
  ],
- "lit": []
+ "lit": [],
+ "uses": [
+  "form/leaf-spray",
+  "part/leaves",
+  "part/limbs-fused",
+  "part/twigs",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": null
 }

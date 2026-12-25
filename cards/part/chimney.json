@@ -1,0 +1,20 @@
+{
+ "id": "part/chimney",
+ "level": "part",
+ "name": "Chimney",
+ "aka": [
+  "stack"
+ ],
+ "says": "a stone chimney stack with a shoulder, a cap and soot, that can smoke",
+ "tags": [
+  "stone",
+  "roof",
+  "house"
+ ],
+ "job": "chimney",
+ "call": "from forge.bench.stone import chimney;  chimney(s, x, y, z0, z1, w=0.85, d=0.7, m='stone/slates', lit=True)",
+ "recipe": "forge/bench/stone.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

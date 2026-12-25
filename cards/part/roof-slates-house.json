@@ -1,0 +1,19 @@
+{
+ "id": "part/roof-slates-house",
+ "level": "part",
+ "name": "House slates",
+ "aka": [
+  "slating"
+ ],
+ "says": "courses of slate for roof()",
+ "tags": [
+  "roof",
+  "slate"
+ ],
+ "job": "slates on a house roof",
+ "call": "from forge.bench.roof import slate;  slate(s, surf, nrm, MOS, sd, y0, y1, L, slope, P2)",
+ "recipe": "forge/bench/roof.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

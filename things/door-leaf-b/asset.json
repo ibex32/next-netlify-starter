@@ -50,5 +50,12 @@
   "timber/oak-brown"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/iron-ring",
+  "part/iron-strap",
+  "finish/damp"
+ ],
+ "shared": 100
 }

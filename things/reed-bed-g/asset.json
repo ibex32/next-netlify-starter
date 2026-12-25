@@ -42,5 +42,11 @@
   "roof/thatch"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/leaf-spray",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 0
 }

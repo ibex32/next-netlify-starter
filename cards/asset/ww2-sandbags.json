@@ -15,8 +15,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/sack"
+  "matter/cloth/sack",
+  "part/cord"
  ],
+ "shared": 1,
  "recipe": "forge/assets/war44.py",
  "seed": 2,
  "options": {

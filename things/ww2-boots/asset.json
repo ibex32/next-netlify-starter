@@ -47,5 +47,9 @@
   "timber/walnut"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/cord"
+ ],
+ "shared": 100
 }

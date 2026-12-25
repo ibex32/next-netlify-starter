@@ -1,0 +1,18 @@
+{
+ "id": "part/twigs",
+ "level": "part",
+ "name": "Twigs",
+ "aka": [
+  "spray"
+ ],
+ "says": "fine twigs at the ends of limbs, with leaves if asked",
+ "tags": [
+  "tree"
+ ],
+ "job": "twigs",
+ "call": "from forge.bench.growth import twigs;  twigs(s, L, T, k, kind, seed, leaf='', full=1.0, low=1.6, per=7, fine=3)",
+ "recipe": "forge/bench/growth.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

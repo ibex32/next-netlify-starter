@@ -5,7 +5,7 @@ python3 forge/find.py --build                                                   
 python3 forge/find.py --plan needs.json                                          for each need: have it, close, fetch it, or make it"""
 import sys,os,json,re,math,glob,numpy as np
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); IX=ROOT+'/index/'; MODEL='BAAI/bge-small-en-v1.5'; _m=None
-LV=dict(matter='material surface',finish='surface finish coating',part='part component object',asset='whole object model',sky='sky lighting environment',person='person',move='movement',tool='tool program command')
+LV=dict(matter='material surface',finish='surface finish coating',form='basic form building technique',part='part component object',asset='whole object model',sky='sky lighting environment',person='person',move='movement',tool='tool program command')
 def text(c): return f"{c['name']}. {LV.get(c['level'],'')}. "+'. '.join(filter(None,[', '.join(c.get('aka',[])),c.get('says',''),', '.join(c.get('tags',[])[:18])]))
 def embed(L,q=False):
     global _m

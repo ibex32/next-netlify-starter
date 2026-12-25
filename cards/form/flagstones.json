@@ -1,0 +1,18 @@
+{
+ "id": "form/flagstones",
+ "level": "form",
+ "name": "Flagstones",
+ "aka": [
+  "paving",
+  "floor"
+ ],
+ "says": "a floor of stone slabs laid by eye",
+ "tags": [
+  "form"
+ ],
+ "call": "s.flags(x0,x1,y0,y1)",
+ "recipe": "forge/form.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

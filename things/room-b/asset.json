@@ -169,5 +169,19 @@
    1.25,
    -3.16
   ]
- ]
+ ],
+ "uses": [
+  "form/beam",
+  "form/flagstones",
+  "form/slab",
+  "form/stonework",
+  "part/door",
+  "part/lead-strip",
+  "part/log",
+  "part/reveal",
+  "part/wall-timber",
+  "part/window",
+  "finish/damp"
+ ],
+ "shared": 100
 }

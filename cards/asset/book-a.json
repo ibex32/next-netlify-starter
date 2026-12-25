@@ -18,8 +18,10 @@
  "from": "made",
  "uses": [
   "matter/cloth/flax",
-  "matter/timber/oak-dark"
+  "matter/timber/oak-dark",
+  "form/beam"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 426,
  "options": {

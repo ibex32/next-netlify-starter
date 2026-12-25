@@ -47,5 +47,13 @@
   "timber/walnut"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/carved-length",
+  "part/cord",
+  "part/rod",
+  "part/webbing"
+ ],
+ "shared": 100
 }

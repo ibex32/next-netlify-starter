@@ -18,8 +18,12 @@
   "matter/cloth/sail",
   "matter/timber/brown",
   "matter/timber/shutter",
-  "matter/timber/walnut"
+  "matter/timber/walnut",
+  "form/beam",
+  "part/cord",
+  "part/cushion"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

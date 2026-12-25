@@ -53,5 +53,10 @@
   "timber/silver"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "finish/damp"
+ ],
+ "shared": 17
 }

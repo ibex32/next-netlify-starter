@@ -1,0 +1,19 @@
+{
+ "id": "form/turned",
+ "level": "form",
+ "name": "Thrown or turned",
+ "aka": [
+  "pot",
+  "bowl",
+  "lathe"
+ ],
+ "says": "a round thing from its outline, thrown on a wheel or turned on a lathe: jars, bowls, cups, candles",
+ "tags": [
+  "form"
+ ],
+ "call": "s.lathe(matter,[(radius,height)...],centre)",
+ "recipe": "forge/form.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

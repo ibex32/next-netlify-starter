@@ -18,10 +18,17 @@
  "licence": "ours",
  "from": "made",
  "uses": [
+  "matter/iron/forged",
   "matter/timber/brown",
-  "matter/timber/oak-silver",
-  "matter/timber/silver"
+  "matter/timber/silver",
+  "form/beam",
+  "part/bent-length",
+  "part/swept-rings",
+  "part/turned",
+  "part/wheel-spoked",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/yard.py",
  "seed": 246,
  "options": {

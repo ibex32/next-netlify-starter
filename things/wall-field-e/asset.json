@@ -52,5 +52,13 @@
   "stone/sooted"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/stone",
+  "part/stone-wall-dry",
+  "part/stones-fallen",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100
 }

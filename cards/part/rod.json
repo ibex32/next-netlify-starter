@@ -1,0 +1,20 @@
+{
+ "id": "part/rod",
+ "level": "part",
+ "name": "Rod or tube",
+ "aka": [
+  "pipe",
+  "bar",
+  "barrel"
+ ],
+ "says": "a straight round bar, tube or tapered barrel",
+ "tags": [
+  "metal"
+ ],
+ "job": "straight rod or tube",
+ "call": "from forge.bench.bent import rod;  rod(s, a, b, R, m='iron/forged', k=8, R2=None, ends=True, size=0.6)",
+ "recipe": "forge/bench/bent.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

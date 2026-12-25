@@ -1,7 +1,7 @@
 """A pollarded willow: cut at head height every few years for its rods, so it has a fat old trunk, a knuckled fist on top and straight young wood springing from it.
 years: how long since it was cut. 0 is bare knuckles and pegs, 1 to 3 whips, 5 and over poles, 9 so long neglected that the poles splay and the trunk is tearing. The young wood is what basket makers and fence weavers come for.
 hollow=1: the heart has rotted out and one side is open, big enough to look into. heads=2: it was split low down long ago and carries two fists. tall: height of the cut. lean: how far it hangs towards the water, which is on its +z side. leaf=willow for summer, nothing for winter"""
-from forge.structure import *; from forge.assets.tree import fuse,skin
+from forge.structure import *; from forge.bench.growth import fuse,skin
 K=dict(curl=.3,flute=.13,moss=.62)
 WANT=dict(master=150000,pc=38000,headset=8000,far=1300,hit=14000)
 def trunk(L,r,base,top,R,hollow,open_,seed,foot=.75):

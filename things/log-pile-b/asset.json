@@ -53,5 +53,12 @@
   "timber/oak"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/log",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100
 }

@@ -45,5 +45,12 @@
   "iron/olive"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/cord",
+  "part/cushion",
+  "part/rod"
+ ],
+ "shared": 100
 }

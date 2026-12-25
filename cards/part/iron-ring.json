@@ -1,0 +1,19 @@
+{
+ "id": "part/iron-ring",
+ "level": "part",
+ "name": "Iron ring",
+ "aka": [
+  "handle"
+ ],
+ "says": "an iron ring to pull or tie to",
+ "tags": [
+  "iron",
+  "door"
+ ],
+ "job": "iron ring",
+ "call": "from forge.bench.wall import ring;  ring(s, c, out, R, t=0.007)",
+ "recipe": "forge/bench/wall.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

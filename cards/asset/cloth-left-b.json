@@ -22,6 +22,7 @@
  "uses": [
   "matter/cloth/madder"
  ],
+ "shared": 0,
  "recipe": "forge/assets/furniture.py",
  "seed": 450,
  "options": {

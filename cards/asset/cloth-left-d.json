@@ -20,8 +20,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/burlap"
+  "matter/cloth/burlap",
+  "form/cloth"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 464,
  "options": {

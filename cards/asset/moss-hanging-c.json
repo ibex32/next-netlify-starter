@@ -20,8 +20,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/leaf/beard"
+  "matter/leaf/beard",
+  "part/moss-curtain"
  ],
+ "shared": null,
  "recipe": "forge/assets/moss.py",
  "seed": 23,
  "options": {

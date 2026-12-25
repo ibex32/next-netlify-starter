@@ -48,5 +48,10 @@
   "timber/brown"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/cord",
+  "part/rod"
+ ],
+ "shared": 14
 }

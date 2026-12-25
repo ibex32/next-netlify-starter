@@ -1,0 +1,22 @@
+{
+ "id": "part/wheel-spoked",
+ "level": "part",
+ "name": "Spoked cartwheel",
+ "aka": [
+  "cartwheel",
+  "waggon wheel",
+  "barrow wheel"
+ ],
+ "says": "a dished cartwheel with a nave, spokes, felloes and an iron tyre, some spokes gone if asked",
+ "tags": [
+  "wheel",
+  "cart",
+  "timber"
+ ],
+ "job": "spoked cartwheel",
+ "call": "from forge.bench.wright import wheel;  wheel(s, c, R, out, n=10, wood='timber/weathered', iron='iron/forged', width=0.075, dish=0.1, start=0.0, damp=0.5, gone=())",
+ "recipe": "forge/bench/wright.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

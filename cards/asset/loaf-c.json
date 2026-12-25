@@ -20,6 +20,7 @@
  "uses": [
   "matter/food/crust"
  ],
+ "shared": null,
  "recipe": "forge/assets/furniture.py",
  "seed": 435,
  "options": {

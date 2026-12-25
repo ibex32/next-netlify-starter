@@ -1,28 +1,26 @@
 {
  "id": "ww2-pigsty",
  "kind": "structure",
- "state": "needs a look",
- "faults": [
-  "hit shape strays"
- ],
+ "state": "new",
+ "faults": [],
  "recipe": "sty",
  "seed": 2,
  "options": {},
  "size": [
   5.34,
-  2.9,
-  5.17
+  2.88,
+  4.91
  ],
  "tiers": {
   "pc": {
-   "triangles": 140982,
+   "triangles": 141126,
    "pieces": 9,
-   "mb": 7.46
+   "mb": 7.47
   },
   "headset": {
-   "triangles": 28576,
+   "triangles": 28414,
    "pieces": 9,
-   "mb": 1.17
+   "mb": 1.16
   },
   "far": {
    "triangles": 1582,
@@ -36,9 +34,9 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 13.4,
-  "most": 71.5,
-  "worst": 276.7,
+  "typical": 19.1,
+  "most": 69.1,
+  "worst": 190.7,
   "false_most": 65.3
  },
  "matter": [
@@ -52,6 +50,18 @@
   "straw/loose",
   "timber/weathered"
  ],
+ "uses": [
+  "form/beam",
+  "part/roof-slates",
+  "part/stone",
+  "part/stone-wall-dry",
+  "part/stones-fallen",
+  "part/straw-loose",
+  "finish/moss",
+  "finish/damp",
+  "finish/grime"
+ ],
+ "shared": 100,
  "lit": [],
  "smoke": []
 }

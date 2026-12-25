@@ -1,0 +1,15 @@
+{
+ "id": "finish/grime",
+ "level": "finish",
+ "name": "Grime",
+ "aka": [],
+ "says": "dirt splashed up from the ground and run down below sills and eaves",
+ "tags": [
+  "wear"
+ ],
+ "call": "laid on every building by itself. GRIME=0 at the top of a recipe turns it off",
+ "recipe": "forge/structure.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

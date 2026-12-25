@@ -15,8 +15,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/sail"
+  "matter/cloth/sail",
+  "part/cushion"
  ],
+ "shared": null,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

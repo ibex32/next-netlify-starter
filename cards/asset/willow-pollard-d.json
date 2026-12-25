@@ -21,8 +21,12 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/bark/willow"
+  "matter/bark/willow",
+  "part/limbs-fused",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": null,
  "recipe": "forge/assets/willow.py",
  "seed": 25,
  "options": {

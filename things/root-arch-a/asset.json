@@ -46,5 +46,12 @@
   "bark/twig"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/limbs-fused",
+  "part/twigs",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": null
 }

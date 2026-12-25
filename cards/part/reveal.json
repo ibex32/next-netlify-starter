@@ -1,0 +1,17 @@
+{
+ "id": "part/reveal",
+ "level": "part",
+ "name": "Reveal",
+ "aka": [],
+ "says": "the thickness of the wall round an opening",
+ "tags": [
+  "wall",
+  "window"
+ ],
+ "job": "inside edge of an opening",
+ "call": "from forge.bench.wall import reveal;  reveal(s, P, x0, x1, z0, z1, d0, d1, m)",
+ "recipe": "forge/bench/wall.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

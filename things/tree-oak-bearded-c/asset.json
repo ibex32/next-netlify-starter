@@ -48,5 +48,14 @@
   "leaf/beard"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/limbs-fused",
+  "part/moss-curtain",
+  "part/moss-on-limbs",
+  "part/twigs",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": null
 }

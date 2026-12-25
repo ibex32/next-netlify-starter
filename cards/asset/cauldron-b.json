@@ -20,8 +20,12 @@
  "from": "made",
  "uses": [
   "matter/iron/forged",
-  "matter/mud/trench"
+  "matter/mud/trench",
+  "form/beam",
+  "form/strap",
+  "form/turned"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 441,
  "options": {

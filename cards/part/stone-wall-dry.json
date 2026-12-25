@@ -1,0 +1,21 @@
+{
+ "id": "part/stone-wall-dry",
+ "level": "part",
+ "name": "Dry-stone wall",
+ "aka": [
+  "field wall",
+  "retaining wall"
+ ],
+ "says": "a wall laid stone by stone without mortar, two faces, a dark core, cope stones on top, any height, any holes",
+ "tags": [
+  "stone",
+  "wall",
+  "field"
+ ],
+ "job": "dry stone wall",
+ "call": "from forge.bench.stone import lay;  lay(s, W, top, T=0.5, T1=0.38, coarse=1.0, holes=(), cope=True, z0=-0.25, moss=0.4, ends=(0, 0), flush=False, core='stone/sooted', faces=(-1, 1))",
+ "recipe": "forge/bench/stone.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

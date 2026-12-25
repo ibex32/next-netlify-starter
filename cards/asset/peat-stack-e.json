@@ -25,8 +25,15 @@
   "matter/mud/turf",
   "matter/roof/thatch",
   "matter/rope/hemp",
-  "matter/stone/hewn"
+  "matter/stone/hewn",
+  "part/bent-length",
+  "part/rock",
+  "part/swept-rings",
+  "part/turf",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 16,
  "recipe": "forge/assets/peat.py",
  "seed": 330,
  "options": {

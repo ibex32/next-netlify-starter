@@ -28,8 +28,12 @@
   "matter/timber/charred",
   "matter/timber/oak",
   "matter/timber/shutter",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "form/slab",
+  "part/turned-metal"
  ],
+ "shared": 20,
  "recipe": "forge/assets/ardennes.py",
  "seed": 4,
  "options": {

@@ -58,5 +58,11 @@
    2.86,
    -0.03
   ]
- ]
+ ],
+ "uses": [
+  "form/beam",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100
 }

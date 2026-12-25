@@ -18,8 +18,11 @@
  "uses": [
   "matter/bark/fir",
   "matter/cloth/sack",
-  "matter/cloth/wool"
+  "matter/cloth/wool",
+  "part/cord",
+  "part/turned-smooth"
  ],
+ "shared": 100,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

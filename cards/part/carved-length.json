@@ -1,0 +1,20 @@
+{
+ "id": "part/carved-length",
+ "level": "part",
+ "name": "Carved length",
+ "aka": [
+  "stock",
+  "hull"
+ ],
+ "says": "a shape carved along its length from cross sections: a gunstock, a hull, a haft",
+ "tags": [
+  "timber",
+  "metal"
+ ],
+ "job": "carved length",
+ "call": "from forge.bench.bent import loft;  loft(s, S_, m, k=10, size=0.9, n=4)",
+ "recipe": "forge/bench/bent.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

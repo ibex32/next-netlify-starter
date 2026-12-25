@@ -19,8 +19,11 @@
  "from": "made",
  "uses": [
   "matter/timber/brown",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/yard.py",
  "seed": 239,
  "options": {

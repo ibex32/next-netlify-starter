@@ -1,7 +1,7 @@
 """What armies leave behind, December 1944. For Stand To, never for Aschehafen.
 what=sherman | jeep | chute | canister | grave | marker | helmet | steelhelm | garand | kar | crate | tin | tubes | jerry | wicker | wire | enamel | board | tele | reel | stove | halfshelter | cover | sandbags | kbox | boots | letters | cards | basin | stretcher | plasma | can | pack | bough"""
-from forge.structure import *
-from forge.assets.ardennes import tube,turned,dressed,planks,nz,rubble,shelve,eased,fine,spl,soft,pipe,strap,loft
+from forge.bench import *; from forge.bench.stone import *; from forge.bench.wall import planks; from forge.bench.bent import *; from forge.bench.finish import soot
+from forge.bench.bent import rod as tube,lathed as turned
 ROUND=44
 OL,RU,CA,TI='iron/olive','iron/burnt','cloth/tilt','timber/brown'
 def prism(s,pts,x0,x1,m,size=1.2,skip=(),caps=True):
@@ -18,15 +18,6 @@ def decal(s,c,X,Z,w,cell):
     """a cell of the painted sheet, laid just proud of something. cell: (column, row) from the top"""
     c,X,Z=V3(c),V3(X).normalized(),V3(Z).normalized(); h=w/2 if cell[1]<3 else w/2; u0,v1=cell[0]*.5,1-cell[1]*.25; e=.004
     s.add('paint/signs',[c-X*w/2-Z*h/2,c+X*w/2-Z*h/2,c+X*w/2+Z*h/2,c-X*w/2+Z*h/2],[(0,1,2,3)],[(u0+e,v1-.25+e),(u0+.5-e,v1-.25+e),(u0+.5-e,v1-e),(u0+e,v1-e)],rnd=.5)
-def tyre(s,c,R,w,ax=(1,0,0),m='rubber/tyre',hub=OL,k=16):
-    c,ax=V3(c),V3(ax).normalized(); M_=ax.to_track_quat('Z','Y').to_matrix(); k=36 if s.pc else (20 if s.lod<1.3 else 12) if s.full else 6; pr=[(R*.60,-w*.34),(R*.66,-w*.46),(R*.86,-w*.5),(R*.97,-w*.36),(R,0),(R*.97,w*.36),(R*.86,w*.5),(R*.66,w*.46),(R*.60,w*.34)]; hb=[(R*.61,-w*.30),(R*.5,-w*.12),(R*.22,-w*.10),(R*.20,-w*.26),(0,-w*.28)]
-    if not s.pc: pr=[pr[0],pr[2],pr[4],pr[6],pr[8]]
-    for P,mt,fl in((pr,m,0),(hb,hub,1),([(a,-z) for a,z in hb],hub,0)):
-        for (r0,z0),(r1,z1) in zip(P,P[1:]):
-            V=[];F=[];U=[]
-            for i in range(k): a=2*math.pi*i/k; V+=[c+M_@V3((math.cos(a)*r0,math.sin(a)*r0,z0)),c+M_@V3((math.cos(a)*r1,math.sin(a)*r1,z1))]
-            for i in range(k): j=(i+1)%k; f=(2*i,2*j,2*j+1,2*i+1); F.append(f[::-1] if fl else f); u=[(i*R*.4,z0),((i+1)*R*.4,z0),((i+1)*R*.4,z1+abs(r1-r0)),(i*R*.4,z1+abs(r1-r0))]; U+=u[::-1] if fl else u
-            s.add(mt,V,F,U,rnd=.4)
 def _sherman(s,**o):
     """burnt out: one track off, hatches open, gun drooping"""
     m='iron/olive' ; b=RU; X=.98
@@ -68,10 +59,6 @@ def _sherman(s,**o):
     if s.full:
         [tube(s,(x,1.9+i*.0,2.0),(x+.9,1.95,2.0),.13,CA,8,.12) for i,x in enumerate((-1.0,.05))]; s.block((.95,1.2,1.97),.5,.7,.22,m=TI,size=1,rough=.01,k=1); [s.block((-1.0+.18*i,2.72,1.42),.15,.13,.42,m=m,size=1,rough=.004,k=1) for i in range(3)]; tube(s,(-1.05,-.9,1.92),(-1.05,1.0,1.92),.03,TI,5); s.beam((-1.2,-.6,1.89),(-1.2,.7,1.89),.05,.05,TI)
         for y,z in((-.7,1.62),(.15,1.38)): turned(s,[(.085,0),(.05,.012),(0,.002)],(0,0,0),'glass/dark',8) if 0 else tube(s,(1.30,y,z),(1.326,y,z),.062,'glass/dark',8)
-def soot(s,m,spots,k=.9,dirt=1.1):
-    """burnt black round the hatches, muddy below"""
-    G=s.g.get(m); 
-    if G: G['D']=[min(1,max(0,.28+.5*nz(v[0]*1.1,v[1]*1.1,v[2]*1.4)+sum(k*max(0,1-(V3(v)-V3(c)).length/r) for c,r in spots)+max(0,dirt-v[2])*.35)) for v in G['V']]
 def _jeep(s,**o):
     """a jeep that met a mine: front wheel gone, screen flat, bonnet up a little"""
     m=OL; W=.60
@@ -116,23 +103,6 @@ def _enamel(s,cell=0,**o): s.beam((0,0,-.4),(0.05,.0,2.25),.075,.075,'timber/wea
 def _board(s,c=0,r=1,**o): [s.beam((x,0,-.35),(x*1.02,.02,1.22),.05,.04,TI,ch=0) for x in(-.30,.30)]; [s.beam((-.46,-.03,.86+.155*i),(.46,-.03,.86+.155*i),.15,.018,TI,up=(0,-1,0),ch=0) for i in range(3)]; decal(s,(0,-.042,1.015),(1,0,.02),(0,0,1),.90,(int(c),int(r)))
 def shoe(u,v):
     a=u*6.283; k=min(1,max(0,(v-.16)/.30)); k=k*k*(3-2*k); L=.142*(1-k)+.057*k; y=-.02*(1-k)+.050*k; toe=max(0,-math.sin(a))*(1-k); wr=.004*math.sin(v*38)*k; return V3((math.cos(a)*(.049-.006*k+wr),y+math.sin(a)*(L+wr),.022+.235*v*(1-.34*toe*min(1,v*6))))
-def spun(s,prof,m,k,ov=(1,1),c=(0,0,0),n=3,size=.5,inner=None,thick=.004,crease=()):
-    """turned from a smooth outline. inner: line it with this. crease: heights at which the outline has a real corner"""
-    c=V3(c); P=[]; run=[]
-    for i,p in enumerate(prof):
-        run.append(p)
-        if i in crease or i==len(prof)-1:
-            P+=spl(run,n if s.pc else 1)[(1 if P else 0):]; run=[p]
-    k=fine(s,k); 
-    for sg,mt in((1,m),(-1,inner)):
-        if not mt: continue
-        V=[];F=[];U=[]; run_=0; L=len(P)
-        for i,(r,z) in enumerate(P):
-            q=max(0,r-(thick if sg<0 else 0)); run_+=math.dist(P[i],P[i-1]) if i else 0; V+=[c+V3((math.cos(6.2832*j/k)*q*ov[0],math.sin(6.2832*j/k)*q*ov[1],z-(thick if sg<0 and r<.8*max(a for a,_ in P) else 0))) for j in range(k)]
-            if i:
-                a=run_-math.dist(P[i],P[i-1]); Rm=max(x for x,_ in P)
-                for j in range(k): e=(j+1)%k; f=((i-1)*k+j,(i-1)*k+e,i*k+e,i*k+j); u=[(j*6.28*Rm/k/size,a/size),((j+1)*6.28*Rm/k/size,a/size),((j+1)*6.28*Rm/k/size,run_/size),(j*6.28*Rm/k/size,run_/size)]; F.append(f if sg>0 else f[::-1]); U+=u if sg>0 else u[::-1]
-        s.add(mt,V,F,U,rnd=.45)
 def _canister(s,**o):
     """a padded roll of canvas, strapped, with a cap at each end"""
     k,n=(30,34) if s.pc else (30,34) if s.t=='hit' else (14,8)

@@ -18,8 +18,11 @@
  "from": "made",
  "uses": [
   "matter/bark/oak",
-  "matter/timber/brown"
+  "matter/timber/brown",
+  "part/log",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 409,
  "options": {

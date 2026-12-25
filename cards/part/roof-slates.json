@@ -1,0 +1,20 @@
+{
+ "id": "part/roof-slates",
+ "level": "part",
+ "name": "Slates",
+ "aka": [
+  "slating",
+  "tiles"
+ ],
+ "says": "slates laid one at a time on any slope, half over the one below, a few slipped, with holes where they have gone",
+ "tags": [
+  "roof",
+  "slate"
+ ],
+ "job": "slates on any slope",
+ "call": "from forge.bench.roof import slated;  slated(s, surf, U0, U1, V0, V1, keep, exp=0.21, w=0.27, L=0.4, m='roof/slate-one', seed=0, back=False)",
+ "recipe": "forge/bench/roof.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

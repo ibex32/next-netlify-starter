@@ -15,8 +15,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/iron/forged"
+  "matter/iron/forged",
+  "part/rod"
  ],
+ "shared": 1,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

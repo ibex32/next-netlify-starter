@@ -1,6 +1,6 @@
 """The inside of a house, seen from inside: floor, walls, beams, a window or two, a door and a hearth. Empty on purpose: dress.js fills it.
 It writes room into asset.json: where the door, windows and fire are, how high the beams hang, so the set designer knows the space."""
-from forge.structure import *; from forge.assets.house import wall,window,reveal,door,cut,WALLS,STONE
+from forge.structure import *; from forge.bench.wall import wall,window,reveal,door,cut,WALLS,STONE
 pick=lambda r,a:a[int(r.random()*len(a))%len(a)]; u=lambda r,a,b,q=2:round(float(a+(b-a)*r.random()),q)
 def life(r,size=None):
     K=pick(r,['hut','cottage','cottage','hall','chamber','workshop']); W,D,H={'hut':((3.2,3.9),(3.6,4.4),(1.95,2.1)),'cottage':((3.8,4.8),(4.4,5.6),(2.05,2.3)),'hall':((5.0,6.0),(6.0,7.4),(2.6,3.0)),'chamber':((3.4,4.2),(3.6,4.6),(2.1,2.35)),'workshop':((4.2,5.2),(4.8,6.0),(2.3,2.6))}[K]
@@ -54,7 +54,7 @@ def build(s,kind='cottage',W=4.4,D=5.,H=2.2,floor='boards',wall1='daub',low='non
     for a,b in zip(cs,cs[1:]): w=b-a-.010; g=P((a+b)/2,.004,(dep+.38)/2); X=abs(dx.x)>.5; s.slab(g,w if X else dep+.38,dep+.38 if X else w,.07,m='stone/face-dark' if s.full else 'stone/laid',tip=.012,worn=.010)
     # ash, embers and logs
     lx=lambda x,z,d:P(x,z,d); face('ground/ash',lambda i,j:P((i-.5)*hw*.72,.045+.05*math.sin(math.pi*i)*math.sin(math.pi*j)+.01*N(i*4,j*4),.19+(dep-.22)*j),16,9,.8)
-    from forge.assets.yard import log
+    from forge.bench.growth import log
     for i in range(4 if s.t!='far' else 2): a=s.p.random(5); y=.10+.05*(i>1); log(s,lx(-.30+.12*a[0],y,.28+.10*(i%2)+.03*a[1]),lx(.30-.1*a[2],y+.05*(a[3]-.4),.27+.11*((i+1)%2)+.03*a[4]),.042+.018*a[1],s.r.random()*3,9 if s.pc else 5,bark='timber/charred')
     c=P(0,.16,.35); s.flame(c,.34); s.hook(P(0,hh+.16,.37)); s.top(*[v for v in (min(P(-ho,0,dep-.10).x,P(ho,0,dep+.04).x),max(P(-ho,0,dep-.10).x,P(ho,0,dep+.04).x),min(P(-ho,0,dep-.10).y,P(ho,0,dep+.04).y),max(P(-ho,0,dep-.10).y,P(ho,0,dep+.04).y))],mant+.042,'mantel')
     v=lambda p:[round(p.x,3),round(p.z,3),round(-p.y,3)]; Wx=dict(front=(0,-1),back=(0,1),left=(1,0),right=(-1,0))      # three.js way: which way each wall faces, (x,z)

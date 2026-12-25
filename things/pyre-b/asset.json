@@ -63,5 +63,14 @@
   "timber/weathered"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/bent-length",
+  "part/swept-rings",
+  "part/turned",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 20
 }

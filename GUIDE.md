@@ -5,6 +5,8 @@ For any chat building a story or a game for Matt. Read this first, then use what
 
 ## One front door
 
+**Making something? Read `forge/PYRAMID.md` first.**
+
 `./setup.sh` once, then `python3 forge.py` lists every tool: find, plan, family, alike, make, bring, matter, master, night, stills, check, save. Tools are in the search too: `forge.py find "make several different ones"`.
 
 **Any chat that makes something reusable puts it back here**: tool in `forge/`, listed in `forge/tools.json`; browser code beside `kit.js`; assets through `make` or `bring`. Then `check` and `save`.
@@ -30,11 +32,11 @@ For any chat building a story or a game for Matt. Read this first, then use what
 - Lit windows show a room with depth. No setting needed.
 
 ## Depth: nothing is a picture on a box
-Matt, 25 December: stone, timber and daub have depth, and that has to be solved low in the pyramid. Two layers now do it, so everything above gets it for nothing.
+Matt, 25 December: stone, timber and daub have depth, and that has to be solved low in the pyramid. Matter and form do it, so everything above gets it for nothing.
 
 - **Matter.** The blue of each `_orm` picture is the height of every point, and `relief` in `kit.json` says how deep that goes in metres. `python3 forge/relief.py` works it out for a new material. `world.js` uses it to make the surface shift, hide what is behind it and shadow itself. `openWorld(..., { steps: 8 })` for a phone, 14 for a PC, 0 for off.
 - **Form** (`forge/form.py`), between matter and part. In a recipe use `s.beam` (hewn, waney, tool-marked), `s.masonry` with `s.path` (stones laid one by one round corners), `s.slab`, `s.flags`. Never wrap a wall picture round a block. Beams want a jointless wood: `timber/oak` and its colours. Set `s.fine = True` for things seen at arm's length.
-- After changing a low layer: `python3 forge/again.py all` builds everything above it again, or name the recipes.
+- After changing a low layer: `python3 forge/again.py --uses part/<id>` (or `form/<id>`) builds what stands on it again, `all` builds everything, or name the recipes.
 
 ## Houses you can walk into
 `street.html` is the example: a lane at night, light enough for a phone, where every door opens.
@@ -93,12 +95,9 @@ Matt, 25 December: whatever the engine, the collision has to be good enough that
 
 ## The idea
 
-Four layers, in this order:
+Seven layers, each made from the one below: matter, finish, form, part, asset, scene, light. **`forge/PYRAMID.md` is the one description of them.** Read it before making anything.
 
-1. **Matter.** Timber, stone, iron. Each one has several looks (tarred oak, bare oak) and its own sounds (tap, hit, brush, scrape, footstep). Looks and sounds belong to the matter, not to the object.
-2. **Shape.** A thing is a shape whose parts are each given a matter.
-3. **Weather.** Wet, snow and ash lie over whatever is underneath. One setting for the whole scene.
-4. **Light.** Sky, sun or moon, reflections, fog and exposure, changed together.
+In a page, looks and sounds belong to the matter and not to the object, weather (wet, snow, ash) lies over whatever is underneath, and sky, sun, fog and exposure change together.
 
 **Every asset has a voice.** `sounds/voices.json` says what each one does (a jug: tapped, put down, broken; a door: opened, shut, latch, knocked) and which recording does it. In a page:
 
@@ -157,22 +156,14 @@ kit.ears(camera); rig.step(seconds);                   // every frame
 
 ## The forge: how new things get made
 
-The library is a pyramid. Each level is built from the one below, and every item has a card in `cards/`.
-
-| Level | What it is | Example |
-|---|---|---|
-| Matter | A scanned surface and its sounds | black timber, oak bark |
-| Finish | Matter plus what has happened to it | chipped army paint over steel |
-| Part | A piece that goes into bigger things | wheel, seat, shovel |
-| Asset | A finished thing | field car, fen house |
-| Scene | A place | `village.html` |
+The layers and their rules are in `forge/PYRAMID.md`. Every matter, finish, form, part and asset has a card in `cards/`, so search finds all of them. `python3 forge.py parts` lists what is on the bench.
 
 **Asked for something new:**
 
 1. List what it needs. `python3 forge/find.py --plan needs.json` says *have*, *fetch* or *make* for each.
 2. Search by meaning (`find.py "something to dig with"`) and by picture (`--look`). Labels lie: the best word match for khaki canvas was highlighter yellow.
 3. Two shelves are indexed: ours, and 5,143 free (CC0) items on Poly Haven and ambientCG. Fetch one with `forge/bring.py`.
-4. Make only the gap, and add it to the library with a card.
+4. Make only the gap, in the lowest layer it belongs to. A missing part goes on the bench (`forge/bench/`) before the asset that needs it.
 5. Look at it. `forge/picture.py` takes its picture. `forge/trial.html` stands it on real ground at walking height (`forge.py stills "forge/trial.html?put=..."`).
 
 **Three ways to make a thing**
@@ -193,7 +184,7 @@ The library is a pyramid. Each level is built from the one below, and every item
 
 For a story where you sit still, light can be baked in too (`step.py --light`): the path-traced look at almost no cost. For a game with moving light, don't.
 
-**Borrow before building.** `forge/assets/wright.py` has bent and turned pieces, cartwheels, barrels, sacks, crates, bales and loose rocks. `pyre.py` has split cordwood, dressed blocks and heaps. `peat.py` has rough bricks laid any way.
+**Borrow before building.** The bench has walls, wheels, roofs, windows, barrels, sacks, bent and turned pieces, limbs and more: `python3 forge.py parts wheel`. A recipe never imports from another recipe.
 
 **Decisions and decoration use separate dice.** In a recipe, anything that changes *what is there* comes from `s.p`, asked in the same order in every version. Otherwise the hit shape's chimney ends up on the other side of the house. It did.
 

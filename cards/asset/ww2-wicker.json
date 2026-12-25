@@ -17,8 +17,11 @@
  "uses": [
   "matter/cloth/sack",
   "matter/roof/thatch",
-  "matter/timber/brown"
+  "matter/timber/brown",
+  "part/cord",
+  "part/rod"
  ],
+ "shared": 31,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

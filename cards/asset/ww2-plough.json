@@ -17,8 +17,10 @@
  "uses": [
   "matter/iron/rust",
   "matter/timber/oak",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam"
  ],
+ "shared": 77,
  "recipe": "forge/assets/ardennes.py",
  "seed": 1,
  "options": {

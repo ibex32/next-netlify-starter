@@ -1,0 +1,20 @@
+{
+ "id": "part/log",
+ "level": "part",
+ "name": "Cut log",
+ "aka": [
+  "firewood",
+  "pole"
+ ],
+ "says": "a length of cut log with bark and clean ends",
+ "tags": [
+  "timber",
+  "bark"
+ ],
+ "job": "cut log",
+ "call": "from forge.bench.growth import log;  log(s, a, b, R, sd, k, bark='bark/oak')",
+ "recipe": "forge/bench/growth.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

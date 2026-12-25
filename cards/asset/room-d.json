@@ -31,8 +31,18 @@
   "matter/timber/oak-brown",
   "matter/timber/oak-worn",
   "matter/timber/weathered",
-  "matter/timber/worn"
+  "matter/timber/worn",
+  "form/beam",
+  "form/slab",
+  "form/stonework",
+  "part/door",
+  "part/log",
+  "part/reveal",
+  "part/wall-timber",
+  "part/window",
+  "finish/damp"
  ],
+ "shared": 99,
  "recipe": "forge/assets/room.py",
  "seed": 475,
  "options": {

@@ -1,0 +1,15 @@
+{
+ "id": "finish/damp",
+ "level": "finish",
+ "name": "Damp",
+ "aka": [],
+ "says": "damp and dirt rising from the ground or running off an edge",
+ "tags": [
+  "wear"
+ ],
+ "call": "damp=0 to 1 on anything laid",
+ "recipe": "forge/structure.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

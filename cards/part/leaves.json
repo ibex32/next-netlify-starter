@@ -1,0 +1,19 @@
+{
+ "id": "part/leaves",
+ "level": "part",
+ "name": "Leaves on twigs",
+ "aka": [
+  "foliage"
+ ],
+ "says": "sprays of leaves hung along twigs",
+ "tags": [
+  "tree",
+  "leaf"
+ ],
+ "job": "leaves on twigs",
+ "call": "from forge.bench.growth import leaves;  leaves(s, tw, seed, m, full)",
+ "recipe": "forge/bench/growth.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

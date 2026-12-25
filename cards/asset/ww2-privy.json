@@ -18,8 +18,15 @@
  "uses": [
   "matter/roof/slate-one",
   "matter/timber/oak",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam",
+  "part/boards-battened",
+  "part/roof-slates",
+  "part/roof-slates-broken",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/ardennes.py",
  "seed": 2,
  "options": {

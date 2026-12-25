@@ -54,5 +54,14 @@
   "stone/sooted"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/leaf-spray",
+  "part/bent-length",
+  "part/swept-rings",
+  "part/turf",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 88
 }

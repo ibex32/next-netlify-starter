@@ -19,8 +19,10 @@
  "from": "made",
  "uses": [
   "matter/cloth/burlap",
-  "matter/rope/hemp"
+  "matter/rope/hemp",
+  "form/cloth"
  ],
+ "shared": 97,
  "recipe": "forge/assets/furniture.py",
  "seed": 451,
  "options": {

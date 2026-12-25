@@ -22,8 +22,12 @@
   "matter/mud/peat",
   "matter/straw/loose",
   "matter/straw/rotten",
-  "matter/timber/oak-worn"
+  "matter/timber/oak-worn",
+  "form/beam",
+  "part/straw-loose",
+  "finish/damp"
  ],
+ "shared": 100,
  "recipe": "forge/assets/midden.py",
  "seed": 2,
  "options": {

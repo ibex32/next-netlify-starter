@@ -48,5 +48,10 @@
   "glass/lit"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/cord",
+  "part/turned-smooth"
+ ],
+ "shared": 100
 }

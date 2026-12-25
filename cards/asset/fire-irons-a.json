@@ -18,8 +18,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/iron/forged"
+  "matter/iron/forged",
+  "form/beam"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 432,
  "options": {

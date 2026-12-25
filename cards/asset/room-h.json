@@ -28,8 +28,19 @@
   "matter/stone/sooted",
   "matter/timber/brown",
   "matter/timber/charred",
-  "matter/timber/oak-brown"
+  "matter/timber/oak-brown",
+  "form/beam",
+  "form/flagstones",
+  "form/slab",
+  "form/stonework",
+  "part/door",
+  "part/log",
+  "part/reveal",
+  "part/wall-timber",
+  "part/window",
+  "finish/damp"
  ],
+ "shared": 98,
  "recipe": "forge/assets/room.py",
  "seed": 503,
  "options": {

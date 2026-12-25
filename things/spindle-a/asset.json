@@ -51,5 +51,10 @@
   "timber/brown"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "form/turned"
+ ],
+ "shared": 12
 }

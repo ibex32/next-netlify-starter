@@ -1,0 +1,18 @@
+{
+ "id": "part/stone-dressed",
+ "level": "part",
+ "name": "Dressed stone",
+ "aka": [
+  "ashlar"
+ ],
+ "says": "a squared stone laid at any angle",
+ "tags": [
+  "stone"
+ ],
+ "job": "dressed stone in any position",
+ "call": "from forge.bench.stone import dressed;  dressed(s, c, X, Y, Z, w, h, d, m='stone/hewn', size=2.5)",
+ "recipe": "forge/bench/stone.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

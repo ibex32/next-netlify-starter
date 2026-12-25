@@ -20,8 +20,11 @@
   "matter/cloth/sack",
   "matter/cloth/sail",
   "matter/rope/hemp",
-  "matter/timber/silver"
+  "matter/timber/silver",
+  "form/beam",
+  "finish/damp"
  ],
+ "shared": 17,
  "recipe": "forge/assets/yard.py",
  "seed": 251,
  "options": {

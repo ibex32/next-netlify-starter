@@ -57,5 +57,14 @@
   "stone/hewn"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/bent-length",
+  "part/rock",
+  "part/swept-rings",
+  "part/turf",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 16
 }

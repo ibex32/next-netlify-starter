@@ -19,8 +19,10 @@
  "from": "made",
  "uses": [
   "matter/cloth/flax",
-  "matter/food/crust"
+  "matter/food/crust",
+  "form/turned"
  ],
+ "shared": 76,
  "recipe": "forge/assets/furniture.py",
  "seed": 428,
  "options": {

@@ -17,6 +17,7 @@
  "uses": [
   "matter/stone/hewn"
  ],
+ "shared": 0,
  "recipe": "forge/assets/ardennes.py",
  "seed": 1,
  "options": {

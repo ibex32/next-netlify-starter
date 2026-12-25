@@ -26,8 +26,12 @@
  "uses": [
   "matter/leaf/sedge",
   "matter/leaf/sedge-dry",
-  "matter/roof/thatch"
+  "matter/roof/thatch",
+  "form/leaf-spray",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": 0,
  "recipe": "forge/assets/reed-bed.py",
  "seed": 14,
  "options": {

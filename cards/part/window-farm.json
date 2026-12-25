@@ -1,0 +1,19 @@
+{
+ "id": "part/window-farm",
+ "level": "part",
+ "name": "Farm window",
+ "aka": [
+  "shutters"
+ ],
+ "says": "a 19th to 20th century casement in a dressed stone surround with painted shutters",
+ "tags": [
+  "window",
+  "farm"
+ ],
+ "job": "stone-framed farm window",
+ "call": "from forge.bench.wall import farmwin;  farmwin(s, P, x0, x1, z0, z1, out, dx, mode, rm=0)",
+ "recipe": "forge/bench/wall.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

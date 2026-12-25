@@ -22,8 +22,11 @@
   "matter/cloth/burlap",
   "matter/cloth/homespun",
   "matter/cloth/woad",
-  "matter/timber/brown"
+  "matter/timber/brown",
+  "form/beam",
+  "form/cloth"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 384,
  "options": {

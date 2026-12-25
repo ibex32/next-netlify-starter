@@ -18,8 +18,10 @@
   "matter/cloth/waxed",
   "matter/iron/forged",
   "matter/iron/steel",
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam"
  ],
+ "shared": 26,
  "recipe": "forge/assets/ardennes.py",
  "seed": 1,
  "options": {

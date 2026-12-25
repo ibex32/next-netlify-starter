@@ -1,0 +1,21 @@
+{
+ "id": "part/cushion",
+ "level": "part",
+ "name": "Stuffed or pressed box",
+ "aka": [
+  "pad",
+  "pack",
+  "tin"
+ ],
+ "says": "a box with rounded edges and sides that belly: a pack, a seat, pressed tin",
+ "tags": [
+  "cloth",
+  "metal"
+ ],
+ "job": "stuffed or pressed box",
+ "call": "from forge.bench.bent import soft;  soft(s, c, w, d, h, m, r=0.03, puff=0.0, lump=0.0, size=0.8, n=None, turn=0, tip=0, lean=0, rnd=0.45)",
+ "recipe": "forge/bench/bent.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

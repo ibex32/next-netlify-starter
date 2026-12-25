@@ -22,8 +22,11 @@
   "matter/cloth/madder",
   "matter/straw/loose",
   "matter/timber/brown",
-  "matter/timber/oak-brown"
+  "matter/timber/oak-brown",
+  "form/beam",
+  "form/cloth"
  ],
+ "shared": 75,
  "recipe": "forge/assets/furniture.py",
  "seed": 381,
  "options": {

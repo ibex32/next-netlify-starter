@@ -1,0 +1,20 @@
+{
+ "id": "part/webbing",
+ "level": "part",
+ "name": "Webbing strap",
+ "aka": [
+  "belt",
+  "sling"
+ ],
+ "says": "a flat strap following a curve",
+ "tags": [
+  "cloth",
+  "leather"
+ ],
+ "job": "webbing strap",
+ "call": "from forge.bench.bent import strap;  strap(s, P, w, m='cloth/cord', t=0.004, out=(0, 0, 1), n=6)",
+ "recipe": "forge/bench/bent.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "part/cord",
+ "level": "part",
+ "name": "Wire or cord",
+ "aka": [
+  "cable",
+  "rope",
+  "handle"
+ ],
+ "says": "wire, cord or a thin rod along a curve through a few points",
+ "tags": [
+  "wire",
+  "rope",
+  "metal"
+ ],
+ "job": "wire or cord along a curve",
+ "call": "from forge.bench.bent import pipe;  pipe(s, P, R, m, k=6, n=4, size=0.3, ends=True)",
+ "recipe": "forge/bench/bent.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

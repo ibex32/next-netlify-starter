@@ -51,5 +51,7 @@
   "cloth/madder"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [],
+ "shared": 0
 }

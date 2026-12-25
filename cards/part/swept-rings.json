@@ -1,0 +1,16 @@
+{
+ "id": "part/swept-rings",
+ "level": "part",
+ "name": "Skin over rings",
+ "aka": [],
+ "says": "a skin drawn over a row of rings, for any bent or swelling length",
+ "tags": [
+  "shape"
+ ],
+ "job": "skin over rings",
+ "call": "from forge.bench.wright import sweep;  sweep(s, m, R, ends=True, loop=False, moss=0, damp=0, rnd=None)",
+ "recipe": "forge/bench/wright.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

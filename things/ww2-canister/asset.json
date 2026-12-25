@@ -46,5 +46,10 @@
   "cloth/tilt"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/cord"
+ ],
+ "shared": 17
 }

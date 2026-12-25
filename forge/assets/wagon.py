@@ -2,7 +2,7 @@
 kind = tilt (cloth on), bare (cloth off and stowed, load showing), lashed (no hoops, a sheet roped down over a heaped load), boarded (a plank box with a barred hatch, for the bad roads) or wreck (a wheel gone, the cloth torn, the load on the ground).
 axles=1 makes a cart with high wheels, tipped forward onto its shafts. pole = down, prop, off or shafts.
 Wheels stand 1.40 m apart, to fit the ruts in land.track. It faces +z, pole forward."""
-from forge.assets.wright import *
+from forge.bench import *; from forge.bench.wright import *
 pick=lambda r,a:a[int(r.random()*len(a))%len(a)]; u=lambda r,a,b,q=2:round(float(a+(b-a)*r.random()),q)
 G=.70                                     # half the distance between the wheels
 def life(r,kind=None):

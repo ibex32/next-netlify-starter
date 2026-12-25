@@ -1,0 +1,20 @@
+{
+ "id": "part/iron-strap",
+ "level": "part",
+ "name": "Iron strap",
+ "aka": [
+  "hinge",
+  "band"
+ ],
+ "says": "a flat iron strap: a hinge, a band, a brace",
+ "tags": [
+  "iron",
+  "door"
+ ],
+ "job": "iron strap",
+ "call": "from forge.bench.wall import iron;  iron(s, a, b, out, w, t)",
+ "recipe": "forge/bench/wall.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

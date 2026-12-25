@@ -20,8 +20,11 @@
   "matter/iron/forged",
   "matter/iron/olive",
   "matter/mud/churned",
-  "matter/timber/walnut"
+  "matter/timber/walnut",
+  "part/turned-smooth",
+  "part/webbing"
  ],
+ "shared": 36,
  "recipe": "forge/assets/war44.py",
  "seed": 1,
  "options": {

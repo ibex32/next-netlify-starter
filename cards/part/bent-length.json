@@ -1,0 +1,22 @@
+{
+ "id": "part/bent-length",
+ "level": "part",
+ "name": "Bent length",
+ "aka": [
+  "hoop",
+  "rim",
+  "rail"
+ ],
+ "says": "a length of any cross section bent along a path: a hoop, a shaft, a felloe, a rope",
+ "tags": [
+  "timber",
+  "iron",
+  "rope"
+ ],
+ "job": "bent length of any section",
+ "call": "from forge.bench.wright import tube;  tube(s, m, P, sec, up=(0, 0, 1), loop=False, scale=None, **k)",
+ "recipe": "forge/bench/wright.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

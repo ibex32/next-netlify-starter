@@ -1,7 +1,7 @@
 """Cut peat put up to dry. Hearth fuel for the fen and for Moorrand, whose cutters dig it. Never beside a pyre: ash-burner doctrine forbids burning the dead with it.
 kind = wall (a long stack, the turves leaning one way then the other, course by course), rick (a round one), feet (fresh turves stood in little huts on the ground) or tip (a loose heap by a door).
 cap = thatch, boards, sods or none. used = how much of one end has gone on the fire."""
-from forge.assets.wright import *
+from forge.bench import *; from forge.bench.wright import *; from forge.bench.growth import turf
 pick=lambda r,a:a[int(r.random()*len(a))%len(a)]; u=lambda r,a,b,q=2:round(float(a+(b-a)*r.random()),q); PT='mud/turf'; SIZE.update({PT:1.,'roof/thatch':5.,'ground/forest':2.35})
 TL,TW,TH=.30,.135,.105                    # a dried turf, long, wide and thick
 def life(r,kind=None):
@@ -19,19 +19,6 @@ def build(s,kind='wall',L=2.8,W=.95,H=1.15,cap='thatch',used=0,lean=.04,loose=.5
     if kind!='feet': scatter(s,L if kind=='wall' else W*1.7,W if kind=='wall' else W*1.7,int(3+9*loose))
     if tool and kind in('wall','rick'): spade(s,(-L*.18 if kind=='wall' else 0),(W/2 if kind=='wall' else W*.87)+(.17 if cap!='none' else 0),H)      # clear of the eaves
     if kind in('wall','rick'): z=max(.6,H); s.warp(lambda p:V3((p.x+.03*math.sin(p.z*1.7+s.off)*max(0,p.z),p.y+lean*max(0,p.z)**1.3/z**.3,p.z)))
-def turf(s,c,X,Y,Z,l=TL,w=TW,h=TH,rnd=None,damp=0,moss=0,seed=None,m=PT,rough=.013):
-    """one turf: X runs along it, Y across, Z through. Spade-cut faces, crumbled corners, shrunk unevenly as it dried"""
-    c=V3(c); sd=V3((s.r.random()*60 if seed is None else seed,0,0)); n=3 if s.pc else 1; g=[-1,-.72,.72,1] if s.pc else [-1,1]; rnd=s.r.random() if rnd is None else rnd; V=[];F=[];U=[]; o=s.r.random(2)
-    def pt(p):
-        e=sum(abs(a)>.99 for a in p); q=V3((p[0]*l/2,p[1]*w/2,p[2]*h/2))*(1-(.10 if e==3 else .045 if e==2 else 0)) if s.pc else V3((p[0]*l/2,p[1]*w/2,p[2]*h/2))*.97; q+=(noise.noise_vector(q*(9 if m==PT else 5)+sd)*rough if s.pc else V3()); q.z+=.012*math.cos(p[0]*1.6)*(1 if s.full else 0); return c+X*q.x+Y*q.y+Z*q.z
-    for ax in range(3):
-        for sg in(-1,1):
-            b=len(V); D=(l,w,h); a1,a2=(ax+1)%3,(ax+2)%3
-            for j in g:
-                for i in g: p=[0,0,0]; p[ax]=sg; p[a1]=i*sg; p[a2]=j; V.append(pt(p))
-            for j in range(n):
-                for i in range(n): f=(b+j*(n+1)+i,b+j*(n+1)+i+1,b+(j+1)*(n+1)+i+1,b+(j+1)*(n+1)+i); F.append(f); U+=[(o[0]+g[(k-b)%(n+1)]*D[a1]/2+ax*.3,o[1]+g[(k-b)//(n+1)]*D[a2]/2) if a1==0 or a2!=0 else (o[0]+g[(k-b)//(n+1)]*D[a2]/2+ax*.3,o[1]+g[(k-b)%(n+1)]*D[a1]/2) for k in f]
-    s.add(m,V,F,[(x/SIZE[m],y/SIZE[m]) for x,y in U],rnd,damp=damp,moss=moss)
 def track(L,r):
     """round a stadium: two straights and two half circles. gives length and a function to a point, the way along and the way out"""
     P=2*L+2*math.pi*r

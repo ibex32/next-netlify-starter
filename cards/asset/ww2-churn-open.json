@@ -15,8 +15,11 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/iron/steel"
+  "matter/iron/steel",
+  "form/beam",
+  "part/turned-metal"
  ],
+ "shared": 100,
  "recipe": "forge/assets/ardennes.py",
  "seed": 2,
  "options": {

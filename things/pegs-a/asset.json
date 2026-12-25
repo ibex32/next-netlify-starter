@@ -76,5 +76,10 @@
    -0.01,
    0.09
   ]
- ]
+ ],
+ "uses": [
+  "form/beam",
+  "form/cloth"
+ ],
+ "shared": 100
 }

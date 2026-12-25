@@ -19,8 +19,11 @@
  "uses": [
   "matter/mud/peat",
   "matter/straw/loose",
-  "matter/straw/rotten"
+  "matter/straw/rotten",
+  "part/straw-loose",
+  "finish/damp"
  ],
+ "shared": null,
  "recipe": "forge/assets/midden.py",
  "seed": 5,
  "options": {

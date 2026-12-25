@@ -1,0 +1,20 @@
+{
+ "id": "part/turned",
+ "level": "part",
+ "name": "Turned or coopered piece",
+ "aka": [
+  "lathe",
+  "staves"
+ ],
+ "says": "a round piece off a lathe, or built of staves",
+ "tags": [
+  "timber",
+  "iron"
+ ],
+ "job": "turned or coopered piece",
+ "call": "from forge.bench.wright import turned;  turned(s, m, c, A, prof, k, staves=False, ends=True, damp=0, moss=0)",
+ "recipe": "forge/bench/wright.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

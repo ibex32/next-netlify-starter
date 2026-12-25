@@ -15,8 +15,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/timber/weathered"
+  "matter/timber/weathered",
+  "form/beam"
  ],
+ "shared": 65,
  "recipe": "forge/assets/ardennes.py",
  "seed": 1,
  "options": {

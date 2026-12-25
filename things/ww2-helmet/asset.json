@@ -47,5 +47,10 @@
   "iron/olive"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "part/turned-smooth",
+  "part/webbing"
+ ],
+ "shared": 100
 }

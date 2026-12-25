@@ -18,8 +18,10 @@
  "from": "made",
  "uses": [
   "matter/straw/loose",
-  "matter/timber/oak-worn"
+  "matter/timber/oak-worn",
+  "form/beam"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 355,
  "options": {

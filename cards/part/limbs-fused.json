@@ -1,0 +1,21 @@
+{
+ "id": "part/limbs-fused",
+ "level": "part",
+ "name": "Fused limbs",
+ "aka": [
+  "trunk",
+  "branch",
+  "root"
+ ],
+ "says": "trunk, roots and limbs melted into one skin of bark",
+ "tags": [
+  "tree",
+  "bark"
+ ],
+ "job": "fused limbs",
+ "call": "from forge.bench.growth import fuse;  fuse(s, L, k, seed, vx, want, bark='bark/oak', bv=2.0)",
+ "recipe": "forge/bench/growth.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

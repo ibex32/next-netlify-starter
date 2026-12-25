@@ -24,8 +24,14 @@
  "uses": [
   "matter/ground/forest",
   "matter/leaf/sedge",
-  "matter/mud/turf"
+  "matter/mud/turf",
+  "form/leaf-spray",
+  "part/swept-rings",
+  "part/turf",
+  "finish/moss",
+  "finish/damp"
  ],
+ "shared": null,
  "recipe": "forge/assets/peat.py",
  "seed": 316,
  "options": {

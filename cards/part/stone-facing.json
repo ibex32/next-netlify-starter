@@ -1,0 +1,20 @@
+{
+ "id": "part/stone-facing",
+ "level": "part",
+ "name": "Stone facing",
+ "aka": [
+  "rubble wall",
+  "masonry"
+ ],
+ "says": "stones that stand out of a wall that is already there, in wandering courses set in mortar",
+ "tags": [
+  "stone",
+  "wall"
+ ],
+ "job": "stone facing on a wall",
+ "call": "from forge.bench.stone import coursed;  coursed(s, P, out, W, top, holes=(), keep=None, z0=-0.35, course=(0.1, 0.23), long_=(0.16, 0.52), proud=(0.004, 0.026), gap=0.007, burnt=0, seed=0)",
+ "recipe": "forge/bench/stone.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

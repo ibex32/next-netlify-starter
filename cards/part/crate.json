@@ -1,0 +1,19 @@
+{
+ "id": "part/crate",
+ "level": "part",
+ "name": "Boarded crate",
+ "aka": [
+  "box"
+ ],
+ "says": "a nailed crate of boards with corner battens",
+ "tags": [
+  "timber",
+  "store"
+ ],
+ "job": "boarded crate",
+ "call": "from forge.bench.wright import crate;  crate(s, c, L=0.6, W=0.4, H=0.36, turn=0, m='timber/brown')",
+ "recipe": "forge/bench/wright.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

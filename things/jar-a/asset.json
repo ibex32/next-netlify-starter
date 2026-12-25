@@ -52,5 +52,9 @@
   "timber/worn"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/turned"
+ ],
+ "shared": 100
 }

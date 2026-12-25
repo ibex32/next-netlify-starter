@@ -19,8 +19,11 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/clay/glazed"
+  "matter/clay/glazed",
+  "form/strap",
+  "form/turned"
  ],
+ "shared": 100,
  "recipe": "forge/assets/furniture.py",
  "seed": 434,
  "options": {

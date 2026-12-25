@@ -20,8 +20,10 @@
  "uses": [
   "matter/clay/earthen",
   "matter/food/crust",
-  "matter/rope/hemp"
+  "matter/rope/hemp",
+  "form/beam"
  ],
+ "shared": 8,
  "recipe": "forge/assets/furniture.py",
  "seed": 449,
  "options": {

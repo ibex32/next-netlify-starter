@@ -47,5 +47,14 @@
   "timber/weathered"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/boards-battened",
+  "part/roof-slates",
+  "part/roof-slates-broken",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100
 }

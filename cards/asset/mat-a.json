@@ -18,8 +18,10 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/madder"
+  "matter/cloth/madder",
+  "form/beam"
  ],
+ "shared": 5,
  "recipe": "forge/assets/furniture.py",
  "seed": 388,
  "options": {

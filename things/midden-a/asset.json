@@ -52,5 +52,11 @@
   "timber/oak-worn"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "part/straw-loose",
+  "finish/damp"
+ ],
+ "shared": 100
 }

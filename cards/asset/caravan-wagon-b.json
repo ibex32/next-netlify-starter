@@ -28,8 +28,16 @@
   "matter/rope/hemp",
   "matter/timber/brown",
   "matter/timber/oak-silver",
-  "matter/timber/silver"
+  "matter/timber/silver",
+  "form/beam",
+  "part/barrel",
+  "part/bent-length",
+  "part/swept-rings",
+  "part/turned",
+  "part/wheel-spoked",
+  "finish/damp"
  ],
+ "shared": 73,
  "recipe": "forge/assets/wagon.py",
  "seed": 294,
  "options": {

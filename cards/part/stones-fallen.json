@@ -1,0 +1,20 @@
+{
+ "id": "part/stones-fallen",
+ "level": "part",
+ "name": "Fallen stones",
+ "aka": [
+  "rubble",
+  "debris"
+ ],
+ "says": "stones that have come down and lie where they rolled",
+ "tags": [
+  "stone",
+  "ruin"
+ ],
+ "job": "fallen stones",
+ "call": "from forge.bench.stone import loose;  loose(s, n, cx, cy, rx, ry, big=0.3)",
+ "recipe": "forge/bench/stone.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

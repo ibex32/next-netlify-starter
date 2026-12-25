@@ -50,5 +50,11 @@
   "mud/trench"
  ],
  "lit": [],
- "smoke": []
+ "smoke": [],
+ "uses": [
+  "form/beam",
+  "form/strap",
+  "form/turned"
+ ],
+ "shared": 100
 }
