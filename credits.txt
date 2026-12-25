@@ -57,3 +57,7 @@ Voices
 - German shouts: Thorsten Mueller's Thorsten-Voice, CC0. https://www.thorsten-voice.de
 
 Made here rather than recorded: the ringing in your ears, the push of air from a very near miss, and the note of the officer's whistle.
+
+Ground, bark, walls and plants
+- Poly Haven (CC0): forrest_ground_03, castle_wall_slates, grass_medium_02, dry_branches_medium_01. https://polyhaven.com
+- The Ruddler kit (CC0): fir bark, stony mud. Firs, bare brush, bracken, stumps, signs and fences were made for this game.

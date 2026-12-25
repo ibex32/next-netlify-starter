@@ -11,7 +11,7 @@ const LANES={ // where they come from, and how: [x,z,how wide]
   south:[[6,104,10],[3,82,11],[2,62,10],[4,46,8],[5,34,7],[5,27,5]] };
 const COVER=new Map(), ckey=(x,z)=>(Math.floor(x/8)+40)*100+Math.floor(z/8)+40; let covN=0;
 const addCover=c=>{ if(Math.hypot(c.x,c.z)<17&&!c.own) return; const k=ckey(c.x,c.z); (COVER.get(k)||COVER.set(k,[]).get(k)).push(c); covN++; };
-for(const t of trunks) if(t.r>.12) addCover({x:t.x,z:t.z,r:t.r});
+for(const t of trunks) if(!t.st&&t.r>.12) addCover({x:t.x,z:t.z,r:t.r});
 for(const w of walls){ if(w.hole!==undefined||w.roof||w.h>3.1) continue; const n=Math.max(1,Math.round(w.w*2/1.3)); for(let i=0;i<n;i++) for(const s of [-1,1]){ const a=(i+.5)/n*2-1, x=w.x+w.c*a*w.w+w.s*s*(w.d+.42), z=w.z-w.s*a*w.w+w.c*s*(w.d+.42); addCover({x,z,nx:w.s*s,nz:w.c*s,low:w.h<1.3}); } }
 for(const P of ROADS) for(let i=2;i<P.length-2;i+=2){ const dx=P[i+1][0]-P[i][0],dz=P[i+1][1]-P[i][1],l=Math.hypot(dx,dz); for(const s of [-1,1]) addCover({x:P[i][0]-dz/l*4.3*s,z:P[i][1]+dx/l*4.3*s,open:1}); }
 for(let i=0;i<DRAW.length-1;i++) for(let k=0;k<4;k++){ const t=k/4; addCover({x:lerp(DRAW[i][0],DRAW[i+1][0],t),z:lerp(DRAW[i][1],DRAW[i+1][1],t),open:1}); }
