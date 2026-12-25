@@ -3,7 +3,7 @@ function farm(){ kit('hamlet',43,-108,-.18,{y:hgt(43,-108)-.2,see:260}); const o
   const W=(F,u,v,w,h,d,ra=0,o={})=>{ const [x,z]=on(F,u,v); return addWall(x,z,w,h,d,F[4]+ra,{kind:'stone',...o}); }, H=PI/2, put_=(n,F,u,v,a=0,o={})=>{ const [x,z]=on(F,u,v); return kit(n,x,z,F[4]+a,o); };
   { const F=FARM.barn, y=low(F)+.18; kit('barn',F[0],F[1],F[4],{y}); const e=.28; W(F,0,-4.3+e,5.6,3.2,e); W(F,-5.6+e,0,4.3,4.6,e,H); W(F,5.6-e,-2.6,1.7,2.5,e,H); W(F,5.6-e,1.7,2.6,1.1,e,H); W(F,-3.75,4.3-e,1.85,3.0,e); W(F,3.95,4.3-e,1.65,1.05,e); }
   { const F=FARM.house, y=low(F)+.12; kit('house',F[0],F[1],F[4],{y}); const e=.28; for(const [u,v,w,ra] of [[0,3.5-e,5.8,0],[0,-3.5+e,5.8,0],[-5.8+e,0,3.5,H],[5.8-e,0,3.5,H]]) W(F,u,v,w,4.4,e,ra); W(F,-7.05,-.7,1.25,1.9,1.8,0); }
-  { const F=FARM.sty; kit('pigsty',F[0],F[1],F[4],{y:low(F)+.1}); W(F,0,0,2.2,1.75,1.25); W(F,0,2.2,2.2,.85,.2); }
+  { const F=FARM.sty; let yl=1e9; for(const u of [-2.3,-1,0,1,2.3]) yl=Math.min(yl,hgt(...on(F,u,3.2)),hgt(...on(F,u,2))); globalThis.styY=[low(F),yl]; kit('pigsty',F[0],F[1],F[4],{y:Math.min(low(F)+.1,yl+.42)}); /* its footings go .6 down: keep them in the ground at the downhill corner */ W(F,0,0,2.2,1.75,1.25); W(F,0,2.2,2.2,.85,.2); }
   const Hs=FARM.house, Bn=FARM.barn;
   put_('waggon',Hs,-3.2,9.0,1.9); { const [x,z]=on(Hs,-3.2,9.0); addWall(x,z,1.9,1.3,.8,Hs[4]+1.9+H,{kind:'wood'}); }
   put_('heap',Hs,8.7,4.9,.5,{snow:.62}); { const [x,z]=on(Hs,8.7,4.9); addWall(x,z,1.5,.95,1.2,0,{kind:'earth'}); SITE.heap=[x,hgt(x,z)+1,z]; }
