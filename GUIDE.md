@@ -95,6 +95,17 @@ Four layers, in this order:
 3. **Weather.** Wet, snow and ash lie over whatever is underneath. One setting for the whole scene.
 4. **Light.** Sky, sun or moon, reflections, fog and exposure, changed together.
 
+**Every asset has a voice.** `sounds/voices.json` says what each one does (a jug: tapped, put down, broken; a door: opened, shut, latch, knocked) and which recording does it. In a page:
+
+```js
+import { voices } from './voice.js'; const V = await voices(kit);
+V.of('door-leaf-a');                                  // what it can do
+V.say('door-leaf-a', 'open', { at: point });          // a different take each time
+const quiet = V.live(object, 'fire-pit');             // whatever it does by itself; call quiet() when it goes
+```
+
+A new asset gets a voice by itself when `forge.py check` runs, from its family, or guessed from its matter and marked so. If it does something new, add a line to `soundforge/voices.py`. The check fails on any silent asset, and on a 1940s sound in anything that is not a 1940s thing. `judged` on a playing sound says whether Matt has heard it.
+
 A sound comes from two materials meeting, not one. `kit.strike('iron', 'timber', .8, point)` works out both sides.
 
 ## Start

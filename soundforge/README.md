@@ -41,6 +41,12 @@ A person approves **kinds and recipes**, the machine makes and bins, and a perso
 4. `python3 audition.py <name> <folder>` draws ten at random, plus two hidden checks. Do not redraw to get a nicer sample. Two or more failures among the ten hold the batch.
 5. `sounds/<name>/sounds.json` carries the batch's `status`. Nothing ships in a finished story or game until that says it passed.
 
+**Better than searching by rule: pick by reading.** `batches/things.py` has a `PICK` list, made by an agent reading every candidate's title first, and `MIX` for what nobody has recorded honestly (spade, broom, hand pump, wicker, rifle bolt), made by laying real parts together and called a remix in its title. Run a big batch in two halves: `PART=0` and `PART=1`, then `batch.py join <name>`.
+
+**Two rules learned on the 168 object sounds:** let a blow ring until it has gone (a tight cut and a long fade were throwing away the low end Matt listens for), and bin anything the second judge takes for a fart, a baby, a zip or a camera.
+
+**Voices.** `python3 voices.py` gives every asset a card: what it does, and which shared sound does it, pitched by size. It prints who is silent and what is still missing. `../voice.js` plays them.
+
 Sounds that carry a scene (the gate, the dead) are always heard by Matt. `../flag.js` is the "that broke it" button for games.
 
 **What predicts Matt's ear** (16 pairs, 25 December 2026, so only a lead): closeness to real recordings 81%, no faults 72%, the critic's overall score 50%. Do not rank by the critic's score. Measure again after each batch.
