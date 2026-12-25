@@ -274,6 +274,14 @@
       1
      ],
      "from": "Poly Haven"
+    },
+    "willow": {
+     "name": "Willow bark",
+     "size": [
+      1.0,
+      1.0
+     ],
+     "from": "Poly Haven"
     }
    }
   },
@@ -313,6 +321,15 @@
      "size": [
       2.4,
       2.4
+     ],
+     "cut": true,
+     "from": "made"
+    },
+    "willow": {
+     "name": "Willow leaves",
+     "size": [
+      1.4,
+      1.4
      ],
      "cut": true,
      "from": "made"

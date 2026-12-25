@@ -1,7 +1,8 @@
 """Leaves and needles, laid out as sprays and cut round. Also the fir's bark. Each sheet is four sprays, two by two; every spray grows up from the middle of its bottom edge.
 leaf/fir: 0.95 m sprays, from the needle scans in Poly Haven's fir_tree_01. leaf/oak, leaf/oak-brown: 0.5 m twigs, from ambientCG LeafSet016 and LeafSet012. All CC0.
 leaf/beard: 1.2 m curtains of hanging moss, drawn here strand by strand; it grows from the whole bottom edge, so point it down.
-python3 recipes/leaves.py [fir] [oak] [oak-brown] [beard] [bark]       pictures are fetched into $KIT_DL"""
+leaf/willow: 0.7 m wands of narrow willow leaf, drawn here leaf by leaf.
+python3 recipes/leaves.py [fir] [oak] [oak-brown] [beard] [willow] [bark]       pictures are fetched into $KIT_DL"""
 import os,sys,json,io,math,zipfile,urllib.request,numpy as np,cv2
 from PIL import Image
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; DL=os.environ.get('KIT_DL','/home/claude/dl/models/'); UA={'User-Agent':'RuddlerKit/1.0 (personal project)'}; N=1024
@@ -97,12 +98,44 @@ def beard():
                     e=p[int(r.integers(len(p)//5,len(p)))]; dr=r.normal()*.022*PX; thread(e[0],e[1],.05+.16*r.random(),lambda t,dr=dr:dr*t**.6,1,g*(.9+.4*r.random()),.8)
         s=Sheet(); s.c=np.clip(c,0,1); s.a=np.clip(a*1.15,0,1); S.append(s)
     save(S,'beard')
+def blade(s,P,W,col,back=.0,rib=1.25,shade=.35,twist=0.,vary=None,ss=3):
+    """one narrow leaf, drawn: P its middle line in pixels, W its half width at each point. The two halves catch the light differently, with a pale rib between. twist: how far the light side changes over along it"""
+    P=np.asarray(P,float); W=np.asarray(W,float); d=np.gradient(P,axis=0); d/=np.maximum(np.linalg.norm(d,axis=1,keepdims=True),1e-6); q=np.stack([-d[:,1],d[:,0]],1); A,B=P+q*W[:,None],P-q*W[:,None]; lo=np.floor(np.minimum(A.min(0),B.min(0))-6).astype(int); hi=np.ceil(np.maximum(A.max(0),B.max(0))+7).astype(int); lo=np.maximum(lo,0); hi=np.minimum(hi,N)
+    if (hi-lo).min()<2: return
+    w,h=(hi-lo)*ss; f=lambda X:np.round((X-lo)*ss*16).astype(np.int32); tone=np.zeros((h,w),np.float32); m=np.zeros((h,w),np.uint8); n=len(P)
+    for i in range(n-1):
+        t=i/(n-1); k=1+(.17 if vary is None else vary)*math.sin(twist*t*6.28+1.2); 
+        for E,g in((A,k),(B,2-k)): c=f(np.array([P[i],P[i+1],E[i+1],E[i]])); cv2.fillConvexPoly(tone,c,float(g*(.86+.22*t)),cv2.LINE_8,4); cv2.fillConvexPoly(m,c,255,cv2.LINE_8,4); cv2.polylines(m,[c],True,255,1,cv2.LINE_8,4); tone[(m>0)&(tone==0)]=g*(.86+.22*t)
+    if rib>1: cv2.polylines(tone,[f(P[:max(2,int(n*.9))])],False,float(rib),max(1,int(ss*.6)),cv2.LINE_8,4); tone[m==0]=0
+    sz=(hi[0]-lo[0],hi[1]-lo[1]); a=cv2.resize(m.astype(np.float32)/255,sz,interpolation=cv2.INTER_AREA); g=cv2.resize(tone,sz,interpolation=cv2.INTER_AREA)/np.maximum(a,1e-3); C=np.array(col,np.float32)*g[...,None]; y0,y1,x0,x1=lo[1],hi[1],lo[0],hi[0]; c=s.c[y0:y1,x0:x1]; b=s.a[y0:y1,x0:x1]; sh=cv2.GaussianBlur(a,(0,0),3.5); c*=(1-shade*np.clip(sh,0,1))[...,None]; c[:]=c*(1-a[...,None])+np.clip(C,0,1)*a[...,None]; b[:]=np.maximum(b,a)
+def lance(p,an,l,w,r,bend=.35,n=11,belly=.42):
+    """the middle line and widths of a lance-shaped leaf: from p, at an angle (0 is straight up), l long, w wide, curving over"""
+    t=np.linspace(0,1,n); b=bend*(r.random()-.35)*(1 if an>0 else -1)*1.4; A=an+b*t**1.3; st=l/(n-1); P=np.array(p,float)+np.concatenate([[[0,0]],np.cumsum(np.stack([np.sin(A[1:])*st,-np.cos(A[1:])*st],1),0)]); return P,np.maximum(.4,w/2*np.where(t<belly,(t/belly)**.6,((1-t)/(1-belly))**.85))
+def willow():
+    r=np.random.default_rng(41); S=[]; PX=N/.70; green=np.array([.215,.385,.320]); pale=np.array([.400,.500,.450]); wood=(.13,.20,.24)
+    for q,(sides,gap,thin) in enumerate([(6,.0150,.05),(5,.0165,.10),(7,.0150,.08),(4,.0190,.22)]):
+        s=Sheet(); J=[]
+        def wand(o,a0,L,w0):
+            b=(r.random()-.5)*.5; m=24; T=np.linspace(0,1,m); A=a0*(1-.35*T)+b*T; X=np.array(o,float)+np.concatenate([[[0,0]],np.cumsum(np.stack([np.sin(A[1:]),-np.cos(A[1:])],1)*L*PX/(m-1),0)]); at=lambda t:(np.array([np.interp(t,T,X[:,0]),np.interp(t,T,X[:,1])]),float(np.interp(t,T,A)))
+            for i in range(m-1): s.stem(X[i],X[i+1],max(1,w0*(1-.7*i/m)),max(1,w0*(1-.7*(i+1)/m)),wood)
+            for i in range(int(L/gap)):
+                t=.05+.94*i*gap/L; sd=1 if i%2 else -1
+                if r.random()<thin: continue
+                p,an=at(t); J.append((p,an+sd*(.72-.40*t+.35*(r.random()-.5)),(.060+.050*r.random())*(1-.35*t)*(.8+.4*min(1,t*4))))
+            p,an=at(1.); J.extend((p,an+(r.random()-.5)*.8,.045+.02*r.random()) for _ in range(2)); return at
+        at=wand((N/2,N-3),(r.random()-.5)*.16,.60,7)
+        for i in range(sides): t=.06+.62*(i+.6*r.random())/sides; p,an=at(t); wand(p,an+(1 if i%2 else -1)*(.62+.25*r.random()),(.40-.30*t)*(.8+.35*r.random()),4)
+        r.shuffle(J)
+        for p,an,l in J: P,W=lance(p,an,l*PX,(.0105+.0045*r.random())*PX,r,.55); under=r.random()<.24; g=.70+.55*r.random(); blade(s,P,W*(.55+.45*r.random()),(pale if under else green)*g*np.array([.9+.2*r.random(),1,.85+.35*r.random()]),twist=r.random()*.6)
+        S.append(s)
+    save(S,'willow')
 def bark():
     for k,o,q in(('bark_diff','c',84),('bark_nor_gl','n',88),('bark_arm','orm',80)): i=cv2.resize(haven('fir_tree_01',k,'jpg'),(N,N),interpolation=cv2.INTER_AREA); cv2.imwrite(f'{R}materials/bark-fir_{o}.webp',i,[cv2.IMWRITE_WEBP_QUALITY,q])
 if __name__=='__main__':
-    w=sys.argv[1:] or['fir','oak','oak-brown','beard','bark']
+    w=sys.argv[1:] or['fir','oak','oak-brown','beard','willow','bark']
     if 'fir' in w: fir()
     if 'oak' in w: oak('oak','LeafSet016',(.55,.63,.64),.66,11)
     if 'oak-brown' in w: oak('oak-brown','LeafSet012',(.55,.60,.68),.85,23)
     if 'beard' in w: beard()
+    if 'willow' in w: willow()
     if 'bark' in w: bark()

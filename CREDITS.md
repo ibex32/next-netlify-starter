@@ -20,3 +20,5 @@
 | Search | bge-small-en-v1.5 (MIT) for meaning, CLIP ViT-B/32 (MIT) for pictures | Used to search only |
 | Churned mud, stony track | Poly Haven, brown_mud_03 and rocky_trail | CC0 |
 | Reed thatch, stone slates, limewash | Poly Haven, reed_roof_04, roof_slates_03, painted_plaster_wall | CC0 |
+| Willow bark | Poly Haven, bark_willow, greyed | CC0 |
+| Willow leaves | Drawn here, `recipes/leaves.py` | Matt's |

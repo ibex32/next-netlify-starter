@@ -1,0 +1,58 @@
+{
+ "id": "willow-pollard-f",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "willow",
+ "seed": 284,
+ "options": {
+  "kind": "lapsed",
+  "years": 9.0,
+  "tall": 2.73,
+  "thick": 0.6,
+  "hollow": 0.0,
+  "heads": 2.0,
+  "lean": 0.14,
+  "leaf": "willow"
+ },
+ "size": [
+  8.89,
+  9.13,
+  9.74
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 84472,
+   "pieces": 3,
+   "mb": 2.43
+  },
+  "headset": {
+   "triangles": 20462,
+   "pieces": 3,
+   "mb": 0.69
+  },
+  "far": {
+   "triangles": 7228,
+   "pieces": 3,
+   "mb": 0.24
+  },
+  "hit": {
+   "triangles": 14000,
+   "pieces": 1,
+   "mb": 0.42
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.3,
+  "most": 7.0,
+  "worst": 29.6,
+  "false_most": 6.9
+ },
+ "matter": [
+  "bark/twig",
+  "bark/willow",
+  "leaf/willow"
+ ],
+ "lit": [],
+ "smoke": []
+}

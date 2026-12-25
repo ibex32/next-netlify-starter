@@ -1,0 +1,34 @@
+{
+ "id": "asset/willow-pollard-b",
+ "level": "asset",
+ "name": "Pollarded willow B",
+ "aka": [
+  "cut willow",
+  "withy tree",
+  "osier",
+  "basket willow"
+ ],
+ "says": "old fat-trunked willow cut at head height for its rods, knuckled fist on top with whips, poles or leaves springing from it, some hollow and split; stands by water",
+ "tags": [
+  "fen",
+  "water",
+  "tree",
+  "village"
+ ],
+ "files": "things/willow-pollard-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/willow"
+ ],
+ "recipe": "forge/assets/willow.py",
+ "seed": 52,
+ "options": {
+  "years": 0.0,
+  "thick": 0.42,
+  "tall": 2.3,
+  "lean": 0.25
+ }
+}

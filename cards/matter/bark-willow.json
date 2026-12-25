@@ -1,0 +1,20 @@
+{
+ "id": "matter/bark/willow",
+ "level": "matter",
+ "name": "Willow bark",
+ "says": "deeply ridged grey-brown willow bark",
+ "aka": [],
+ "tags": [
+  "tree",
+  "fen",
+  "forest"
+ ],
+ "size": [
+  1.0,
+  1.0
+ ],
+ "source": "polyhaven/bark_willow",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

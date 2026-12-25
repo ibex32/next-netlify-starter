@@ -1,0 +1,20 @@
+{
+ "id": "matter/leaf/willow",
+ "level": "matter",
+ "name": "Willow leaves",
+ "says": "wands of narrow grey-green willow leaf, cut round",
+ "aka": [],
+ "tags": [
+  "tree",
+  "fen",
+  "summer",
+  "cutout"
+ ],
+ "size": [
+  1.4,
+  1.4
+ ],
+ "files": "materials/leaf-willow_*.webp",
+ "licence": "ours",
+ "from": "made"
+}

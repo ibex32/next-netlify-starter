@@ -41,14 +41,22 @@
    "id": "willow-pollard",
    "what": "pollarded willow by water",
    "why": "Fen edge; new kind in tree.py",
-   "state": "taken",
-   "since": "2026-12-25T00:58Z"
+   "state": "done",
+   "made": [
+    "willow-pollard-a",
+    "willow-pollard-b",
+    "willow-pollard-c",
+    "willow-pollard-d",
+    "willow-pollard-f",
+    "willow-pollard-g"
+   ]
   },
   {
    "id": "reed-bed",
    "what": "clump of tall reeds, three kinds, soft",
    "why": "Fen edge",
-   "state": "waiting"
+   "state": "taken",
+   "since": "2026-12-25T01:16Z"
   },
   {
    "id": "caravan-wagon",
@@ -2332,6 +2340,67 @@
    "state": "done",
    "made": [
     "root-arch-g"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "willow",
+   "id": "willow-pollard-e",
+   "seed": 277,
+   "options": {
+    "kind": "cut",
+    "years": 0.0,
+    "tall": 1.99,
+    "thick": 0.44,
+    "hollow": 1,
+    "heads": 1,
+    "lean": 0.18,
+    "leaf": ""
+   },
+   "state": "rejected",
+   "made": [],
+   "note": "two lumps on top like ears and a hard lip under the head: a toy, not a tree"
+  },
+  {
+   "do": "structure",
+   "recipe": "willow",
+   "id": "willow-pollard-f",
+   "seed": 284,
+   "options": {
+    "kind": "lapsed",
+    "years": 9.0,
+    "tall": 2.73,
+    "thick": 0.6,
+    "hollow": 0,
+    "heads": 2,
+    "lean": 0.14,
+    "leaf": "willow"
+   },
+   "state": "done",
+   "made": [
+    "willow-pollard-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "willow",
+   "id": "willow-pollard-g",
+   "seed": 291,
+   "options": {
+    "kind": "poles",
+    "years": 7.0,
+    "tall": 1.83,
+    "thick": 0.34,
+    "hollow": 0,
+    "heads": 1,
+    "lean": 0.28,
+    "leaf": "willow"
+   },
+   "state": "done",
+   "made": [
+    "willow-pollard-g"
    ],
    "note": ""
   }
