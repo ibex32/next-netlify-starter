@@ -17,7 +17,7 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 102,
+   "triangles": 222,
    "pieces": 2,
    "mb": 0.01
   },
@@ -38,10 +38,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 0.8,
-  "most": 3.8,
-  "worst": 6.6,
-  "false_most": 3.6
+  "typical": 0.1,
+  "most": 2.2,
+  "worst": 3.9,
+  "false_most": 2.4
  },
  "matter": [
   "paint/signs",

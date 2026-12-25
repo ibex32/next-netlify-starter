@@ -16,6 +16,7 @@
  "licence": "ours",
  "from": "made",
  "uses": [
+  "matter/cloth/sack",
   "matter/cloth/tilt",
   "matter/cloth/wool",
   "matter/iron/olive",

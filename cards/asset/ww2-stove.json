@@ -17,7 +17,8 @@
  "from": "made",
  "uses": [
   "matter/iron/rust",
-  "matter/iron/steel"
+  "matter/iron/steel",
+  "matter/timber/walnut"
  ],
  "recipe": "forge/assets/war44.py",
  "seed": 1,

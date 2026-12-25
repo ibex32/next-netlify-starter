@@ -38,9 +38,9 @@
  },
  "hit_strays_mm": {
   "typical": 0.6,
-  "most": 4.0,
-  "worst": 9.2,
-  "false_most": 7.8
+  "most": 5.4,
+  "worst": 7.3,
+  "false_most": 7.2
  },
  "matter": [
   "iron/steel",

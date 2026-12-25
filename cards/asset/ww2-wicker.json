@@ -15,6 +15,7 @@
  "licence": "ours",
  "from": "made",
  "uses": [
+  "matter/cloth/sack",
   "matter/roof/thatch",
   "matter/timber/brown"
  ],

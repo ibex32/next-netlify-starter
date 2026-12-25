@@ -15,6 +15,7 @@
  "licence": "ours",
  "from": "made",
  "uses": [
+  "matter/cloth/sack",
   "matter/timber/walnut"
  ],
  "recipe": "forge/assets/war44.py",

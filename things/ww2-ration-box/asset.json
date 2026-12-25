@@ -9,37 +9,37 @@
   "what": "kbox"
  },
  "size": [
-  0.16,
-  0.04,
+  0.17,
+  0.05,
   0.09
  ],
  "tiers": {
   "pc": {
-   "triangles": 108,
+   "triangles": 972,
    "pieces": 1,
-   "mb": 0.0
+   "mb": 0.02
   },
   "headset": {
-   "triangles": 12,
+   "triangles": 192,
    "pieces": 1,
-   "mb": 0.0
+   "mb": 0.01
   },
   "far": {
-   "triangles": 12,
+   "triangles": 48,
    "pieces": 1,
    "mb": 0.0
   },
   "hit": {
-   "triangles": 12,
+   "triangles": 192,
    "pieces": 1,
-   "mb": 0.0
+   "mb": 0.01
   }
  },
  "hit_strays_mm": {
-  "typical": 1.7,
-  "most": 4.6,
-  "worst": 7.1,
-  "false_most": 6.0
+  "typical": 0.2,
+  "most": 1.0,
+  "worst": 2.0,
+  "false_most": 1.0
  },
  "matter": [
   "cloth/sack"

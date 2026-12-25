@@ -9,37 +9,37 @@
   "what": "jeep"
  },
  "size": [
-  1.55,
+  1.54,
   1.16,
   3.33
  ],
  "tiers": {
   "pc": {
-   "triangles": 3458,
+   "triangles": 13354,
    "pieces": 7,
-   "mb": 0.21
+   "mb": 0.44
   },
   "headset": {
-   "triangles": 1914,
+   "triangles": 3962,
    "pieces": 7,
-   "mb": 0.12
+   "mb": 0.16
   },
   "far": {
-   "triangles": 1114,
+   "triangles": 1330,
    "pieces": 6,
    "mb": 0.07
   },
   "hit": {
-   "triangles": 1914,
+   "triangles": 3962,
    "pieces": 7,
-   "mb": 0.12
+   "mb": 0.16
   }
  },
  "hit_strays_mm": {
-  "typical": 1.2,
-  "most": 15.1,
-  "worst": 159.8,
-  "false_most": 15.7
+  "typical": 0.6,
+  "most": 12.8,
+  "worst": 140.1,
+  "false_most": 10.9
  },
  "matter": [
   "cloth/tilt",

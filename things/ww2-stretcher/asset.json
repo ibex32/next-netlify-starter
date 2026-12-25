@@ -9,39 +9,40 @@
   "what": "stretcher"
  },
  "size": [
-  0.58,
-  0.15,
+  0.64,
+  0.16,
   2.24
  ],
  "tiers": {
   "pc": {
-   "triangles": 304,
-   "pieces": 4,
-   "mb": 0.02
+   "triangles": 4676,
+   "pieces": 5,
+   "mb": 0.12
   },
   "headset": {
-   "triangles": 208,
-   "pieces": 4,
-   "mb": 0.01
+   "triangles": 728,
+   "pieces": 5,
+   "mb": 0.03
   },
   "far": {
-   "triangles": 208,
-   "pieces": 4,
-   "mb": 0.01
+   "triangles": 460,
+   "pieces": 5,
+   "mb": 0.02
   },
   "hit": {
-   "triangles": 208,
-   "pieces": 4,
-   "mb": 0.01
+   "triangles": 728,
+   "pieces": 5,
+   "mb": 0.03
   }
  },
  "hit_strays_mm": {
-  "typical": 0.0,
-  "most": 3.0,
-  "worst": 5.6,
-  "false_most": 3.1
+  "typical": 0.9,
+  "most": 3.2,
+  "worst": 7.7,
+  "false_most": 3.0
  },
  "matter": [
+  "cloth/sack",
   "cloth/tilt",
   "cloth/wool",
   "iron/olive",

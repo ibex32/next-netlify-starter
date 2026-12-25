@@ -9,40 +9,41 @@
   "what": "tin"
  },
  "size": [
-  0.09,
+  0.1,
   0.21,
-  0.27
+  0.3
  ],
  "tiers": {
   "pc": {
-   "triangles": 80,
+   "triangles": 2320,
+   "pieces": 2,
+   "mb": 0.06
+  },
+  "headset": {
+   "triangles": 480,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 140,
    "pieces": 1,
    "mb": 0.01
   },
-  "headset": {
-   "triangles": 36,
-   "pieces": 1,
-   "mb": 0.0
-  },
-  "far": {
-   "triangles": 36,
-   "pieces": 1,
-   "mb": 0.0
-  },
   "hit": {
-   "triangles": 36,
+   "triangles": 480,
    "pieces": 1,
-   "mb": 0.0
+   "mb": 0.02
   }
  },
  "hit_strays_mm": {
-  "typical": 2.9,
-  "most": 8.8,
-  "worst": 12.4,
-  "false_most": 11.9
+  "typical": 0.2,
+  "most": 1.7,
+  "worst": 14.1,
+  "false_most": 1.7
  },
  "matter": [
-  "iron/olive"
+  "iron/olive",
+  "iron/steel"
  ],
  "lit": [],
  "smoke": []

@@ -70,3 +70,9 @@ For the next shift:
 - Not tried on a real headset.
 
 **25 December, the gate.** Matt chose the gate opening (first version) and shutting (a slow creak and one massive door), blind and in the scene. The slam needs a credit: see `CREDITS.md`.
+**25 December, second pass on the 1944 pieces.** Matt could see the triangles, and he was right: 8 to 14 sides on round things, and faces lit flat. All 59 were remodelled.
+- `soften()` in `structure.py` is for everyone: put `ROUND=44` at the top of a recipe and light flows over anything gentler than 44 degrees and breaks at anything sharper. It works on loose faces and thin cloth.
+- New in `ardennes.py`: `soft()` a stuffed or pressed box with rounded edges, `pipe()` wire or cord along a curve, `strap()` webbing, `loft()` a carved shape, `spl()` a curve through points, `fine()` how many sides. `spun()` in `war44.py` turns a smooth outline and lines the inside.
+- Look at a piece from the distance a hand would hold it, not only from the shelf camera. That is where these failed.
+- A recipe that needs light and close versions should spend sides on what is held and almost none on what is across a field.
+

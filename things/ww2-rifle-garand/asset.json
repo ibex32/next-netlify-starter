@@ -9,39 +9,40 @@
   "what": "garand"
  },
  "size": [
-  0.04,
-  0.18,
-  1.11
+  0.06,
+  0.2,
+  1.13
  ],
  "tiers": {
   "pc": {
-   "triangles": 164,
-   "pieces": 2,
-   "mb": 0.01
+   "triangles": 2672,
+   "pieces": 3,
+   "mb": 0.08
   },
   "headset": {
-   "triangles": 84,
+   "triangles": 498,
    "pieces": 2,
-   "mb": 0.01
+   "mb": 0.02
   },
   "far": {
-   "triangles": 76,
+   "triangles": 420,
    "pieces": 2,
-   "mb": 0.01
+   "mb": 0.02
   },
   "hit": {
-   "triangles": 84,
+   "triangles": 498,
    "pieces": 2,
-   "mb": 0.01
+   "mb": 0.02
   }
  },
  "hit_strays_mm": {
-  "typical": 0.0,
-  "most": 4.6,
-  "worst": 6.0,
-  "false_most": 7.0
+  "typical": 0.7,
+  "most": 2.7,
+  "worst": 9.3,
+  "false_most": 2.5
  },
  "matter": [
+  "glass/dark",
   "iron/forged",
   "timber/walnut"
  ],

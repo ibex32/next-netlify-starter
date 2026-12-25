@@ -2,6 +2,8 @@
 what=barn | house | pigsty | privy | waggon | plough | churn | pump | heap | gate | butt | ladder | pram | case | chair | kmstone. Snow is not in the model: a game lays it on whatever faces the sky."""
 from forge.structure import *
 from forge.assets.house import iron,ring
+ROUND=44      # degrees: gentler than this is a curve, sharper is an edge
+fine=lambda s,k:max(5,round(k*(1.9 if s.pc else 1.3 if s.full and getattr(s,'lod',1)<1.3 else 1 if s.full else .5)))
 ST,QU,LI,SL,TI,CH='stone/slates','stone/hewn','plaster/limewash','roof/slate','timber/weathered','timber/charred'
 nz=lambda *p:noise.noise(V3(p))
 def rag(s,o,dx,out,W,top,T=.55,holes=(),m=ST,inner=ST,step=.42,base=-.6,flake=None,burnt=0,ends=(True,True)):
@@ -86,11 +88,11 @@ def rubble(s,spots,m=ST,lo=.14,hi=.42):
     for x,y,z in spots: a=lo+(hi-lo)*s.r.random()**1.6; s.block((x,y,z+a*.18),a*1.35,a*(.8+.4*s.r.random()),a*.62,m=m,rough=.05,rot=s.r.random()*3,k=2)
 def heapy(s,cx,cy,R,H,m,n=10,seed=0,sq=1.,top=None,size=2.):
     """a mound that dies away into the ground"""
-    n=n if s.full else max(5,n//2)
+    n=n*2 if s.pc else n if s.full else max(5,n//2)
     f=lambda u,v:(lambda r,a:V3((cx+math.cos(a)*r*R*(1+.22*nz(math.cos(a)*1.3+seed,math.sin(a)*1.3,2)),cy+math.sin(a)*r*R*sq*(1+.22*nz(math.sin(a)+seed,3,math.cos(a))),-.15+(H+.15)*(1-r**1.7)*(1+.35*nz(math.cos(a)*r*2.4+seed,math.sin(a)*r*2.4,5))-.12*(r>.98))))(v,u*2*math.pi)
     s.sheet(m,f,int(n*1.6),n,size,None,lambda u,v:.5,flip=True,span=(R*6,R),rnd=.4)
 def tube(s,a,b,R,m='iron/forged',k=8,R2=None,ends=True,size=.6):
-    a,b=V3(a),V3(b); d=(b-a).normalized(); x=d.orthogonal().normalized(); y=d.cross(x); k=k if s.full else 5; R2=R if R2 is None else R2; L=(b-a).length; V=[];F=[];U=[]
+    a,b=V3(a),V3(b); d=(b-a).normalized(); x=d.orthogonal().normalized(); y=d.cross(x); k=fine(s,k); R2=R if R2 is None else R2; L=(b-a).length; V=[];F=[];U=[]
     c=lambda i:x*math.cos(2*math.pi*i/k)+y*math.sin(2*math.pi*i/k)
     V=[a+c(i)*R for i in range(k)]+[b+c(i)*R2 for i in range(k)]; N=[c(i) for i in range(k)]*2
     for i in range(k): j=(i+1)%k; F.append((i,j,k+j,k+i)); U+=[(i*6.28*R/k/size,0),((i+1)*6.28*R/k/size,0),((i+1)*6.28*R/k/size,L/size),(i*6.28*R/k/size,L/size)]
@@ -98,7 +100,7 @@ def tube(s,a,b,R,m='iron/forged',k=8,R2=None,ends=True,size=.6):
     if ends:
         for P,fl in((V[:k],1),(V[k:],0)): f=tuple(range(k)); s.add(m,P,[f[::-1] if fl else f],[(.1*math.cos(i),.1*math.sin(i)) for i in range(k)],rnd=.4)
 def turned(s,prof,c=(0,0,0),m='iron/forged',k=12,size=.8,sm=1):
-    k=k if s.full else 6; c=V3(c)
+    k=fine(s,k); c=V3(c)
     for (r0,z0),(r1,z1) in zip(prof,prof[1:]):
         V=[];F=[];U=[]
         for i in range(k): a=2*math.pi*i/k; V+=[c+V3((math.cos(a)*r0,math.sin(a)*r0,z0)),c+V3((math.cos(a)*r1,math.sin(a)*r1,z1))]
@@ -106,7 +108,7 @@ def turned(s,prof,c=(0,0,0),m='iron/forged',k=12,size=.8,sm=1):
         s.add(m,V,F,U,rnd=.4)
 def wheel(s,c,R,yaw=0,lean=0,n=12,m=TI,sunk=0):
     """a farm wheel: hub, spokes, felloes, iron tyre"""
-    C=V3(c); ax=Matrix.Rotation(math.radians(yaw),3,'Z')@(Matrix.Rotation(math.radians(lean),3,'Y')@V3((1,0,0))); u=ax.cross(V3((0,1,0)) if abs(ax.y)<.9 else V3((1,0,0))).normalized(); v=ax.cross(u); q=lambda a,r:C+(u*math.cos(a)+v*math.sin(a))*r; k=16 if s.full else 8
+    C=V3(c); ax=Matrix.Rotation(math.radians(yaw),3,'Z')@(Matrix.Rotation(math.radians(lean),3,'Y')@V3((1,0,0))); u=ax.cross(V3((0,1,0)) if abs(ax.y)<.9 else V3((1,0,0))).normalized(); v=ax.cross(u); q=lambda a,r:C+(u*math.cos(a)+v*math.sin(a))*r; k=fine(s,16)
     for i in range(k): a,b=2*math.pi*i/k,2*math.pi*(i+1)/k; s.beam(q(a,R-.045),q(b,R-.045),.07,.09,m,up=ax,ch=0,segs=1,ends=False,damp=.4)
     if s.t!='far':
         for i in range(k): a,b=2*math.pi*i/k,2*math.pi*(i+1)/k; s.beam(q(a,R+.006),q(b,R+.006),.074,.012,'iron/forged',up=ax,ch=0,segs=1,ends=False)
@@ -267,7 +269,7 @@ def _ladder(s,L=4.2,**o): [s.beam((sg*.22,0,0),(sg*.18,.0,L),.05,.07,TI,up=(0,1,
 def _pram(s,**o):
     W,L=.42,.82
     def f(u,v): a=u*2*math.pi; r=.55+.45*math.sin(v*1.45); c=lambda q:math.copysign(abs(q)**.6,q); return V3((c(math.cos(a))*W/2*r,c(math.sin(a))*L/2*r*(1.05),.42+.34*v))
-    s.sheet('cloth/oil',f,16,4,.7,flip=False); s.sheet('cloth/oil',lambda u,v:f(u,v)*1+V3((0,0,.0)),16,4,.7,flip=True); h=lambda u,v:V3((math.cos(math.pi*u)*W/2*1.03,.12+math.sin(v*1.35)*.34,.76+math.sin(math.pi*u)*(.06+.34*math.cos(v*1.1)))) ; s.sheet('cloth/oil',h,8,4,.7); s.sheet('cloth/oil',h,8,4,.7,flip=True)
+    n_=(32,9) if s.pc else (16,4); s.sheet('cloth/oil',f,*n_,.7,flip=False); s.sheet('cloth/oil',f,*n_,.7,flip=True); h=lambda u,v:V3((math.cos(math.pi*u)*W/2*1.03,.12+math.sin(v*1.35)*.34,.76+math.sin(math.pi*u)*(.06+.34*math.cos(v*1.1)))) ; n_=(20,10) if s.pc else (8,4); s.sheet('cloth/oil',h,*n_,.7); s.sheet('cloth/oil',h,*n_,.7,flip=True)
     for sg in(-1,1):
         for y,R in((-.27,.13),(.29,.17)): C=V3((sg*.24,y,R)); [s.beam(C+V3((0,math.cos(a)*R,math.sin(a)*R)),C+V3((0,math.cos(a+.6283)*R,math.sin(a+.6283)*R)),.022,.022,'iron/forged',up=(1,0,0),ch=0,segs=1,ends=False) for a in[i*.6283 for i in range(10)]]; [s.beam(C-V3((0,math.cos(a)*R,math.sin(a)*R)),C+V3((0,math.cos(a)*R,math.sin(a)*R)),.006,.006,'iron/tin',ch=0,segs=1,ends=False) for a in(0,1.05,2.1)]
         s.beam((sg*.2,-.35,.30),(sg*.2,.38,.34),.02,.03,'iron/tin',ch=0); s.beam((sg*.19,-.36,.72),(sg*.17,-.72,.98),.016,.016,'iron/tin',ch=0)
@@ -282,9 +284,60 @@ def _kmstone(s,**o):
     f=lambda u,v:V3(((-.17+.34*u),-.09-.012*math.sin(v*3),-.3+1.05*v if v<.8 else -.3+.84+.21*math.sin((v-.8)/.2*1.57)*(1-abs(u*2-1)**2.4)**.5))
     s.sheet('stone/granite',f,8,10,2.5); s.sheet('stone/granite',lambda u,v:f(u,v)*1+V3((0,.18,0)),8,10,2.5,flip=True); [s.sheet('stone/granite',lambda u,v,e=e:f(e,v).lerp(f(e,v)+V3((0,.18,0)),u),1,10,2.5,flip=e<.5) for e in(0,1)]; s.sheet('stone/granite',lambda u,v:f(u,1).lerp(f(u,1)+V3((0,.18,0)),v),8,1,2.5); s.warp(lambda v:v+V3((v.z*.09,v.z*.05,0)))
 ALIAS={'iron/tin':'iron/steel','iron/burnt':'iron/rust','iron/wire':'iron/rust','iron/feld':'iron/forged','stone/granite':'stone/hewn','iron/gun':'iron/forged','iron/hat':'iron/olive','cloth/oil':'cloth/waxed','cloth/chute':'cloth/sail','cloth/cord':'cloth/sack','cloth/belt':'cloth/sack','cloth/blood':'cloth/wool','paper/card':'cloth/sack','paper/white':'cloth/sail','rubber/tyre':'mud/trench','leather/boot':'timber/walnut','glow/ember':'glass/lit','glass/plasma':'glass/lit','glass/ice':'snow/fresh'}
+def spl(P,n):
+    """a few points made into a curve"""
+    if n<2: return P
+    o=[]; L=len(P)
+    for i in range(L-1):
+        a,b,c,d=P[max(0,i-1)],P[i],P[i+1],P[min(L-1,i+2)]
+        for k in range(n): t=k/n; o.append(tuple(.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(3*b[q]-a[q]-3*c[q]+d[q])*t**3) for q in range(len(b))))
+    return o+[P[-1]]
+def soft(s,c,w,d,h,m,r=.03,puff=.0,lump=.0,size=.8,n=None,turn=0,tip=0,lean=0,rnd=.45):
+    """a stuffed or pressed thing: a box with rounded edges, sides that belly out by puff, and creases by lump"""
+    c=V3(c); n=n or (9 if s.pc else 4 if s.full else 2); H=(w/2,d/2,h/2); r=min(r,*[q*.98 for q in H]); R=Euler((math.radians(tip),math.radians(lean),math.radians(turn))).to_matrix(); sd=s.r.random()*50
+    def st(u,H_): a=abs(u); k=(a/.55*(H_-r)) if a<.55 else H_-r+ (r*(a-.55)/.45); return math.copysign(k,u)
+    def pt(p):
+        q=V3([st(p[i],H[i]) for i in range(3)]); k=V3([max(-(H[i]-r),min(H[i]-r,q[i])) for i in range(3)]); e=q-k; l=max(abs(x) for x in e)
+        ln=e.length; q=k+(e/ln*l if ln>1e-9 else V3()); b=[puff*math.prod(math.cos(p[j]*1.45) for j in range(3) if j!=i) for i in range(3)]; q+=V3([math.copysign(b[i],p[i])*(abs(p[i])>.999) for i in range(3)])
+        if lump: q+=noise.noise_vector(q*(5/max(.12,min(w,d,h)*1.6))+V3((sd,0,0)))*lump+noise.noise_vector(q*(14/max(.12,min(w,d,h)*1.6))+V3((0,sd,0)))*lump*.35
+        return c+R@q
+    for ax in range(3):
+        for sg in(-1,1):
+            def fn(u,v,ax=ax,sg=sg): p=[0,0,0]; p[ax]=sg; p[(ax+1)%3]=(u*2-1)*sg; p[(ax+2)%3]=v*2-1; return pt(p)
+            D_=(w,d,h); s.sheet(m,fn,n,n,size,rnd=rnd,span=(D_[(ax+1)%3],D_[(ax+2)%3]))
+R_big=lambda R:(R if not callable(R) else R(0))>.008
+def pipe(s,P,R,m,k=6,n=4,size=.3,ends=True):
+    """a wire, strap or cord along a curve through a few points"""
+    P=[V3(p) for p in (spl([tuple(p) for p in P],n if s.pc else 2 if s.full else 1))]; k=max(5,round(k*1.15)) if s.pc and R_big(R) else (4 if not s.pc else 5) if s.full else 3; V=[];F=[];U=[]; up=None; run=0; rad=R if callable(R) else (lambda t:R)
+    for i,p in enumerate(P):
+        d=(P[min(len(P)-1,i+1)]-P[max(0,i-1)]).normalized(); x=(up-d*up.dot(d)) if up else d.orthogonal(); x=x.normalized() if x.length>1e-6 else d.orthogonal().normalized(); up=x; y=d.cross(x); run+=(p-P[i-1]).length if i else 0; q=rad(i/(len(P)-1)); V+=[p+(x*math.cos(6.2832*j/k)+y*math.sin(6.2832*j/k))*q for j in range(k)]
+        if i:
+            for j in range(k): e=(j+1)%k; F.append(((i-1)*k+j,(i-1)*k+e,i*k+e,i*k+j)); a=run-(p-P[i-1]).length; U+=[(j*q*6.28/k/size,a/size),((j+1)*q*6.28/k/size,a/size),((j+1)*q*6.28/k/size,run/size),(j*q*6.28/k/size,run/size)]
+    s.add(m,V,F,U,rnd=.45)
+    if ends: s.add(m,V[:k]+V[-k:],[tuple(range(k))[::-1],tuple(range(k,2*k))],[(.05*math.cos(i),.05*math.sin(i)) for i in range(k)]*2,rnd=.45)
+def strap(s,P,w,m='cloth/cord',t=.004,out=(0,0,1),n=6):
+    """webbing: flat, following a curve"""
+    P=[V3(p) for p in spl([tuple(p) for p in P],n if s.pc else 2)]; out=V3(out); run=0; V=[];F=[];U=[]
+    for i,p in enumerate(P):
+        d=(P[min(len(P)-1,i+1)]-P[max(0,i-1)]).normalized(); x=d.cross(out); x=x.normalized() if x.length>1e-5 else d.orthogonal().normalized(); o=x.cross(d).normalized(); run+=(p-P[i-1]).length if i else 0; V+=[p-x*w/2-o*t/2,p+x*w/2-o*t/2,p+x*w/2+o*t/2,p-x*w/2+o*t/2]
+        if i:
+            for j in range(4): e=(j+1)%4; F.append((4*(i-1)+j,4*(i-1)+e,4*i+e,4*i+j)); a=run-(p-P[i-1]).length; U+=[(j*.05,a/.3),(j*.05+(.05),a/.3),(j*.05+.05,run/.3),(j*.05,run/.3)]
+    s.add(m,V,F,U,rnd=.45)
+def loft(s,S_,m,k=10,size=.9,n=4):
+    """a shape carved along y: sections of (y, middle height, width, height, squareness)"""
+    S_=spl(S_,n if s.pc else 1); k=max(12,fine(s,k)) if s.pc else 7; V=[];F=[];U=[]; sg=lambda a,e:math.copysign(abs(a)**e,a)
+    for i,(y,z,w,h,e) in enumerate(S_):
+        V+=[(sg(math.cos(6.2832*j/k),e)*w/2,y,z+sg(math.sin(6.2832*j/k),e)*h/2) for j in range(k)]
+        if i:
+            for j in range(k): q=(j+1)%k; F.append(((i-1)*k+j,(i-1)*k+q,i*k+q,i*k+j) if S_[i][0]>S_[i-1][0] else ((i-1)*k+q,(i-1)*k+j,i*k+j,i*k+q)); a,b=S_[i-1][0]/size,y/size; u=[(a,j*.04),(a,(j+1)*.04),(b,(j+1)*.04),(b,j*.04)]; U+=u if S_[i][0]>S_[i-1][0] else [u[1],u[0],u[3],u[2]]
+    f0,f1=tuple(range(k)),tuple(range((len(S_)-1)*k,len(S_)*k)); dn=S_[-1][0]>S_[0][0]; F+=[f0[::-1] if dn else f0,f1 if dn else f1[::-1]]; U+=[(.02*math.cos(i),.02*math.sin(i)) for i in range(2*k)]; s.add(m,V,F,U,rnd=.45)
+def eased(s):
+    b0=type(s).beam
+    if s.pc: s.beam=lambda a,b,w,h,m='timber/weathered',up=(0,0,1),ch=.014,**k:b0(s,a,b,w,h,m,up=up,ch=max(ch,min(.006,min(w,h)*.16)) if ends_ok(k) else ch,**k)
+ends_ok=lambda k:k.get('ends',True)
 def shelve(s):
     """a game that tints one sheet can tell tin from steel. The shelf gives each its nearest surface"""
     if getattr(s,'game',0): return
     for a in [m for m in s.g if m in ALIAS]:
         G=s.g.pop(a); H=s.g.setdefault(ALIAS[a],dict(V=[],F=[],U=[],R=[],M=[],D=[],A=[],N=[])); b=len(H['V']); H['F']+=[tuple(b+i for i in f) for f in G['F']]; [H[k].extend(G[k]) for k in 'VURMDAN']
-def build(s,what='barn',lod=1.,**o): s.lod=lod if s.t=='headset' else 1.; s.mo=0; s.bald=0; s.full=s.full or s.t=='hit'; globals()['_'+what](s,**o); shelve(s)      # what you touch is as ragged as what you see
+def build(s,what='barn',lod=1.,**o): s.lod=lod if s.t=='headset' else 1.; s.mo=0; s.bald=0; s.full=s.full or s.t=='hit'; eased(s); globals()['_'+what](s,**o); shelve(s)      # what you touch is as ragged as what you see

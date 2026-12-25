@@ -19,9 +19,12 @@
   "matter/ground/ash",
   "matter/roof/slate",
   "matter/roof/thatch",
-  "matter/stone/hewn",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/face-warm",
   "matter/stone/slates",
   "matter/timber/charred",
+  "matter/timber/oak",
   "matter/timber/weathered"
  ],
  "recipe": "forge/assets/ardennes.py",

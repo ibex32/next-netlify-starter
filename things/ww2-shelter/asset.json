@@ -9,39 +9,40 @@
   "what": "halfshelter"
  },
  "size": [
-  3.21,
-  1.34,
-  2.47
+  3.31,
+  1.31,
+  2.5
  ],
  "tiers": {
   "pc": {
-   "triangles": 800,
-   "pieces": 3,
-   "mb": 0.03
+   "triangles": 5608,
+   "pieces": 4,
+   "mb": 0.16
   },
   "headset": {
-   "triangles": 224,
-   "pieces": 3,
-   "mb": 0.01
+   "triangles": 1044,
+   "pieces": 4,
+   "mb": 0.04
   },
   "far": {
-   "triangles": 224,
-   "pieces": 3,
-   "mb": 0.01
+   "triangles": 678,
+   "pieces": 4,
+   "mb": 0.03
   },
   "hit": {
-   "triangles": 224,
-   "pieces": 3,
-   "mb": 0.01
+   "triangles": 1044,
+   "pieces": 4,
+   "mb": 0.04
   }
  },
  "hit_strays_mm": {
-  "typical": 1.8,
-  "most": 6.4,
-  "worst": 12.9,
-  "false_most": 6.7
+  "typical": 1.9,
+  "most": 8.3,
+  "worst": 17.4,
+  "false_most": 8.1
  },
  "matter": [
+  "bark/fir",
   "cloth/sack",
   "cloth/tilt",
   "timber/brown"

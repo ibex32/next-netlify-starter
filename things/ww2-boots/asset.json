@@ -9,39 +9,40 @@
   "what": "boots"
  },
  "size": [
-  0.29,
-  0.26,
+  0.36,
+  0.25,
   0.34
  ],
  "tiers": {
   "pc": {
-   "triangles": 632,
-   "pieces": 2,
-   "mb": 0.04
+   "triangles": 4304,
+   "pieces": 3,
+   "mb": 0.15
   },
   "headset": {
-   "triangles": 560,
+   "triangles": 608,
    "pieces": 2,
-   "mb": 0.04
+   "mb": 0.02
   },
   "far": {
-   "triangles": 560,
+   "triangles": 608,
    "pieces": 2,
-   "mb": 0.04
+   "mb": 0.02
   },
   "hit": {
-   "triangles": 560,
+   "triangles": 608,
    "pieces": 2,
-   "mb": 0.04
+   "mb": 0.02
   }
  },
  "hit_strays_mm": {
-  "typical": 0.0,
-  "most": 0.6,
-  "worst": 2.8,
-  "false_most": 0.6
+  "typical": 1.5,
+  "most": 10.9,
+  "worst": 55.9,
+  "false_most": 4.2
  },
  "matter": [
+  "cloth/sack",
   "glass/dark",
   "timber/walnut"
  ],

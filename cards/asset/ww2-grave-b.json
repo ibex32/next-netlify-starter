@@ -15,11 +15,11 @@
  "licence": "ours",
  "from": "made",
  "uses": [
+  "matter/bark/fir",
   "matter/cloth/sack",
   "matter/iron/olive",
   "matter/iron/steel",
-  "matter/mud/churned",
-  "matter/timber/brown"
+  "matter/mud/churned"
  ],
  "recipe": "forge/assets/war44.py",
  "seed": 7,

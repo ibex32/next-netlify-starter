@@ -9,42 +9,43 @@
   "what": "plasma"
  },
  "size": [
-  0.31,
-  1.45,
-  0.29
+  0.33,
+  1.48,
+  0.3
  ],
  "tiers": {
   "pc": {
-   "triangles": 148,
-   "pieces": 3,
-   "mb": 0.01
+   "triangles": 1356,
+   "pieces": 4,
+   "mb": 0.05
   },
   "headset": {
-   "triangles": 116,
-   "pieces": 3,
-   "mb": 0.01
+   "triangles": 408,
+   "pieces": 4,
+   "mb": 0.02
   },
   "far": {
-   "triangles": 84,
-   "pieces": 3,
+   "triangles": 168,
+   "pieces": 4,
    "mb": 0.01
   },
   "hit": {
-   "triangles": 116,
-   "pieces": 3,
-   "mb": 0.01
+   "triangles": 408,
+   "pieces": 4,
+   "mb": 0.02
   }
  },
  "hit_strays_mm": {
   "typical": 1.8,
-  "most": 4.7,
-  "worst": 6.6,
-  "false_most": 4.7
+  "most": 49.6,
+  "worst": 88.0,
+  "false_most": 3.4
  },
  "matter": [
+  "bark/fir",
+  "cloth/sack",
   "cloth/wool",
-  "glass/lit",
-  "timber/brown"
+  "glass/lit"
  ],
  "lit": [],
  "smoke": []

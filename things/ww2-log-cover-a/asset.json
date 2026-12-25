@@ -9,37 +9,37 @@
   "what": "cover"
  },
  "size": [
-  2.54,
-  0.34,
-  1.11
+  2.61,
+  0.36,
+  1.2
  ],
  "tiers": {
   "pc": {
-   "triangles": 360,
+   "triangles": 8712,
+   "pieces": 3,
+   "mb": 0.26
+  },
+  "headset": {
+   "triangles": 664,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 484,
    "pieces": 3,
    "mb": 0.02
   },
-  "headset": {
-   "triangles": 190,
-   "pieces": 3,
-   "mb": 0.01
-  },
-  "far": {
-   "triangles": 190,
-   "pieces": 3,
-   "mb": 0.01
-  },
   "hit": {
-   "triangles": 190,
+   "triangles": 664,
    "pieces": 3,
-   "mb": 0.01
+   "mb": 0.02
   }
  },
  "hit_strays_mm": {
-  "typical": 6.9,
-  "most": 20.5,
-  "worst": 48.2,
-  "false_most": 19.0
+  "typical": 3.3,
+  "most": 15.6,
+  "worst": 84.3,
+  "false_most": 10.1
  },
  "matter": [
   "bark/fir",

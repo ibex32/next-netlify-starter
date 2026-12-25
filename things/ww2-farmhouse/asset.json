@@ -9,46 +9,50 @@
   "what": "house"
  },
  "size": [
-  14.86,
+  14.99,
   9.72,
-  9.9
+  9.91
  ],
  "tiers": {
   "pc": {
-   "triangles": 22612,
-   "pieces": 10,
-   "mb": 1.2
+   "triangles": 55760,
+   "pieces": 14,
+   "mb": 2.03
   },
   "headset": {
-   "triangles": 15316,
-   "pieces": 10,
-   "mb": 0.92
+   "triangles": 15424,
+   "pieces": 11,
+   "mb": 0.76
   },
   "far": {
-   "triangles": 2382,
-   "pieces": 9,
-   "mb": 0.14
+   "triangles": 2346,
+   "pieces": 10,
+   "mb": 0.12
   },
   "hit": {
-   "triangles": 15316,
-   "pieces": 10,
+   "triangles": 15424,
+   "pieces": 11,
    "mb": 0.92
   }
  },
  "hit_strays_mm": {
-  "typical": 1.0,
-  "most": 10.8,
-  "worst": 305.2,
-  "false_most": 13.5
+  "typical": 1.5,
+  "most": 13.8,
+  "worst": 540.6,
+  "false_most": 20.2
  },
  "matter": [
   "glass/dark",
   "plaster/limewash",
   "roof/slate",
+  "stone/face",
+  "stone/face-dark",
+  "stone/face-warm",
   "stone/field",
   "stone/hewn",
   "stone/slates",
   "timber/charred",
+  "timber/oak",
   "timber/shutter",
   "timber/silver",
   "timber/weathered"

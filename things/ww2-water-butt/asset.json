@@ -9,37 +9,37 @@
   "what": "butt"
  },
  "size": [
-  0.68,
+  0.67,
   0.88,
-  0.66
+  0.67
  ],
  "tiers": {
   "pc": {
-   "triangles": 336,
+   "triangles": 648,
    "pieces": 2,
    "mb": 0.02
   },
   "headset": {
-   "triangles": 336,
+   "triangles": 432,
    "pieces": 2,
    "mb": 0.02
   },
   "far": {
-   "triangles": 144,
+   "triangles": 168,
    "pieces": 2,
    "mb": 0.01
   },
   "hit": {
-   "triangles": 336,
+   "triangles": 432,
    "pieces": 2,
    "mb": 0.02
   }
  },
  "hit_strays_mm": {
-  "typical": 0.0,
-  "most": 0.0,
-  "worst": 0.0,
-  "false_most": 0.0
+  "typical": 1.4,
+  "most": 3.9,
+  "worst": 4.5,
+  "false_most": 3.9
  },
  "matter": [
   "iron/rust",

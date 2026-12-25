@@ -114,6 +114,19 @@ def smooth(O,ang=40):
         me=o.data; b=bmesh.new(); b.from_mesh(me); L=b.verts.layers.float_color['wear']; b.to_mesh(me); b.free()
         soft=m.startswith(('clay','wax','food','straw','bark','ground','plaster','mud','cloth')); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); me.update()
         if not soft and not me.has_custom_normals: me.set_sharp_from_angle(angle=math.radians(55 if m.startswith('stone') else 42))
+def soften(O,ang=44):
+    """rounds the light without adding a point: every corner takes the average of the faces that meet there within ang degrees. Works on loose faces, thin sheets and pieces that touch"""
+    lim=math.cos(math.radians(ang))
+    for m,o in O.items():
+        if m.startswith(('glass','leaf','paint')): continue
+        me=o.data; me.calc_loop_triangles(); P=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',P); P=P.reshape(-1,3); fn=np.empty(len(me.polygons)*3,np.float32); me.polygons.foreach_get('normal',fn); fn=fn.reshape(-1,3); ar=np.empty(len(me.polygons),np.float32); me.polygons.foreach_get('area',ar); lv=np.empty(len(me.loops),np.int32); me.loops.foreach_get('vertex_index',lv); lp=np.empty(len(me.loops),np.int32)
+        for p in me.polygons: lp[p.loop_start:p.loop_start+p.loop_total]=p.index
+        _,key=np.unique(np.round(P[lv]*2500).astype(np.int64),axis=0,return_inverse=True); key=key.ravel(); od=np.argsort(key,kind='stable'); cu=np.flatnonzero(np.r_[True,np.diff(key[od])>0,True]); N=fn[lp].copy()
+        for a,b in zip(cu,cu[1:]):
+            if b-a<2: continue
+            L=od[a:b]; F=lp[L]; n=fn[F]; w=(n@n.T>lim)*np.sqrt(ar[F])[None,:]; q=w@n; l=np.linalg.norm(q,axis=1,keepdims=True); N[L]=np.where(l>1e-9,q/np.maximum(l,1e-9),n)
+        for p in me.polygons: p.use_smooth=True
+        me.normals_split_custom_set([tuple(x) for x in N.tolist()])
 def shade(O,rays=40,far=2.6,seed=3,ground=True):
     """how much sky each point can see: it darkens the corners. Worked out by looking out in many directions"""
     V=[];F=[]
@@ -162,7 +175,7 @@ def run(recipe,id_,seed=1,**kw):
     R=import_module('forge.assets.'+recipe.replace('-','_')); D=ROOT+f'things/{id_}/'; os.makedirs(D,exist_ok=True); out={}; T0=time.time(); keep={}
     soft=getattr(R,'SOFT',False); hs=None      # a soft thing bends out of the way, so it has no hit shape
     for t in('pc','headset','far') if soft else('pc','headset','far','hit'):
-        fresh(); s=S(t,seed); R.build(s,**kw); O=objects(s); smooth(O)
+        fresh(); s=S(t,seed); R.build(s,**kw); O=objects(s); smooth(O); getattr(R,'ROUND',0) and t!='hit' and soften(O,R.ROUND)
         if t=='pc': keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks,x={k:v for k,v in(('tops',s.tops),('flames',s.flames),('room',s.room)) if v})
         if t!='hit': shade(O,rays=40 if t=='pc' else 32)
         if t=='hit': s2=S('pc',seed); s2.g=keep['g']; A=objects(s2,'pc:'); hs=stray({k:v for k,v in A.items()},O)

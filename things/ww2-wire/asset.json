@@ -11,18 +11,18 @@
  "size": [
   3.21,
   1.32,
-  0.76
+  0.77
  ],
  "tiers": {
   "pc": {
-   "triangles": 1336,
+   "triangles": 2584,
    "pieces": 2,
-   "mb": 0.08
+   "mb": 0.15
   },
   "headset": {
-   "triangles": 1064,
+   "triangles": 1192,
    "pieces": 2,
-   "mb": 0.07
+   "mb": 0.08
   },
   "far": {
    "triangles": 424,
@@ -30,16 +30,16 @@
    "mb": 0.03
   },
   "hit": {
-   "triangles": 1064,
+   "triangles": 1192,
    "pieces": 2,
-   "mb": 0.07
+   "mb": 0.08
   }
  },
  "hit_strays_mm": {
-  "typical": 0.0,
-  "most": 3.8,
-  "worst": 7.7,
-  "false_most": 4.2
+  "typical": 3.5,
+  "most": 17.4,
+  "worst": 42.9,
+  "false_most": 16.0
  },
  "matter": [
   "iron/rust",

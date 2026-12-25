@@ -9,39 +9,40 @@
   "what": "kar"
  },
  "size": [
-  0.08,
-  0.18,
-  1.12
+  0.09,
+  0.2,
+  1.14
  ],
  "tiers": {
   "pc": {
-   "triangles": 204,
-   "pieces": 2,
-   "mb": 0.01
+   "triangles": 2658,
+   "pieces": 3,
+   "mb": 0.08
   },
   "headset": {
-   "triangles": 108,
+   "triangles": 472,
    "pieces": 2,
-   "mb": 0.01
+   "mb": 0.02
   },
   "far": {
-   "triangles": 100,
+   "triangles": 394,
    "pieces": 2,
-   "mb": 0.01
+   "mb": 0.02
   },
   "hit": {
-   "triangles": 108,
+   "triangles": 472,
    "pieces": 2,
-   "mb": 0.01
+   "mb": 0.02
   }
  },
  "hit_strays_mm": {
-  "typical": 0.0,
-  "most": 4.5,
-  "worst": 6.0,
-  "false_most": 7.0
+  "typical": 0.7,
+  "most": 2.8,
+  "worst": 12.1,
+  "false_most": 2.5
  },
  "matter": [
+  "glass/dark",
   "iron/forged",
   "timber/walnut"
  ],

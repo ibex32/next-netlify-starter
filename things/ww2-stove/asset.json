@@ -10,41 +10,42 @@
  },
  "size": [
   0.23,
-  0.27,
+  0.26,
   0.16
  ],
  "tiers": {
   "pc": {
-   "triangles": 380,
-   "pieces": 3,
-   "mb": 0.02
+   "triangles": 2864,
+   "pieces": 4,
+   "mb": 0.1
   },
   "headset": {
-   "triangles": 324,
-   "pieces": 3,
-   "mb": 0.02
+   "triangles": 1318,
+   "pieces": 4,
+   "mb": 0.05
   },
   "far": {
-   "triangles": 216,
-   "pieces": 3,
-   "mb": 0.01
+   "triangles": 550,
+   "pieces": 4,
+   "mb": 0.03
   },
   "hit": {
-   "triangles": 324,
-   "pieces": 3,
-   "mb": 0.02
+   "triangles": 1318,
+   "pieces": 4,
+   "mb": 0.05
   }
  },
  "hit_strays_mm": {
-  "typical": 0.0,
-  "most": 0.0,
-  "worst": 2.7,
-  "false_most": 0.0
+  "typical": 0.3,
+  "most": 1.0,
+  "worst": 4.4,
+  "false_most": 1.0
  },
  "matter": [
   "glass/lit",
   "iron/rust",
-  "iron/steel"
+  "iron/steel",
+  "timber/walnut"
  ],
  "lit": [],
  "smoke": []

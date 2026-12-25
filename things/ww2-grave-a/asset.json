@@ -9,45 +9,45 @@
   "what": "grave"
  },
  "size": [
-  0.98,
-  1.44,
-  2.45
+  1.06,
+  1.43,
+  2.48
  ],
  "tiers": {
   "pc": {
-   "triangles": 736,
+   "triangles": 8062,
    "pieces": 6,
-   "mb": 0.05
+   "mb": 0.24
   },
   "headset": {
-   "triangles": 656,
+   "triangles": 1270,
    "pieces": 6,
    "mb": 0.05
   },
   "far": {
-   "triangles": 252,
+   "triangles": 702,
    "pieces": 5,
-   "mb": 0.02
+   "mb": 0.03
   },
   "hit": {
-   "triangles": 656,
+   "triangles": 1270,
    "pieces": 6,
-   "mb": 0.05
+   "mb": 0.04
   }
  },
  "hit_strays_mm": {
-  "typical": 1.6,
-  "most": 10.3,
-  "worst": 41.2,
-  "false_most": 10.1
+  "typical": 5.1,
+  "most": 26.4,
+  "worst": 166.7,
+  "false_most": 16.1
  },
  "matter": [
+  "bark/fir",
   "cloth/sack",
   "glass/dark",
   "iron/olive",
   "iron/steel",
-  "mud/churned",
-  "timber/brown"
+  "mud/churned"
  ],
  "lit": [],
  "smoke": []

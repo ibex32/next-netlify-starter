@@ -9,37 +9,37 @@
   "what": "can"
  },
  "size": [
-  0.1,
-  0.13,
-  0.14
+  0.08,
+  0.16,
+  0.12
  ],
  "tiers": {
   "pc": {
-   "triangles": 120,
+   "triangles": 850,
    "pieces": 1,
-   "mb": 0.01
+   "mb": 0.02
   },
   "headset": {
-   "triangles": 112,
+   "triangles": 544,
    "pieces": 1,
-   "mb": 0.01
+   "mb": 0.02
   },
   "far": {
-   "triangles": 72,
-   "pieces": 1,
-   "mb": 0.0
-  },
-  "hit": {
-   "triangles": 112,
+   "triangles": 244,
    "pieces": 1,
    "mb": 0.01
+  },
+  "hit": {
+   "triangles": 544,
+   "pieces": 1,
+   "mb": 0.02
   }
  },
  "hit_strays_mm": {
-  "typical": 0.0,
-  "most": 2.0,
-  "worst": 6.2,
-  "false_most": 1.9
+  "typical": 0.2,
+  "most": 0.6,
+  "worst": 2.3,
+  "false_most": 0.5
  },
  "matter": [
   "iron/steel"

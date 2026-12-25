@@ -9,45 +9,48 @@
   "what": "barn"
  },
  "size": [
-  13.26,
+  13.3,
   7.81,
-  10.44
+  10.43
  ],
  "tiers": {
   "pc": {
-   "triangles": 12084,
-   "pieces": 7,
-   "mb": 0.6
+   "triangles": 41188,
+   "pieces": 10,
+   "mb": 1.32
   },
   "headset": {
    "triangles": 7344,
-   "pieces": 7,
-   "mb": 0.43
+   "pieces": 8,
+   "mb": 0.33
   },
   "far": {
    "triangles": 1306,
-   "pieces": 4,
-   "mb": 0.08
+   "pieces": 5,
+   "mb": 0.06
   },
   "hit": {
    "triangles": 7344,
-   "pieces": 7,
+   "pieces": 8,
    "mb": 0.43
   }
  },
  "hit_strays_mm": {
-  "typical": 2.1,
-  "most": 20.3,
-  "worst": 640.7,
-  "false_most": 25.7
+  "typical": 2.7,
+  "most": 35.8,
+  "worst": 609.1,
+  "false_most": 45.6
  },
  "matter": [
   "ground/ash",
   "roof/slate",
   "roof/thatch",
-  "stone/hewn",
+  "stone/face",
+  "stone/face-dark",
+  "stone/face-warm",
   "stone/slates",
   "timber/charred",
+  "timber/oak",
   "timber/weathered"
  ],
  "lit": [],

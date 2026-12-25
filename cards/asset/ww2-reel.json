@@ -15,7 +15,9 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/iron/olive"
+  "matter/iron/olive",
+  "matter/iron/steel",
+  "matter/timber/brown"
  ],
  "recipe": "forge/assets/war44.py",
  "seed": 1,

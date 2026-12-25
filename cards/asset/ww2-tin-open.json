@@ -17,7 +17,8 @@
  "from": "made",
  "uses": [
   "matter/cloth/sack",
-  "matter/iron/olive"
+  "matter/iron/olive",
+  "matter/iron/steel"
  ],
  "recipe": "forge/assets/war44.py",
  "seed": 2,

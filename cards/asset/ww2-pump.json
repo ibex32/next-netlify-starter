@@ -19,6 +19,7 @@
   "matter/iron/forged",
   "matter/snow/fresh",
   "matter/stone/hewn",
+  "matter/timber/oak",
   "matter/timber/weathered"
  ],
  "recipe": "forge/assets/ardennes.py",

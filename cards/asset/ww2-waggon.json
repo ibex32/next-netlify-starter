@@ -17,6 +17,7 @@
  "from": "made",
  "uses": [
   "matter/iron/forged",
+  "matter/timber/oak",
   "matter/timber/weathered"
  ],
  "recipe": "forge/assets/ardennes.py",

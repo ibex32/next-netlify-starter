@@ -19,10 +19,14 @@
  "uses": [
   "matter/plaster/limewash",
   "matter/roof/slate",
+  "matter/stone/face",
+  "matter/stone/face-dark",
+  "matter/stone/face-warm",
   "matter/stone/field",
   "matter/stone/hewn",
   "matter/stone/slates",
   "matter/timber/charred",
+  "matter/timber/oak",
   "matter/timber/shutter",
   "matter/timber/silver",
   "matter/timber/weathered"

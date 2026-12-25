@@ -17,7 +17,8 @@
  "uses": [
   "matter/cloth/sack",
   "matter/cloth/tilt",
-  "matter/cloth/wool"
+  "matter/cloth/wool",
+  "matter/iron/forged"
  ],
  "recipe": "forge/assets/war44.py",
  "seed": 1,

@@ -17,6 +17,7 @@
  "uses": [
   "matter/roof/slate",
   "matter/stone/slates",
+  "matter/timber/oak",
   "matter/timber/weathered"
  ],
  "recipe": "forge/assets/ardennes.py",

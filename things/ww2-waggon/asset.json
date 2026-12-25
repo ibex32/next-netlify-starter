@@ -15,34 +15,35 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 2776,
-   "pieces": 2,
-   "mb": 0.17
+   "triangles": 9560,
+   "pieces": 3,
+   "mb": 0.44
   },
   "headset": {
-   "triangles": 2024,
-   "pieces": 2,
-   "mb": 0.13
+   "triangles": 2376,
+   "pieces": 3,
+   "mb": 0.15
   },
   "far": {
    "triangles": 616,
-   "pieces": 1,
+   "pieces": 2,
    "mb": 0.04
   },
   "hit": {
-   "triangles": 2024,
-   "pieces": 2,
-   "mb": 0.13
+   "triangles": 2376,
+   "pieces": 3,
+   "mb": 0.15
   }
  },
  "hit_strays_mm": {
-  "typical": 0.7,
-  "most": 6.5,
-  "worst": 14.7,
-  "false_most": 8.2
+  "typical": 1.3,
+  "most": 7.5,
+  "worst": 18.6,
+  "false_most": 8.0
  },
  "matter": [
   "iron/forged",
+  "timber/oak",
   "timber/weathered"
  ],
  "lit": [],

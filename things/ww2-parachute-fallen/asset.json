@@ -11,36 +11,36 @@
  },
  "size": [
   12.76,
-  1.05,
+  1.04,
   5.07
  ],
  "tiers": {
   "pc": {
-   "triangles": 1328,
+   "triangles": 5360,
    "pieces": 2,
-   "mb": 0.03
+   "mb": 0.12
   },
   "headset": {
-   "triangles": 1328,
+   "triangles": 2000,
    "pieces": 2,
-   "mb": 0.03
+   "mb": 0.05
   },
   "far": {
    "triangles": 368,
    "pieces": 2,
-   "mb": 0.01
+   "mb": 0.02
   },
   "hit": {
-   "triangles": 1328,
+   "triangles": 2000,
    "pieces": 2,
-   "mb": 0.03
+   "mb": 0.05
   }
  },
  "hit_strays_mm": {
-  "typical": 3.3,
-  "most": 21.5,
-  "worst": 70.7,
-  "false_most": 21.5
+  "typical": 4.9,
+  "most": 21.1,
+  "worst": 51.9,
+  "false_most": 21.2
  },
  "matter": [
   "cloth/sack",

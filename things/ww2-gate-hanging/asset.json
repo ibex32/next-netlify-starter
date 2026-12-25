@@ -10,39 +10,40 @@
   "hang": 1
  },
  "size": [
-  2.84,
+  2.85,
   1.89,
   1.4
  ],
  "tiers": {
   "pc": {
-   "triangles": 396,
-   "pieces": 1,
-   "mb": 0.02
+   "triangles": 572,
+   "pieces": 2,
+   "mb": 0.03
   },
   "headset": {
    "triangles": 108,
-   "pieces": 1,
+   "pieces": 2,
    "mb": 0.01
   },
   "far": {
    "triangles": 108,
-   "pieces": 1,
+   "pieces": 2,
    "mb": 0.01
   },
   "hit": {
    "triangles": 108,
-   "pieces": 1,
+   "pieces": 2,
    "mb": 0.01
   }
  },
  "hit_strays_mm": {
-  "typical": 1.5,
-  "most": 5.9,
-  "worst": 11.7,
-  "false_most": 9.0
+  "typical": 1.0,
+  "most": 4.8,
+  "worst": 10.0,
+  "false_most": 5.2
  },
  "matter": [
+  "timber/oak",
   "timber/weathered"
  ],
  "lit": [],

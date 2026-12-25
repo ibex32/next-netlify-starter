@@ -15,35 +15,36 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 1974,
-   "pieces": 3,
-   "mb": 0.11
+   "triangles": 3558,
+   "pieces": 4,
+   "mb": 0.13
   },
   "headset": {
    "triangles": 1686,
-   "pieces": 3,
-   "mb": 0.1
+   "pieces": 4,
+   "mb": 0.07
   },
   "far": {
    "triangles": 442,
-   "pieces": 3,
+   "pieces": 4,
    "mb": 0.03
   },
   "hit": {
    "triangles": 1686,
-   "pieces": 3,
+   "pieces": 4,
    "mb": 0.1
   }
  },
  "hit_strays_mm": {
-  "typical": 0.9,
-  "most": 8.2,
-  "worst": 26.4,
-  "false_most": 8.5
+  "typical": 1.2,
+  "most": 9.3,
+  "worst": 30.0,
+  "false_most": 9.2
  },
  "matter": [
   "roof/slate",
   "stone/slates",
+  "timber/oak",
   "timber/weathered"
  ],
  "lit": [],

@@ -16,8 +16,9 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/cloth/wool",
-  "matter/timber/brown"
+  "matter/bark/fir",
+  "matter/cloth/sack",
+  "matter/cloth/wool"
  ],
  "recipe": "forge/assets/war44.py",
  "seed": 1,

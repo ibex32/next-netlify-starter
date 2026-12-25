@@ -9,41 +9,43 @@
   "what": "reel"
  },
  "size": [
-  0.38,
-  0.41,
-  1.49
+  0.4,
+  0.43,
+  1.44
  ],
  "tiers": {
   "pc": {
-   "triangles": 256,
-   "pieces": 2,
-   "mb": 0.02
+   "triangles": 5490,
+   "pieces": 4,
+   "mb": 0.2
   },
   "headset": {
-   "triangles": 208,
-   "pieces": 2,
-   "mb": 0.01
+   "triangles": 848,
+   "pieces": 4,
+   "mb": 0.03
   },
   "far": {
-   "triangles": 108,
-   "pieces": 2,
-   "mb": 0.01
+   "triangles": 326,
+   "pieces": 4,
+   "mb": 0.02
   },
   "hit": {
-   "triangles": 208,
-   "pieces": 2,
-   "mb": 0.01
+   "triangles": 848,
+   "pieces": 4,
+   "mb": 0.04
   }
  },
  "hit_strays_mm": {
   "typical": 0.0,
-  "most": 1.9,
-  "worst": 5.7,
-  "false_most": 1.8
+  "most": 1.2,
+  "worst": 4.5,
+  "false_most": 1.0
  },
  "matter": [
   "glass/dark",
-  "iron/olive"
+  "iron/olive",
+  "iron/steel",
+  "timber/brown"
  ],
  "lit": [],
  "smoke": []
