@@ -27,7 +27,7 @@ checker                        did not build it. Passes it, or sends it back
 | Asset forge | asset | `forge/assets/`, `forge/bench/`, `forge/families.json`, `rock.js`, `things/` |
 | Sound forge | voice | `soundforge/`, `sounds/`, `sound.js`, `voice.js` |
 | Material forge | matter, dials | `materials/`, `forge/matter.py`, `forge/relief.py`, `dials.js` |
-| Engine | the running place | `kit.js`, `world.js`, `solid.js`, `lit.js`, `thin.js`, `inside.js`, `fast/` |
+| Engine | the running place | `kit.js`, `world.js`, `solid.js`, `lit.js`, `thin.js`, `inside.js`, `tumble.js`, `fast/` |
 | Checker | passed, or sent back | `test/` |
 
 The scene smith works in passes, in this order: ground, buildings, dressing, people, sound, light. A pass becomes an agent of its own only when it plainly needs to.
@@ -99,6 +99,6 @@ To add a kind: add a line to `families.json` under its nearest parent, with only
 
 - Every asset made before today needs a family.
 - Nothing has ever been marked `passed`.
-- Real physics runs only on the anvil page. The engine needs it.
+- Real physics lives in `tumble.js` and only the anvil uses it. Scenes need it.
 - `scenes/` and `stories/` have no cards yet: the first small scene, from brief to finished, will test this page.
 - Grown stones have no small versions for far off yet, and no touch shape file: their own surface is their touch shape.
