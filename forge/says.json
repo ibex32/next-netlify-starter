@@ -837,5 +837,22 @@
 "fen",
 "plant"
 ]
+],
+"root-arch": [
+"Oak arch",
+"two ancient mossy oaks grown together into a living archway over a path, tall enough to walk or lead a cart through; the path runs through it towards you",
+[
+"tree arch",
+"natural gateway",
+"root arch",
+"tree tunnel"
+],
+[
+"forest",
+"path",
+"gate",
+"tree",
+"moss"
+]
 ]
 }

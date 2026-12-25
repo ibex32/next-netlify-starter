@@ -1,0 +1,50 @@
+{
+ "id": "root-arch-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "root-arch",
+ "seed": 4,
+ "options": {
+  "kind": "crossed"
+ },
+ "size": [
+  8.41,
+  11.69,
+  7.22
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 101470,
+   "pieces": 2,
+   "mb": 2.59
+  },
+  "headset": {
+   "triangles": 21960,
+   "pieces": 2,
+   "mb": 0.66
+  },
+  "far": {
+   "triangles": 2100,
+   "pieces": 1,
+   "mb": 0.12
+  },
+  "hit": {
+   "triangles": 24000,
+   "pieces": 1,
+   "mb": 0.76
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.7,
+  "most": 6.6,
+  "worst": 39.8,
+  "false_most": 6.0
+ },
+ "matter": [
+  "bark/oak",
+  "bark/twig"
+ ],
+ "lit": [],
+ "smoke": []
+}

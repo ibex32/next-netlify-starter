@@ -80,20 +80,13 @@ def skin(P,sides,flute,seed,fl=1):   # rings round a limb, with cords running up
         for j in range(sides): F.append((i*sides+j,i*sides+(j+1)%sides,(i+1)*sides+(j+1)%sides,(i+1)*sides+j))
     F+=[tuple(range(sides))[::-1],tuple((n-1)*sides+j for j in range(sides))]; return V,F
 def dense(P,k): return [(P[i][0].lerp(P[i+1][0],t),P[i][1]+(P[i+1][1]-P[i][1])*t) for i in range(len(P)-1) for t in[q/k for q in range(k)]]+[P[-1]]
-def build(s,kind='oak',size=1.,seedling=0,leaf='',bare=.17,full=1.,beard=0.):
-    k=dict(KIND[kind]); seed=int(s.p.integers(1,9999)); L,T=grow(kind,k,seed); BB=[]; bark,bv=('bark/fir',1.) if kind=='fir' else('bark/oak',2.)
-    if kind=='fir':
-        tr=L[0]; BB=boughs(k,seed,tr,bare)
-        for P,*_ in BB:      # the thick end is wood you can bump into, the thin end only bends
-            n=sum(r>.020 for _,r in P)
-            if P[0][1]>.030 and n>2: L.append(P[:n]); T.append(P[n-1:])
-            else: T.append(P)
-    if kind=='fir' and s.t=='far':      # from far off a fir is a pole and its needles: melting the skin down that small would lose the pole
-        P=L[0][::3]+[L[0][-1]]; v,f=skin(P,6,0,seed); s.add(bark,v,f,[(.3*(i%6),float(P[i//6][0].z)) for g in f for i in g],.5,[max(0,.5-.25*p[0].z) for p in P for _ in range(6)]); needles(s,BB,L[0],seed); return
+WANT=dict(oak=dict(master=200000,pc=46000,headset=9000,far=1300,hit=14000),fen=dict(master=80000,pc=20000,headset=4500,far=700,hit=8000),mast=dict(master=80000,pc=16000,headset=3600,far=500,hit=6500),fir=dict(master=60000,pc=17000,headset=3400,far=260,hit=8000))
+def fuse(s,L,k,seed,vx,want,bark='bark/oak',bv=2.):
+    """melts limbs into one skin and lays the bark along each. vx: how fine, in metres. want: triangles for each version. Other recipes use it too (root_arch.py)"""
     V=[];F=[]; big=max(P[0][1] for P in L); q=dict(master=1,pc=1,headset=.6,far=.4,hit=.7)[s.t]
     for i,P in enumerate(L): D=dense(P,3 if P[0][1]>big*.3 else 2); v,f=skin(D,max(6,int((40 if P[0][1]>big*.3 else 14)*q)),k['flute'],seed+i*3.1,min(1,P[0][1]/big*1.5)); b=len(V); V+=v; F+=[tuple(b+a for a in g) for g in f]
-    me=bpy.data.meshes.new('t'); me.from_pydata([tuple(v) for v in V],[],F); o=bpy.data.objects.new('t',me); bpy.context.collection.objects.link(o); m=o.modifiers.new('r','REMESH'); m.mode='VOXEL'; vx=dict(oak=.030,fen=.014,mast=.026,fir=.022)[kind]; m.voxel_size=vx*dict(master=.8,pc=1,headset=1.5,far=2.2,hit=1.1)[s.t]; sm=o.modifiers.new('s','SMOOTH'); sm.factor=.45; sm.iterations=2
-    dg=bpy.context.evaluated_depsgraph_get(); n0=sum(len(p.vertices)-2 for p in o.evaluated_get(dg).to_mesh().polygons); want_=dict(oak=dict(master=200000,pc=46000,headset=9000,far=1300,hit=14000),fen=dict(master=80000,pc=20000,headset=4500,far=700,hit=8000),mast=dict(master=80000,pc=16000,headset=3600,far=500,hit=6500),fir=dict(master=60000,pc=17000,headset=3400,far=260,hit=8000))[kind][s.t]
+    me=bpy.data.meshes.new('t'); me.from_pydata([tuple(v) for v in V],[],F); o=bpy.data.objects.new('t',me); bpy.context.collection.objects.link(o); m=o.modifiers.new('r','REMESH'); m.mode='VOXEL'; m.voxel_size=vx*dict(master=.8,pc=1,headset=1.5,far=2.2,hit=1.1)[s.t]; sm=o.modifiers.new('s','SMOOTH'); sm.factor=.45; sm.iterations=2
+    dg=bpy.context.evaluated_depsgraph_get(); n0=sum(len(p.vertices)-2 for p in o.evaluated_get(dg).to_mesh().polygons); want_=want[s.t]
     d=o.modifiers.new('d','DECIMATE'); d.ratio=min(1,want_/n0); dg=bpy.context.evaluated_depsgraph_get(); m2=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); bpy.data.objects.remove(o,do_unlink=True)
     # lay the bark along each limb: find which limb each face belongs to
     A=[];B=[];R=[];S0=[];X=[]
@@ -105,22 +98,37 @@ def build(s,kind='oak',size=1.,seedling=0,leaf='',bare=.17,full=1.,beard=0.):
     Vv=np.array([tuple(v.co) for v in m2.vertices],np.float32); Nn=np.array([tuple(v.normal) for v in m2.vertices],np.float32); ax=AB/np.sqrt(L2)[:,None]; Yy=np.cross(ax,X); FF=[tuple(p.vertices) for p in m2.polygons]; U=[]
     for f,b in zip(FF,best): p=Vv[list(f)]-A[b]; al=p@ax[b]; th=np.abs(np.arctan2(p@Yy[b],p@X[b])); rm=float(R[b].mean()); u=th*max(rm,.03); v=S0[b]+al; U+=[(float(a_)/1.0,float(b_)/bv) for a_,b_ in zip(u,v)]
     z=Vv[:,2]; nz=np.array([noise.noise(V3((*(p*1.3),))) + .5*noise.noise(V3((*(p*4.1),))) for p in Vv]); ms=np.clip((np.clip(Nn[:,2]*.75+.22,0,1)*1.25+.45*np.exp(-np.maximum(z,0)/1.6)+nz*.75-.42)*k['moss']*1.35,0,1); s.add(bark,[V3(p) for p in Vv.tolist()],FF,U,.5,list(ms),list(np.clip(np.exp(-np.maximum(z,0)/.7)*.8,0,1)))
+def twigs(s,L,T,k,kind,seed,leaf='',full=1.,low=1.6,per=7,fine=3):
     if s.t in('master','pc','headset'):    # twigs: too thin to fuse, too many to touch
-        r=np.random.default_rng(seed+5); tw=list(T) if s.t!='headset' else T[::2]; ends=[P for P in L if P[-1][0].z>1.6]
+        r=np.random.default_rng(seed+5); tw=list(T) if s.t!='headset' else T[::2]; ends=[P for P in L if P[-1][0].z>low]
         for P in ends+T if kind!='fir' else []:
-            for i in range(dict(master=9,pc=7 if kind=='oak' else 3,headset=2 if kind=='oak' else 1)[s.t]):
+            for i in range(dict(master=9,pc=per if kind=='oak' else 3,headset=2 if kind=='oak' else 1)[s.t]):
                 j=int(r.integers(len(P)//2,len(P))); a,ra=P[j]; d_=(P[j][0]-P[j-1][0]).normalized(); w=V3(r.normal(size=3)); d_=(d_*.8+w*.42+V3((0,0,.12 if kind!='mast' else -.25))).normalized(); l=.35+.75*r.random(); Q=[(a.copy(),min(ra*.5,.010))]
                 for h in range(4): d_=(d_+V3(r.normal(size=3))*.22).normalized(); Q.append((Q[-1][0]+d_*l/4,.010*(1-.2*h)*.62)); 
                 tw.append(Q)
                 if s.t!='headset' and not leaf:
-                    for h in((1,2,3) if kind=='oak' else (1,3)): e=(d_+V3(r.normal(size=3))*.65).normalized(); q0=Q[h][0]; tw.append([(q0,.0045),(q0+e*l*.22,.0032),(q0+(e+V3(r.normal(size=3))*.25).normalized()*l*.42,.0014)])
+                    for h in((1,2,3)[:fine] if kind=='oak' else (1,3)): e=(d_+V3(r.normal(size=3))*.65).normalized(); q0=Q[h][0]; tw.append([(q0,.0045),(q0+e*l*.22,.0032),(q0+(e+V3(r.normal(size=3))*.25).normalized()*l*.42,.0014)])
         for Q in tw:
             v,f=skin(Q,3 if s.t!='master' else 5,0,1); s.add('bark/twig',v,f,[(.2+.01*(i%4),i*.03) for g in f for i in g],r.random(),[max(0,min(1,.18*k['moss']+.2*(r.random()-.5)))]*len(v),sky=.42 if kind=='fir' else 1.)
         if leaf: leaves(s,tw[len(T) if s.t!='headset' else len(T[::2]):],seed,'leaf/'+leaf,full)
-    if leaf and s.t=='far': leaves(s,[P for P in L+T if P[-1][0].z>1.6],seed,'leaf/'+leaf,full)
-    if beard and s.t!='hit':
+    if leaf and s.t=='far': leaves(s,[P for P in L+T if P[-1][0].z>low],seed,'leaf/'+leaf,full)
+def bearded(s,L,k,seed,beard,floor=.9):
+    if s.t!='hit':
         r=np.random.default_rng(seed+33)      # under the limbs that run out sideways, never up the trunk
         for P in L:
             run=[p for p in P if p[0].z>2.1]; out_=(P[-1][0]-P[0][0]).normalized()
-            if len(run)>3 and abs(out_.z)<.93 and P[0][1]<k['r']*.95: curtain(s,run,r,beard,floor=.9)
+            if len(run)>3 and abs(out_.z)<.93 and P[0][1]<k['r']*.95: curtain(s,run,r,beard,floor=floor)
+def build(s,kind='oak',size=1.,seedling=0,leaf='',bare=.17,full=1.,beard=0.):
+    k=dict(KIND[kind]); seed=int(s.p.integers(1,9999)); L,T=grow(kind,k,seed); BB=[]; bark,bv=('bark/fir',1.) if kind=='fir' else('bark/oak',2.)
+    if kind=='fir':
+        tr=L[0]; BB=boughs(k,seed,tr,bare)
+        for P,*_ in BB:      # the thick end is wood you can bump into, the thin end only bends
+            n=sum(r>.020 for _,r in P)
+            if P[0][1]>.030 and n>2: L.append(P[:n]); T.append(P[n-1:])
+            else: T.append(P)
+    if kind=='fir' and s.t=='far':      # from far off a fir is a pole and its needles: melting the skin down that small would lose the pole
+        P=L[0][::3]+[L[0][-1]]; v,f=skin(P,6,0,seed); s.add(bark,v,f,[(.3*(i%6),float(P[i//6][0].z)) for g in f for i in g],.5,[max(0,.5-.25*p[0].z) for p in P for _ in range(6)]); needles(s,BB,L[0],seed); return
+    fuse(s,L,k,seed,dict(oak=.030,fen=.014,mast=.026,fir=.022)[kind],WANT[kind],bark,bv)
+    twigs(s,L,T,k,kind,seed,leaf,full)
+    if beard: bearded(s,L,k,seed,beard)
     if kind=='fir' and s.t!='hit': needles(s,BB,L[0],seed)

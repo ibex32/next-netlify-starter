@@ -1,0 +1,42 @@
+{
+ "id": "asset/root-arch-g",
+ "level": "asset",
+ "name": "Oak arch G",
+ "aka": [
+  "tree arch",
+  "natural gateway",
+  "root arch",
+  "tree tunnel"
+ ],
+ "says": "two ancient mossy oaks grown together into a living archway over a path, tall enough to walk or lead a cart through; the path runs through it towards you",
+ "tags": [
+  "forest",
+  "path",
+  "gate",
+  "tree",
+  "moss"
+ ],
+ "files": "things/root-arch-g/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak"
+ ],
+ "recipe": "forge/assets/root-arch.py",
+ "seed": 284,
+ "options": {
+  "kind": "bowed",
+  "gap": 2.79,
+  "tall": 3.43,
+  "thick": 0.46,
+  "cords": 5.0,
+  "turns": 1.07,
+  "skew": 0.56,
+  "crown_": 1.28,
+  "dead": 1.0,
+  "beard": 0.0,
+  "leaf": ""
+ }
+}

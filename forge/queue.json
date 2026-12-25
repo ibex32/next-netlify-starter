@@ -26,14 +26,23 @@
    "id": "root-arch",
    "what": "two oaks grown into an arch over a path",
    "why": "Matt’s forest picture",
-   "state": "taken",
-      "since": "2026-12-25T00:46Z"
+   "state": "done",
+   "made": [
+    "root-arch-a",
+    "root-arch-b",
+    "root-arch-c",
+    "root-arch-d",
+    "root-arch-e",
+    "root-arch-f",
+    "root-arch-g"
+   ]
   },
   {
    "id": "willow-pollard",
    "what": "pollarded willow by water",
    "why": "Fen edge; new kind in tree.py",
-   "state": "waiting"
+   "state": "taken",
+   "since": "2026-12-25T00:58Z"
   },
   {
    "id": "reed-bed",
@@ -2251,6 +2260,78 @@
    "state": "done",
    "made": [
     "tree-oak-bearded-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "root-arch",
+   "id": "root-arch-e",
+   "seed": 270,
+   "options": {
+    "kind": "crossed",
+    "gap": 3.78,
+    "tall": 4.28,
+    "thick": 0.54,
+    "cords": 3,
+    "turns": 1.07,
+    "skew": 0.88,
+    "crown_": 0.97,
+    "dead": 1,
+    "beard": 0.6,
+    "leaf": "oak-brown"
+   },
+   "state": "done",
+   "made": [
+    "root-arch-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "root-arch",
+   "id": "root-arch-f",
+   "seed": 277,
+   "options": {
+    "kind": "uneven",
+    "gap": 2.44,
+    "tall": 4.47,
+    "thick": 0.36,
+    "cords": 4,
+    "turns": 1.06,
+    "skew": 0.89,
+    "crown_": 0.98,
+    "dead": 0,
+    "beard": 0.6,
+    "leaf": ""
+   },
+   "state": "done",
+   "made": [
+    "root-arch-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "root-arch",
+   "id": "root-arch-g",
+   "seed": 284,
+   "options": {
+    "kind": "bowed",
+    "gap": 2.79,
+    "tall": 3.43,
+    "thick": 0.46,
+    "cords": 5,
+    "turns": 1.07,
+    "skew": 0.56,
+    "crown_": 1.28,
+    "dead": 1,
+    "beard": 0.0,
+    "leaf": ""
+   },
+   "state": "done",
+   "made": [
+    "root-arch-g"
    ],
    "note": ""
   }
