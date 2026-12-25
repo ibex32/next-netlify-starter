@@ -1,0 +1,34 @@
+{
+ "id": "lane-corner", "name": "A corner of a lane", "state": "new", "world": "any",
+ "brief": {"place": "a cottage at the bend of a lane, with a field wall", "who": "whoever lived here", "before": "it changes: see moments", "notice": "that everything here has been through the same things", "lore": []},
+ "ground": {"seed": 12, "roll": 0.10, "small": 0.7, "size": 80, "lanes": [{"w": 1.5, "pts": [[-26, 5.2], [-12, 3.2], [-3, 1.5], [4, 1.3], [12, 2.6], [26, 7]]}]},
+ "path": [[-3, 1.5], [4, 1.3]], "hour": "grey", "sounds": [], "cost": {},
+ "things": [
+  {"is": "house-forest-d#1", "at": [-3.4, -4.4], "turn": 0, "made": 45, "dug": true, "name": "Cottage"},
+  {"is": "wall-field-a#2", "at": [2.3, -1.5], "turn": 0.03, "made": 180, "name": "Field wall"},
+  {"is": "wall-field-b#3", "at": [5.2, -1.42], "turn": -0.03, "made": 180, "name": "Field wall"},
+  {"is": "fence-rail-b#5", "at": [8.25, -1.2], "turn": -0.16, "made": 1, "name": "New fence"},
+  {"is": "barrel#4", "at": [-0.35, -1.35], "turn": 0.4, "made": 6},
+  {"is": "firewood-a#7", "at": [-1.75, -0.95], "turn": 0.1, "made": 1},
+  {"is": "handcart-b#8", "at": [4.6, 0.1], "turn": 1.35, "made": 12},
+  {"is": "chest#9", "at": [0.75, -0.55], "turn": -0.5, "made": 20},
+  {"is": "cauldron-c#3", "at": [1.75, 0.15], "turn": 0.9, "made": 15, "cut": 0.40},
+  {"is": "sack-b#2", "at": [-0.15, -0.75], "turn": 2.1, "made": 1},
+  {"is": "rock/gritstone/tumbled#8", "at": [3.1, -0.65], "turn": 0.4, "size": 0.6, "made": 4000},
+  {"is": "rock/gritstone/edge#3", "at": [-6.6, 0.1], "turn": 1.1, "size": 0.55, "made": 4000},
+  {"is": "rock/granite/boulder#3", "at": [6.6, 3.9], "turn": 2.2, "size": 0.7, "made": 4000},
+  {"strew": ["rock/gritstone/tumbled", "rock/gritstone", "rock/granite/cobble"], "n": 260, "along": [[-9, 1.6], [11, 1.5]], "wide": 4.2, "from": 0.05, "to": 0.32, "few": 3.4, "seed": 11, "made": 4000},
+  {"strew": ["rock/gritstone/tumbled", "rock/gritstone"], "n": 34, "along": [[0.8, -1.05], [6.8, -0.95]], "wide": 0.35, "from": 0.09, "to": 0.34, "few": 1.8, "seed": 21, "made": 180},
+  {"strew": ["grass-dry-a", "grass-dry-c"], "n": 150, "in": [-9, -3, 11, 6], "off": true, "seed": 31},
+  {"strew": ["fern-c", "fern-a", "fern-d", "grass-dry-a", "grass-dry-c", "grass-dry-a"], "n": 210, "in": [-7, -2.6, 9, 4], "seed": 41, "comes": "empty"}
+ ],
+ "causes": [{"is": "footfall", "at": [-9, 0, 2.6], "to": [9, 0, 1.6], "reach": 1.4}, {"is": "damp-side", "way": [-0.5, 0, 0.6], "years": 20, "much": 0.5}],
+ "moments": [
+  {"name": "An ordinary morning", "says": "People live here. The lane is walked every day.", "causes": []},
+  {"name": "Morning after the fire", "says": "It caught by the woodpile in the night.", "causes": [{"is": "fire", "at": [-0.9, 0.5, -1.5], "reach": 3.4, "ago": 0.002}]},
+  {"name": "Fifty years empty", "says": "Nobody has walked the lane since.", "without": ["footfall"], "causes": [{"is": "empty", "years": 50}]},
+  {"name": "The water went down", "says": "It stood as high as the barrel's middle hoop.", "causes": [{"is": "flood", "reach": 0.5, "ago": 0.01}]},
+  {"name": "After the fight", "says": "Two people, one of them carried away.", "causes": [{"is": "fight", "at": [1.2, 0.4, -0.2], "ago": 0.003}, {"is": "blood-spilt", "at": [2.1, 0.4, -0.9], "reach": 1.4, "ago": 0.003}]},
+  {"name": "First snow", "says": "Nobody up yet.", "without": ["footfall"], "causes": [{"is": "snowfall"}, {"is": "hard-frost", "much": 0.5}]}
+ ]
+}

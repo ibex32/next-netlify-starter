@@ -190,5 +190,23 @@
   "does": "Lays age, weathering, moss, lichen, dirt, mud, soot, damp, frost, snow, rust, rot and more over any material, live",
   "use": "import {openDials} from './dials.js'",
   "when": "the same asset must look different in different places"
+ },
+ {
+  "id": "causes.html",
+  "does": "A corner of a lane where you say what happened (fire, flood, fifty years empty, first snow), move it, wind time on, and ask anything why it looks as it does",
+  "use": "open causes.html",
+  "when": "choosing what has happened to a place, or showing a scene file"
+ },
+ {
+  "id": "scene.js",
+  "does": "Runs a scene file: things as lines, strewn stones and plants, and causes that set every dial. Batches the drawing",
+  "use": "import {openScene} from './scene.js'",
+  "when": "building any new place"
+ },
+ {
+  "id": "causes.js",
+  "does": "Turns what happened, where and how long ago into dials, and says why in words",
+  "use": "import {causes} from './causes.js'",
+  "when": "a place needs a history"
  }
 ]

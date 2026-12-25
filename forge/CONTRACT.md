@@ -22,12 +22,12 @@ checker                        did not build it. Passes it, or sends it back
 | Role | Gives | Owns (nobody else edits these) |
 |---|---|---|
 | Narrator | brief | `stories/` |
-| Scene smith | scene | `scenes/`, `dress.js`, `homes.js`, `settle.js`, `land.js` |
+| Scene smith | scene | `scenes/`, `causes.js`, `dress.js`, `homes.js`, `settle.js`, `land.js` |
 | Character crafter | character | `people/`, `mechanics/gait.js` |
 | Asset forge | asset | `forge/assets/`, `forge/bench/`, `forge/families.json`, `rock.js`, `things/` |
 | Sound forge | voice | `soundforge/`, `sounds/`, `sound.js`, `voice.js` |
 | Material forge | matter, dials | `materials/`, `forge/matter.py`, `forge/relief.py`, `dials.js` |
-| Engine | the running place | `kit.js`, `world.js`, `solid.js`, `lit.js`, `thin.js`, `inside.js`, `tumble.js`, `fast/` |
+| Engine | the running place | `kit.js`, `world.js`, `solid.js`, `lit.js`, `thin.js`, `inside.js`, `tumble.js`, `scene.js`, `fast/` |
 | Checker | passed, or sent back | `test/` |
 
 The scene smith works in passes, in this order: ground, buildings, dressing, people, sound, light. A pass becomes an agent of its own only when it plainly needs to.
@@ -67,6 +67,31 @@ What can happen to a surface, named once, meaning the same everywhere: 0 is none
 
 Known limit: a scan that came as one piece (the barrel, the chest) is one material to the dials, so its iron hoops weather like wood. Things built in the forge keep their materials apart and are right. New assets must.
 
+## Causes set the dials
+
+**The scene smith never sprinkles.** It says what happened, where and how long ago, and the dials follow (`causes.js`). So soot is on the side that faced the fire, everything under one line was under the flood, and the whole place agrees with itself.
+
+- `contract.json` lists the causes: a fire, a flood, nobody here, people walking, the damp side, rain, snow, a hard frost, blood spilt, a fight. Each has a shape (round a spot, below a level, along a path, from one side, everywhere), what it does, how it grows and how fast it goes.
+- **Time is part of it.** Every thing says how many years old it is (`made`), and each of its materials ages at its own pace. What is newer than the fire was never burnt. Soot washes off in years, scorching never does.
+- **When nobody has been there for fifty years**, `made` means how old things were when they left.
+- Under a roof (`under: 1`) it does not rain, snow or grow moss.
+- Set a dial by hand only on the few things the story needs noticed: `barrel#4 blood=.7`.
+- Six causes at once, at most.
+- Anything can say why it looks as it does: `scene.why(thing)`. If a reason sounds wrong, the cause is wrong.
+
+## A scene file
+
+`scenes/lane-corner.json` is the worked example, `causes.html` runs it, and `scene.js` is the only code that reads one. The scene smith writes files, never code.
+
+```
+things   {"is": "barrel#4", "at": [x, z], "turn": 0.4, "made": 6}
+         {"strew": ["rock/gritstone/tumbled"], "n": 260, "along": [[x,z],[x,z]], "wide": 4, "from": .05, "to": .32}
+causes   {"is": "fire", "at": [x, y, z], "reach": 3.4, "ago": 0.002}
+moments  the same place at other times: extra causes, and which to leave out
+```
+
+Things of one shape are drawn in one go and still keep their own dials. Small strewn stones share six shapes of each kind. `test/scene.test.mjs` fails a scene if anything cuts into anything, floats, or names something that does not exist.
+
 ## The family tree
 
 A child has everything its parent has and says only what is different.
@@ -100,5 +125,7 @@ To add a kind: add a line to `families.json` under its nearest parent, with only
 - Every asset made before today needs a family.
 - Nothing has ever been marked `passed`.
 - Real physics lives in `tumble.js` and only the anvil uses it. Scenes need it.
-- `scenes/` and `stories/` have no cards yet: the first small scene, from brief to finished, will test this page.
+- `stories/` has no briefs yet. `scenes/lane-corner.json` is a trial, not a story.
+- `village.html`, `street.html` and `inside.html` do not read scene files or feel causes yet.
+- Scenes have no footsteps, sound sources or baked light of their own yet.
 - Grown stones have no small versions for far off yet, and no touch shape file: their own surface is their touch shape.

@@ -40,8 +40,12 @@ def main():
         if 'matter' in f and f['matter'] not in looks: say(f"{i} is made of {f['matter']}, which the kit does not have")
         within(i,f)
     for i,c in F['conditions'].items(): within('@'+i,c)
+    for i,c in C['causes'].items():
+        if c['shape'] not in C['shapes']: say(f"cause {i}: no shape called {c['shape']}")
+        for d in {**c['does'],**c.get('grows',{})}:
+            if d not in D: say(f'cause {i}: no dial called {d}')
     for b in bad: print('BREAKS THE CONTRACT ',b)
     A=[json.load(open(f)) for f in glob.glob(R+'things/*/asset.json')]; S=[json.load(open(f)).get('state') for f in glob.glob(R+'cards/*/*.json')]
-    print(f"contract: {len(C['roles'])} roles, {len(D)} dials, {len(F['families'])} families, {len(F['conditions'])} conditions, {len(bad)} broken. Owed: {sum('family' not in a for a in A)} of {len(A)} assets have no family, {sum(s!='passed' for s in S)} of {len(S)} cards not passed")
-    return bool(bad)|bool(subprocess.call(['node','test/family.test.mjs'],cwd=R))
+    print(f"contract: {len(C['roles'])} roles, {len(D)} dials, {len(F['families'])} families, {len(F['conditions'])} conditions, {len(C['causes'])} causes, {len(bad)} broken. Owed: {sum('family' not in a for a in A)} of {len(A)} assets have no family, {sum(s!='passed' for s in S)} of {len(S)} cards not passed")
+    return bool(bad)|any([subprocess.call(['node',f'test/{t}.test.mjs'],cwd=R) for t in('family','scene')])
 if __name__=='__main__': sys.exit(main())

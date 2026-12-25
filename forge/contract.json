@@ -1,53 +1,114 @@
 {
  "about": "The one agreement every agent works to. CONTRACT.md says it in words; this file is what the checker and the pages read. Matt, 25 December 2026.",
  "roles": {
-  "narrator": {"does": "Builds the story with Matt and guards the lore", "owns": ["stories/"], "takes": [], "gives": "brief"},
-  "scene-smith": {"does": "Turns a brief into a place: ground, buildings, dressing, people, sound, light", "owns": ["scenes/", "dress.js", "homes.js", "settle.js", "land.js"], "takes": ["brief", "asset", "character", "voice"], "gives": "scene"},
-  "character-crafter": {"does": "Makes anyone who moves: bodies, clothes, movement", "owns": ["people/", "mechanics/gait.js"], "takes": ["matter", "asset", "voice"], "gives": "character"},
-  "asset-forge": {"does": "Makes objects out of forms and parts, and keeps the family tree", "owns": ["forge/assets/", "forge/bench/", "forge/families.json", "rock.js", "things/"], "takes": ["matter"], "gives": "asset"},
-  "sound-forge": {"does": "Gives every material and object its voice", "owns": ["soundforge/", "sounds/", "sound.js", "voice.js"], "takes": ["matter"], "gives": "voice"},
-  "material-forge": {"does": "Owns what things are made of and what can happen to a surface: look, depth, weight, grip and the dials", "owns": ["materials/", "forge/matter.py", "forge/relief.py", "dials.js"], "takes": [], "gives": "matter"},
-  "engine": {"does": "Draws, lights, collides and plays whatever the cards describe", "owns": ["kit.js", "world.js", "solid.js", "lit.js", "thin.js", "inside.js", "tumble.js", "fast/"], "takes": ["scene", "asset", "character", "voice", "matter"], "gives": "the running place"},
-  "checker": {"does": "Did not build it. Looks, listens, measures, and passes it or sends it back to the lowest layer that is wrong", "owns": ["test/"], "takes": ["brief", "scene", "asset", "character", "voice", "matter"], "gives": "passed or sent back"}
+  "narrator": {
+   "does": "Builds the story with Matt and guards the lore",
+   "owns": ["stories/"],
+   "takes": [],
+   "gives": "brief"
+  },
+  "scene-smith": {
+   "does": "Turns a brief into a place: ground, buildings, dressing, people, sound, light",
+   "owns": ["scenes/", "dress.js", "homes.js", "settle.js", "land.js", "causes.js"],
+   "takes": ["brief", "asset", "character", "voice"],
+   "gives": "scene"
+  },
+  "character-crafter": {
+   "does": "Makes anyone who moves: bodies, clothes, movement",
+   "owns": ["people/", "mechanics/gait.js"],
+   "takes": ["matter", "asset", "voice"],
+   "gives": "character"
+  },
+  "asset-forge": {
+   "does": "Makes objects out of forms and parts, and keeps the family tree",
+   "owns": ["forge/assets/", "forge/bench/", "forge/families.json", "rock.js", "things/"],
+   "takes": ["matter"],
+   "gives": "asset"
+  },
+  "sound-forge": {
+   "does": "Gives every material and object its voice",
+   "owns": ["soundforge/", "sounds/", "sound.js", "voice.js"],
+   "takes": ["matter"],
+   "gives": "voice"
+  },
+  "material-forge": {
+   "does": "Owns what things are made of and what can happen to a surface: look, depth, weight, grip and the dials",
+   "owns": ["materials/", "forge/matter.py", "forge/relief.py", "dials.js"],
+   "takes": [],
+   "gives": "matter"
+  },
+  "engine": {
+   "does": "Draws, lights, collides and plays whatever the cards describe",
+   "owns": ["kit.js", "world.js", "solid.js", "lit.js", "thin.js", "inside.js", "tumble.js", "fast/", "scene.js"],
+   "takes": ["scene", "asset", "character", "voice", "matter"],
+   "gives": "the running place"
+  },
+  "checker": {
+   "does": "Did not build it. Looks, listens, measures, and passes it or sends it back to the lowest layer that is wrong",
+   "owns": ["test/"],
+   "takes": ["brief", "scene", "asset", "character", "voice", "matter"],
+   "gives": "passed or sent back"
+  }
  },
  "cards": {
-  "matter": {"must": ["id", "name", "says", "size", "source", "licence", "state"], "and": "in kit.json: relief (depth in metres), gives (share of light), pale. In physical below: weight and grip. In answers below: which dials it answers to"},
-  "asset": {"must": ["id", "name", "says", "family", "matter", "size", "tiers", "touch", "ground", "voice", "dials", "world", "state", "licence"], "and": "family is its place in forge/families.json. ground says how it meets the earth. world says which setting it belongs to. moves and breaks if it does either"},
-  "character": {"must": ["id", "name", "says", "family", "matter", "height", "tiers", "touch", "moves", "voice", "wears", "dials", "world", "state", "licence"], "and": "wears is a list of asset ids, so clothes are made once"},
-  "voice": {"must": ["id", "matter", "action", "files", "db", "at", "state"], "and": "already kept by soundforge/voices.py"},
-  "scene": {"must": ["id", "brief", "ground", "things", "people", "path", "hour", "weather", "sounds", "cost", "state"], "and": "things are lines like rock/sandstone/shelf@mossy#418 with a place to stand"},
-  "brief": {"must": ["id", "place", "hour", "weather", "who", "before", "notice", "touches", "path", "lore", "state"], "and": "never names an asset. lore lists the canon it relies on"}
+  "matter": {
+   "must": ["id", "name", "says", "size", "source", "licence", "state"],
+   "and": "in kit.json: relief (depth in metres), gives (share of light), pale. In physical below: weight and grip. In answers below: which dials it answers to"
+  },
+  "asset": {
+   "must": ["id", "name", "says", "family", "matter", "size", "tiers", "touch", "ground", "voice", "dials", "world", "state", "licence"],
+   "and": "family is its place in forge/families.json. ground says how it meets the earth. world says which setting it belongs to. moves and breaks if it does either"
+  },
+  "character": {
+   "must": ["id", "name", "says", "family", "matter", "height", "tiers", "touch", "moves", "voice", "wears", "dials", "world", "state", "licence"],
+   "and": "wears is a list of asset ids, so clothes are made once"
+  },
+  "voice": {
+   "must": ["id", "matter", "action", "files", "db", "at", "state"],
+   "and": "already kept by soundforge/voices.py"
+  },
+  "scene": {
+   "must": ["id", "name", "brief", "ground", "things", "causes", "path", "hour", "sounds", "cost", "state"],
+   "and": "things are lines with a place to stand and how many years old they are. causes say what has happened here, where and how long ago, and they set the dials"
+  },
+  "brief": {
+   "must": ["id", "place", "hour", "weather", "who", "before", "notice", "touches", "path", "lore", "state"],
+   "and": "never names an asset. lore lists the canon it relies on"
+  }
  },
  "states": ["new", "checked", "passed", "sent back"],
  "units": {"length": "metres", "up": "y", "front": "+z", "origin": "middle of the footprint, at ground level", "weight": "kilograms", "dials": "0 to 1"},
- "devices": {"best on": "pc", "must run on": ["phone", "headset"]},
+ "devices": {
+  "best on": "pc",
+  "must run on": ["phone", "headset"]
+ },
  "groups": {"time": "Time", "growth": "Growth", "dirt": "Dirt", "water": "Water", "change": "Fire and rot", "colour": "Colour"},
  "dials": {
-  "age": {"group": "time", "name": "Age", "says": "Turns several others together, each as this material really ages"},
-  "weather": {"group": "time", "name": "Weathering", "says": "Sun and rain: bleached, softened, edges going"},
-  "wear": {"group": "time", "name": "Wear", "says": "Rubbed by hands, feet and animals: bright, smooth edges"},
-  "chips": {"group": "time", "name": "Chips", "says": "Bits knocked off, showing fresh material"},
-  "cracks": {"group": "time", "name": "Cracks", "says": "Splits opening up"},
-  "moss": {"group": "growth", "name": "Moss", "says": "Thick on top and in the hollows"},
-  "lichen": {"group": "growth", "name": "Lichen", "says": "Slow crusts of grey, white and mustard on open faces"},
-  "algae": {"group": "growth", "name": "Algae", "says": "Thin green slime where water sits"},
-  "dirt": {"group": "dirt", "name": "Dirt", "says": "Splashed up from the ground, packed in the hollows"},
-  "mud": {"group": "dirt", "name": "Mud", "says": "Caked on from below"},
-  "dust": {"group": "dirt", "name": "Dust", "says": "Settled on whatever faces up"},
-  "soot": {"group": "dirt", "name": "Soot", "says": "Smoke black"},
-  "streaks": {"group": "dirt", "name": "Streaks", "says": "Water stains running down"},
-  "blood": {"group": "dirt", "name": "Blood", "says": "Spattered and run"},
-  "damp": {"group": "water", "name": "Damp", "says": "Drawn up from the ground"},
-  "wet": {"group": "water", "name": "Wet", "says": "Rained on"},
-  "frost": {"group": "water", "name": "Frost", "says": "White on edges and tops"},
-  "snow": {"group": "water", "name": "Snow", "says": "Lying where it can lie"},
-  "ice": {"group": "water", "name": "Ice", "says": "Glazed over"},
-  "burnt": {"group": "change", "name": "Burnt", "says": "Wood chars, stone reddens and blackens"},
-  "rust": {"group": "change", "name": "Rust", "says": "Iron only"},
-  "rot": {"group": "change", "name": "Rot", "says": "Wood, cloth and food going soft and dark"},
-  "fade": {"group": "colour", "name": "Fading", "says": "Dye and paint lost to the light"},
-  "tone": {"group": "colour", "name": "Darker or lighter", "says": "Half way is as it was made", "rest": 0.5},
-  "warmth": {"group": "colour", "name": "Colder or warmer", "says": "Half way is as it was made", "rest": 0.5}
+  "age": {"group": "time", "name": "Age", "says": "Turns several others together, each as this material really ages", "as": "aged"},
+  "weather": {"group": "time", "name": "Weathering", "says": "Sun and rain: bleached, softened, edges going", "as": "weathered"},
+  "wear": {"group": "time", "name": "Wear", "says": "Rubbed by hands, feet and animals: bright, smooth edges", "as": "worn smooth"},
+  "chips": {"group": "time", "name": "Chips", "says": "Bits knocked off, showing fresh material", "as": "chipped"},
+  "cracks": {"group": "time", "name": "Cracks", "says": "Splits opening up", "as": "cracked"},
+  "moss": {"group": "growth", "name": "Moss", "says": "Thick on top and in the hollows", "as": "mossy"},
+  "lichen": {"group": "growth", "name": "Lichen", "says": "Slow crusts of grey, white and mustard on open faces", "as": "lichened"},
+  "algae": {"group": "growth", "name": "Algae", "says": "Thin green slime where water sits", "as": "green with slime"},
+  "dirt": {"group": "dirt", "name": "Dirt", "says": "Splashed up from the ground, packed in the hollows", "as": "dirty"},
+  "mud": {"group": "dirt", "name": "Mud", "says": "Caked on from below", "as": "muddy"},
+  "dust": {"group": "dirt", "name": "Dust", "says": "Settled on whatever faces up", "as": "dusty"},
+  "soot": {"group": "dirt", "name": "Soot", "says": "Smoke black", "as": "sooty"},
+  "streaks": {"group": "dirt", "name": "Streaks", "says": "Water stains running down", "as": "streaked"},
+  "blood": {"group": "dirt", "name": "Blood", "says": "Spattered and run", "as": "bloody"},
+  "damp": {"group": "water", "name": "Damp", "says": "Drawn up from the ground", "as": "damp"},
+  "wet": {"group": "water", "name": "Wet", "says": "Rained on", "as": "wet"},
+  "frost": {"group": "water", "name": "Frost", "says": "White on edges and tops", "as": "frosted"},
+  "snow": {"group": "water", "name": "Snow", "says": "Lying where it can lie", "as": "snowed on"},
+  "ice": {"group": "water", "name": "Ice", "says": "Glazed over", "as": "icy"},
+  "burnt": {"group": "change", "name": "Burnt", "says": "Wood chars, stone reddens and blackens", "as": "scorched"},
+  "rust": {"group": "change", "name": "Rust", "says": "Iron only", "as": "rusty"},
+  "rot": {"group": "change", "name": "Rot", "says": "Wood, cloth and food going soft and dark", "as": "rotting"},
+  "fade": {"group": "colour", "name": "Fading", "says": "Dye and paint lost to the light", "as": "faded"},
+  "tone": {"group": "colour", "name": "Darker or lighter", "says": "Half way is as it was made", "rest": 0.5, "as": "darker"},
+  "warmth": {"group": "colour", "name": "Colder or warmer", "says": "Half way is as it was made", "rest": 0.5, "as": "warmer"}
  },
  "answers": {
   "every": ["age", "wear", "dirt", "mud", "dust", "soot", "blood", "damp", "wet", "frost", "snow", "ice", "burnt", "tone", "warmth"],
@@ -60,7 +121,13 @@
   "plaster": ["weather", "chips", "cracks", "moss", "algae", "streaks"],
   "clay": ["weather", "chips", "cracks", "moss", "algae"],
   "bone": ["weather", "chips", "cracks", "algae", "moss"],
-  "rope": ["fade", "rot"], "straw": ["fade", "rot"], "food": ["rot"], "paint": ["fade", "chips"]
+  "rope": ["fade", "rot"],
+  "straw": ["fade", "rot"],
+  "food": ["rot"],
+  "paint": ["fade", "chips"],
+  "ground": ["moss"],
+  "leaf": ["rot"],
+  "mud": []
  },
  "ages": {
   "stone": {"weather": 0.75, "lichen": 0.65, "cracks": 0.45, "moss": 0.3, "dirt": 0.35, "streaks": 0.3},
@@ -72,11 +139,139 @@
  },
  "physical": {
   "about": "Claude's estimates of dry, everyday examples, not measurements. weight: kilograms in a cubic metre. grip: 1 is as much as rubber on dry stone",
-  "timber": {"weight": 700, "grip": 0.6}, "stone": {"weight": 2500, "grip": 0.8}, "iron": {"weight": 7700, "grip": 0.4}, "cloth": {"weight": 250, "grip": 0.7}, "rope": {"weight": 600, "grip": 0.7}, "mud": {"weight": 1700, "grip": 0.4}, "sand": {"weight": 1600, "grip": 0.5}, "snow": {"weight": 250, "grip": 0.25}, "bone": {"weight": 1700, "grip": 0.5}, "bark": {"weight": 400, "grip": 0.75}, "leaf": {"weight": 300, "grip": 0.4}, "plaster": {"weight": 1500, "grip": 0.65}, "roof": {"weight": 1200, "grip": 0.55}, "moss": {"weight": 200, "grip": 0.45}, "ground": {"weight": 1400, "grip": 0.6}, "clay": {"weight": 1900, "grip": 0.5}, "wax": {"weight": 930, "grip": 0.35}, "food": {"weight": 800, "grip": 0.5}, "straw": {"weight": 100, "grip": 0.5}, "paint": {"weight": 1300, "grip": 0.5}, "glass": {"weight": 2500, "grip": 0.35},
-  "stone/granite-raw": {"weight": 2650, "grip": 0.85}, "stone/sandstone": {"weight": 2250, "grip": 0.88}, "stone/slate-raw": {"weight": 2750, "grip": 0.6}, "stone/limestone": {"weight": 2550, "grip": 0.7}, "stone/gritstone": {"weight": 2400, "grip": 0.95}, "stone/ironstone": {"weight": 3000, "grip": 0.8}
+  "timber": {"weight": 700, "grip": 0.6},
+  "stone": {"weight": 2500, "grip": 0.8},
+  "iron": {"weight": 7700, "grip": 0.4},
+  "cloth": {"weight": 250, "grip": 0.7},
+  "rope": {"weight": 600, "grip": 0.7},
+  "mud": {"weight": 1700, "grip": 0.4},
+  "sand": {"weight": 1600, "grip": 0.5},
+  "snow": {"weight": 250, "grip": 0.25},
+  "bone": {"weight": 1700, "grip": 0.5},
+  "bark": {"weight": 400, "grip": 0.75},
+  "leaf": {"weight": 300, "grip": 0.4},
+  "plaster": {"weight": 1500, "grip": 0.65},
+  "roof": {"weight": 1200, "grip": 0.55},
+  "moss": {"weight": 200, "grip": 0.45},
+  "ground": {"weight": 1400, "grip": 0.6},
+  "clay": {"weight": 1900, "grip": 0.5},
+  "wax": {"weight": 930, "grip": 0.35},
+  "food": {"weight": 800, "grip": 0.5},
+  "straw": {"weight": 100, "grip": 0.5},
+  "paint": {"weight": 1300, "grip": 0.5},
+  "glass": {"weight": 2500, "grip": 0.35},
+  "stone/granite-raw": {"weight": 2650, "grip": 0.85},
+  "stone/sandstone": {"weight": 2250, "grip": 0.88},
+  "stone/slate-raw": {"weight": 2750, "grip": 0.6},
+  "stone/limestone": {"weight": 2550, "grip": 0.7},
+  "stone/gritstone": {"weight": 2400, "grip": 0.95},
+  "stone/ironstone": {"weight": 3000, "grip": 0.8}
  },
  "feel": {
   "about": "What a dial at full does beyond the look. grip and weight are multiplied, dull takes the edge off the sound",
-  "moss": {"grip": 0.7, "dull": 0.85}, "algae": {"grip": 0.45, "dull": 0.15}, "mud": {"grip": 0.55, "dull": 0.6, "weight": 1.03}, "dirt": {"grip": 0.9, "dull": 0.15}, "dust": {"grip": 0.85, "dull": 0.1}, "damp": {"grip": 0.85, "dull": 0.25, "weight": 1.03}, "wet": {"grip": 0.6, "dull": 0.3, "weight": 1.03}, "frost": {"grip": 0.5}, "snow": {"grip": 0.5, "dull": 0.9, "weight": 1.05}, "ice": {"grip": 0.12}, "rot": {"grip": 0.8, "dull": 0.7, "weight": 0.6}, "burnt": {"grip": 0.8, "dull": 0.3, "weight": 0.85}, "wear": {"grip": 0.75}, "blood": {"grip": 0.75}, "lichen": {"grip": 0.95, "dull": 0.1}
+  "moss": {"grip": 0.7, "dull": 0.85},
+  "algae": {"grip": 0.45, "dull": 0.15},
+  "mud": {"grip": 0.55, "dull": 0.6, "weight": 1.03},
+  "dirt": {"grip": 0.9, "dull": 0.15},
+  "dust": {"grip": 0.85, "dull": 0.1},
+  "damp": {"grip": 0.85, "dull": 0.25, "weight": 1.03},
+  "wet": {"grip": 0.6, "dull": 0.3, "weight": 1.03},
+  "frost": {"grip": 0.5},
+  "snow": {"grip": 0.5, "dull": 0.9, "weight": 1.05},
+  "ice": {"grip": 0.12},
+  "rot": {"grip": 0.8, "dull": 0.7, "weight": 0.6},
+  "burnt": {"grip": 0.8, "dull": 0.3, "weight": 0.85},
+  "wear": {"grip": 0.75},
+  "blood": {"grip": 0.75},
+  "lichen": {"grip": 0.95, "dull": 0.1}
+ },
+ "lasts": {"about": "Years out of doors for each to look about two thirds of the way to ancient. Claude's estimates", "stone": 260, "timber": 55, "bark": 60, "iron": 35, "cloth": 9, "rope": 10, "roof": 35, "plaster": 45, "clay": 90, "bone": 40, "straw": 3, "paint": 15, "food": 0.1, "every": 50},
+ "heals": {"about": "Years for the marks of something that has stopped to half go. Dials not named here never go by themselves", "wet": 0.002, "frost": 0.0015, "ice": 0.004, "snow": 0.03, "damp": 0.06, "blood": 0.08, "mud": 0.25, "dust": 0.8, "dirt": 1.5, "soot": 2.5, "streaks": 5},
+ "shapes": {"everywhere": 0, "round": 1, "side": 2, "along": 3, "below": 4},
+ "causes": {
+  "fire": {
+   "name": "A fire",
+   "shape": "round",
+   "reach": 3.2,
+   "says": "Smoke and heat, worst on the side that faced it",
+   "does": {"soot": 0.95, "burnt": 0.85, "dust": 0.15},
+   "why": "the fire"
+  },
+  "flood": {
+   "name": "A flood",
+   "shape": "below",
+   "reach": 0.55,
+   "says": "Everything under the line the water reached",
+   "does": {"mud": 0.55, "damp": 0.9, "streaks": 0.6, "dirt": 0.5, "algae": 0.3},
+   "grows": {"algae": 1},
+   "why": "the flood"
+  },
+  "empty": {
+   "name": "Nobody here",
+   "shape": "everywhere",
+   "sky": true,
+   "says": "What comes in when people leave. Slow, and it never stops",
+   "does": {"moss": 0.72, "lichen": 0.75, "algae": 0.4, "rot": 0.62, "rust": 0.9, "weather": 0.6, "dirt": 0.45, "streaks": 0.5, "cracks": 0.4, "fade": 0.7},
+   "grows": {"moss": 22, "lichen": 38, "algae": 6, "rot": 30, "rust": 14, "weather": 25, "dirt": 5, "streaks": 12, "cracks": 45, "fade": 6},
+   "plants": true,
+   "why": "nobody has been here"
+  },
+  "footfall": {
+   "name": "People walking",
+   "shape": "along",
+   "reach": 1.1,
+   "says": "Rubs bare what it passes, and keeps moss off",
+   "does": {"wear": 0.8, "mud": 0.18, "moss": -0.95, "lichen": -0.85, "snow": -0.7, "algae": -0.6},
+   "why": "people brushing past"
+  },
+  "damp-side": {
+   "name": "The damp side",
+   "shape": "side",
+   "sky": true,
+   "says": "The side that never dries",
+   "does": {"moss": 0.58, "algae": 0.55, "damp": 0.6, "streaks": 0.3},
+   "grows": {"moss": 9, "algae": 2},
+   "why": "facing the damp"
+  },
+  "rain": {
+   "name": "Rain",
+   "shape": "everywhere",
+   "sky": true,
+   "says": "Wets all that is open to the sky",
+   "does": {"wet": 0.9},
+   "why": "the rain"
+  },
+  "snowfall": {
+   "name": "Snow",
+   "shape": "everywhere",
+   "sky": true,
+   "says": "Lies on whatever faces up",
+   "does": {"snow": 0.62, "frost": 0.3},
+   "why": "the snow"
+  },
+  "hard-frost": {
+   "name": "A hard frost",
+   "shape": "everywhere",
+   "sky": true,
+   "says": "Whitens edges and tops",
+   "does": {"frost": 0.7, "ice": 0.15},
+   "why": "the frost"
+  },
+  "blood-spilt": {
+   "name": "Blood spilt",
+   "shape": "round",
+   "reach": 1.5,
+   "says": "Spattered from one spot",
+   "does": {"blood": 0.55},
+   "why": "the blood spilt"
+  },
+  "fight": {
+   "name": "A fight",
+   "shape": "round",
+   "reach": 2.4,
+   "says": "Blades, blows and trampling",
+   "does": {"chips": 0.75, "blood": 0.22, "mud": 0.3, "cracks": 0.3},
+   "why": "the fight"
+  }
  }
 }

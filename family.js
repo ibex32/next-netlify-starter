@@ -1,7 +1,7 @@
 // The family tree (forge/families.json) worked out for one thing.   const F = family(families, contract);  F.read('rock/sandstone/shelf@mossy#418 moss=.9')
 // A line of text is a whole asset: what it is, what has happened to it, which one of its kind, and anything particular to it. Thousands of rocks are thousands of lines, not files.
 const clamp = v => Math.max(0, Math.min(1, v));
-export function family(D, C) {
+export function family(D, C, props = null) {   // props (props.json): then a line may also name any asset on the shelf: barrel@boggy#3 soot=.4
   const FAM = D.families, up = id => { const L = []; for (let i = id; i; i = i.includes('/') ? i.slice(0, i.lastIndexOf('/')) : '') { if (!FAM[i]) throw new Error(`no family called ${i}. Try: ${Object.keys(FAM).join(', ')}`); L.unshift(i); } return L; }, kids = id => Object.keys(FAM).filter(k => k.startsWith(id + '/') && !k.slice(id.length + 1).includes('/')), leaves = id => { const k = kids(id); return k.length ? k.flatMap(leaves) : [id]; };
   /** what a family is once everything it inherits is counted. from says which ancestor each thing came from */
   const whole = id => { const o = { id, shape: {}, dials: {}, from: {} }; for (const a of up(id)) { const f = FAM[a]; for (const k in f) { if (k === 'shape' || k === 'dials') for (const q in f[k]) { o[k][q] = f[k][q]; o.from[q] = a; } else { o[k] = f[k]; o.from[k] = a; } } } return o; };
@@ -9,10 +9,10 @@ export function family(D, C) {
   /** the dials as they act: age has turned the others, and a dial the material does not answer to does nothing */
   const act = (matter, dials) => { const A = answers(matter), G = C.ages[kind(matter)] || C.ages.every, age = dials.age || 0, o = {}; for (const d in C.dials) { const rest = C.dials[d].rest || 0; if (!A.includes(d)) { o[d] = rest; continue; } const v = dials[d] ?? rest; o[d] = rest ? clamp(v) : 1 - (1 - clamp(v)) * (1 - (G[d] || 0) * age * age * (3 - 2 * age)); } return o; };
   const roll = seed => { let s = (seed * 2654435761) >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
-  const read = line => { const m = /^\s*([\w/-]+)(?:@([\w-]+))?(?:#(\d+))?\s*(.*)$/.exec(line); if (!m) throw new Error('cannot read: ' + line); const [, id, cond, seed = '1', rest] = m, f = whole(id), c = cond ? D.conditions[cond] : null; if (cond && !c) throw new Error(`no condition called ${cond}. Try: ${Object.keys(D.conditions).join(', ')}`);
+  const read = line => { const m = /^\s*([\w/-]+)(?:@([\w-]+))?(?:#(\d+))?\s*(.*)$/.exec(line); if (!m) throw new Error('cannot read: ' + line); const [, id, cond, seed = '1', rest] = m, shelf = !FAM[id] && props?.[id], f = shelf ? { id, name: shelf.name, says: shelf.says, shape: {}, dials: {}, shelf: true, matter: shelf.kind === 'structure' ? shelf.matter[0] : shelf.matter, matters: shelf.kind === 'structure' ? shelf.matter : [shelf.matter] } : whole(id), c = cond ? D.conditions[cond] : null; if (cond && !c) throw new Error(`no condition called ${cond}. Try: ${Object.keys(D.conditions).join(', ')}`);
     const own = Object.fromEntries(rest.split(/\s+/).filter(Boolean).map(x => { const [k, v] = x.split('='); if (!(k in C.dials) && !(k in D.shape) || !Number.isFinite(+v)) throw new Error('cannot read: ' + x); return [k, +v]; })), r = roll(+seed + 7), shape = { ...f.shape };
     for (const k in shape) shape[k] = k === 'size' ? shape[k] * Math.exp((r() - .5) * .5) : clamp(shape[k] + (r() - .5) * .16 * (shape[k] > 0 ? 1 : 0));      // brothers, not twins
-    if (c?.shape) for (const k in c.shape) shape[k] = /^[+-]/.test(c.shape[k]) ? clamp(shape[k] + +c.shape[k]) : +c.shape[k];
+    if (c?.shape && !shelf) for (const k in c.shape) shape[k] = /^[+-]/.test(c.shape[k]) ? clamp(shape[k] + +c.shape[k]) : +c.shape[k];
     const dials = { ...f.dials, ...(c?.dials || {}) }; for (const k in own) (k in D.shape ? shape : dials)[k] = own[k]; return { id, family: f, cond: cond || '', seed: +seed, own, shape, dials, matter: f.matter }; };
   const write = t => `${t.id}${t.cond ? '@' + t.cond : ''}#${t.seed}` + Object.entries(t.own || {}).map(([k, v]) => ` ${k}=${+v.toFixed(2)}`).join('');
   /** what it is like to the hand, the foot and the ear. m3: how much of it there is, in cubic metres */
