@@ -14,19 +14,6 @@
  "files": "things/ww2-jeep/",
  "grade": "pc",
  "state": "new",
- "licence": "ours",
- "from": "made",
- "uses": [
-  "matter/cloth/tilt",
-  "matter/iron/olive",
-  "matter/iron/rust",
-  "matter/iron/steel",
-  "matter/mud/trench",
-  "matter/paint/signs"
- ],
- "recipe": "forge/assets/war44.py",
- "seed": 1,
- "options": {
-  "what": "jeep"
- }
+ "licence": "CC0",
+ "from": "made"
 }

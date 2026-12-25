@@ -27,3 +27,11 @@ For a fresh session working with nobody watching. Read `GUIDE.md` first. One shi
 **Collision rule (Matt, 25 December).** Nothing may cut into anything else. Use `fit` indoors and `w.clear` outdoors, and keep `test/fit.test.mjs` at zero cuts.
 
 **Weigh what you add.** After placing anything new in a page, run `python3 forge.py weigh <page>`. Over budget means fix it before saving, usually with a lighter version further off, not by leaving things out.
+
+**Quality floor (Matt, 25 December).** A tank passed every check we had and still looked like cheap plastic, because we only ever checked shape. Now:
+
+1. **Paint from photographs.** Metal, paint, rust, stone, cloth and mud start from a scan. Noise may decide *where* a thing is worn, never what the wear looks like. `forge/metals.py` and `forge/coat.py` show how.
+2. **Pass `python3 forge.py floor thing/<id>`** (or `iron/olive`). It measures blur, light and dark near and far, bumps, spread of gloss, and whether metal is really metal. Never lower a limit in `forge/floor.json` to let something in. `owed` lists old pieces that fall short: mend them, and never add new work to it.
+3. **Big things need the close-up layer.** Anything too large for its picture (over 2 mm to the dot, or 3 mm past a metre and a half) carries a mask and `grit`, so there is still something to see at arm's length.
+4. **If it exists, look at photographs of it first**, from the front, side and back, and put yours beside them. A Sherman went out angular because nobody did.
+5. **Look from arm's length as well as from the shelf camera**, in the light it will be used in.

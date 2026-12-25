@@ -40,3 +40,4 @@
 | Village sound `hooves-3.mp3` | "horse.mp3" by **3bagbrew** (Freesound, by way of FSD50K), cut and lowered | **CC BY 3.0: show this credit if used** |
 | Other village sounds (`sounds/village/`) | Freesound, by way of FSD50K, by 13F_Panska_Petruzelova_Anna, Electroviolence, Erokia, Kinoton, Kubuzz, LOVEBURD, Leafs67, MarcMatthewsMusic, Millavsb, OldSchool_, Q.K., dauser, domrodrig, editor_adp, edsward, felix.blume, ftpalad, ivolipa, jamesabels, jsbarrett, ldezem, mauxuam, nickyg11p, olliehahn12, signorvaso, soundrecorder7, swiftoid | CC0 |
 | Measured ears (`soundforge/ears_sadie_d1.npz`) | SADIE II database, subject D1, AudioLab, University of York; one direction in fifteen kept | Apache 2.0 |
+| Olive paint, heavy rust, the close-up layer, the tank's and jeep's paint | Poly Haven: green_metal_rust, rusty_painted_metal, rusty_metal_04, rust_coarse_01, snow_02. ambientCG: PaintedMetal006, Metal022 | CC0 |

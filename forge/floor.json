@@ -1,0 +1,132 @@
+{
+ "about": "What a surface must reach. Set by measuring the forge's Poly Haven and ambientCG scans on 25 December 2026, then drawing the line just under the plainest honest one. 'most' and 'least' are limits; anything named in 'plain' is smooth in life and is let off those measures.",
+ "all": {
+  "dot_most": 2.0,
+  "fine_least": 0.08,
+  "broad_least": 0.05,
+  "bump_least": 0.03,
+  "gloss_least": 0.05
+ },
+ "matter": {
+  "iron": {
+   "dot_most": 1.0,
+   "fine_least": 0.1,
+   "broad_least": 0.07,
+   "bump_least": 0.025,
+   "gloss_least": 0.2
+  },
+  "cloth": {
+   "fine_least": 0.06,
+   "broad_least": 0,
+   "gloss_least": 0.02
+  },
+  "rope": {
+   "gloss_least": 0.01
+  },
+  "leaf": {
+   "bump_least": 0,
+   "gloss_least": 0
+  },
+  "roof": {
+   "dot_most": 3.0,
+   "gloss_least": 0.019
+  },
+  "ground": {
+   "dot_most": 3.0,
+   "gloss_least": 0.03
+  },
+  "mud": {
+   "dot_most": 3.2,
+   "gloss_least": 0.02
+  },
+  "bark": {
+   "gloss_least": 0.03
+  },
+  "plaster": {
+   "broad_least": 0.02,
+   "gloss_least": 0.025
+  },
+  "timber": {
+   "gloss_least": 0.025
+  }
+ },
+ "metal": {
+  "iron/steel": [
+   0.3,
+   1
+  ],
+  "iron/forged": [
+   0.2,
+   1
+  ],
+  "iron/olive": [
+   0,
+   0.25
+  ],
+  "iron/rust": [
+   0,
+   0.35
+  ]
+ },
+ "plain": {
+  "snow/fresh": [
+   "fine",
+   "broad"
+  ],
+  "clay/glazed": [
+   "fine",
+   "broad",
+   "bump",
+   "gloss"
+  ],
+  "wax/tallow": [
+   "fine",
+   "broad",
+   "bump",
+   "gloss"
+  ],
+  "food/cheese": [
+   "fine",
+   "broad",
+   "bump",
+   "gloss"
+  ],
+  "paint/signs": [
+   "gloss"
+  ],
+  "roof/slate-one": [
+   "broad"
+  ],
+  "thing/apple": [
+   "bump"
+  ],
+  "thing/pears": [
+   "bump"
+  ]
+ },
+ "things": {
+  "dot_most": 2.0,
+  "dot_most_big": 3.0,
+  "big": 1.5,
+  "dot_most_grit": 6.5
+ },
+ "owed": {
+  "timber/tarred": "dot 3.91, at most 2",
+  "timber/bare": "dot 3.91, at most 2",
+  "timber/worn": "dot 3.91, at most 2",
+  "timber/walnut": "bump 0.007, at least 0.03",
+  "stone/field": "dot 2.34, at most 2",
+  "iron/steel": "dot 1.17, at most 1; gloss 0.161, at least 0.2",
+  "thing/bench": "dot 2.47, at most 2",
+  "thing/chest": "dot 2.72, at most 2",
+  "thing/cupboard-carved": "dot 3.18, at most 3",
+  "thing/field-car": "dot 4.23, at most 3",
+  "thing/goblets": "gloss 0.196, at least 0.2",
+  "thing/goblets/m2": "gloss 0.047, at least 0.2",
+  "thing/press-carved": "dot 3.62, at most 2",
+  "thing/rock-dark": "gloss 0.012, at least 0.05",
+  "thing/rock-flat": "gloss 0.008, at least 0.05",
+  "thing/settle-carved": "dot 2.53, at most 2",
+  "thing/shield/m1": "bump 0.027, at least 0.03"
+ }
+}

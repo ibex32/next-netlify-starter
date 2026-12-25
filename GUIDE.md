@@ -195,3 +195,6 @@ w.step(camera, seconds); w.draw(camera, seconds);
 ## Still to come in
 
 Tide and moon shade (The only shade), living faces and guns (Stand To), sword duels (Riposte). Clothes and bodies for Aschehafen do not exist yet. The bare pines (`tree-mast`) are still poles: use `tree-fir` near the path.
+
+## Quality floor
+`python3 forge.py floor` measures every surface against `forge/floor.json` and `check` fails if anything new falls short. To paint a thing of your own, use `forge/coat.py`, then `forge/bake_in.py`. In a page, `kit.gritty(material, maskPath, span)` lays the close-up layer over any baked picture; things with `grit` in their card get it by themselves. The rules are in `forge/SHIFT.md`.

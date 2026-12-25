@@ -10,6 +10,7 @@
 {"id": "night", "use": "night --minutes 30", "does": "works through the queue of variants and scans unattended", "when": "after family, or overnight"},
 {"id": "stills", "use": "stills village.html street,roofs", "does": "photographs a 3D page without a screen", "when": "checking any scene or game"},
 {"id": "trial", "use": "stills \"forge/trial.html?put=root-arch-a:0:0:0&view=0,1.6,7,0,2,0&wood=1\" 0", "does": "stands any asset on real ground in the real viewer and photographs it from walking height", "when": "before passing anything: the shelf picture hides faults"},
+{"id": "floor", "use": "floor thing/ww2-sherman iron/olive", "does": "measures every surface and fails what would look like plastic or blur in the hand", "when": "after painting or bringing in anything"},
 {"id": "check", "use": "check", "does": "rebuilds the cards, search index and pictures list, then runs the tests", "when": "before saving"},
 {"id": "save", "use": "save \"what changed\"", "does": "commits, takes in other people's work, pushes to the kit branch only", "when": "finished"},
 {"id": "weigh", "use": "weigh [street.html|village.html] [phone|pc]", "does": "What a scene costs to load, hold and draw, against a budget for a phone or a PC", "when": "before a scene goes out, and after anything big is added"},

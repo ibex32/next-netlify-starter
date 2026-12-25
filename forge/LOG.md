@@ -85,3 +85,10 @@ For the next shift:
 
 **25 December, load and headroom.** Matt found the lane slow to load. It was packing, not the number of things. For the lane on a phone: 34.6 MB before you could walk is now 12.3; pictures in memory 403 MB, now 141; the worst moment, walking up to a house, drew 2.8 million triangles and now draws under 1.1. `fast.mjs`, `thin.js`, `weigh.py` and shadow stand-ins are new, and every page uses them. The BC pictures were checked by reading them back (35 to 49 dB). The ETC ones were checked with a separate decoder (35 to 51 dB) and have not been seen on a real phone. 5,143 stray previews in a folder called `--help` were removed.
 **25 December, sounds in bulk.** First batch, the village: 421 recordings tried, 33 shipped, 7 short (cart, mud, firewood). Waiting for Matt to hear a sample of ten. Do not use it as finished until `sounds/village/sounds.json` says it passed.
+**25 December, the quality floor.** Matt said Stand To's tank looked like low-quality material and asked for the floor to be raised. He was right, and the forge would not have caught it: nothing here measured a surface. Added `floor.py` (runs in `check`), `metals.py`, `coat.py`, `bake_in.py` and `materials/grit.webp`, a shared close-up layer. The limits come from measuring our own scans.
+- Olive paint was marked as solid bare metal, and heavy rust as mostly metal. Both remade from scans, so every 1944 piece that wears them changes.
+- All scanned things had their bumps read upside down (`world.js`): dents stood out and bosses sank in. Mended.
+- `ww2-sherman` and `ww2-jeep` are now the game's own versions, with baked pictures and the close-up layer.
+- The pieces that fall short are in `floor.json` under `owed`. Worst: the field car, the carved press, chest, cupboard and settle, and tarred, bare and worn timber, all too blurred up close.
+- The floor measures; it does not see. It would pass an ugly thing. Look as well.
+- Not tried on a real headset.

@@ -14,19 +14,6 @@
  "files": "things/ww2-sherman/",
  "grade": "pc",
  "state": "new",
- "licence": "ours",
- "from": "made",
- "uses": [
-  "matter/cloth/tilt",
-  "matter/iron/forged",
-  "matter/iron/olive",
-  "matter/iron/rust",
-  "matter/paint/signs",
-  "matter/timber/brown"
- ],
- "recipe": "forge/assets/war44.py",
- "seed": 1,
- "options": {
-  "what": "sherman"
- }
+ "licence": "CC0",
+ "from": "made"
 }
