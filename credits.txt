@@ -1,0 +1,59 @@
+STAND TO: THE CROSSROADS. Sound and voice credits
+
+Battlefield sounds are cut and layered from these recordings, all released to the public domain (CC0). No credit is required for them; it is given gladly.
+
+- Impact Sounds, by Kenney (www.kenney.nl). https://kenney.nl/assets
+- RPG Audio, by Kenney (www.kenney.nl). https://kenney.nl/assets
+- 100 CC0 metal and wood SFX, by rubberduck. https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+- 25 CC0 mud sfx, by rubberduck. https://opengameart.org/content/25-cc0-mud-sfx
+- 75 CC0 breaking / falling / hit sfx, by rubberduck. https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+- Breathing Tired, by mikeask. https://opengameart.org/content/breathing-tired
+- Simple Fuse Sound, by themightyglider. https://opengameart.org/content/simple-fuse-sound
+- Thwack Sounds, by AntumDeluge. https://opengameart.org/content/thwack-sounds
+- 31 pings and metal filing sounds, by bart. https://opengameart.org/content/31-pings-and-metal-filing-sounds
+- 33 metal clang sounds from cast iron pans, by bart. https://opengameart.org/content/33-metal-clang-sounds-cast-iron-pans
+- Chain winch sounds, by bart. https://opengameart.org/content/chain-winch-sounds
+- Chunky Explosion, by Joth. https://opengameart.org/content/chunky-explosion
+- Engine sounds(2), by pauliuw. https://opengameart.org/content/engine-sounds2
+- Equipment Click, by LFA. https://opengameart.org/content/equipment-click
+- Equipment Clicks II, by LFA. https://opengameart.org/content/equipment-clicks-ii
+- equipment clicks III, by LFA. https://opengameart.org/content/equipment-clicks-iii
+- Explosion somewhere far, by pauliuw. https://opengameart.org/content/explosion-somewhere-far
+- Fantasy Weapons and Apparel SFX Library, by Vehicle. https://opengameart.org/content/fantasy-weapons-and-apparel-sfx-library
+- Heartbeat sounds, by bart. https://opengameart.org/content/heartbeat-sounds
+- Male Grunt/Yelling sounds, by HaelDB. https://opengameart.org/content/male-gruntyelling-sounds
+- Muffled Distant Explosion, by NenadSimic. https://opengameart.org/content/muffled-distant-explosion
+- Wind, by IgnasD. https://opengameart.org/content/wind
+- 12 wet towel hitting/falling/punching floor sounds, by qubodup. https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds
+- 35 wooden cracks/hits/destructions, by qubodup. https://opengameart.org/content/35-wooden-crackshitsdestructions
+- 41 snow shoe steps, by qubodup. https://opengameart.org/content/41-snow-shoe-steps
+- 42 Snow and Gravel Footsteps, by qubodup. https://opengameart.org/content/42-snow-and-gravel-footsteps
+- 5 break, crunch impacts, by qubodup. https://opengameart.org/content/5-break-crunch-impacts
+- Flare ignition, by qubodup. https://opengameart.org/content/flare-ignition
+- Rocket launch, by qubodup. https://opengameart.org/content/rocket-launch
+- Tiny Naval Battle Sounds Set, by qubodup. https://opengameart.org/content/tiny-naval-battle-sounds-set
+- War on Water: SNDFX, by yd. https://opengameart.org/content/war-on-water-sndfx
+- wind1, by Luke.RUSTLTD. https://opengameart.org/content/wind1
+- Air whoosh, by pyranostudios. https://opengameart.org/content/air-whoosh
+- small metal clasp (open, close, switching), by sinny. https://opengameart.org/content/small-metal-clasp-open-close-switching
+- Toy Double Barrel Shotgun Sounds, by JumboSizedFish. https://opengameart.org/content/toy-double-barrel-shotgun-sounds
+- tree chop fall thud, by kheetor. https://opengameart.org/content/tree-chop-fall-thud
+- Storm Arwen 2022, by Tsorthan Grove. https://opengameart.org/content/storm-arwen-2022
+- 12 Coin Sound Effects, by StarNinjas. https://opengameart.org/content/12-coin-sound-effects
+- 2 Gun Reloads, by StarNinjas. https://opengameart.org/content/2-gun-reloads
+- 25 CC0 bang / firework SFX, by rubberduck. https://opengameart.org/content/25-cc0-bang-firework-sfx
+- Breaking Rock, by themightyglider. https://opengameart.org/content/breaking-rock
+- Cannon fire, by Thimras. https://opengameart.org/content/cannon-fire
+- Gun Reload Sound Effects, by BMacZero. https://opengameart.org/content/gun-reload-sound-effects
+- Gun reload sounds, by SpringySpringo. https://opengameart.org/content/gun-reload-sounds
+- Handgun Reload Sound Effect, by zer0_sol. https://opengameart.org/content/handgun-reload-sound-effect
+- Moving Boulder, by themightyglider. https://opengameart.org/content/moving-boulder
+- Shotgun Reload Sound effects, by zer0_sol. https://opengameart.org/content/shotgun-reload-sound-effects
+- Tree Creaking, by AntumDeluge. https://opengameart.org/content/tree-creaking
+- The Free Firearm Sound Library (every gunshot), by bart. https://opengameart.org/content/the-free-firearm-sound-library
+
+Voices
+- Performances shaped with reference clips from CREMA-D (Cao, Cooper, Keutmann, Gur, Nenkova, Verma, 2014), Open Database License (ODbL). This one does require credit. https://github.com/CheyneyComputerScience/CREMA-D
+- German shouts: Thorsten Mueller's Thorsten-Voice, CC0. https://www.thorsten-voice.de
+
+Made here rather than recorded: the ringing in your ears, the push of air from a very near miss, and the note of the officer's whistle.

@@ -20,8 +20,8 @@ function lifeStep(m,dt,f){ if(!FALL.poses||m.job) return false; const hot=G.hot&
 // ================= what they shout =================
 // Two parts: which way to look, from where you are facing now, and then what is there, by a landmark you can see
 let VC=null; async function loadCalls(){ if(VC||!ac) return; VC={}; const dec=async b=>ac.decodeAudioData(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer);
-  try{ const j=await (await fetch('art/say_new.json?v=2')).json(); for(const k in j) for(const l of j[k]) l[5]=l[4]; while(!VS) await new Promise(r=>setTimeout(r,80)); Object.assign(VS,j); }catch(e){ console.warn('no new scenes',e); }
-  try{ const j=await (await fetch('art/say_calls.json?v=2')).json(); for(const n in j) for(const k in j[n]) for(let i=0;i<j[n][k].length;i++){ const l=j[n][k][i]; SND[`c_${n}_${k}_${i}`]=[await dec(l[2])]; ((VC[n]??={})[k]??=[]).push([l[0],l[1],`c_${n}_${k}_${i}`]); } }catch(e){ console.warn('no callouts',e); } }
+  try{ const j=await (await fetch('art/say_new.json?v=3')).json(); for(const k in j) for(const l of j[k]) l[5]=l[4]; while(!VS) await new Promise(r=>setTimeout(r,80)); Object.assign(VS,j); }catch(e){ console.warn('no new scenes',e); }
+  try{ const j=await (await fetch('art/say_calls.json?v=3')).json(); for(const n in j) for(const k in j[n]) for(let i=0;i<j[n][k].length;i++){ const l=j[n][k][i]; SND[`c_${n}_${k}_${i}`]=[await dec(l[2])]; ((VC[n]??={})[k]??=[]).push([l[0],l[1],`c_${n}_${k}_${i}`]); } }catch(e){ console.warn('no callouts',e); } }
 let callT=0, lastDir='', lastDirT=-99; const CALLW={spot:'They are coming',near:'They are close',charge:'They are rushing us',regroup:'They are falling back, for now',flee:'They are running',pinned_:'They are pinned',more:'More of them behind'};
 const bearing=(x,z)=>{ const dx=x-head.x,dz=z-head.z; return Math.atan2(dx*you.right.x+dz*you.right.z,dx*you.fwd.x+dz*you.fwd.z); };
 function callOut(kind,s,o={}){ if(G.state!=='play'||G.scene||G.t<callT&&!o.now) return false; const L=s?s.men.filter(f=>f.on&&f.hp>0&&f.st!=='wait'):[]; let x=0,z=0; for(const f of L){ x+=f.x/L.length; z+=f.z/L.length; } if(s&&!L.length) return false;
