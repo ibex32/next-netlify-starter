@@ -47,6 +47,17 @@ Matt, 25 December: stone, timber and daub have depth, and that has to be solved 
 ## Cloth falls
 `forge/soft.py` drops, fills or hangs real cloth with Blender's own simulation, and the shape it settles into is the piece. In a recipe: `K = soft.sack(...)`, `soft.pillow(...)` or `soft.sheet(...)`, then `s.cloth(matter, K, at)`. Never draw a fold by hand. Weaves: `cloth/burlap`, `cloth/flax`, `cloth/homespun`, `cloth/fleece`.
 
+## Light: the top of the pyramid
+
+`python3 forge.py light 5 house` takes the room that seed 5 makes and works out its light once, properly: about 8 minutes, or 80 seconds with `--fast` for a look. `lit.js` shows it. `light.html` is the example, with a button between old and new.
+
+- It drops every triangle nobody in the room can see, then joins what is left into one piece for each material.
+- For every spot, about 12 mm across, it stores how much of each flame can be seen (`v.webp`) and what has bounced off everything else, kept apart for the fire, the candles and the moon. So each flame can flicker and take its own bounced light with it.
+- Grain and shine still answer to where each lamp really is, so walls do not go flat.
+- No shadows are drawn while you look. This room went from 91 draws to 40, and from 505 on the frames when shadows were redrawn.
+- **Honest paleness.** Light that bounces needs surfaces as pale as the real ones, and most of ours were about half that. `TRUE` in `light.py` lists what each should give back and lifts them for this layer only. Making the pictures themselves honest, down in matter, is still to do.
+- Not for things that move: they need live light, and do not yet cast a shadow into a baked room or take light from it.
+
 ## Light on its feet
 
 Detail is paid for in three places: the road (megabytes), the graphics chip's memory, and drawing. Spend on what is near the eye and nowhere else.
