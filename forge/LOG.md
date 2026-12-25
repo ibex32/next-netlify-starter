@@ -68,3 +68,5 @@ For the next shift:
 - `soot()` blackens round given points. The hit shape is now as detailed as the headset one for these.
 - Weak spots: the tank's turret is plainer than a real one, and the two rifles are for lying in snow, not for holding.
 - Not tried on a real headset.
+
+**25 December, the gate.** Matt chose the gate opening (first version) and shutting (a slow creak and one massive door), blind and in the scene. The slam needs a credit: see `CREDITS.md`.

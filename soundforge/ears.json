@@ -18,6 +18,37 @@
    "critic": 0.51,
    "date": "2026-12-25",
    "blind": true
+  },
+  {
+   "sound": "gate-open-1",
+   "verdict": "the winner of four",
+   "fits": "a wooden gate opening, in the scene with the chain",
+   "how": "searched and layered: the forge's first version",
+   "critic": 0.55,
+   "date": "2026-12-25",
+   "blind": true,
+   "against": [
+    "timber .63",
+    "big door .58",
+    "two pulls .57"
+   ]
+  },
+  {
+   "sound": "gate-shut-1",
+   "verdict": "the winner of four",
+   "fits": "a wooden gate shutting, in the scene with the chain",
+   "how": "two real recordings: a slow creak, then a massive wooden door",
+   "critic": 0.58,
+   "date": "2026-12-25",
+   "blind": true,
+   "against": [
+    "mansion .62",
+    "first version .56",
+    "scrape .33"
+   ]
+  },
+  {
+   "note": "He said \"3 is the winner\" of two sets of four. Read as both; not confirmed."
   }
  ]
 }

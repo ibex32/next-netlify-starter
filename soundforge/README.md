@@ -11,7 +11,7 @@ Makes sounds for a thing from real CC0 recordings, and keeps every stage so a fa
 
 Needs: `pip install torch transformers librosa soundfile scipy matplotlib` and ffmpeg. Recordings and models are fetched when first wanted. Working files go in `/tmp/soundforge` (`SF_TMP`). Plans that made it are in `plans/`, finished takes in `sounds/gatehouse/`.
 
-State: Matt has judged the two chains, blind, on 25 December 2026 (`ears.json`). The other eight pass the critic but he has not judged them. That the dead are silent at the gate is PROPOSED, not canon.
+State: Matt has chosen, blind, the two chains and the gate opening and shutting, 25 December 2026 (`ears.json`). The other six pass the critic but he has not judged them. Creaks that hold a steady note sound like cellos: leave them out. That the dead are silent at the gate is PROPOSED, not canon.
 
 **His ears outrank the critic.** It preferred the chain he did not, and marked down the one he called excellent. Judge a sound in its moment: one chain suited a gate opening, the other a gate closing.
 

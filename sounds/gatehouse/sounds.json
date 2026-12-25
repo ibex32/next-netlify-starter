@@ -5,28 +5,20 @@
   "files": [
    "gate-shut-1.mp3",
    "gate-shut-2.mp3",
-   "gate-shut-3.mp3",
-   "gate-shut-4.mp3"
+   "gate-shut-3.mp3"
   ],
   "loop": false,
   "db_at_1m": 100,
   "heard_to_m": {
-   "still_night": 609,
-   "stiff_wind": 197
+   "still_night": 552,
+   "stiff_wind": 192
   },
-  "critic": "pass",
-  "matt": "not judged yet",
+  "matt": "the winner of four, blind (take 1; takes 2 and 3 not heard yet)",
   "made_from": [
-   "fsd50k/125343.wav",
-   "fsd50k/261465.wav",
-   "fsd50k/323564.wav",
-   "fsd50k/324509.wav",
-   "fsd50k/339184.wav",
-   "fsd50k/349289.wav",
-   "fsd50k/349307.wav",
-   "fsd50k/367221.wav",
-   "fsd50k/379016.wav",
-   "fsd50k/390124.wav"
+   "fsd50k/104103.wav",
+   "fsd50k/110104.wav",
+   "fsd50k/273466.wav",
+   "fsd50k/318892.wav"
   ]
  },
  {
@@ -43,7 +35,7 @@
    "stiff_wind": 69
   },
   "critic": "pass",
-  "matt": "not judged yet",
+  "matt": "the winner of four, blind (take 1; take 2 not heard yet)",
   "made_from": [
    "fsd50k/107121.wav",
    "fsd50k/159645.wav",

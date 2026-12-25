@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import forge as K
 SR=48000; YOU=(.35,4.0,1.65); FACE=np.pi; W=S.gatehouse(); REF=62; SQ=.5
 AT={'gate-shut':(0,0,1.7),'gate-open':(0,.6,1.6),'bar-drop':(0,.12,1.25),'chain-open':(.7,.4,1.5),'chain-shut':(.9,.2,1.5),'touch':(-.7,-.06,1.35),'taps':(.45,-.06,1.3),'lean':(0,-.02,1.5)}
 def load(n): d=json.load(open(K.plan_of(n))); return d
-KEPT={'chain-open':82,'chain-shut':82}      # chosen by ear and frozen: played from the file he heard
+KEPT={'gate-shut':100,'chain-open':82,'chain-shut':82}      # chosen by ear and frozen: played from the file he heard
 def dry(n,E,t):
     if n in KEPT: return ear.load(K.HERE+f'../sounds/gatehouse/{n}-{t+1}.mp3')
     P=load(n)['plan']; return loop.final(n,E[n],P,t%len(P.get('_takes',[0])))
@@ -28,7 +28,7 @@ def night(E,secs=104):
         for t,p,j in guard(E,t0,st,**k): y,l=heard(st[j%6],E['step']['spl']+(j%3-1),p,seed=j); put(t,squeeze(y,l),'step')
     def say(t,name,take=0,d=0,**k): y,l=heard(dry(name,E,take),(KEPT.get(name) or E[name]['spl'])+d,AT[name],**k); put(t,squeeze(y,l),name)
     say(2.6,'chain-open'); say(3.4,'gate-open'); go(9.6,start=1.6,to=-1.6)
-    say(18.5,'gate-shut'); say(23.6,'chain-shut'); say(27.6,'bar-drop'); go(33.,start=-1.6,to=1.6); go(40.,start=1.6,to=.4)
+    say(18.5,'gate-shut'); say(22.9,'chain-shut'); say(27.2,'bar-drop'); go(33.,start=-1.6,to=1.6); go(40.,start=1.6,to=.4)
     say(50.,'touch',0,17,shut='struck'); say(58.5,'taps',0,shut='struck'); say(67.5,'touch',1,14,shut='struck'); go(72.5,every=1.05,start=.4,to=-.7); say(78.,'lean',0,shut=None); say(88.,'taps',1,-5,shut='struck')
     M=M[:n]; k=int(2.5*SR); M[:k]*=np.linspace(0,1,k)[:,None]; M[-k*2:]*=np.linspace(1,0,k*2)[:,None]; p=np.abs(M).max(); M=M/p*.92
     M=np.tanh(M*1.6)/np.tanh(1.6*.92)*.89; return M.astype(np.float32),sorted(C)

@@ -8,7 +8,7 @@ def out(name,y,level=True,kb=112):
     ch=1 if y.ndim==1 else 2; subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac',str(ch),'-i','-','-codec:a','libmp3lame','-b:a',f'{kb}k',O+f'a/{name}.mp3'],input=y.tobytes(),check=True)
     m=np.abs(y if ch==1 else y.mean(1)); k=90; h=max(1,len(m)//k); p=np.sqrt((m[:h*k].reshape(-1,h)**2).mean(1)) if len(m)>=k else m; return dict(f=f'a/{name}.mp3',s=round(len(y)/SR,2),p=[int(v) for v in np.clip(p/max(p.max(),1e-6),0,1)**.6*99])
 for n,e in E.items():
-    if n=='chain': continue
+    if n in('chain','gate-shut'): continue
     if not os.path.exists(K.plan_of(n)): continue
     J=json.load(open(K.plan_of(n))); P=J['plan']; V=J['verdict']; N=len(P.get('_takes',[0])); lays=e['layers']; bed=bool(e.get('loop')); d=dict(id=n,says=e['says'],spl=e['spl'],ok=V['ok'],score=V['score'],single=round(J.get('single',0),2),real=J.get('real'),faults=sorted({f for t in V['takes'] for f in t['faults']}|set(V['together'])))
     keep={}; first=K.build(n,e,P,P.get('_takes',[0])[0],keep); d['takes']=[out(f'{n}-take{t+1}',(first if t==0 else loop.final(n,e,P,t))[:SR*(20 if bed else 99)]) for t in range(N)]; d['reach']=S.reach(first,e['spl'],25.); d['reach40']=S.reach(first,e['spl'],40.)
@@ -26,12 +26,13 @@ for n,e in E.items():
         at=scene.AT.get(n,(0,0,3.95)); st='struck' if e.get('path')=='struck' and n!='lean' else None; y,L=scene.heard(first,e['spl'],at,shut=st); d['placed']=out(f'{n}-placed',y); d['near_db']=round(L)
         d['far']=[]
         for m in(10,40,120): y,L=scene.heard(first,e['spl'],(0,0,1.5),lis=(0,-m,1.65)); d['far'].append(dict(m=m,db=round(L),**out(f'{n}-{m}m',y*10**((-L+62+(L-62)*.6)/20)/10**(92/20),level=False)))
+    if n=='gate-open': d['ear']='in the scene'
     D.append(d); print(n,d['ok'],d['reach'],d['reach40'],flush=True)
-PARTS={'chain-open':[('old chain','fsd50k/135448.wav'),('drop','fsd50k/386213.wav')],'chain-shut':[('rattle','fsd50k/189224.wav'),('links',json.load(open(K.HERE+'plans/chain.json'))['plan']['links']['ids'][0])]}
-for n,says,fits in(('chain-open','A chain hauled as the gate swings open','for a gate opening'),('chain-shut','A chain run through and let fall as the gate closes','for a gate closing')):
-    T=[scene.dry(n,E,t) for t in range(3 if n=='chain-open' else 1)]; e=scene.KEPT[n]; d=dict(id=n,says=says,spl=e,ok=True,ear=fits,score=0,faults=[],takes=[out(f'{n}-take{i+1}',x) for i,x in enumerate(T)],reach=S.reach(T[0],e,25.),reach40=S.reach(T[0],e,40.),layers=[])
+PARTS={'gate-shut':[('swing','fsd50k/273466.wav'),('slam','fsd50k/110104.wav')],'chain-open':[('old chain','fsd50k/135448.wav'),('drop','fsd50k/386213.wav')],'chain-shut':[('rattle','fsd50k/189224.wav'),('links',json.load(open(K.HERE+'plans/chain.json'))['plan']['links']['ids'][0])]}
+for n,says,fits in(('gate-shut','Both leaves swung to and meeting','in the scene'),('chain-open','A chain hauled as the gate swings open','for a gate opening'),('chain-shut','A chain run through and let fall as the gate closes','for a gate closing')):
+    T=[scene.dry(n,E,t) for t in range(1 if n=='chain-shut' else 3)]; e=scene.KEPT[n]; d=dict(id=n,says=says,spl=e,ok=True,ear=fits,score=0,faults=[],takes=[out(f'{n}-take{i+1}',x) for i,x in enumerate(T)],reach=S.reach(T[0],e,25.),reach40=S.reach(T[0],e,40.),layers=[])
     y,L=scene.heard(T[0],e,scene.AT[n]); d['placed']=out(f'{n}-placed',y); d['far']=[]
     for m in(10,40,120): y,L=scene.heard(T[0],e,(0,0,1.5),lis=(0,-m,1.65)); d['far'].append(dict(m=m,db=round(L),**out(f'{n}-{m}m',y*10**((-L+62+(L-62)*.6)/20)/10**(92/20),level=False)))
-    for k,i in PARTS[n]: c=SAY[i]; x=K.raw(i)[:SR*6]; d['layers'].append(dict(name=k,src=i,title=c.get('says','').split(' | ')[0],by=c.get('by',''),find='a heavy chain',found=out(f'{n}-{k.replace(" ","")}-1',x),clean=out(f'{n}-{k.replace(" ","")}-2',K.filt(x,60)),shaped=out(f'{n}-{k.replace(" ","")}-3',K.pitch(K.filt(x,60),-2))))
+    for k,i in PARTS[n]: c=SAY[i]; x=K.raw(i)[:SR*6]; d['layers'].append(dict(name=k,src=i,title=c.get('says','').split(' | ')[0],by=c.get('by',''),find='a heavy chain' if 'chain' in n else 'a massive wooden door',found=out(f'{n}-{k.replace(" ","")}-1',x),clean=out(f'{n}-{k.replace(" ","")}-2',K.filt(x,60)),shaped=out(f'{n}-{k.replace(" ","")}-3',K.pitch(K.filt(x,60),-2))))
     D.append(d)
 M,C=scene.night(E); N=out('night',M,kb=160); json.dump(dict(sounds=D,night=dict(**N,cues=C)),open(O+'data.json','w'),ensure_ascii=False,separators=(',',':')); print('night',N['s'])
