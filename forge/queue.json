@@ -71,7 +71,8 @@
    "id": "caravan-wagon",
    "what": "heavy covered trade wagon, high wheels, iron tyres, canvas tilt, lantern hook",
    "why": "Canon: caravans are the lifeline; the prologue needs one. Parts to reuse: rolled-canvas, lantern, bolt",
-   "state": "waiting"
+   "state": "taken",
+   "since": "2026-12-25T02:46Z"
   },
   {
    "id": "pyre",
