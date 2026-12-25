@@ -11,7 +11,9 @@
       1.2
      ],
      "from": "made",
-     "relief": 0.006
+     "relief": 0.006,
+     "gives": 0.035,
+     "pale": 1.41
     },
     "bare": {
      "name": "Bare oak",
@@ -20,7 +22,9 @@
       1.2
      ],
      "from": "made",
-     "relief": 0.006
+     "relief": 0.006,
+     "gives": 0.3,
+     "pale": 2.37
     },
     "worn": {
      "name": "Worn oak",
@@ -29,7 +33,9 @@
       1.2
      ],
      "from": "made",
-     "relief": 0.006
+     "relief": 0.006,
+     "gives": 0.26,
+     "pale": 1.47
     },
     "boards": {
      "name": "Sawn boards",
@@ -38,7 +44,9 @@
       1.4
      ],
      "from": "Stand To",
-     "relief": 0.006
+     "relief": 0.006,
+     "gives": 0.2,
+     "pale": 1.73
     },
     "walnut": {
      "name": "Walnut",
@@ -47,7 +55,9 @@
       0.8
      ],
      "from": "Stand To",
-     "relief": 0.006
+     "relief": 0.006,
+     "gives": 0.06,
+     "pale": 2.38
     },
     "weathered": {
      "name": "Black timber",
@@ -56,7 +66,9 @@
       2
      ],
      "from": "Poly Haven",
-     "relief": 0.006
+     "relief": 0.006,
+     "gives": 0.16,
+     "pale": 2.4
     },
     "brown": {
      "name": "Brown boards",
@@ -65,7 +77,9 @@
       1.8
      ],
      "from": "Poly Haven",
-     "relief": 0.006
+     "relief": 0.006,
+     "gives": 0.13,
+     "pale": 2.01
     },
     "silver": {
      "name": "Silvered boards",
@@ -74,7 +88,9 @@
       2.0
      ],
      "from": "made",
-     "relief": 0.006
+     "relief": 0.006,
+     "gives": 0.24,
+     "pale": 2.25
     },
     "charred": {
      "name": "Charred timber",
@@ -83,7 +99,9 @@
       1.0
      ],
      "from": "made",
-     "relief": 0.01
+     "relief": 0.01,
+     "gives": 0.025,
+     "pale": 1.41
     },
     "oak": {
      "name": "Hewn oak",
@@ -92,7 +110,9 @@
       1.6
      ],
      "from": "Poly Haven",
-     "relief": 0.016
+     "relief": 0.016,
+     "gives": 0.2,
+     "pale": 2.15
     },
     "oak-brown": {
      "name": "Brown hewn oak",
@@ -101,7 +121,9 @@
       1.6
      ],
      "from": "made",
-     "relief": 0.016
+     "relief": 0.016,
+     "gives": 0.15,
+     "pale": 1.76
     },
     "oak-silver": {
      "name": "Silvered hewn oak",
@@ -110,7 +132,9 @@
       1.6
      ],
      "from": "made",
-     "relief": 0.016
+     "relief": 0.016,
+     "gives": 0.26,
+     "pale": 1.47
     },
     "oak-dark": {
      "name": "Dark old oak",
@@ -119,7 +143,9 @@
       1.6
      ],
      "from": "made",
-     "relief": 0.012
+     "relief": 0.012,
+     "gives": 0.055,
+     "pale": 2.29
     },
     "oak-worn": {
      "name": "Worn oak",
@@ -128,7 +154,9 @@
       1.6
      ],
      "from": "made",
-     "relief": 0.01
+     "relief": 0.01,
+     "gives": 0.22,
+     "pale": 1.71
     },
     "shutter": {
      "name": "Green paint",
@@ -136,7 +164,9 @@
       2.0,
       2.0
      ],
-     "from": "made"
+     "from": "made",
+     "gives": 0.09,
+     "pale": 2.4
     }
    }
   },
@@ -150,7 +180,9 @@
       2
      ],
      "from": "made",
-     "relief": 0.012
+     "relief": 0.012,
+     "gives": 0.22,
+     "pale": 1.24
     },
     "field": {
      "name": "Fieldstone",
@@ -159,7 +191,9 @@
       2.4
      ],
      "from": "Stand To",
-     "relief": 0.035
+     "relief": 0.035,
+     "gives": 0.24,
+     "pale": 1.78
     },
     "slates": {
      "name": "Split stone",
@@ -168,7 +202,8 @@
       2.5
      ],
      "from": "Poly Haven",
-     "relief": 0.035
+     "relief": 0.035,
+     "gives": 0.24
     },
     "mossy": {
      "name": "Mossy wall",
@@ -177,7 +212,9 @@
       2
      ],
      "from": "Poly Haven",
-     "relief": 0.03
+     "relief": 0.03,
+     "gives": 0.13,
+     "pale": 1.86
     },
     "cobble": {
      "name": "Cobbles",
@@ -186,7 +223,8 @@
       1.5
      ],
      "from": "Poly Haven",
-     "relief": 0.03
+     "relief": 0.03,
+     "gives": 0.24
     },
     "sooted": {
      "name": "Sooted stone",
@@ -195,7 +233,9 @@
       1.6
      ],
      "from": "made",
-     "relief": 0.012
+     "relief": 0.012,
+     "gives": 0.045,
+     "pale": 1.57
     },
     "hewn": {
      "name": "Hewn stone",
@@ -204,7 +244,9 @@
       1.6
      ],
      "from": "Poly Haven",
-     "relief": 0.012
+     "relief": 0.012,
+     "gives": 0.26,
+     "pale": 2.28
     },
     "flags": {
      "name": "Worn flags",
@@ -213,7 +255,9 @@
       2.6
      ],
      "from": "ambientCG",
-     "relief": 0.012
+     "relief": 0.012,
+     "gives": 0.2,
+     "pale": 1.92
     },
     "face": {
      "name": "Stone face",
@@ -222,7 +266,9 @@
       1.5
      ],
      "from": "Poly Haven",
-     "relief": 0.022
+     "relief": 0.022,
+     "gives": 0.22,
+     "pale": 2.4
     },
     "face-dark": {
      "name": "Dark stone face",
@@ -231,7 +277,9 @@
       1.5
      ],
      "from": "made",
-     "relief": 0.022
+     "relief": 0.022,
+     "gives": 0.075,
+     "pale": 2.34
     },
     "face-warm": {
      "name": "Warm stone face",
@@ -240,7 +288,9 @@
       1.5
      ],
      "from": "made",
-     "relief": 0.022
+     "relief": 0.022,
+     "gives": 0.24,
+     "pale": 2.4
     },
     "mortar": {
      "name": "Lime mortar",
@@ -249,7 +299,9 @@
       1.4
      ],
      "from": "made",
-     "relief": 0.01
+     "relief": 0.01,
+     "gives": 0.26,
+     "pale": 2.4
     },
     "laid": {
      "name": "Laid stone, far off",
@@ -258,7 +310,9 @@
       2.5
      ],
      "from": "made",
-     "relief": 0.012
+     "relief": 0.012,
+     "gives": 0.2,
+     "pale": 2.32
     }
    }
   },
@@ -308,7 +362,9 @@
       0.4,
       0.4
      ],
-     "from": "made"
+     "from": "made",
+     "gives": 0.1,
+     "pale": 2.04
     },
     "sail": {
      "name": "Sailcloth",
@@ -316,7 +372,9 @@
       1.2,
       1.2
      ],
-     "from": "made"
+     "from": "made",
+     "gives": 0.4,
+     "pale": 1.38
     },
     "sack": {
      "name": "Sacking",
@@ -325,7 +383,9 @@
       0.6
      ],
      "from": "Stand To",
-     "relief": 0.002
+     "relief": 0.002,
+     "gives": 0.24,
+     "pale": 1.84
     },
     "waxed": {
      "name": "Waxed canvas",
@@ -333,7 +393,9 @@
       2.4,
       2.4
      ],
-     "from": "made"
+     "from": "made",
+     "gives": 0.07,
+     "pale": 1.71
     },
     "tilt": {
      "name": "Wagon cloth",
@@ -341,7 +403,9 @@
       2.4,
       2.4
      ],
-     "from": "made"
+     "from": "made",
+     "gives": 0.24,
+     "pale": 1.89
     },
     "hessian": {
      "name": "Old sacking",
@@ -350,7 +414,9 @@
       1.2
      ],
      "from": "made",
-     "relief": 0.002
+     "relief": 0.002,
+     "gives": 0.18,
+     "pale": 2.4
     },
     "madder": {
      "name": "Madder wool",
@@ -358,7 +424,9 @@
       0.8,
       0.8
      ],
-     "from": "made"
+     "from": "made",
+     "gives": 0.06,
+     "pale": 2.33
     },
     "woad": {
      "name": "Woad wool",
@@ -366,7 +434,9 @@
       0.8,
       0.8
      ],
-     "from": "made"
+     "from": "made",
+     "gives": 0.055,
+     "pale": 1.93
     },
     "linen": {
      "name": "Linen",
@@ -374,7 +444,9 @@
       0.5,
       0.5
      ],
-     "from": "made"
+     "from": "made",
+     "gives": 0.38,
+     "pale": 2.4
     },
     "burlap": {
      "name": "Grain sacking",
@@ -383,7 +455,9 @@
       0.55
      ],
      "from": "Poly Haven",
-     "relief": 0.0015
+     "relief": 0.0015,
+     "gives": 0.24,
+     "pale": 1.28
     },
     "flax": {
      "name": "Flax linen",
@@ -392,7 +466,9 @@
       0.45
      ],
      "from": "ambientCG",
-     "relief": 0.001
+     "relief": 0.001,
+     "gives": 0.34,
+     "pale": 1.93
     },
     "homespun": {
      "name": "Homespun wool",
@@ -401,7 +477,9 @@
       0.5
      ],
      "from": "ambientCG",
-     "relief": 0.003
+     "relief": 0.003,
+     "gives": 0.13,
+     "pale": 2.11
     },
     "fleece": {
      "name": "Sheepskin",
@@ -410,7 +488,9 @@
       0.6
      ],
      "from": "Poly Haven",
-     "relief": 0.016
+     "relief": 0.016,
+     "gives": 0.45,
+     "pale": 1.25
     }
    }
   },
@@ -424,7 +504,9 @@
       1,
       0.12
      ],
-     "from": "made"
+     "from": "made",
+     "gives": 0.24,
+     "pale": 1.6
     }
    }
   },
@@ -438,7 +520,9 @@
       1
      ],
      "from": "made",
-     "relief": 0.022
+     "relief": 0.022,
+     "gives": 0.035,
+     "pale": 2.12
     },
     "trench": {
      "name": "Trench mud",
@@ -447,7 +531,9 @@
       1.6
      ],
      "from": "Stand To",
-     "relief": 0.022
+     "relief": 0.022,
+     "gives": 0.16,
+     "pale": 1.46
     },
     "churned": {
      "name": "Churned mud",
@@ -456,7 +542,9 @@
       2.0
      ],
      "from": "Poly Haven",
-     "relief": 0.022
+     "relief": 0.022,
+     "gives": 0.16,
+     "pale": 1.13
     },
     "stony": {
      "name": "Stony track",
@@ -465,7 +553,9 @@
       2.4
      ],
      "from": "Poly Haven",
-     "relief": 0.022
+     "relief": 0.022,
+     "gives": 0.15,
+     "pale": 1.77
     },
     "turf": {
      "name": "Dried turf",
@@ -474,7 +564,9 @@
       1.0
      ],
      "from": "made",
-     "relief": 0.022
+     "relief": 0.022,
+     "gives": 0.06,
+     "pale": 2.08
     }
    }
   },
@@ -515,7 +607,9 @@
       0.3,
       0.3
      ],
-     "from": "made"
+     "from": "made",
+     "gives": 0.5,
+     "pale": 1.37
     }
    }
   },
@@ -530,7 +624,9 @@
       2
      ],
      "from": "Poly Haven",
-     "relief": 0.014
+     "relief": 0.014,
+     "gives": 0.15,
+     "pale": 1.67
     },
     "fir": {
      "name": "Fir bark",
@@ -539,7 +635,9 @@
       1
      ],
      "from": "Poly Haven",
-     "relief": 0.014
+     "relief": 0.014,
+     "gives": 0.11,
+     "pale": 1.93
     },
     "willow": {
      "name": "Willow bark",
@@ -548,7 +646,9 @@
       1.0
      ],
      "from": "Poly Haven",
-     "relief": 0.014
+     "relief": 0.014,
+     "gives": 0.13,
+     "pale": 1.78
     }
    }
   },
@@ -563,7 +663,9 @@
       1.9
      ],
      "cut": true,
-     "from": "Poly Haven"
+     "from": "Poly Haven",
+     "gives": 0.045,
+     "pale": 2.22
     },
     "oak": {
      "name": "Oak leaves",
@@ -572,7 +674,9 @@
       1
      ],
      "cut": true,
-     "from": "ambientCG"
+     "from": "ambientCG",
+     "gives": 0.14,
+     "pale": 1.37
     },
     "oak-brown": {
      "name": "Brown oak leaves",
@@ -581,7 +685,9 @@
       1
      ],
      "cut": true,
-     "from": "ambientCG"
+     "from": "ambientCG",
+     "gives": 0.12,
+     "pale": 1.71
     },
     "beard": {
      "name": "Hanging moss",
@@ -590,7 +696,9 @@
       2.4
      ],
      "cut": true,
-     "from": "made"
+     "from": "made",
+     "gives": 0.06,
+     "pale": 2.4
     },
     "willow": {
      "name": "Willow leaves",
@@ -599,7 +707,9 @@
       1.4
      ],
      "cut": true,
-     "from": "made"
+     "from": "made",
+     "gives": 0.14,
+     "pale": 1.36
     },
     "reed": {
      "name": "Reed",
@@ -608,7 +718,9 @@
       1.8
      ],
      "cut": true,
-     "from": "made"
+     "from": "made",
+     "gives": 0.15,
+     "pale": 1.55
     },
     "reed-dry": {
      "name": "Reed, winter",
@@ -617,7 +729,9 @@
       1.8
      ],
      "cut": true,
-     "from": "made"
+     "from": "made",
+     "gives": 0.24,
+     "pale": 1.62
     },
     "reedmace": {
      "name": "Reedmace",
@@ -626,7 +740,9 @@
       4.0
      ],
      "cut": true,
-     "from": "made"
+     "from": "made",
+     "gives": 0.15,
+     "pale": 1.43
     },
     "reedmace-dry": {
      "name": "Reedmace, winter",
@@ -635,7 +751,9 @@
       4.0
      ],
      "cut": true,
-     "from": "made"
+     "from": "made",
+     "gives": 0.22,
+     "pale": 1.54
     },
     "sedge": {
      "name": "Sedge",
@@ -644,7 +762,9 @@
       2.0
      ],
      "cut": true,
-     "from": "made"
+     "from": "made",
+     "gives": 0.14,
+     "pale": 1.43
     },
     "sedge-dry": {
      "name": "Sedge, winter",
@@ -653,7 +773,9 @@
       2.0
      ],
      "cut": true,
-     "from": "made"
+     "from": "made",
+     "gives": 0.21,
+     "pale": 1.61
     }
    }
   },
@@ -668,7 +790,9 @@
       2
      ],
      "from": "Poly Haven",
-     "relief": 0.007
+     "relief": 0.007,
+     "gives": 0.36,
+     "pale": 1.81
     },
     "limewash": {
      "name": "Old limewash",
@@ -677,7 +801,9 @@
       2.2
      ],
      "from": "Poly Haven",
-     "relief": 0.007
+     "relief": 0.007,
+     "gives": 0.58,
+     "pale": 1.99
     },
     "ochre": {
      "name": "Ochre daub",
@@ -686,7 +812,9 @@
       2.0
      ],
      "from": "made",
-     "relief": 0.007
+     "relief": 0.007,
+     "gives": 0.32,
+     "pale": 2.4
     },
     "soot": {
      "name": "Sooted daub",
@@ -695,7 +823,9 @@
       2.0
      ],
      "from": "made",
-     "relief": 0.007
+     "relief": 0.007,
+     "gives": 0.08,
+     "pale": 1.87
     }
    }
   },
@@ -710,7 +840,9 @@
       2
      ],
      "from": "Poly Haven",
-     "relief": 0.016
+     "relief": 0.016,
+     "gives": 0.18,
+     "pale": 1.72
     },
     "thatch": {
      "name": "Reed thatch",
@@ -719,7 +851,9 @@
       5
      ],
      "from": "Poly Haven",
-     "relief": 0.03
+     "relief": 0.03,
+     "gives": 0.22,
+     "pale": 1.65
     },
     "slate": {
      "name": "Stone slates",
@@ -728,7 +862,9 @@
       5.6
      ],
      "from": "Poly Haven",
-     "relief": 0.014
+     "relief": 0.014,
+     "gives": 0.1,
+     "pale": 1.67
     },
     "slate-one": {
      "name": "A single slate",
@@ -737,7 +873,9 @@
       1.1
      ],
      "from": "made",
-     "relief": 0.004
+     "relief": 0.004,
+     "gives": 0.085,
+     "pale": 1.99
     }
    }
   },
@@ -752,7 +890,8 @@
       1.2
      ],
      "from": "ambientCG",
-     "relief": 0.02
+     "relief": 0.02,
+     "gives": 0.05
     }
    }
   },
@@ -767,7 +906,9 @@
       2.35
      ],
      "from": "Poly Haven",
-     "relief": 0.02
+     "relief": 0.02,
+     "gives": 0.05,
+     "pale": 1.97
     },
     "leaves": {
      "name": "Fallen leaves",
@@ -776,7 +917,8 @@
       3
      ],
      "from": "Poly Haven",
-     "relief": 0.02
+     "relief": 0.02,
+     "gives": 0.2
     },
     "ash": {
      "name": "Wood ash",
@@ -785,7 +927,9 @@
       1.6
      ],
      "from": "made",
-     "relief": 0.02
+     "relief": 0.02,
+     "gives": 0.25,
+     "pale": 1.64
     }
    }
   },
@@ -800,7 +944,9 @@
       0.6
      ],
      "from": "made",
-     "relief": 0.0015
+     "relief": 0.0015,
+     "gives": 0.17,
+     "pale": 2.4
     },
     "glazed": {
      "name": "Brown glaze",
@@ -809,7 +955,9 @@
       0.6
      ],
      "from": "made",
-     "relief": 0.0015
+     "relief": 0.0015,
+     "gives": 0.08,
+     "pale": 2.12
     }
    }
   },
@@ -823,7 +971,9 @@
       0.3,
       0.3
      ],
-     "from": "made"
+     "from": "made",
+     "gives": 0.6,
+     "pale": 1.54
     }
    }
   },
@@ -838,7 +988,9 @@
       0.35
      ],
      "from": "made",
-     "relief": 0.004
+     "relief": 0.004,
+     "gives": 0.18,
+     "pale": 1.77
     },
     "cheese": {
      "name": "Cheese rind",
@@ -846,7 +998,9 @@
       0.4,
       0.4
      ],
-     "from": "made"
+     "from": "made",
+     "gives": 0.42,
+     "pale": 1.43
     }
    }
   },
@@ -861,7 +1015,9 @@
       1.2
      ],
      "from": "made",
-     "relief": 0.012
+     "relief": 0.012,
+     "gives": 0.36,
+     "pale": 1.88
     },
     "rotten": {
      "name": "Rotten straw",
@@ -870,7 +1026,9 @@
       1.2
      ],
      "from": "made",
-     "relief": 0.012
+     "relief": 0.012,
+     "gives": 0.07,
+     "pale": 2.4
     }
    }
   },

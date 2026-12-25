@@ -55,8 +55,11 @@ Matt, 25 December: stone, timber and daub have depth, and that has to be solved 
 - For every spot, about 12 mm across, it stores how much of each flame can be seen (`v.webp`) and what has bounced off everything else, kept apart for the fire, the candles and the moon. So each flame can flicker and take its own bounced light with it.
 - Grain and shine still answer to where each lamp really is, so walls do not go flat.
 - No shadows are drawn while you look. This room went from 91 draws to 40, and from 505 on the frames when shadows were redrawn.
-- **Honest paleness.** Light that bounces needs surfaces as pale as the real ones, and most of ours were about half that. `TRUE` in `light.py` lists what each should give back and lifts them for this layer only. Making the pictures themselves honest, down in matter, is still to do.
-- Not for things that move: they need live light, and do not yet cast a shadow into a baked room or take light from it.
+- **Honest paleness.** Every surface's card in `kit.json` says how much light it gives back (`gives`, a share of 1) and what its picture must be multiplied by to get there (`pale`). `world.js` and `light.py` both read it. The figures are Claude's estimates of real materials, not measurements.
+- Not for things that move indoors yet.
+- For a house standing in a place: `forge.py light street:2 lane-2`, then hand `openHomes` `{ lit: 'lit/lane-' }`.
+
+**Out of doors**, light is kept in the air: `forge.py airlight street lane` (about 4 minutes) fills a grid of points half a metre apart with what comes from the sky, off the ground and walls, and from windows and lamps, and from which side. Hand it to `openWorld` as `{ air: await openAir(THREE, kit, 'lit/lane/') }`. Everything takes its light from it, moving things too. The moon stays live. A lamp indoors reaches outside only through the open door, and the patch it throws widens as the door swings. `street.html?dark` shows the lane without any of it.
 
 ## Light on its feet
 

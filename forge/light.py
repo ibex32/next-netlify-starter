@@ -1,11 +1,11 @@
 """The top of the pyramid: takes a finished room and works its light out once, slowly and properly, so any phone can show it.
-python3 forge.py light <seed> [name] [--fast]      writes lit/<name>/: scene.glb (only what can be seen), v.webp (how much of each flame reaches each spot), fire.webp, candle.webp and still.webp (light that has bounced), lit.json
+python3 forge.py light <seed> [name] [--fast]      or, for a house standing in a place: light street:2 lane-2 (the third house in street.html)      writes lit/<name>/: scene.glb (only what can be seen), v.webp (how much of each flame reaches each spot), fire.webp, candle.webp and still.webp (light that has bounced), lit.json
 Open it with openLit in lit.js. The flames still flicker, because each one's light is kept apart. Nothing that moves is in here."""
 import sys,os,json,base64,threading,http.server,functools,shutil,subprocess,ctypes,time,urllib.request,struct
 import numpy as np,cv2,xatlas
 from playwright.sync_api import sync_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); T0=time.time(); say=lambda *a:print(f'{time.time()-T0:6.1f}s',*a,flush=True)
-arg=[a for a in sys.argv[1:] if not a.startswith('--')]; seed=int(arg[0]) if arg else 5; name=arg[1] if len(arg)>1 else f'room-{seed}'; fast='--fast' in sys.argv; OUT=f'lit/{name}/'; os.makedirs(OUT,exist_ok=True)
+arg=[a for a in sys.argv[1:] if not a.startswith('--')]; seed=arg[0] if arg else '5'; at_home=seed.split(':') if ':' in seed else None; name=arg[1] if len(arg)>1 else f"room-{seed.replace(':','-')}"; fast='--fast' in sys.argv; OUT=f'lit/{name}/'; os.makedirs(OUT,exist_ok=True)
 SO='/tmp/light.so'; subprocess.check_call(['gcc','-O3','-march=native','-ffast-math','-fopenmp','-shared','-fPIC','forge/light.c','-o',SO,'-lm']); C=ctypes.CDLL(SO); F=lambda a:np.ascontiguousarray(a,np.float32); ptr=lambda a:a.ctypes.data_as(ctypes.c_void_p); f_=ctypes.c_float
 # ---------- 1. the room exactly as the set designer and the fitter left it ----------
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -15,9 +15,12 @@ def far(r):
     u=r.request.url
     if u not in lib: lib[u]=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'RuddlerKit/1.0'})).read()
     r.fulfill(body=lib[u],content_type='text/javascript',headers={'access-control-allow-origin':'*'})
-TAKE="""()=>{const b=(a)=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},L=[],S=inside.room.group;S.updateMatrixWorld(true);S.traverse(o=>{if(!o.isMesh||!o.userData.skin||o.geometry.drawRange.count===0)return;const g=o.geometry,n=g.attributes.position.count,P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2),W=new Float32Array(n*4).fill(-1),v=o.position.clone(),m3=o.normalMatrix.clone().getNormalMatrix(o.matrixWorld);for(let i=0;i<n;i++){v.fromBufferAttribute(g.attributes.position,i).applyMatrix4(o.matrixWorld).toArray(P,i*3);v.fromBufferAttribute(g.attributes.normal,i).applyMatrix3(m3).normalize().toArray(N,i*3);if(g.attributes.uv){U[i*2]=g.attributes.uv.getX(i);U[i*2+1]=g.attributes.uv.getY(i)}const w=g.attributes.wear;if(w)for(let k=0;k<4;k++)W[i*4+k]=w.getComponent(i,k)}L.push({skin:o.userData.skin,structure:inside.props[o.userData.skin[0]].kind==='structure',room:!!o.parent.userData.room,p:b(P),n:b(N),u:b(U),w:b(W),i:b(Uint32Array.from(g.index.array))})});const s=inside.room.set,R=inside.props[s.room].room;return{L,set:JSON.parse(JSON.stringify({room:s.room,name:s.name,when:s.when,seed:s.seed,fire:s.fire,items:s.items})),R,flames:inside.room.flames,moon:inside.w.uniforms.kMoon.value.toArray()}}"""
+TAKE="""()=>{const b=(a)=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)},L=[],S=inside.room.group;S.updateMatrixWorld(true);const BK=inside.back;S.traverse(o=>{if(!o.isMesh||!o.userData.skin||o.geometry.drawRange.count===0)return;const g=o.geometry,n=g.attributes.position.count,P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2),W=new Float32Array(n*4).fill(-1),v=o.position.clone(),MW=BK?o.matrixWorld.clone().premultiply(BK):o.matrixWorld,m3=o.normalMatrix.clone().getNormalMatrix(MW);for(let i=0;i<n;i++){v.fromBufferAttribute(g.attributes.position,i).applyMatrix4(MW).toArray(P,i*3);v.fromBufferAttribute(g.attributes.normal,i).applyMatrix3(m3).normalize().toArray(N,i*3);if(g.attributes.uv){U[i*2]=g.attributes.uv.getX(i);U[i*2+1]=g.attributes.uv.getY(i)}const w=g.attributes.wear;if(w)for(let k=0;k<4;k++)W[i*4+k]=w.getComponent(i,k)}L.push({skin:o.userData.skin,structure:inside.props[o.userData.skin[0]].kind==='structure',room:!!o.parent.userData.room,p:b(P),n:b(N),u:b(U),w:b(W),i:b(Uint32Array.from(g.index.array))})});const s=inside.room.set,R=inside.props[s.room].room;return{L,set:JSON.parse(JSON.stringify({room:s.room,name:s.name,when:s.when,seed:s.seed,fire:s.fire,items:s.items})),R,flames:inside.room.flames,moon:inside.w.uniforms.kMoon.value.toArray()}}"""
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']); g=b.new_page(viewport=dict(width=300,height=500)); g.set_default_timeout(300000); g.route('**/cdn.jsdelivr.net/**',far); g.add_init_script('window.HOLD=1'); g.goto(f'http://127.0.0.1:{S.server_port}/inside.html?seed={seed}'); g.wait_for_function('window.ready'); D=g.evaluate(TAKE); b.close()
+    b=p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),args=['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']); g=b.new_page(viewport=dict(width=300,height=500)); g.set_default_timeout(300000); g.route('**/cdn.jsdelivr.net/**',far); g.add_init_script('window.HOLD=1'); 
+    if at_home: g.goto(f'http://127.0.0.1:{S.server_port}/{at_home[0]}.html?dark'); g.wait_for_function('window.ready'); g.wait_for_function(f"!{at_home[0]}.H.busy"); g.evaluate(f"async()=>{{const X={at_home[0]},h=X.H.homes[{at_home[1]}];if(X.H.home)X.H.leave();await X.H.enter(h);window.inside={{room:X.H.room,props:X.H.props,w:X.w,back:h.m.clone().invert()}}}}")
+    else: g.goto(f'http://127.0.0.1:{S.server_port}/inside.html?seed={seed}'); g.wait_for_function('window.ready')
+    D=g.evaluate(TAKE); b.close()
 A32=lambda s,t:np.frombuffer(base64.b64decode(s),t); M=[]
 for o in D['L']:
     if o['skin'][1].startswith('glass'): continue
@@ -26,16 +29,17 @@ RM=D['R']; fire=RM['hearth']['fire']; say(D['set']['name'],'|',D['set']['when'],
 # ---------- 2. colours that light picks up when it bounces ----------
 def lin(c): return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 seen_={}
-# How much light a thing really gives back. Our pictures were made to look right under made-up light, so most are about half as pale as the real stuff, and a room of them swallows its own glow
-TRUE=dict(plaster=.36,timber=.20,stone=.24,mud=.17,ground=.20,straw=.36,cloth=.24,rope=.30,bark=.15,clay=.22,wax=.65,leaf=.16,scan=.17); DARK=('sooted','charred','dark','walnut','glazed','woad','madder','forged')
-def honest(a,key): lum=float(a@[.2126,.7152,.0722]); t=TRUE.get(key[2].split('/')[0] if key[0] else 'scan',0); dk=any(d in key[2] for d in DARK); return float(np.clip(t*(.45 if dk else 1)/lum,1,1.5 if dk else 2.4))
+KIT=json.load(open('kit.json'))['matter']      # how pale each surface truly is, from its card
+def honest(key):
+    if not key[0]: return 1.
+    a,b=key[2].split('/'); return KIT[a]['looks'][b].get('pale',1.)
 gain={}
 def albedo(key):
     if key in seen_: return seen_[key]
     st,id_,m=key; f=f"small/materials/{m.replace('/','-')}_c.webp" if st else None
     if not st:
         A=json.load(open(f'things/{id_}/asset.json')); q=A.get('pictures') or id_; f=f'small/things/{q}/{m}_c.webp'
-    x=cv2.imread(f,cv2.IMREAD_UNCHANGED); a=lin(x[...,:3][...,::-1].astype(np.float32)/255).reshape(-1,3).mean(0) if x is not None else np.array([.2,.15,.1]); g=honest(a,key); seen_[key]=np.minimum(a*g,.9); gain[key]=g; return seen_[key]
+    x=cv2.imread(f,cv2.IMREAD_UNCHANGED); a=lin(x[...,:3][...,::-1].astype(np.float32)/255).reshape(-1,3).mean(0) if x is not None else np.array([.2,.15,.1]); g=honest(key); seen_[key]=np.minimum(a*g,.9); gain[key]=g; return seen_[key]
 # ---------- 3. throw away what nobody in the room can ever see ----------
 allP=np.concatenate([m['p'][m['i']].reshape(-1,9) for m in M]); C.scene(len(allP),ptr(F(allP)))
 W,H,Dp=RM['W'],RM['H'],RM['D']; rg=np.random.default_rng(1); E=rg.uniform([-W/2+.2,.2,-Dp/2+.2],[W/2-.2,1.95,Dp/2-.2],(5000,3)); a=np.zeros(len(E),np.float32); C.air(len(E),ptr(F(E)),ptr(a)); E=F(E[a<.35][:2000]); vis=np.zeros(len(allP),np.uint8); C.seen(len(E),ptr(E),len(allP),ptr(F(allP)),ptr(vis)); at=0; keep=0
@@ -62,8 +66,8 @@ def laid(sz):
 # ---------- 5. the lamps: colour as an eye that has been in the room a while sees it, not as a camera set for daylight would ----------
 FIRE=np.array([1.,.56,.26]); CAN=np.array([1.,.63,.33]); L=[[fire[0],fire[1]+.20,fire[2],.15]]; K=[FIRE*(5.+7.*D['set']['fire'])]; G=[0]
 for q in sorted([q for q in D['flames'] if q[3]<.1],key=lambda q:q[1])[:2]: L.append([q[0],q[1]+.035,q[2],.012]); K.append(CAN*.95); G.append(1)
-moon=np.array([*D['moon'],*(np.array([.40,.66,1.])*5.)]); sky=np.array([.036,.066,.120]); L=F(L); Kc=F(K); G=np.array(G,np.int32); Al=F(np.concatenate([np.repeat(albedo(m['key'])[None],len(m['i']),0) for m in M]))
-n1=SZ//2 if not fast else SZ//4; k,P,N,NG=laid(n1); I=np.zeros((len(k),9),np.float32); bad=np.zeros(len(k),np.uint8); spp=40 if fast else 160; say(f'bounced light: {len(k)} patches, {spp} paths each')
+moon=np.array([*D['moon'],*(np.array([.40,.66,1.])*(0. if at_home else 5.))]); sky=np.array([.036,.066,.120])*(.4 if at_home else 1.); L=F(L); Kc=F(K); G=np.array(G,np.int32); Al=F(np.concatenate([np.repeat(albedo(m['key'])[None],len(m['i']),0) for m in M]))
+n1=SZ//2 if not fast else SZ//4; k,P,N,NG=laid(n1); I=np.zeros((len(k),9),np.float32); bad=np.zeros(len(k),np.uint8); spp=40 if fast else 90 if at_home else 160; say(f'bounced light: {len(k)} patches, {spp} paths each')
 C.bounce(len(k),ptr(P),ptr(N),ptr(NG),ptr(Al),len(L),ptr(L),ptr(Kc),ptr(G),ptr(F(moon)),ptr(F(sky)),spp,5,ptr(I),ptr(bad)); J=np.empty_like(I); C.smooth(len(k),ptr(P),ptr(N),ptr(bad),9,f_(.05),ptr(I),ptr(J)); say(f'done, {bad.mean()*100:.1f}% buried')
 def reach(P,N,bad,x,ch,rad):      # a buried patch borrows from the nearest open ones in the room itself, never from whatever lies next to it in the picture
     lost=np.flatnonzero(x[:,0]<0); ok=np.flatnonzero(x[:,0]>=0)
@@ -86,7 +90,7 @@ for q in V: heap.setdefault(q['key'],[]).append(q)
 bf=[]; J_=dict(asset=dict(version='2.0'),scene=0,scenes=[dict(nodes=[])],nodes=[],meshes=[],accessors=[],bufferViews=[],buffers=[]); off=0
 def put(a,ty,ct,**x):
     global off; b=a.tobytes(); b+=b'\0'*(-len(b)%4); st=a.strides[0] if a.ndim>1 and a.strides[0]%4==0 else None; J_['bufferViews'].append(dict(buffer=0,byteOffset=off,byteLength=len(b),**({'byteStride':st} if st and ty!='SCALAR' else {}))); bf.append(b); off+=len(b); J_['accessors'].append(dict(bufferView=len(J_['bufferViews'])-1,componentType=ct,count=len(a),type=ty,**x)); return len(J_['accessors'])-1
-w8=(J*np.repeat([[.3,.59,.11]],3,0).reshape(-1)).sum(1); info['mean']=float(np.mean(w8[(bad==0)&(J[:,0]>=0)])); info['exposure']=min(6.,.34/info['mean']); info['skins']=[]
+w8=(J*np.repeat([[.3,.59,.11]],3,0).reshape(-1)).sum(1); info['mean']=float(np.mean(w8[(bad==0)&(J[:,0]>=0)])); info['exposure']=min(4.,.30/info['mean']) if at_home else min(6.,.34/info['mean']); info['skins']=[]
 for key,qs in heap.items():
     p_=np.concatenate([q['p'] for q in qs]).astype(np.float32); n_=np.concatenate([q['n'] for q in qs]); u_=np.concatenate([q['u'] for q in qs]).astype(np.float32); l_=np.concatenate([q['l'] for q in qs]).astype(np.float32); w_=np.concatenate([q['w'] for q in qs]); o=np.cumsum([0]+[len(q['p']) for q in qs]); ix=np.concatenate([q['i']+o[j] for j,q in enumerate(qs)]).astype(np.uint32)
     n8=np.zeros((len(n_),4),np.int8); n8[:,:3]=np.round(n_*127); at_=dict(POSITION=put(p_,'VEC3',5126,min=[float(x) for x in p_.min(0)],max=[float(x) for x in p_.max(0)]),NORMAL=put(n8,'VEC3',5120,normalized=True),TEXCOORD_0=put(u_,'VEC2',5126),TEXCOORD_1=put(l_,'VEC2',5126))

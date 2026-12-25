@@ -7,12 +7,12 @@
  "seed": 3,
  "options": {
   "H": 1.79,
-  "W": 0.8,
+  "W": 0.925,
   "wood": "timber/weathered",
   "style": "ledged"
  },
  "size": [
-  0.81,
+  0.94,
   1.77,
   0.09
  ],
@@ -39,9 +39,9 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 0.7,
-  "most": 27.1,
-  "worst": 42.0,
+  "typical": 0.6,
+  "most": 27.5,
+  "worst": 42.5,
   "false_most": 1.7
  },
  "matter": [

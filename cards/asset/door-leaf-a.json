@@ -23,7 +23,7 @@
  "seed": 3,
  "options": {
   "H": 1.79,
-  "W": 0.8,
+  "W": 0.925,
   "wood": "timber/weathered",
   "style": "ledged"
  }

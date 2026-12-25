@@ -21,5 +21,6 @@
 {"id": "soundbatch", "use": "sound batch village | sound audition village <folder>", "does": "makes background sounds in bulk: finds, cuts, bins, ranks and ships them, then draws a random sample for Matt to hear", "when": "a place needs many ordinary sounds"},
 {"id": "voices", "use": "sound voices", "does": "gives every asset its voice card and says which are silent or still missing a sound; voice.js plays them", "when": "an asset is added, or does something new"},
 {"id": "light", "use": "light <seed> [name] [--fast]", "does": "The top of the pyramid: works out the light of a finished room beforehand, with everything bouncing off everything, and packs it for a phone", "when": "a room or scene is settled and nothing big in it will move"},
+{"id": "airlight", "use": "airlight <page> [name] [--fast]", "does": "Works out the light of a place out of doors and keeps it in the air, so whatever stands or walks there can take it", "when": "the houses, trees and lamps of a place are settled"},
 {"id": "flag", "use": "import {flag} from './flag.js'", "does": "a \"that broke it\" button: one press notes which sounds were playing, how far off, and when", "when": "a game or story is being played for real"}
 ]

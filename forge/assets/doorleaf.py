@@ -1,8 +1,8 @@
 """A door on its own, so it can swing. Hinge at the origin, the leaf runs along +x, the room is on the +y side (three.js: -z)."""
 from forge.structure import *; from forge.assets.house import iron,ring
 u=lambda r,a,b,q=2:round(float(a+(b-a)*r.random()),q)
-def life(r): return dict(H=1.86,W=.80,wood=['timber/weathered','timber/brown','timber/worn'][int(r.random()*3)],style=['ledged','braced','plain'][int(r.random()*3)])
-def build(s,H=1.86,W=.80,wood='timber/weathered',style='ledged'):
+def life(r): return dict(H=1.86,W=.925,wood=['timber/weathered','timber/brown','timber/worn'][int(r.random()*3)],style=['ledged','braced','plain'][int(r.random()*3)])
+def build(s,H=1.86,W=.925,wood='timber/weathered',style='ledged'):
     s.fine=True; q=s.p.random(6); n=4 if s.full else 1; w=W/n; y=-.025
     for i in range(n): s.beam((w*(i+.5),y,.012+s.j(.006)*s.full),(w*(i+.5),y,H-.012-abs(s.j(.008))*s.full),w-.005*s.full,.034,wood,up=(0,1,0),damp=.35)
     if s.t=='hit': return

@@ -7,12 +7,12 @@
  "seed": 8,
  "options": {
   "H": 1.86,
-  "W": 0.8,
+  "W": 0.925,
   "wood": "timber/worn",
   "style": "ledged"
  },
  "size": [
-  0.82,
+  0.94,
   1.84,
   0.09
  ],
@@ -39,10 +39,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 1.0,
+  "typical": 0.6,
   "most": 26.8,
-  "worst": 41.9,
-  "false_most": 1.9
+  "worst": 42.9,
+  "false_most": 1.8
  },
  "matter": [
   "iron/forged",

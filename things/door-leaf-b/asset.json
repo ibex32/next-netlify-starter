@@ -7,12 +7,12 @@
  "seed": 5,
  "options": {
   "H": 1.86,
-  "W": 0.8,
+  "W": 0.925,
   "wood": "timber/brown",
   "style": "braced"
  },
  "size": [
-  0.81,
+  0.93,
   1.84,
   0.09
  ],
@@ -39,7 +39,7 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 2.0,
+  "typical": 1.7,
   "most": 26.0,
   "worst": 42.0,
   "false_most": 4.6
