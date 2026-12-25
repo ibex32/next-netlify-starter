@@ -6,7 +6,7 @@ def life(r,size=None):
     K=pick(r,['hut','cottage','cottage','hall','chamber','workshop']); W,D,H={'hut':((3.2,3.9),(3.6,4.4),(1.95,2.1)),'cottage':((3.8,4.8),(4.4,5.6),(2.05,2.3)),'hall':((5.0,6.0),(6.0,7.4),(2.6,3.0)),'chamber':((3.4,4.2),(3.6,4.6),(2.1,2.35)),'workshop':((4.2,5.2),(4.8,6.0),(2.3,2.6))}[K]
     return dict(kind=K,W=u(r,*W),D=u(r,*D),H=u(r,*H),floor=pick(r,['boards','boards','flags','earth'] if K!='hall' else ['flags','boards']),wall1=pick(r,['daub','limewash','ochre','soot','limewash']),low=pick(r,['none','none','boards','stone']),wood=pick(r,['timber/weathered','timber/brown','timber/worn']),frame=pick(r,['few','square','tall','cross']),joist=u(r,.52,.85),hearth=pick(r,['back','left','right']),hw=u(r,1.25,2.1),hh=u(r,1.0,1.35),hood=pick(r,['breast','breast','hood']),win=1+int(r.random()*2),sag=u(r,.01,.06),lit=1)
 def build(s,kind='cottage',W=4.4,D=5.,H=2.2,floor='boards',wall1='daub',low='none',wood='timber/weathered',frame='square',joist=.65,hearth='back',hw=1.7,hh=1.2,hood='breast',win=1,sag=.03,lit=1):
-    s.fine=True; s.wood=wood; s.board='timber/brown'; s.mo=0; s.bald=0; s.patch=0; q=s.p.random(16); x0,y0=-W/2,-D/2; N=lambda x,y,f=1.:noise.noise(V3((x*f+s.off,y*f,s.off)))
+    s.fine=True; s.wood=wood; s.board='timber/brown'; s.wide_oak=1; s.mo=0; s.bald=0; s.patch=0; q=s.p.random(16); x0,y0=-W/2,-D/2; N=lambda x,y,f=1.:noise.noise(V3((x*f+s.off,y*f,s.off)))
     # floor
     if floor=='boards':
         n=int(W/.22) if s.pc else int(W/.3) if s.full else 1; w=W/n
@@ -53,7 +53,7 @@ def build(s,kind='cottage',W=4.4,D=5.,H=2.2,floor='boards',wall1='daub',low='non
     # ash, embers and logs
     lx=lambda x,z,d:P(x,z,d); face('ground/ash',lambda i,j:P((i-.5)*hw*.72,.045+.05*math.sin(math.pi*i)*math.sin(math.pi*j)+.01*N(i*4,j*4),.19+(dep-.22)*j),16,9,.8)
     from forge.assets.yard import log
-    for i in range(4 if s.t!='far' else 2): a=s.p.random(5); y=.10+.05*(i>1); log(s,lx(-.30+.12*a[0],y,.17+.10*(i%2)+.03*a[1]),lx(.30-.1*a[2],y+.05*(a[3]-.4),.16+.11*((i+1)%2)+.03*a[4]),.042+.018*a[1],s.r.random()*3,9 if s.pc else 5,bark='timber/charred')
-    c=P(0,.16,.24); s.flame(c,.34); s.hook(P(0,hh+.16,.27)); s.top(*[v for v in (min(P(-ho,0,dep-.10).x,P(ho,0,dep+.04).x),max(P(-ho,0,dep-.10).x,P(ho,0,dep+.04).x),min(P(-ho,0,dep-.10).y,P(ho,0,dep+.04).y),max(P(-ho,0,dep-.10).y,P(ho,0,dep+.04).y))],mant+.042,'mantel')
+    for i in range(4 if s.t!='far' else 2): a=s.p.random(5); y=.10+.05*(i>1); log(s,lx(-.30+.12*a[0],y,.28+.10*(i%2)+.03*a[1]),lx(.30-.1*a[2],y+.05*(a[3]-.4),.27+.11*((i+1)%2)+.03*a[4]),.042+.018*a[1],s.r.random()*3,9 if s.pc else 5,bark='timber/charred')
+    c=P(0,.16,.35); s.flame(c,.34); s.hook(P(0,hh+.16,.37)); s.top(*[v for v in (min(P(-ho,0,dep-.10).x,P(ho,0,dep+.04).x),max(P(-ho,0,dep-.10).x,P(ho,0,dep+.04).x),min(P(-ho,0,dep-.10).y,P(ho,0,dep+.04).y),max(P(-ho,0,dep-.10).y,P(ho,0,dep+.04).y))],mant+.042,'mantel')
     v=lambda p:[round(p.x,3),round(p.z,3),round(-p.y,3)]; Wx=dict(front=(0,-1),back=(0,1),left=(1,0),right=(-1,0))      # three.js way: which way each wall faces, (x,z)
-    s.room=dict(W=W,D=D,H=H,kind=kind,floor=floor,beams=by,beamY=round(H-.13,2),big=big,door=dict(p=v(V3((-x0-(dr[0]+dr[1])/2,y0,0))),w=.95,wall='front'),windows=[dict(wall=a,p=v(V3(Wl[a][0])+V3(Wl[a][1])*c+V3((0,0,wz[0]))),w=ww) for a,c,ww in wins],hearth=dict(wall=hearth,p=v(P(0,0,0)),w=round(2*ho,2),deep=round(dep+.38,2),fire=v(c),mantel=round(mant+.042,3),inside=round(hh,2)))
+    s.room=dict(skin=.165 if low!='none' else .14,W=W,D=D,H=H,kind=kind,floor=floor,beams=by,beamY=round(H-.13,2),big=big,door=dict(p=v(V3((-x0-(dr[0]+dr[1])/2,y0,0))),w=.95,wall='front'),windows=[dict(wall=a,p=v(V3(Wl[a][0])+V3(Wl[a][1])*c+V3((0,0,wz[0]))),w=ww) for a,c,ww in wins],hearth=dict(wall=hearth,p=v(P(0,0,0)),w=round(2*ho,2),deep=round(dep+.38,2),fire=v(c),mantel=round(mant+.042,3),inside=round(hh,2)))

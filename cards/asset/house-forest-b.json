@@ -24,7 +24,7 @@
  "uses": [
   "matter/iron/forged",
   "matter/plaster/limewash",
-  "matter/roof/slate",
+  "matter/roof/slate-one",
   "matter/stone/face",
   "matter/stone/face-dark",
   "matter/stone/face-warm",

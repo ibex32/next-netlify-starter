@@ -19,7 +19,7 @@
  "from": "made",
  "uses": [
   "matter/iron/forged",
-  "matter/timber/brown",
+  "matter/timber/oak-brown",
   "matter/timber/weathered"
  ],
  "recipe": "forge/assets/furniture.py",

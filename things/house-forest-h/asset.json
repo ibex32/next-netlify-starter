@@ -47,9 +47,9 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 71968,
+   "triangles": 80690,
    "pieces": 11,
-   "mb": 2.33
+   "mb": 3.04
   },
   "headset": {
    "triangles": 5076,
@@ -68,16 +68,16 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 4.2,
-  "most": 22.2,
-  "worst": 308.6,
-  "false_most": 16.1
+  "typical": 4.1,
+  "most": 22.3,
+  "worst": 363.2,
+  "false_most": 15.9
  },
  "matter": [
   "glass/dark",
   "glass/lit",
   "iron/forged",
-  "roof/slate",
+  "roof/slate-one",
   "stone/face",
   "stone/face-dark",
   "stone/face-warm",

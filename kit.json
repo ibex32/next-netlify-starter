@@ -693,6 +693,15 @@
      ],
      "from": "Poly Haven",
      "relief": 0.014
+    },
+    "slate-one": {
+     "name": "A single slate",
+     "size": [
+      1.1,
+      1.1
+     ],
+     "from": "made",
+     "relief": 0.004
     }
    }
   },

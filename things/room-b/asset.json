@@ -32,30 +32,30 @@
  "tiers": {
   "pc": {
    "triangles": 149352,
-   "pieces": 15,
+   "pieces": 16,
    "mb": 3.92
   },
   "headset": {
    "triangles": 28752,
-   "pieces": 15,
+   "pieces": 16,
    "mb": 0.99
   },
   "far": {
    "triangles": 890,
-   "pieces": 9,
+   "pieces": 10,
    "mb": 0.06
   },
   "hit": {
    "triangles": 1534,
-   "pieces": 8,
+   "pieces": 9,
    "mb": 0.1
   }
  },
  "hit_strays_mm": {
-  "typical": 3.8,
-  "most": 22.5,
-  "worst": 280.8,
-  "false_most": 16.7
+  "typical": 3.7,
+  "most": 22.2,
+  "worst": 209.2,
+  "false_most": 16.6
  },
  "matter": [
   "glass/dark",
@@ -70,6 +70,7 @@
   "stone/sooted",
   "timber/brown",
   "timber/charred",
+  "timber/oak-brown",
   "timber/oak-worn",
   "timber/weathered",
   "timber/worn"
@@ -88,11 +89,12 @@
   [
    0.071,
    0.16,
-   -3.295,
+   -3.185,
    0.34
   ]
  ],
  "room": {
+  "skin": 0.165,
   "W": 5.9,
   "D": 7.07,
   "H": 2.81,
@@ -143,7 +145,7 @@
    "fire": [
     0.071,
     0.16,
-    -3.295
+    -3.185
    ],
    "mantel": 1.352,
    "inside": 1.09
@@ -155,7 +157,7 @@
   [
    0.07,
    1.25,
-   -3.27
+   -3.16
   ]
  ]
 }

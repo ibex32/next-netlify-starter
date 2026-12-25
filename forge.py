@@ -8,7 +8,7 @@ def plan(*a): p=T+'/needs.json'; json.dump(list(a),open(p,'w')); return py('find
 def make(*a): return py('structure.py',*a) or py('picture.py',a[1])
 def check(*a):
     py('cards.py'); py('props.py'); py('small.py'); py('find.py','--build','ours'); bad=0
-    for t in('solid','sound','mechanics','dress'): bad|=sp.call(['node',f'test/{t}.test.mjs'])
+    for t in('solid','sound','mechanics','dress','fit'): bad|=sp.call(['node',f'test/{t}.test.mjs'])
     return bad
 def save(*a):
     g=lambda *x,**k:sp.run(['git',*x],text=True,capture_output=True,**k)

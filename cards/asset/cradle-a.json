@@ -20,7 +20,8 @@
  "uses": [
   "matter/cloth/linen",
   "matter/cloth/madder",
-  "matter/timber/brown"
+  "matter/timber/brown",
+  "matter/timber/oak-brown"
  ],
  "recipe": "forge/assets/furniture.py",
  "seed": 376,

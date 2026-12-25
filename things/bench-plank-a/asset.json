@@ -15,40 +15,41 @@
   "kind": "slab"
  },
  "size": [
-  1.92,
+  1.93,
   0.47,
   0.3
  ],
  "tiers": {
   "pc": {
    "triangles": 460,
-   "pieces": 1,
+   "pieces": 2,
    "mb": 0.02
   },
   "headset": {
    "triangles": 60,
-   "pieces": 1,
+   "pieces": 2,
    "mb": 0.01
   },
   "far": {
    "triangles": 48,
-   "pieces": 1,
-   "mb": 0.0
+   "pieces": 2,
+   "mb": 0.01
   },
   "hit": {
    "triangles": 48,
-   "pieces": 1,
-   "mb": 0.0
+   "pieces": 2,
+   "mb": 0.01
   }
  },
  "hit_strays_mm": {
-  "typical": 0.7,
-  "most": 6.8,
+  "typical": 0.8,
+  "most": 6.9,
   "worst": 22.5,
   "false_most": 1.9
  },
  "matter": [
-  "timber/brown"
+  "timber/brown",
+  "timber/oak-brown"
  ],
  "tops": [
   [

@@ -23,7 +23,7 @@
  "from": "made",
  "uses": [
   "matter/iron/forged",
-  "matter/roof/slate",
+  "matter/roof/slate-one",
   "matter/stone/face",
   "matter/stone/face-dark",
   "matter/stone/face-warm",

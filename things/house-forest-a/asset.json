@@ -70,7 +70,7 @@
  "hit_strays_mm": {
   "typical": 9.2,
   "most": 27.5,
-  "worst": 294.6,
+  "worst": 354.2,
   "false_most": 15.1
  },
  "matter": [

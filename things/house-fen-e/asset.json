@@ -41,15 +41,15 @@
   "shore": 0.0
  },
  "size": [
-  6.43,
+  6.44,
   10.0,
   9.01
  ],
  "tiers": {
   "pc": {
-   "triangles": 47976,
+   "triangles": 56376,
    "pieces": 11,
-   "mb": 1.54
+   "mb": 1.71
   },
   "headset": {
    "triangles": 5000,
@@ -68,10 +68,10 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 2.9,
-  "most": 20.2,
-  "worst": 871.8,
-  "false_most": 14.4
+  "typical": 3.4,
+  "most": 20.9,
+  "worst": 869.2,
+  "false_most": 16.3
  },
  "matter": [
   "glass/lit",

@@ -25,37 +25,37 @@
   "lit": 1.0
  },
  "size": [
-  5.4,
+  5.41,
   2.6,
   5.69
  ],
  "tiers": {
   "pc": {
    "triangles": 66918,
-   "pieces": 14,
+   "pieces": 15,
    "mb": 1.87
   },
   "headset": {
    "triangles": 6566,
-   "pieces": 14,
-   "mb": 0.31
+   "pieces": 15,
+   "mb": 0.32
   },
   "far": {
    "triangles": 782,
-   "pieces": 9,
+   "pieces": 10,
    "mb": 0.06
   },
   "hit": {
    "triangles": 1060,
-   "pieces": 9,
+   "pieces": 10,
    "mb": 0.07
   }
  },
  "hit_strays_mm": {
-  "typical": 2.4,
-  "most": 15.5,
-  "worst": 161.1,
-  "false_most": 14.3
+  "typical": 2.2,
+  "most": 15.2,
+  "worst": 283.8,
+  "false_most": 13.8
  },
  "matter": [
   "glass/dark",
@@ -70,6 +70,7 @@
   "timber/brown",
   "timber/charred",
   "timber/oak",
+  "timber/oak-brown",
   "timber/oak-worn",
   "timber/weathered"
  ],
@@ -85,13 +86,14 @@
  ],
  "flames": [
   [
-   2.35,
+   2.24,
    0.16,
    -0.399,
    0.34
   ]
  ],
  "room": {
+  "skin": 0.165,
   "W": 5.18,
   "D": 5.45,
   "H": 2.46,
@@ -141,7 +143,7 @@
    "w": 2.19,
    "deep": 0.9,
    "fire": [
-    2.35,
+    2.24,
     0.16,
     -0.399
    ],
@@ -153,7 +155,7 @@
  "smoke": [],
  "hooks": [
   [
-   2.32,
+   2.22,
    1.48,
    -0.4
   ]

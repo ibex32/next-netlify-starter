@@ -21,33 +21,34 @@
  "tiers": {
   "pc": {
    "triangles": 1020,
-   "pieces": 1,
+   "pieces": 2,
    "mb": 0.04
   },
   "headset": {
    "triangles": 180,
-   "pieces": 1,
+   "pieces": 2,
    "mb": 0.01
   },
   "far": {
    "triangles": 180,
-   "pieces": 1,
+   "pieces": 2,
    "mb": 0.01
   },
   "hit": {
    "triangles": 180,
-   "pieces": 1,
+   "pieces": 2,
    "mb": 0.01
   }
  },
  "hit_strays_mm": {
-  "typical": 0.5,
+  "typical": 0.9,
   "most": 2.3,
-  "worst": 10.5,
-  "false_most": 2.3
+  "worst": 10.8,
+  "false_most": 2.2
  },
  "matter": [
-  "timber/brown"
+  "timber/brown",
+  "timber/oak-brown"
  ],
  "tops": [
   [

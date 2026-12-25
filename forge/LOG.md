@@ -76,3 +76,4 @@ For the next shift:
 - Look at a piece from the distance a hand would hold it, not only from the shelf camera. That is where these failed.
 - A recipe that needs light and close versions should spend sides on what is held and almost none on what is across a field.
 
+**25 December, collisions and roofs.** Giving daub its depth moved the wall face 10 cm in, but the set designer and the shutters still measured from the old one: about 26 cuts a room. Added `pair` to `solid.js`, `fit.js`, `w.clear` and `test/fit.test.mjs`. Now none in 300 rooms, and only meant joins in the village. Small boards had one line of their picture stretched across them, so ceilings looked painted: mended in `form.py`. Slate roofs are now laid slate by slate, and thatch is laid in coats.

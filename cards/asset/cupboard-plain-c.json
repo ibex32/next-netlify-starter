@@ -19,7 +19,8 @@
  "from": "made",
  "uses": [
   "matter/iron/forged",
-  "matter/timber/brown"
+  "matter/timber/brown",
+  "matter/timber/oak-brown"
  ],
  "recipe": "forge/assets/furniture.py",
  "seed": 386,

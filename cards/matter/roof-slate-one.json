@@ -1,0 +1,19 @@
+{
+ "id": "matter/roof/slate-one",
+ "level": "matter",
+ "name": "A single slate",
+ "says": "one split roofing slate, no joints, grey",
+ "aka": [],
+ "tags": [
+  "roof",
+  "slate"
+ ],
+ "size": [
+  1.1,
+  1.1
+ ],
+ "source": "matter/stone/face",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

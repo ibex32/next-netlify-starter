@@ -73,7 +73,7 @@ def window(s,P,out,x0,x1,z0,z1,k):
     if k=='shut':
         s.sheet(s.board,lambda q,v:P(x0+w*q,z0+(z1-z0)*v,-.02),1,1,1.8)
         if s.t!='far':
-            for i in range(3): zz=z0+(z1-z0)*(i+.5)/3; s.beam(P(x0-.10,zz+(dq-.5)*.12*(i-1),.115),P(x1+.10,zz-(dq-.5)*.12*(i-1)+(hang-.5)*.08,.115),.15,.028,'timber/brown',up=out,ch=.003,segs=1)
+            for i in range(3): zz=z0+(z1-z0)*(i+.5)/3; s.beam(P(x0-.10,zz+(dq-.5)*.12*(i-1),.160),P(x1+.10,zz-(dq-.5)*.12*(i-1)+(hang-.5)*.08,.160),.15,.028,'timber/brown',up=out,ch=.003,segs=1)
         return
     if k=='lit': s.light(P((x0+x1)/2,(z0+z1)/2,.12))
     s.sheet('glass/lit' if k=='lit' else 'glass/dark',lambda q,v:P(x0+w*q,z0+(z1-z0)*v,IN),1,1,1.,uvs=(10*int(rm*60)+5-w/2,0))      # the whole tens say which room it is
@@ -98,8 +98,8 @@ def window(s,P,out,x0,x1,z0,z1,k):
     if s.t!='far' and sh<.6:      # a shutter, sometimes hanging, sometimes half to
         for sd in ((0,1) if two<.5 else (0,)):
             x=x0-.05 if sd==0 else x1+.05; sg=-1 if sd==0 else 1; dr=drp; op=.30 if hang>.8 else 0
-            for i in range(3): xx=x+sg*(.08+i*w*.17); s.beam(P(xx,z0-.02+dr*i,.075+op*(i+.5)/3*w),P(xx+dr,z1+.02+dr*i,.075+op*(i+.5)/3*w),w*.165,.022,s.board,up=out,ch=.003,segs=1)
-            for z in(z0+.14,z1-.14): s.beam(P(x+sg*.02,z,.095),P(x+sg*(.06+w*.5),z+dr*2,.095+op*w),.06,.018,s.board,up=out,ch=.003,segs=1)
+            for i in range(3): xx=x+sg*(.08+i*w*.17); s.beam(P(xx,z0-.02+dr*i,.152+op*(i+.5)/3*w),P(xx+dr,z1+.02+dr*i,.152+op*(i+.5)/3*w),w*.165,.022,s.board,up=out,ch=.003,segs=1)
+            for z in(z0+.14,z1-.14): s.beam(P(x+sg*.02,z,.173),P(x+sg*(.06+w*.5),z+dr*2,.173+op*w),.06,.018,s.board,up=out,ch=.003,segs=1)
 def lead(s,a,b,out,w=.010):
     d=(b-a).normalized(); x=out.cross(d).normalized()*w/2; o=out*.006; V=[a-x,a+o,a+x,b-x,b+o,b+x]; s.add('iron/forged',V,[(0,1,4,3),(1,2,5,4)],[(0,0),(.02,0),(.02,.3),(0,.3)]*2)
 def door(s,P,out,x0,x1,z0,z1,k):
@@ -170,9 +170,16 @@ def slate(s,surf,nrm,MOS,sd,y0,y1,L,slope,P2):
     if s.t in('pc','master'):
         for i in range(rows):
             t0,t1=i/rows,min(1,(i+1.25)/rows); n=max(6,int(L/.32)); wob=[r.normal()*.0045 for _ in range(n+1)]
-            s.sheet('roof/slate',lambda q,v:surf(sd,t0+(t1-t0)*v,y0+L*q)+nrm(sd,t0,y0+L*q)*((.036+wob[int(round(q*n))])*(1-v)+.006),n,1,sz,(lambda q,v:MOS(t0,y0+L*q,sd)),lambda q,v:.15,flip=sd<0,uvs=(O,i*C/5.6+.0015)); s.sheet('roof/slate',lambda q,v:surf(sd,t0,y0+L*q)+nrm(sd,t0,y0+L*q)*((.042+wob[int(round(q*n))])*v+.004*(1-v)),n,1,sz,(lambda q,v:MOS(t0,y0+L*q,sd)),lambda q,v:.6,flip=sd<0,uvs=(O,.02))
+            y=y0-(.13 if i%2 else 0)-r.random()*.03      # every slate is its own: a little askew, a chipped corner, some gone
+            while y<y1-.02:
+                w=(.20 if L<11 else .27)+.10*r.random(); a,b=max(y0,y),min(y1,y+w); y+=w
+                if b-a<.05 or r.random()<.006+.05*s.bald: continue
+                c,ww=(a+b)/2,b-a-.005; N_=nrm(sd,(t0+t1)/2,c); up=.030+.010*r.random()**3; t_=max(0,t0-.004*r.random()); A=surf(sd,t_,c)+N_*up; B=surf(sd,t1,c)+N_*.006; d=(B-A).normalized(); ax=(V3((0,1,0))+d*r.normal()*.022).normalized(); q=ax*ww/2; th=N_*-.009; k0,k1=[(.03*r.random() if r.random()<.22 else .003) for _ in(0,1)]; tl=r.normal()*.003
+                if max(k0,k1)<.01: V=[A-q+N_*tl,A+q-N_*tl,B+q,B-q,A-q+th,A+q+th]; F=[(0,1,2,3),(4,5,1,0),(0,3,4),(1,5,2)]
+                else: V=[A-q+d*k0+N_*tl,A-q+ax*k0*1.3,A+q-ax*k1*1.3,A+q+d*k1-N_*tl,B+q,B-q]; V+=[v+th for v in V[:4]]; F=[(0,1,2,3,4,5),(6,7,1,0),(7,8,2,1),(8,9,3,2),(0,5,6),(3,9,4)]
+                F=F if sd>0 else [f[::-1] for f in F]; o=r.random(2)*3; uv=lambda k:(o[0]+(V[k]-A).dot(ax)/1.1,o[1]+(V[k]-A).dot(d)/1.1-(.02 if k>5 else 0)); s.add('roof/slate-one',V,F,[uv(k) for f in F for k in f],.12+.76*r.random(),MOS(t0,c,sd),.1+.3*r.random())
         for _ in range(int(L*slope*(.10+.55*s.bald))):      # the odd one has slipped
-            t,y=r.random()*.93,y0+.2+r.random()*(L-.4); n=nrm(sd,t,y); d=(surf(sd,min(1,t+.03),y)-surf(sd,t,y)).normalized(); a=r.normal()*.22; x=(V3((0,1,0))*math.cos(a)+d*math.sin(a)); d2=n.cross(x)*(1 if n.cross(x).dot(d)>0 else -1); c=surf(sd,t,y)+n*.050; V=[c-x*.11,c+x*.11,c+x*.11+d2*.27-n*.03,c-x*.11+d2*.27-n*.03]; q,p=r.random()*5,int(r.random()*20)*C/5.6+.003; s.add('roof/slate',V,[(0,1,2,3) if sd>0 else (3,2,1,0)],[(q,p),(q+.038,p),(q+.038,p+.031),(q,p+.031)] if sd>0 else [(q,p+.031),(q+.038,p+.031),(q+.038,p),(q,p)])
+            t,y=r.random()*.93,y0+.2+r.random()*(L-.4); n=nrm(sd,t,y); d=(surf(sd,min(1,t+.03),y)-surf(sd,t,y)).normalized(); a=r.normal()*.22; x=(V3((0,1,0))*math.cos(a)+d*math.sin(a)); d2=n.cross(x)*(1 if n.cross(x).dot(d)>0 else -1); c=surf(sd,t,y)+n*.050; V=[c-x*.11,c+x*.11,c+x*.11+d2*.27-n*.03,c-x*.11+d2*.27-n*.03]; q,p=r.random()*5,int(r.random()*20)*C/5.6+.003; s.add('roof/slate-one',V,[(0,1,2,3) if sd>0 else (3,2,1,0)],[(q,p),(q+.2,p),(q+.2,p+.25),(q,p+.25)] if sd>0 else [(q,p+.25),(q+.2,p+.25),(q+.2,p),(q,p)])
     else: n=dict(headset=(8,rows//3),far=(3,3),hit=(max(8,int(L)),10))[s.t]; s.sheet('roof/slate',lambda q,v:surf(sd,v,y0+L*q,.030),*n,sz,lambda q,v:MOS(v,y0+L*q,sd),lambda q,v:.15,flip=sd<0,uvs=(O,.0015))
     s.sheet(s.wood,lambda q,v:surf(sd,v,y0+L*q,-.06),*(dict(far=(3,3),hit=(max(8,int(L)),8)).get(s.t,(6,4))),2.,flip=sd>0)
 def thatch(s,surf,nrm,MOS,sd,y0,y1,L,slope,P2):
@@ -183,9 +190,11 @@ def thatch(s,surf,nrm,MOS,sd,y0,y1,L,slope,P2):
         if q<k: return edge*q/k
         if both and q>1-k: return 1-edge*(1-q)/k
         return edge+(q-k)/(1-(2 if both else 1)*k)*(1-(2 if both else 1)*edge)
-    nu,nv=(max(20,int(L/.17)),max(16,int(slope/.17))) if pc else dict(headset=(14,10),far=(6,5),hit=(max(16,int(L*1.6)),14))[s.t]
+    nu,nv=(max(20,int(L/.13)),max(16,int(slope/.085))) if pc else dict(headset=(14,10),far=(6,5),hit=(max(16,int(L*1.6)),14))[s.t]
+    def course(d,y):      # laid in coats from the eave up: each coat's cut ends stand proud of the one below
+        k=(d+.10*noise.noise(V3((y*1.1+O,3.,sd)))+.05*noise.noise(V3((y*3.7+O,8.,sd))))/.42; f=k-math.floor(k); return (min(1,f/.16) if f<.16 else 1-(f-.16)/.84)-.5
     def top(q,v):
-        y=y0+L*ease(q,nu,.30/L); t=ease(v,nv,.055,False); n=nrm(sd,min(.96,max(.05,t)),y); lump=.055*noise.noise(V3((y*.9+O,t*3+sd*7,O)))+(.016*noise.noise(V3((y*5+O,t*17,sd))) if pc else 0); k=rnd(t*slope,.30)*rnd(min(y-y0,y1-y),.26); return surf(sd,t,y)+n*(TH+lump)*k
+        y=y0+L*ease(q,nu,.30/L); t=ease(v,nv,.055,False); n=nrm(sd,min(.96,max(.05,t)),y); lump=.055*noise.noise(V3((y*.9+O,t*3+sd*7,O)))+((.020*noise.noise(V3((y*5+O,t*slope*2.2,sd)))+.011*noise.noise(V3((y*13+O,t*slope*3.,sd+2)))+.034*course(t*slope,y)) if pc else 0); k=rnd(t*slope,.30)*rnd(min(y-y0,y1-y),.26); return surf(sd,t,y)+n*(TH+lump)*k
     s.sheet('roof/thatch',top,nu,nv,sz,lambda q,v:MOS(v,y0+L*q,sd),lambda q,v:.35*(v<.12)+.2*(q<.05 or q>.95),flip=sd<0,uvs=(O,.005),rnd=.45+.2*P2[1]); s.sheet('roof/thatch' if s.full else s.wood,lambda q,v:surf(sd,v,y0+L*q,-.005),*((8,5) if s.full else (3,3) if s.t=='far' else (max(8,int(L)),8)),sz,None,lambda q,v:.7,flip=sd>0,uvs=(O,.1),rnd=.12)
     T0=.84; sc=.5 if P2[2]<.6 else 0
     def cap(q,v):

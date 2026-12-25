@@ -15,7 +15,7 @@ class Form:
     def own(s): s._k+=1; return np.random.default_rng(s.seed*1009+s._k*7)
     def beam(s,a,b,w,h,m='timber/weathered',up=(0,0,1),ch=.014,warp=.006,segs=2,moss=0,damp=0,ends=True,taper=1):
         big=min(w,h)>=.080 and max(w,h)<.5
-        if m in OAK and (big or m in('timber/worn','timber/walnut')): m=OAK[m]
+        if m in OAK and (big or m in('timber/worn','timber/walnut') or (s.fine and max(w,h)>.11)): m=OAK[m]
         if not s.pc or min(w,h)<.018 or m.startswith(('rope','cloth','straw')): return s.stick(a,b,w,h,m,up,ch,warp,segs,moss,damp,ends,taper)
         a,b=V3(a),V3(b); d=b-a; L=d.length
         if L<.03: return s.stick(a,b,w,h,m,up,ch,warp,segs,moss,damp,ends,taper)
@@ -35,7 +35,7 @@ class Form:
             K=len(ring)
         per=[0]
         for j in range(K): per.append(per[-1]+(V[K+(j+1)%K]-V[K+j]).length)
-        F=[];U=[]; v0,v1,sz,uo=s.strip(m) if not oak else (r.random(),0,1.6,r.random()); side=(lambda p:v0+p/sz) if oak else (lambda p:v0+(v1-v0)*abs((p*2/max(w,h))%2-1)); st=int(r.integers(K)) if oak else 0
+        F=[];U=[]; v0,v1,sz,uo=s.strip(m) if not oak else (r.random(),0,1.6,r.random()); side=(lambda p:v0+p/sz) if oak else (lambda p:v0+(v1-v0)*abs((p/max(w,h))%2-1)); st=int(r.integers(K)) if oak else 0
         for i in range(len(ts)-1):
             A,B=uo+L*ts[i]/sz,uo+L*ts[i+1]/sz
             for j in range(K): e=(j+1)%K; F.append((i*K+j,i*K+e,(i+1)*K+e,(i+1)*K+j)); U+=[(A,side(per[j])),(A,side(per[j+1])),(B,side(per[j+1])),(B,side(per[j]))]

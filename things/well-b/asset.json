@@ -42,9 +42,9 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 2.8,
-  "most": 17.4,
-  "worst": 139.7,
+  "typical": 3.6,
+  "most": 18.0,
+  "worst": 158.2,
   "false_most": 35.5
  },
  "matter": [

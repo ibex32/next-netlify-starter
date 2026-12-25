@@ -22,6 +22,7 @@
   "matter/cloth/linen",
   "matter/straw/loose",
   "matter/timber/brown",
+  "matter/timber/oak-brown",
   "matter/timber/weathered"
  ],
  "recipe": "forge/assets/furniture.py",

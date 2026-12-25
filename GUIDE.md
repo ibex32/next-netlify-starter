@@ -36,6 +36,15 @@ Matt, 25 December: stone, timber and daub have depth, and that has to be solved 
 - **Form** (`forge/form.py`), between matter and part. In a recipe use `s.beam` (hewn, waney, tool-marked), `s.masonry` with `s.path` (stones laid one by one round corners), `s.slab`, `s.flags`. Never wrap a wall picture round a block. Beams want a jointless wood: `timber/oak` and its colours. Set `s.fine = True` for things seen at arm's length.
 - After changing a low layer: `python3 forge/again.py all` builds everything above it again, or name the recipes.
 
+## Nothing inside anything else
+Matt, 25 December: whatever the engine, the collision has to be good enough that assets never overlap or clip. Place things roughly, then let these make them fit. Never place by a number alone: surfaces have depth, and it changes.
+
+- `solid.js` `pair(a, matA, b, matB)` answers "do these two cut?" with real triangles against real triangles, for any small move.
+- **A room:** `fit(set, props, world)` in `fit.js`, run for you by `openRoom`. Each piece slides out of the wall, comes down until it rests, goes up to its hook, or is left out.
+- **Outdoors:** `await w.clear(spots, { order, join, skip })` before `w.place`. What comes later in `order` gives way. `join` names things meant to run together, like fence panels.
+- **The proof:** `node test/fit.test.mjs 300` sets 300 rooms and checks them with a second test. One cut deeper than 4 mm fails it. `forge.py check` runs 100.
+- If you move a surface in a recipe, move what measures from it: `room.skin` says how far the inside wall stands in from the plan.
+
 ## Your own feet
 `mechanics/gait.js` gives speed, head movement and the moment each foot lands from one clock. Play them with `kit.foot`, never `kit.play`: people tune out their own steps, so they are about a sixth as loud as anybody else's. Call `kit.warm('stone', 'step')` at the first touch, or the first step is late.
 

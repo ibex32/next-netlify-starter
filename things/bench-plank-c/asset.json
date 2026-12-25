@@ -42,13 +42,13 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 0.3,
+  "typical": 0.4,
   "most": 8.4,
   "worst": 22.5,
-  "false_most": 2.1
+  "false_most": 2.5
  },
  "matter": [
-  "timber/brown",
+  "timber/oak-brown",
   "timber/weathered"
  ],
  "tops": [

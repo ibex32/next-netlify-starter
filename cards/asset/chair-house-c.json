@@ -17,7 +17,8 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/timber/brown",
+  "matter/timber/oak",
+  "matter/timber/oak-brown",
   "matter/timber/weathered"
  ],
  "recipe": "forge/assets/furniture.py",
