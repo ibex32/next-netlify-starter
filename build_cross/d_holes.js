@@ -34,4 +34,4 @@ const clothMat=new T.MeshStandardMaterial({vertexColors:true,normalMap:MAT.wool.
 // where men have been walking all night
 for(const [a,b] of [[0,1],[0,2],[2,3],[1,4],[6,0],[6,5],[6,3],[6,4],[1,7],[2,8]]) PATHS.push([HOLES[a].x,HOLES[a].z,HOLES[b].x,HOLES[b].z]);
 // the foot of every fir is bare
-groundMesh(); plant(); digHoles(); layFloor(); signs(); poles(SITE.poles); for(const [x,y,z,i] of SITE.pile){ const r=floorR, b=slice('wood',x,z), L=r(2.7,3.9), o=r(-.25,.25), R=r(.12,.19), p=[[x+r(-.04,.04),y,z-L/2+o],[x+r(-.05,.05),y+r(-.02,.03),z+o],[x+r(-.04,.04),y,z+L/2+o]]; limb(b,p,[R*1.06,R,R*.94],8,r()<.85?'fir':'beech',grey(r(.7,1.05)),{seed:r(50),cap:2,roll:r(6)}); if(i>2) snowOn(b,p,[R,R,R],r(50)); } closeFloor();
+groundMesh(); plant(); digHoles(); liveIn(); layFloor(); signs(); poles(SITE.poles); for(const [x,y,z,i] of SITE.pile){ const r=floorR, b=slice('wood',x,z), L=r(2.7,3.9), o=r(-.25,.25), R=r(.12,.19), p=[[x+r(-.04,.04),y,z-L/2+o],[x+r(-.05,.05),y+r(-.02,.03),z+o],[x+r(-.04,.04),y,z+L/2+o]]; limb(b,p,[R*1.06,R,R*.94],8,r()<.85?'fir':'beech',grey(r(.7,1.05)),{seed:r(50),cap:2,roll:r(6)}); if(i>2) snowOn(b,p,[R,R,R],r(50)); } closeFloor();

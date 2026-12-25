@@ -34,7 +34,7 @@ vr=_r.sub(r"\$\('#note'\)\.textContent=vrOK\?'[^']*':'[^']*'","$('#note').textCo
 tune='\n'.join(I[find('const TUNE = {'):find('// mag, seconds per shot')]).replace('ally: 1.25,','').replace("const EYE=1.62, GROUND=1.0, TOP=1.36, PZ=-.95, BACK=1.0, BACKTOP=2.4, KEY='stand-to-v1';","const EYE=1.62;")
 guns=cut('const GUNS = [','const MATES')
 J=rep(R('j_loop.js'),('/*INPUT*/',inp),('/*HANDS*/',hnd),('/*VR*/',vr),('/*SIZE*/',''))
-code='\n'.join(['let game=null; const WATCH=false;',tune,guns,helpers,R('a_scene.js'),R('b_world.js'),R('q_props.js'),(R('c_forest.js')+'\n'+R('c_floor.js')).replace('/*RUINS*/',R('c_ruins.js')).replace('/*FIRS*/',R('c_fir.js')),R('d_holes.js'),sol,wep,R('l_para.js'),par,aud,R('e_core.js'),heatc,R('f_foes.js').replace('/*CARPARTS*/',car),R('g_men.js').replace('/*NADELINES*/',nadel),R('m_life.js'),R('s_wound.js'),R('t_tracks.js'),R('u_wreck.js'),R('v_cold.js'),R('n_zook.js'),R('k_watch.js'),R('h_day.js'),R('o_night.js'),R('i_ui.js'),'const BUILT=%d;'%(__import__('time').time()//60),R('r_smooth.js'),J])
+code='\n'.join(['let game=null; const WATCH=false;',tune,guns,helpers,R('a_scene.js'),R('b_world.js'),R('q_props.js'),(R('c_forest.js')+'\n'+R('c_floor.js')).replace('/*RUINS*/',R('c_ruins.js')+'\n'+R('x_kit.js')+'\n'+R('x_farm.js')+'\n'+R('x_war.js')).replace('/*FIRS*/',R('c_fir.js')),R('d_holes.js'),sol,wep,R('l_para.js'),par,aud,R('e_core.js'),heatc,R('f_foes.js').replace('/*CARPARTS*/',car),R('g_men.js').replace('/*NADELINES*/',nadel),R('m_life.js'),R('s_wound.js'),R('t_tracks.js'),R('u_wreck.js'),R('v_cold.js'),R('n_zook.js'),R('k_watch.js'),R('h_day.js'),R('o_night.js'),R('i_ui.js'),'const BUILT=%d;'%(__import__('time').time()//60),R('r_smooth.js'),J])
 code=code.replace("fetch('art/say","fetch('art/say")
 
 code=rep(code,('near?0:.8','near?0:SHARP.fov'),('Math.min(real,.05); last=now;','Math.min(real,.05); last=now; if(inVR()) SHARP.tick(real);'))
@@ -62,7 +62,7 @@ code=rep(code,("fetch(`snd/${k}${i}.wav`).then(r=>{ if(!r.ok) throw 0; return r.
 code=code.replace('guns.json?v=3','guns.json?v=4'); code=re.sub(r'(gun_hand(?:_[no])?\.webp)\?v=2',r'\1?v=3',code)
 code=rep(code,("diffuseColor.a=vF;if(vF<.02)discard;","if(!gl_FrontFacing)diffuseColor.rgb*=.10;"),("handMat.alphaToCoverage=true;",""),
  ("h.setAttribute('aF',F); h.setIndex(I);","h.setAttribute('aF',F); h.setIndex(I); { const q=h.attributes.position,e=v3(),L=[]; for(let i=0;i<F.count;i++) if(F.getX(i)<.5) L.push(v3().fromBufferAttribute(q,i)); L.forEach(o=>e.addScaledVector(o,1/L.length)); h.userData.elb=e; h.userData.er=L.reduce((a,o)=>a+o.distanceTo(e)/L.length,0); }"),
- ("const draw=()=>{","const draw=()=>{ stepArms(); swapProps(); stepFirs(1/72); drawFirs();"),
+ ("const draw=()=>{","const draw=()=>{ stepArms(); swapProps(); stepFirs(1/72); drawFirs(); kitSee();"),
  ("function showHands(grip,fore){","/*ARMS*/\nfunction showHands(grip,fore){"))
 code=code.replace('/*ARMS*/',R('p_arms.js'),1)
 

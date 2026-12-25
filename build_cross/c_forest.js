@@ -1,3 +1,6 @@
+// The barn west of the north road, the house across from it. [x, z, half width, half depth, turn]
+const FARM={barn:[-13,-59,5.6,4.3,0],house:[17.5,-62.5,5.8,3.5,-.16],sty:[8.6,-71.5,2.2,1.25,1.2],yard:[14.5,-54.5,5.5,3,0]};
+function inFarm(x,z,m){ for(const k in FARM){ const [X,Z,w,d,a]=FARM[k], c=Math.cos(a),s=Math.sin(a), u=(x-X)*c-(z-Z)*s, v=(x-X)*s+(z-Z)*c; if(Math.abs(u)<w+m&&Math.abs(v)<d+m) return true; } return false; }
 // ================= the forest =================
 const paint=(w,h,f)=>{ const c=canvasTex(w,h,f); c.draw(); return c.t; };
 const RND=seeded(4411), HILL=(x,z)=>Math.hypot(x/1.12,(z-4));
@@ -11,10 +14,10 @@ const TREES=[];
 { const near=(x,z,m)=>TREES.some(t=>Math.abs(t.x-x)<m&&Math.abs(t.z-z)<m&&Math.hypot(t.x-x,t.z-z)<m), dens=(x,z)=>{ // how thick the wood is here
     const h=HILL(x,z), jd=Math.hypot((x-JX)/1.35,z-JZ+3); if(h<19) return 0; if(jd<23) return 0; if(bil(RD_,x,z)>0) return 0; let k=.25;
     if(x<-26) k=.95; if(z>24) k=1; if(z<-80) k=1; if(x>58) k=.75; if(x>20&&x<58&&z>-34&&z<30) k=.5; if(z<-20&&z>-76&&x>-30&&x<56) k=.10; if(h<27) k*=.42; return k; };
-  for(let i=0;i<26000&&TREES.length<1750;i++){ const x=RND(-126,126),z=RND(-126,126),d=dens(x,z); if(RND()>d||RND()>(Math.hypot(x,z)<85?1:.7)) continue; const [ra]=[Math.min(...ROADS.map(P=>segD(x,z,P)[0]))]; if(ra<5) continue; if(segD(x,z,DRAW)[0]<3.4&&RND()<.8) continue; if(Math.hypot(x+13,z+59)<9) continue; if(near(x,z,d>.8?2.2:2.8)) continue; const r=RND(), k=d<.3?(r<.4?6:r<.7?4:3):r<.30?0:r<.55?1:r<.80?2:r<.86?3:r<.91?4:r<.985?5:6; TREES.push({x,z,k,s:RND(.82,1.16),a:RND(6.28)}); }
+  for(let i=0;i<26000&&TREES.length<1750;i++){ const x=RND(-126,126),z=RND(-126,126),d=dens(x,z); if(RND()>d||RND()>(Math.hypot(x,z)<85?1:.7)) continue; const [ra]=[Math.min(...ROADS.map(P=>segD(x,z,P)[0]))]; if(ra<5) continue; if(segD(x,z,DRAW)[0]<3.4&&RND()<.8) continue; if(inFarm(x,z,2.5)) continue; if(near(x,z,d>.8?2.2:2.8)) continue; const r=RND(), k=d<.3?(r<.4?6:r<.7?4:3):r<.30?0:r<.55?1:r<.80?2:r<.86?3:r<.91?4:r<.985?5:6; TREES.push({x,z,k,s:RND(.82,1.16),a:RND(6.28)}); }
   // a few of our own on the hill: enough to hide behind, enough for a shell to burst in
   for(const [x,z,k] of [[-6,-13,6],[6,1.5,2],[-12,-1,0],[13,-1,2],[-5,11,1],[10,12,6],[-19,1,2],[2,23,1],[20,2,3],[-12,12,2],[14,-11,6],[-14,-14,4],[-1,-17,3]]) TREES.push({x,z,k,s:1,a:RND(6.28),own:1});
-  for(let i=0;i<330;i++){ const x=RND(-75,75),z=RND(-85,75); if(HILL(x,z)<17||bil(RD_,x,z)>0||Math.hypot(x-JX,z-JZ)<15||near(x,z,1.6)||segD(x,z,ROADS[1])[0]<5) continue; TREES.push({x,z,k:5,s:RND(.25,.62),a:RND(6.28),low:1}); } }
+  for(let i=0;i<330;i++){ const x=RND(-75,75),z=RND(-85,75); if(HILL(x,z)<17||bil(RD_,x,z)>0||Math.hypot(x-JX,z-JZ)<15||near(x,z,1.6)||segD(x,z,ROADS[1])[0]<5||inFarm(x,z,1.2)) continue; TREES.push({x,z,k:5,s:RND(.25,.62),a:RND(6.28),low:1}); } }
 for(const t of TREES){ const q=Math.abs(Math.sin(t.x*12.9898+t.z*78.233)*43758.5453)%1, near_=HILL(t.x,t.z)<46; if(t.k<3){ if(near_) t.k=[0,1,2,7,9,11,7,1][q*8|0]; else t.k=q<.15?0:q<.30?1:q<.45?2:q<.57?7:q<.65?8:q<.76?9:q<.82?10:q<.92?11:q<.96?12:13; } else if(t.k===5) t.k=q<.36?5:q<.70?14:15; if(t.k===4&&HILL(t.x,t.z)<46) t.k=3; const k=TK[t.k]; t.y=hgt(t.x,t.z)-.12; t.r=k[4]*t.s; if(!t.low&&!small(t.k)) t.w=addTrunk(t.x,t.z,t.r*1.05,k[3]*t.s*.9); }
 const swayU={t:{value:0},k:{value:.4},head:{value:v3()}};
 const treeMat=new T.MeshLambertMaterial({map:treeT,alphaTest:.42,side:T.DoubleSide}); treeMat.alphaToCoverage=true;
@@ -39,9 +42,8 @@ const SITE={};
 /*RUINS*/
 const  st=()=>pick(['#cfc8ba','#b9b2a5','#a9a398','#b4b0a9','#c4b59c','#aaa99d']), wd=()=>pick(['~#8d7f6a','~#7a6d5a','~#998a74']);
 const slab=(P,x,z,w,h,d,ry=0,o={})=>{ const y=hgt(x,z)-.35; const [g1,g2]=wallG(w,h+.35,d,x,z,ry,h>1.15); P.push([g1,o.c||st(),x,y,z,0,ry,0]); if(!o.bare) P.push([g2,SNOWC,x,y,z,0,ry,0]); addWall(x,z,w,h+.2,d,ry,{kind:o.kind||'stone'}); };
-{ const P=[],RK=[],PILE=[],POLE=[]; SITE.pile=PILE; SITE.poles=POLE; // the barn: north of the crossroads, three walls and half a roof
-  const bx=-13,bz=-59,by=hgt(bx,bz); slab(P,bx,bz-4.2,5.4,4.2,.28); slab(P,bx-5.2,bz,.28,3.6,4.2); slab(P,bx+5.2,bz-2.6,.28,2.6,1.7); slab(P,bx+5.2,bz+2.9,.28,1.2,1.1); slab(P,bx-3.6,bz+4.2,1.7,2.9,.28); slab(P,bx+3.8,bz+4.2,1.3,1.1,.28);
-  for(let i=0;i<7;i++) P.push([box(.16,.2,5.4),wd(),bx-4.6+i*1.45,by+4.7-(i>4?.9:0),bz-1.9,.52,0,i>4?.25:0]); P.push([rbox(6.7,.14,5.0,.07),SNOWC,bx-2,by+5.0,bz-2.2,.52,0,0],[box(6.5,.06,4.8),wd(),bx-2,by+4.92,bz-2.2,.52,0,0]); for(let i=0;i<9;i++) P.push([box(rand(.15,.2),.18,rand(2,4.4)),wd(),bx+rand(-3,4.5),by+rand(.15,.5),bz+rand(-2,3),rand(-.3,.3),rand(6),rand(-.2,.2)]); for(let i=0;i<30;i++){ const x=bx+rand(-1,7.5),z=bz+rand(1,6.4),sn=i%3===0,h=sn?rand(.12,.2):rand(.2,.36); (sn?P:RK).push([rockG(rand(.28,.6)*(sn?1.5:1),h,rand(.25,.5)*(sn?1.4:1),i),sn?SNOWC:pick(['#5d564a','#4d4941','#6a5f4e','#565049']),x,hgt(x,z)+h*(sn?.1:rand(.05,.3)),z,rand(-.25,.25),rand(6),rand(-.25,.25)]); }
+{ const P=[],PILE=[],POLE=[]; SITE.pile=PILE; SITE.poles=POLE;
+  farm(); war();
   // field walls, broken where the shells found them
   const run_=(x0,z0,x1,z1,h=.95)=>{ const L=Math.hypot(x1-x0,z1-z0),n=Math.round(L/3.1),ry=-Math.atan2(z1-z0,x1-x0); for(let i=0;i<n;i++){ if(RND()<.2) continue; const t=(i+.5)/n; slab(P,lerp(x0,x1,t),lerp(z0,z1,t),L/n/2+.05,h*RND(.6,1.05),.24,ry); } }; run_(-6,-51,-28,-48); run_(10,-52,30,-52); run_(12,-38,26,-32); run_(-8,-34,-26,-30,.85); run_(9,-62,7,-78); run_(-7,-66,-6,-80);
   // a wayside cross, a signpost and what is left of a truck that tried
@@ -50,5 +52,5 @@ const slab=(P,x,z,w,h,d,ry=0,o={})=>{ const y=hgt(x,z)-.35; const [g1,g2]=wallG(
   for(let i=0;i<5;i++) for(let k=0;k<4-Math.floor(i/2);k++){ const x=-30+k*.36+(i%2)*.18,z=-15,y=hgt(-29.5,z)+.17+i*.3; PILE.push([x,y,z,i]); } addWall(-29.4,-15,.8,1.3,1.7,0,{kind:'wood'});
   // telegraph poles down the road, wires down
   const R=ROADS[0]; for(let i=5;i<R.length-4;i+=8){ const [x,z]=R[i], X=x+4.9,y=hgt(X,z),l=RND(-.09,.09); POLE.push([X,z,l]); addTrunk(X,z,.12,6); }
-  for(let i=0;i<14;i++){ const x=RND(-60,60),z=RND(-78,50); if(HILL(x,z)<15||bil(RD_,x,z)>0||Math.hypot(x-JX,z-JZ)<9) continue; const L=RND(3.5,7.5),a=RND(6.28),y=hgt(x,z)+.16; FLOG.push([x,z,L,a,L>4.8]); addWall(x,z,L/2,.5,.2,a,{kind:'wood',low:1}); }     // blown-down trunks
-  putAll(P); { const m=new T.Mesh(model(RK,.12,1),rockMat); m.castShadow=m.receiveShadow=true; PG.add(m); } }
+  for(let i=0;i<14;i++){ const x=RND(-60,60),z=RND(-78,50); if(HILL(x,z)<15||bil(RD_,x,z)>0||Math.hypot(x-JX,z-JZ)<9) continue; const L=RND(3.5,7.5),a=RND(6.28),y=hgt(x,z)+.16; if(Math.hypot(x+4,z+34)<6.5||inFarm(x,z,3)) continue; FLOG.push([x,z,L,a,L>4.8]); addWall(x,z,L/2,.5,.2,a,{kind:'wood',low:1}); }     // blown-down trunks
+  putAll(P); }
