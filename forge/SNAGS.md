@@ -42,3 +42,5 @@ Matt, 25 December 2026: use only the forge, and flag anything that gets in the w
 - [x] **Roofs seen from far off were flat sheets.** The far version dropped the slates, so under snow a roof had no rows, and through a scope it looked like card. `slated(..., big=)` lays fewer, bigger slates for distance; the barn, farmhouse, church and village houses use it.
 - [ ] **No check looks at the far version.** The comparison picture shows full and headset only. In a shooting game the far one is seen most, and through a scope.
 - [ ] **The full village is heavy for a PC.** 238,000 triangles with real slates on eleven houses. No game uses the full one yet; use `only=[...]`, or give it bigger slates.
+- [ ] **A recipe can be broken and still pass every check.** The checks look at stored models, not at whether a recipe still builds. On 25 December the privy's recipe was pushed broken for a few minutes after two sessions merged. Rebuild each changed recipe once before saving.
+- [ ] **A module and a part share a name.** `forge/bench/stone.py` holds the part `stone`, so `import *` can hand you the file instead of the part. Import it by name, or rename the file.

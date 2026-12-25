@@ -15,13 +15,13 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 4440,
-   "pieces": 8,
+   "triangles": 4386,
+   "pieces": 9,
    "mb": 0.22
   },
   "headset": {
    "triangles": 1320,
-   "pieces": 8,
+   "pieces": 9,
    "mb": 0.08
   },
   "far": {
@@ -31,18 +31,19 @@
   },
   "hit": {
    "triangles": 1320,
-   "pieces": 8,
+   "pieces": 9,
    "mb": 0.08
   }
  },
  "hit_strays_mm": {
   "typical": 1.0,
-  "most": 9.1,
-  "worst": 70.8,
+  "most": 9.0,
+  "worst": 65.2,
   "false_most": 8.0
  },
  "matter": [
   "glass/dark",
+  "iron/forged",
   "iron/rust",
   "roof/slate-one",
   "stone/hewn",
@@ -51,15 +52,18 @@
   "timber/shutter",
   "timber/weathered"
  ],
- "lit": [],
- "smoke": [],
  "uses": [
   "form/beam",
   "part/boards-battened",
+  "part/iron-strap",
   "part/roof-slates",
   "part/roof-slates-broken",
+  "part/stone",
   "finish/moss",
-  "finish/damp"
+  "finish/damp",
+  "finish/grime"
  ],
- "shared": 100
+ "shared": 100,
+ "lit": [],
+ "smoke": []
 }

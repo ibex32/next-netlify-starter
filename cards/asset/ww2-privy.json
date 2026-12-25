@@ -16,6 +16,7 @@
  "licence": "ours",
  "from": "made",
  "uses": [
+  "matter/iron/forged",
   "matter/iron/rust",
   "matter/roof/slate-one",
   "matter/stone/hewn",
@@ -25,10 +26,13 @@
   "matter/timber/weathered",
   "form/beam",
   "part/boards-battened",
+  "part/iron-strap",
   "part/roof-slates",
   "part/roof-slates-broken",
+  "part/stone",
   "finish/moss",
-  "finish/damp"
+  "finish/damp",
+  "finish/grime"
  ],
  "shared": 100,
  "recipe": "forge/assets/ardennes.py",

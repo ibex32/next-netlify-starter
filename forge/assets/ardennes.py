@@ -1,7 +1,7 @@
 """An Ardennes farm in December 1944: slate rubble, whitewash, slate roofs, and what shelling left of it. For Stand To, never for Aschehafen.
 what=barn | house | pigsty | privy | waggon | plough | churn | pump | heap | gate | butt | ladder | pram | case | chair | kmstone. Snow is not in the model: a game lays it on whatever faces the sky."""
 from forge.bench import *; from forge.bench.stone import *; from forge.bench.wall import *; from forge.bench.bent import *; from forge.bench.roof import slates,slated; from forge.bench.wright import wheel
-from forge.bench.bent import rod as tube,lathed as turned; from forge.bench.wall import iron
+from forge.bench.bent import rod as tube,lathed as turned; from forge.bench.wall import iron; from forge.bench.stone import stone      # by name: the module `stone` hides the part `stone` under import *
 ROUND=44      # degrees: gentler than this is a curve, sharper is an edge
 ST,QU,LI,SL,TI,CH='stone/slates','stone/hewn','plaster/limewash','roof/slate','timber/weathered','timber/charred'
 def rag(s,o,dx,out,W,top,T=.55,holes=(),m=ST,inner=ST,step=.42,base=-.6,flake=None,burnt=0,ends=(True,True),tall=None,corner=(.0,.0)):
