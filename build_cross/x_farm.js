@@ -1,5 +1,5 @@
 // ================= the farm =================
-function farm(){ const on=([X,Z,,,a],u,v)=>[X+u*Math.cos(a)+v*Math.sin(a),Z-u*Math.sin(a)+v*Math.cos(a)], low=(F)=>{ let y=1e9; for(const u of [-1,0,1]) for(const v of [-1,1]){ const [x,z]=on(F,u*F[2],v*F[3]); y=Math.min(y,hgt(x,z)); } return y; };
+function farm(){ kit('hamlet',43,-108,-.18,{y:hgt(43,-108)-.2,see:260}); const on=([X,Z,,,a],u,v)=>[X+u*Math.cos(a)+v*Math.sin(a),Z-u*Math.sin(a)+v*Math.cos(a)], low=(F)=>{ let y=1e9; for(const u of [-1,0,1]) for(const v of [-1,1]){ const [x,z]=on(F,u*F[2],v*F[3]); y=Math.min(y,hgt(x,z)); } return y; };
   const W=(F,u,v,w,h,d,ra=0,o={})=>{ const [x,z]=on(F,u,v); return addWall(x,z,w,h,d,F[4]+ra,{kind:'stone',...o}); }, H=PI/2, put_=(n,F,u,v,a=0,o={})=>{ const [x,z]=on(F,u,v); return kit(n,x,z,F[4]+a,o); };
   { const F=FARM.barn, y=low(F)+.18; kit('barn',F[0],F[1],F[4],{y}); const e=.28; W(F,0,-4.3+e,5.6,3.2,e); W(F,-5.6+e,0,4.3,4.6,e,H); W(F,5.6-e,-2.6,1.7,2.5,e,H); W(F,5.6-e,1.7,2.6,1.1,e,H); W(F,-3.75,4.3-e,1.85,3.0,e); W(F,3.95,4.3-e,1.65,1.05,e); }
   { const F=FARM.house, y=low(F)+.12; kit('house',F[0],F[1],F[4],{y}); const e=.28; for(const [u,v,w,ra] of [[0,3.5-e,5.8,0],[0,-3.5+e,5.8,0],[-5.8+e,0,3.5,H],[5.8-e,0,3.5,H]]) W(F,u,v,w,4.4,e,ra); W(F,-7.05,-.7,1.25,1.9,1.8,0); }

@@ -1,6 +1,7 @@
 const closeBy=(x,z)=>x*x+z*z<30*30;      // near enough to count the sides
 // The barn west of the north road, the house across from it. [x, z, half width, half depth, turn]
 const FARM={barn:[-13,-59,5.6,4.3,0],house:[17.5,-62.5,5.8,3.5,-.16],sty:[8.6,-71.5,2.2,1.25,1.2],yard:[14.5,-54.5,5.5,3,0]};
+function inVill(x,z){ return z<-74&&z>-124&&Math.abs(x-43)<14+(-74-z)*.36; }      // open fields up to the village on the far ridge
 function inFarm(x,z,m){ for(const k in FARM){ const [X,Z,w,d,a]=FARM[k], c=Math.cos(a),s=Math.sin(a), u=(x-X)*c-(z-Z)*s, v=(x-X)*s+(z-Z)*c; if(Math.abs(u)<w+m&&Math.abs(v)<d+m) return true; } return false; }
 // ================= the forest =================
 const paint=(w,h,f)=>{ const c=canvasTex(w,h,f); c.draw(); return c.t; };
@@ -19,6 +20,7 @@ const TREES=[];
   // a few of our own on the hill: enough to hide behind, enough for a shell to burst in
   for(const [x,z,k] of [[-6,-13,6],[6,1.5,2],[-12,-1,0],[13,-1,2],[-5,11,1],[10,12,6],[-19,1,2],[2,23,1],[20,2,3],[-12,12,2],[14,-11,6],[-14,-14,4],[-1,-17,3]]) TREES.push({x,z,k,s:1,a:RND(6.28),own:1});
   for(let i=0;i<330;i++){ const x=RND(-75,75),z=RND(-85,75); if(HILL(x,z)<17||bil(RD_,x,z)>0||Math.hypot(x-JX,z-JZ)<15||near(x,z,1.6)||segD(x,z,ROADS[1])[0]<5||inFarm(x,z,1.2)) continue; TREES.push({x,z,k:5,s:RND(.25,.62),a:RND(6.28),low:1}); } }
+for(let i=TREES.length-1;i>=0;i--) if(inVill(TREES[i].x,TREES[i].z)&&!TREES[i].low) TREES.splice(i,1);      // cleared after the wood is grown, so every other tree stays where it was
 for(const t of TREES){ const q=Math.abs(Math.sin(t.x*12.9898+t.z*78.233)*43758.5453)%1, near_=HILL(t.x,t.z)<46; if(t.k<3){ if(near_) t.k=[0,1,2,7,9,11,7,1][q*8|0]; else t.k=q<.15?0:q<.30?1:q<.45?2:q<.57?7:q<.65?8:q<.76?9:q<.82?10:q<.92?11:q<.96?12:13; } else if(t.k===5) t.k=q<.36?5:q<.70?14:15; if(t.k===4&&HILL(t.x,t.z)<46) t.k=3; const k=TK[t.k]; t.y=hgt(t.x,t.z)-.12; t.r=k[4]*t.s; if(!t.low&&!small(t.k)) t.w=addTrunk(t.x,t.z,t.r*1.05,k[3]*t.s*.9); }
 const swayU={t:{value:0},k:{value:.4},head:{value:v3()}};
 const treeMat=new T.MeshLambertMaterial({map:treeT,alphaTest:.42,side:T.DoubleSide}); treeMat.alphaToCoverage=true;

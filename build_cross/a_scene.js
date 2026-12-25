@@ -10,10 +10,10 @@ const fill=new T.DirectionalLight('#aebcc0',.4); fill.position.set(6,8,14); scen
 const flash=new T.PointLight('#ffc27a',0,14,1.6); scene.add(flash);
 const fireL=new T.PointLight('#ff9a4a',0,30,1.7); scene.add(fireL);            // whatever is burning
 // the sky: a gradient you can turn from starlight to flat grey noon. Painted once per hour of the day, blended on a dome
-const skyU={a:{value:new T.Color()},b:{value:new T.Color()},g:{value:new T.Color()},gd:{value:v3(0,0,-1)},st:{value:0},fl:{value:0},tm:{value:0}};
+const skyU={a:{value:new T.Color()},b:{value:new T.Color()},g:{value:new T.Color()},gd:{value:v3(0,0,-1)},st:{value:0},fl:{value:0},tm:{value:0},cc:{value:0}};
 const skyM=new T.Mesh(new T.SphereGeometry(300,32,20),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:skyU,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`uniform vec3 a,b,g,gd;uniform float st,fl,tm;varying vec3 d;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-   void main(){vec3 q=normalize(d);float u=max(q.y,0.);vec2 c=q.xz/(u+.22);float cl=n(c*1.3+tm*.004)*.55+n(c*2.9+4.-tm*.006)*.3+n(c*6.3)*.15;vec3 k=mix(a,b,smoothstep(0.,.55,u));k*=.86+.3*cl;float gl=pow(max(dot(q,gd),0.),5.);k+=g*gl*(1.-u*.6)*(.7+.6*cl);
+  fragmentShader:`uniform vec3 a,b,g,gd;uniform float st,fl,tm,cc;varying vec3 d;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+   void main(){vec3 q=normalize(d);float u=max(q.y,0.);vec2 c=q.xz/(u+.22);vec2 wd=vec2(tm*.011,tm*.004);float cl=n(c*1.3+wd)*.52+n(c*2.9+4.+wd*1.5)*.29+n(c*6.3+wd*2.4)*.13+n(c*13.+wd*3.)*.06;vec3 k=mix(a,b,smoothstep(0.,.55,u));k*=.80+.42*cl;float cd=smoothstep(.40,.66,cl+.10*(n(c*2.1-wd)-.5));float un=smoothstep(.50,.86,cl);vec3 cw=mix(mix(a,vec3(.93,.94,.96),.55),a*.62,un);k=mix(k,cw,cd*cc*smoothstep(.02,.18,u));float gl=pow(max(dot(q,gd),0.),5.);k+=g*gl*(1.-u*.6)*(.7+.6*cl);
    if(st>.01){vec2 s=q.xz/(u+.3)*70.;float r=h(floor(s));vec2 o=fract(s)-.5;k+=st*step(.985,r)*smoothstep(.25,.0,length(o))*smoothstep(.05,.3,u)*smoothstep(.55,.35,cl);}
    k+=vec3(1.,.72,.42)*fl*smoothstep(.45,0.,u)*pow(max(-q.z,0.),2.);gl_FragColor=vec4(k,1.);\n#include <colorspace_fragment>\n}`})); skyM.frustumCulled=false; skyM.renderOrder=-10; scene.add(skyM);
 // top, horizon, sun glow, where it is; how bright each thing is; fog
@@ -27,6 +27,7 @@ const SKY={
   clear:{b:'#4f7fb4',a:'#c3d2de',g:'#7a6038',az:1.9,st:0,sun:2.5,sc:'#fff0d6',se:.42,hemi:1.25,fill:.35,env:.62,near:20,far:190,fog:'#b9c7d4',lit:1,back:.95,bc:'#ffffff'},
   dusk:{b:'#2a3040',a:'#6d6263',g:'#a5532a',az:-1.75,st:.15,sun:.75,sc:'#ff9e63',se:.16,hemi:.55,fill:.2,env:.26,near:12,far:120,fog:'#4d4b52',lit:.42,back:.40,bc:'#c0a498'},
   night:{b:'#060910',a:'#0d121a',g:'#0c1420',az:2.4,st:.8,sun:.26,sc:'#8fa9d8',se:.85,hemi:.23,fill:.10,env:.075,near:10,far:100,fog:'#0a0e14',lit:.08,back:.105,bc:'#8da4c4'}};
+{ const CC={clear:.92,morning:.34,noon:.42,dusk:.30}; for(const k in SKY) SKY[k].cc=CC[k]||0; }
 const NOW={}, KEYC=['a','b','g','sc','fog','bc']; let skyT=null;
 const backU={value:new T.Color(1,1,1)};
 { const s=SKY.noon; for(const k in s) NOW[k]=KEYC.includes(k)?new T.Color(s[k]):s[k]; }
@@ -37,7 +38,7 @@ const lit=()=>flares.reduce((m,f)=>Math.max(m,f.b||0),0);
 function stepSky(dt){ if(skyT){ skyT.t=Math.min(1,skyT.t+dt/skyT.d); const k=skyT.t*skyT.t*(3-2*skyT.t); for(const q in skyT.to){ if(skyT.to[q].isColor) NOW[q].copy(skyT.from[q]).lerp(skyT.to[q],k); else NOW[q]=lerp(skyT.from[q],skyT.to[q],k); } if(skyT.t>=1) skyT=null; }
   if(envOn!==NOW.name&&envs[NOW.name]){ envOn=NOW.name; scene.environment=envs[NOW.name]; }
   let L=0,at=null; for(const f of flares) if((f.b||0)>L){ L=f.b; at=f; } const dk=1-Math.min(1,NOW.lit*1.4);
-  skyU.a.value.copy(NOW.a); skyU.b.value.copy(NOW.b); skyU.g.value.copy(NOW.g); skyU.st.value=NOW.st*(1-L*.7); skyU.tm.value+=dt; const sx=Math.sin(NOW.az),sz=-Math.cos(NOW.az); skyU.gd.value.set(sx,.08,sz).normalize();
+  skyU.a.value.copy(NOW.a); skyU.b.value.copy(NOW.b); skyU.g.value.copy(NOW.g); skyU.st.value=NOW.st*(1-L*.7); skyU.cc.value=NOW.cc; skyU.tm.value+=dt; const sx=Math.sin(NOW.az),sz=-Math.cos(NOW.az); skyU.gd.value.set(sx,.08,sz).normalize();
   sun.position.set(sx*24,24*NOW.se/Math.max(.2,1-NOW.se*.4),sz*24); sun.color.copy(NOW.sc); sun.intensity=NOW.sun; hemi.intensity=NOW.hemi; if(at){ sun.position.set(at.p.x*.6+Math.sin(at.t*1.9)*1.2,at.p.y*.75+6,at.p.z*.8); sun.color.set('#ffeccd'); sun.intensity=NOW.sun+L*2.7*dk; hemi.intensity+=L*.3*dk; } sun.target.position.set(rig.position.x,rig.position.y,rig.position.z); sun.position.add(sun.target.position);
   fill.intensity=NOW.fill; scene.environmentIntensity=NOW.env+L*.12*dk; scene.fog.color.copy(NOW.fog); if(L) scene.fog.color.lerp(col.set('#4a4a44'),L*.32*dk); scene.fog.near=NOW.near*fogMul; scene.fog.far=NOW.far*fogMul; fogU.value.copy(scene.fog.color).convertLinearToSRGB(); litU.value=NOW.lit+L*.45*dk; if(typeof backM!=='undefined') backM.material.uniforms.k.value=clamp(1.36-scene.fog.far/130,.2,1); backU.value.copy(NOW.bc).multiplyScalar(NOW.back+L*.10*dk); skyU.fl.value=Math.max(0,skyU.fl.value-dt*2.2); }
 

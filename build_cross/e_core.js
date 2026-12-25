@@ -87,7 +87,7 @@ function blastLook(p,big=1){ SAY(3,...vv(p),r2_(big)); const d=p.distanceTo(head
   if(!air&&p.distanceTo(head)<60) holes.add(v3(p.x,hgt(p.x,p.z)+.03,p.z),slope(p.x,p.z,v3()),15,1.7*big); }
 // how much of a blast reaches a man: earth in the way is what holes are for
 const reachOf=(p,q)=>{ const d=p.distanceTo(q); if(d<.5) return 1; return sees(A.copy(p).setY(p.y+.25).clone(),q)?1:.12; };
-function blast(p,o={}){ const pw=o.pw||1, R=6.2*pw; blastLook(p,o.big||1); rattle(.12*clamp(1.4-p.distanceTo(head)/9,0,1)); let down=0;
+function blast(p,o={}){ G.crowBang=G.t; const pw=o.pw||1, R=6.2*pw; blastLook(p,o.big||1); rattle(.12*clamp(1.4-p.distanceTo(head)/9,0,1)); let down=0;
   for(const f of foes){ if(!f.on||f.hp<=0) continue; const c=probe(f,1,v3()), d=c.distanceTo(p); f.sup=Math.min(1.25,f.sup+clamp(1.7-d/7,0,1.2)*(f.pal?0:1)); f.supT=0; if(d<R*1.3){ f.hp-=170*pw*clamp(1.25-d/R,0,1)*reachOf(p,c); f.spook=1.2; if(f.hp<=0){ down++; kill(f,false,o.own?'nade':'shell'); } } }
   carBlast(p,o.own?190:60); if(down>1&&o.own) say(`${down} with one grenade`,2);
   const h=v3(head.x,head.y-.2,head.z), d=p.distanceTo(h), hurt=92*pw*clamp(1.3-d/(R*.85),0,1)*reachOf(p,h)*(o.air&&!covered()?1.2:1); if(hurt>4&&G.state==='play'){ deafen(1); play('ring',{gain:.16,to:near}); hitPlayer({dmg:hurt,how:o.how||'killed by a blast'},false); }

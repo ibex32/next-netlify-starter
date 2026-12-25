@@ -29,6 +29,17 @@ C['bark']=pic(M+'bark-fir_c.webp',72,.8,1.3); B['bark']=nor(M+'bark-fir_n.webp')
 sp=rg.random((N,N)).astype(np.float32); sp=cv2.GaussianBlur(sp,(0,0),1.0); sp=(sp-sp.mean())/sp.std(); q=fbm(2,7,.6,12); C['granite']=(np.array([146,146,144])*(1+.10*sp+.28*(q-.5))[...,None]); B['granite']=bump(sp*.05+q,3)
 C['wool']=pic(M+'cloth-wool_c.webp',96,1.,.8); B['wool']=nor(M+'cloth-wool_n.webp')
 C['oak']=pic(M+'timber-oak_c.webp',112,.6,1.15); B['oak']=nor(M+'timber-oak_n.webp')
+a=rs(cv2.imread(M+'cloth-wool_c.webp')[:,:,:3]).astype(np.float32).mean(2); a=a/cv2.GaussianBlur(a,(0,0),40); f=fbm(2,6,.6,31); C['coat']=(np.clip((a-1)*1.5+1,.4,1.7)*(.86+.28*f)*142)[...,None]*np.ones(3); B['coat']=nor(M+'cloth-wool_n.webp')
+# a splinter pattern of our own: hard-edged shards of brown and green over tan, with fine rain
+sp_=np.zeros((N,N,3),np.uint8); sp_[:]=(104,136,150); r2=np.random.default_rng(8)
+for col,n_,sz in(((58,84,72),30,86),((44,60,88),24,72)):
+    for _ in range(n_):
+        c0=r2.integers(0,N,2); k_=r2.integers(4,7); an=np.sort(r2.random(k_)*6.283); pt=np.stack([np.cos(an)*r2.uniform(.35,1.,k_)*sz,np.sin(an)*r2.uniform(.25,.8,k_)*sz],1)
+        for ox in(-N,0,N):
+            for oy in(-N,0,N): cv2.fillPoly(sp_,[(pt+c0+[ox,oy]).astype(np.int32)],col)
+for _ in range(420): x_,y_=r2.integers(0,N,2); cv2.line(sp_,(int(x_),int(y_)),(int(x_)+3,int(y_)+int(r2.integers(10,30))),(52,74,64),1)
+w_=(np.clip((a-1)*.8+1,.6,1.4)*(.86+.28*f))[...,None]; C['splinter']=sp_.astype(np.float32)*w_; B['splinter']=nor(M+'cloth-sail_n.webp')
+C['burlap']=pic(M+'cloth-hessian_c.webp',128,.8,1.25); B['burlap']=nor(M+'cloth-hessian_n.webp')
 # painted signs, 2 across and 4 down
 im=Image.new('RGB',(N,N),(70,74,52)); d=ImageDraw.Draw(im); import glob
 F=[f for f in glob.glob('/usr/share/fonts/**/*.ttf',recursive=True)]; f_=lambda n:next((f for f in F if n in f),F[0]); bold=f_('DejaVuSansCondensed-Bold') if any('DejaVuSansCondensed-Bold' in f for f in F) else f_('Bold')
