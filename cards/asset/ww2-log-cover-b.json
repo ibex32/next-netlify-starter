@@ -1,0 +1,29 @@
+{
+ "id": "asset/ww2-log-cover-b",
+ "level": "asset",
+ "name": "Log cover, small B",
+ "aka": [],
+ "says": "logs with earth on top",
+ "tags": [
+  "1944",
+  "ww2",
+  "army"
+ ],
+ "files": "things/ww2-log-cover-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/fir",
+  "matter/mud/churned",
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 5,
+ "options": {
+  "what": "cover",
+  "n": 4,
+  "L": 1.9
+ }
+}

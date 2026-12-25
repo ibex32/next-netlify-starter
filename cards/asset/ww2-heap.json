@@ -1,0 +1,28 @@
+{
+ "id": "asset/ww2-heap",
+ "level": "asset",
+ "name": "Manure heap",
+ "aka": [],
+ "says": "manure and straw heap with a fork",
+ "tags": [
+  "1944",
+  "ww2",
+  "farm"
+ ],
+ "files": "things/ww2-heap/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/rust",
+  "matter/mud/peat",
+  "matter/roof/thatch",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/ardennes.py",
+ "seed": 2,
+ "options": {
+  "what": "heap"
+ }
+}

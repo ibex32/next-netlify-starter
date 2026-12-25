@@ -1,0 +1,26 @@
+{
+ "id": "asset/ww2-helmet",
+ "level": "asset",
+ "name": "American helmet",
+ "aka": [],
+ "says": "US steel helmet",
+ "tags": [
+  "1944",
+  "ww2",
+  "army"
+ ],
+ "files": "things/ww2-helmet/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/sack",
+  "matter/iron/olive"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "helmet"
+ }
+}

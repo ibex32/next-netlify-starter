@@ -1,0 +1,49 @@
+{
+ "id": "ww2-gate",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "ardennes",
+ "seed": 2,
+ "options": {
+  "what": "gate"
+ },
+ "size": [
+  3.57,
+  1.85,
+  0.28
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 440,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 120,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 120,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 120,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.8,
+  "most": 5.8,
+  "worst": 10.4,
+  "false_most": 8.8
+ },
+ "matter": [
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

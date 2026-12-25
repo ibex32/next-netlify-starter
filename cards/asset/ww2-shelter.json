@@ -1,0 +1,28 @@
+{
+ "id": "asset/ww2-shelter",
+ "level": "asset",
+ "name": "Shelter half",
+ "aka": [],
+ "says": "sagging canvas shelter half on two sticks",
+ "tags": [
+  "1944",
+  "ww2",
+  "army",
+  "tent"
+ ],
+ "files": "things/ww2-shelter/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/sack",
+  "matter/cloth/tilt",
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 2,
+ "options": {
+  "what": "halfshelter"
+ }
+}

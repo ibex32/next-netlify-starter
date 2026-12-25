@@ -1,0 +1,32 @@
+{
+ "id": "asset/ww2-jeep",
+ "level": "asset",
+ "name": "Wrecked jeep",
+ "aka": [],
+ "says": "jeep with a front wheel blown off",
+ "tags": [
+  "1944",
+  "ww2",
+  "army",
+  "vehicle",
+  "wreck"
+ ],
+ "files": "things/ww2-jeep/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/tilt",
+  "matter/iron/olive",
+  "matter/iron/rust",
+  "matter/iron/steel",
+  "matter/mud/trench",
+  "matter/paint/signs"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "jeep"
+ }
+}

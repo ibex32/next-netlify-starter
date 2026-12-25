@@ -1,0 +1,20 @@
+{
+ "id": "matter/timber/shutter",
+ "level": "matter",
+ "name": "Green paint",
+ "says": "old dark green paint on boards, for shutters and doors",
+ "aka": [],
+ "tags": [
+  "house",
+  "door",
+  "shutter"
+ ],
+ "size": [
+  2.0,
+  2.0
+ ],
+ "source": "matter/timber/silver",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

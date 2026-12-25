@@ -1,0 +1,30 @@
+{
+ "id": "asset/ww2-rifle-marker",
+ "level": "asset",
+ "name": "Rifle and helmet",
+ "aka": [],
+ "says": "rifle stuck in the ground with a helmet on the butt",
+ "tags": [
+  "1944",
+  "ww2",
+  "grave",
+  "army"
+ ],
+ "files": "things/ww2-rifle-marker/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/sack",
+  "matter/iron/forged",
+  "matter/iron/olive",
+  "matter/mud/churned",
+  "matter/timber/walnut"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "marker"
+ }
+}

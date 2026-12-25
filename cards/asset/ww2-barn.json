@@ -1,0 +1,32 @@
+{
+ "id": "asset/ww2-barn",
+ "level": "asset",
+ "name": "Burnt barn",
+ "aka": [],
+ "says": "Ardennes stone barn, half its slate roof burnt off, charred trusses, ruined wall",
+ "tags": [
+  "1944",
+  "ww2",
+  "ruin",
+  "farm"
+ ],
+ "files": "things/ww2-barn/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/ground/ash",
+  "matter/roof/slate",
+  "matter/roof/thatch",
+  "matter/stone/hewn",
+  "matter/stone/slates",
+  "matter/timber/charred",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/ardennes.py",
+ "seed": 3,
+ "options": {
+  "what": "barn"
+ }
+}

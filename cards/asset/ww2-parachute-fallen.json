@@ -1,0 +1,27 @@
+{
+ "id": "asset/ww2-parachute-fallen",
+ "level": "asset",
+ "name": "Fallen parachute",
+ "aka": [],
+ "says": "collapsed parachute lying on the ground with cords",
+ "tags": [
+  "1944",
+  "ww2",
+  "army"
+ ],
+ "files": "things/ww2-parachute-fallen/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/sack",
+  "matter/cloth/sail"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 2,
+ "options": {
+  "what": "chute",
+  "lie": 1
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "asset/ww2-board-post",
+ "level": "asset",
+ "name": "Command post board",
+ "aka": [],
+ "says": "painted army board with arrow: BN CP",
+ "tags": [
+  "1944",
+  "ww2",
+  "army",
+  "sign"
+ ],
+ "files": "things/ww2-board-post/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/paint/signs",
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 2,
+ "options": {
+  "what": "board",
+  "c": 1,
+  "r": 1
+ }
+}

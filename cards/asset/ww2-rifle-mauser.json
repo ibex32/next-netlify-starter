@@ -1,0 +1,26 @@
+{
+ "id": "asset/ww2-rifle-mauser",
+ "level": "asset",
+ "name": "Dropped Mauser",
+ "aka": [],
+ "says": "German bolt rifle for lying about, low detail",
+ "tags": [
+  "1944",
+  "ww2",
+  "army"
+ ],
+ "files": "things/ww2-rifle-mauser/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/timber/walnut"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "kar"
+ }
+}

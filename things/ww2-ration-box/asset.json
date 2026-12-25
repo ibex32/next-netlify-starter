@@ -1,0 +1,49 @@
+{
+ "id": "ww2-ration-box",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "kbox"
+ },
+ "size": [
+  0.16,
+  0.04,
+  0.09
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 108,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "headset": {
+   "triangles": 12,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "far": {
+   "triangles": 12,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 12,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.7,
+  "most": 4.6,
+  "worst": 7.1,
+  "false_most": 6.0
+ },
+ "matter": [
+  "cloth/sack"
+ ],
+ "lit": [],
+ "smoke": []
+}

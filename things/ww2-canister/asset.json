@@ -1,0 +1,50 @@
+{
+ "id": "ww2-canister",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "canister"
+ },
+ "size": [
+  0.49,
+  0.49,
+  1.44
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 192,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 192,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 96,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 192,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.1,
+  "most": 0.5,
+  "worst": 0.9,
+  "false_most": 0.5
+ },
+ "matter": [
+  "cloth/sack",
+  "cloth/tilt"
+ ],
+ "lit": [],
+ "smoke": []
+}

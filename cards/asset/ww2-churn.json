@@ -1,0 +1,25 @@
+{
+ "id": "asset/ww2-churn",
+ "level": "asset",
+ "name": "Milk churn",
+ "aka": [],
+ "says": "tin milk churn with lid",
+ "tags": [
+  "1944",
+  "ww2",
+  "farm"
+ ],
+ "files": "things/ww2-churn/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/steel"
+ ],
+ "recipe": "forge/assets/ardennes.py",
+ "seed": 1,
+ "options": {
+  "what": "churn"
+ }
+}

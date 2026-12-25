@@ -1,0 +1,54 @@
+{
+ "id": "ww2-grave-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 7,
+ "options": {
+  "what": "grave"
+ },
+ "size": [
+  0.98,
+  1.44,
+  2.45
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 736,
+   "pieces": 6,
+   "mb": 0.05
+  },
+  "headset": {
+   "triangles": 656,
+   "pieces": 6,
+   "mb": 0.05
+  },
+  "far": {
+   "triangles": 252,
+   "pieces": 5,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 656,
+   "pieces": 6,
+   "mb": 0.05
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.7,
+  "most": 11.7,
+  "worst": 41.8,
+  "false_most": 11.7
+ },
+ "matter": [
+  "cloth/sack",
+  "glass/dark",
+  "iron/olive",
+  "iron/steel",
+  "mud/churned",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

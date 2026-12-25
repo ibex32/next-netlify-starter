@@ -1,0 +1,50 @@
+{
+ "id": "ww2-shell-tubes",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "tubes"
+ },
+ "size": [
+  0.32,
+  0.19,
+  0.58
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 480,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 480,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 240,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 480,
+   "pieces": 2,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.0,
+  "worst": 0.0,
+  "false_most": 0.0
+ },
+ "matter": [
+  "cloth/sack",
+  "iron/olive"
+ ],
+ "lit": [],
+ "smoke": []
+}

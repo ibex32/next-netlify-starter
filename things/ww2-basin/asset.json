@@ -1,0 +1,51 @@
+{
+ "id": "ww2-basin",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "basin"
+ },
+ "size": [
+  0.26,
+  0.18,
+  0.3
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 432,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 432,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 216,
+   "pieces": 3,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 432,
+   "pieces": 3,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.0,
+  "worst": 0.1,
+  "false_most": 0.0
+ },
+ "matter": [
+  "iron/olive",
+  "iron/steel",
+  "snow/fresh"
+ ],
+ "lit": [],
+ "smoke": []
+}

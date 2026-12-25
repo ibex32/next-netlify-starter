@@ -1,0 +1,29 @@
+{
+ "id": "asset/ww2-board-achtung",
+ "level": "asset",
+ "name": "Achtung Minen board",
+ "aka": [],
+ "says": "German minefield warning board",
+ "tags": [
+  "1944",
+  "ww2",
+  "army",
+  "sign"
+ ],
+ "files": "things/ww2-board-achtung/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/paint/signs",
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 3,
+ "options": {
+  "what": "board",
+  "c": 0,
+  "r": 2
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "ww2-tele",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "tele"
+ },
+ "size": [
+  0.2,
+  0.26,
+  0.24
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 188,
+   "pieces": 4,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 104,
+   "pieces": 4,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 80,
+   "pieces": 4,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 104,
+   "pieces": 4,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 4.3,
+  "most": 8.9,
+  "worst": 11.9,
+  "false_most": 10.5
+ },
+ "matter": [
+  "cloth/sack",
+  "cloth/tilt",
+  "glass/dark",
+  "iron/steel"
+ ],
+ "lit": [],
+ "smoke": []
+}

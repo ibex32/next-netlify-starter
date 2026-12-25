@@ -1,0 +1,25 @@
+{
+ "id": "asset/ww2-boots",
+ "level": "asset",
+ "name": "Pair of boots",
+ "aka": [],
+ "says": "worn leather boots",
+ "tags": [
+  "1944",
+  "ww2",
+  "clothes"
+ ],
+ "files": "things/ww2-boots/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/walnut"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "boots"
+ }
+}

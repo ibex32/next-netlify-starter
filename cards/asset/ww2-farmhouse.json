@@ -1,0 +1,35 @@
+{
+ "id": "asset/ww2-farmhouse",
+ "level": "asset",
+ "name": "Shelled farmhouse",
+ "aka": [],
+ "says": "whitewashed Ardennes farmhouse with slate roof, green shutters and a shell hole",
+ "tags": [
+  "1944",
+  "ww2",
+  "house",
+  "ruin",
+  "farm"
+ ],
+ "files": "things/ww2-farmhouse/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/plaster/limewash",
+  "matter/roof/slate",
+  "matter/stone/field",
+  "matter/stone/hewn",
+  "matter/stone/slates",
+  "matter/timber/charred",
+  "matter/timber/shutter",
+  "matter/timber/silver",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/ardennes.py",
+ "seed": 5,
+ "options": {
+  "what": "house"
+ }
+}

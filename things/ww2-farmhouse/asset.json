@@ -1,0 +1,58 @@
+{
+ "id": "ww2-farmhouse",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "ardennes",
+ "seed": 5,
+ "options": {
+  "what": "house"
+ },
+ "size": [
+  14.86,
+  9.72,
+  9.9
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 22612,
+   "pieces": 10,
+   "mb": 1.2
+  },
+  "headset": {
+   "triangles": 15316,
+   "pieces": 10,
+   "mb": 0.92
+  },
+  "far": {
+   "triangles": 2382,
+   "pieces": 9,
+   "mb": 0.14
+  },
+  "hit": {
+   "triangles": 15316,
+   "pieces": 10,
+   "mb": 0.92
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.0,
+  "most": 10.8,
+  "worst": 305.2,
+  "false_most": 13.5
+ },
+ "matter": [
+  "glass/dark",
+  "plaster/limewash",
+  "roof/slate",
+  "stone/field",
+  "stone/hewn",
+  "stone/slates",
+  "timber/charred",
+  "timber/shutter",
+  "timber/silver",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

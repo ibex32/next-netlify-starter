@@ -1,0 +1,26 @@
+{
+ "id": "asset/ww2-ration-box",
+ "level": "asset",
+ "name": "Ration box",
+ "aka": [],
+ "says": "cardboard ration carton",
+ "tags": [
+  "1944",
+  "ww2",
+  "army",
+  "food"
+ ],
+ "files": "things/ww2-ration-box/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/sack"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "kbox"
+ }
+}

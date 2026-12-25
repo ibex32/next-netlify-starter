@@ -1,0 +1,49 @@
+{
+ "id": "ww2-food-tin",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "can"
+ },
+ "size": [
+  0.1,
+  0.13,
+  0.14
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 120,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 72,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 2.0,
+  "worst": 6.2,
+  "false_most": 1.9
+ },
+ "matter": [
+  "iron/steel"
+ ],
+ "lit": [],
+ "smoke": []
+}

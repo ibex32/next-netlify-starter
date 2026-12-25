@@ -1,0 +1,20 @@
+{
+ "id": "matter/iron/olive",
+ "level": "matter",
+ "name": "Olive paint",
+ "says": "flat olive drab army paint, chipped and stained, 1940s",
+ "aka": [],
+ "tags": [
+  "vehicle",
+  "army",
+  "1944"
+ ],
+ "size": [
+  0.9,
+  0.9
+ ],
+ "source": "matter/iron/steel",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

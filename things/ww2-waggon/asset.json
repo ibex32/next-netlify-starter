@@ -1,0 +1,50 @@
+{
+ "id": "ww2-waggon",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "ardennes",
+ "seed": 4,
+ "options": {
+  "what": "waggon"
+ },
+ "size": [
+  3.36,
+  1.93,
+  6.13
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2776,
+   "pieces": 2,
+   "mb": 0.17
+  },
+  "headset": {
+   "triangles": 2024,
+   "pieces": 2,
+   "mb": 0.13
+  },
+  "far": {
+   "triangles": 616,
+   "pieces": 1,
+   "mb": 0.04
+  },
+  "hit": {
+   "triangles": 2024,
+   "pieces": 2,
+   "mb": 0.13
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.7,
+  "most": 6.5,
+  "worst": 14.7,
+  "false_most": 8.2
+ },
+ "matter": [
+  "iron/forged",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

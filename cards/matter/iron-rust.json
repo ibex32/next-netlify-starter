@@ -1,0 +1,20 @@
+{
+ "id": "matter/iron/rust",
+ "level": "matter",
+ "name": "Heavy rust",
+ "says": "burnt and rusted steel",
+ "aka": [],
+ "tags": [
+  "vehicle",
+  "wreck",
+  "iron"
+ ],
+ "size": [
+  0.6,
+  0.6
+ ],
+ "source": "matter/iron/forged",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

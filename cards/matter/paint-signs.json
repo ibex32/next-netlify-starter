@@ -1,0 +1,20 @@
+{
+ "id": "matter/paint/signs",
+ "level": "matter",
+ "name": "Painted signs, 1944",
+ "says": "eight painted signs and markings on one sheet: Belgian enamel road signs, army boards, a white star",
+ "aka": [],
+ "tags": [
+  "sign",
+  "army",
+  "1944"
+ ],
+ "size": [
+  1,
+  1
+ ],
+ "source": "made for Stand To",
+ "licence": "ours",
+ "state": "new",
+ "from": "Stand To"
+}

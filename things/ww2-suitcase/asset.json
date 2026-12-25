@@ -1,0 +1,51 @@
+{
+ "id": "ww2-suitcase",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "ardennes",
+ "seed": 1,
+ "options": {
+  "what": "case"
+ },
+ "size": [
+  1.13,
+  0.54,
+  1.45
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 172,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 156,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 156,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 156,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.9,
+  "most": 21.3,
+  "worst": 31.6,
+  "false_most": 23.7
+ },
+ "matter": [
+  "cloth/sail",
+  "cloth/waxed",
+  "cloth/wool"
+ ],
+ "lit": [],
+ "smoke": []
+}

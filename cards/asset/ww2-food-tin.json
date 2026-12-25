@@ -1,0 +1,25 @@
+{
+ "id": "asset/ww2-food-tin",
+ "level": "asset",
+ "name": "Opened tin",
+ "aka": [],
+ "says": "opened food tin",
+ "tags": [
+  "1944",
+  "ww2",
+  "food"
+ ],
+ "files": "things/ww2-food-tin/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/steel"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "can"
+ }
+}

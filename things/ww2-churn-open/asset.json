@@ -1,0 +1,50 @@
+{
+ "id": "ww2-churn-open",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "ardennes",
+ "seed": 2,
+ "options": {
+  "what": "churn",
+  "open": 1
+ },
+ "size": [
+  0.39,
+  0.66,
+  0.34
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 328,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 328,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 168,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 328,
+   "pieces": 1,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.0,
+  "worst": 0.0,
+  "false_most": 0.0
+ },
+ "matter": [
+  "iron/steel"
+ ],
+ "lit": [],
+ "smoke": []
+}

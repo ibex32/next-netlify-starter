@@ -1,0 +1,26 @@
+{
+ "id": "asset/ww2-crate",
+ "level": "asset",
+ "name": "Ammunition crate",
+ "aka": [],
+ "says": "small wooden ammunition crate",
+ "tags": [
+  "1944",
+  "ww2",
+  "army",
+  "box"
+ ],
+ "files": "things/ww2-crate/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 2,
+ "options": {
+  "what": "crate"
+ }
+}

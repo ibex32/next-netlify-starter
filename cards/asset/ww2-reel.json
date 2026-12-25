@@ -1,0 +1,25 @@
+{
+ "id": "asset/ww2-reel",
+ "level": "asset",
+ "name": "Wire reel",
+ "aka": [],
+ "says": "reel of black telephone wire",
+ "tags": [
+  "1944",
+  "ww2",
+  "army"
+ ],
+ "files": "things/ww2-reel/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/olive"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "reel"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "asset/ww2-kilometre-stone",
+ "level": "asset",
+ "name": "Kilometre stone",
+ "aka": [],
+ "says": "rounded granite road marker",
+ "tags": [
+  "1944",
+  "ww2",
+  "road"
+ ],
+ "files": "things/ww2-kilometre-stone/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/stone/hewn"
+ ],
+ "recipe": "forge/assets/ardennes.py",
+ "seed": 1,
+ "options": {
+  "what": "kmstone"
+ }
+}

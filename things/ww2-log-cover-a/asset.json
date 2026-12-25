@@ -1,0 +1,51 @@
+{
+ "id": "ww2-log-cover-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 2,
+ "options": {
+  "what": "cover"
+ },
+ "size": [
+  2.54,
+  0.34,
+  1.11
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 360,
+   "pieces": 3,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 190,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 190,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 190,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 6.9,
+  "most": 20.5,
+  "worst": 48.2,
+  "false_most": 19.0
+ },
+ "matter": [
+  "bark/fir",
+  "mud/churned",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,28 @@
+{
+ "id": "asset/ww2-tin-open",
+ "level": "asset",
+ "name": "Ammunition tin, open",
+ "aka": [],
+ "says": "open ammunition can with a belt",
+ "tags": [
+  "1944",
+  "ww2",
+  "army",
+  "box"
+ ],
+ "files": "things/ww2-tin-open/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/sack",
+  "matter/iron/olive"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 2,
+ "options": {
+  "what": "tin",
+  "open": 1
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "id": "asset/ww2-sherman",
+ "level": "asset",
+ "name": "Knocked out tank",
+ "aka": [],
+ "says": "burnt out Sherman tank with one track off and hatches open",
+ "tags": [
+  "1944",
+  "ww2",
+  "army",
+  "vehicle",
+  "wreck"
+ ],
+ "files": "things/ww2-sherman/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/tilt",
+  "matter/iron/forged",
+  "matter/iron/olive",
+  "matter/iron/rust",
+  "matter/paint/signs",
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "sherman"
+ }
+}

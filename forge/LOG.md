@@ -57,3 +57,14 @@ For the next shift:
 
 **25 December, chains.** Matt chose by ear, blind: a remix of two real recordings for the gate opening, the first version for it closing. Added `soundforge/remix.py`, `synth.py`, `ears.json` and 773 credit-only recordings to the sound shelf. One needs a credit: see `CREDITS.md`.
 **25 December, depth.** Matt: surfaces look like textures over shapes, and the footsteps neither match nor belong. Added heights to every material (`relief.py`), a depth shader, the form layer (`form.py`), `again.py`, jointless oak and stone faces, and `mechanics/gait.js`. Rebuilt rooms, furniture, houses and yard pieces from them. Matt has not heard the new footsteps yet, and the frame rate on a real phone is not measured.
+
+**25 December, Stand To's crossroads.** Matt asked for more realism there, made with the forge. New recipes `ardennes.py` (a shelled farm: barn, farmhouse, pigsty, waggon and yard things) and `war44.py` (tank, jeep, parachutes, signs, graves and what soldiers carry): 59 assets, all named `ww2-`. New matter: olive paint, heavy rust, green shutter paint, painted signs. All of it is 1944: never for Aschehafen.
+
+Fixed for everyone: `beam()` laid one stretched line of the picture across every plain timber, so boards looked like combed hair. Each face now shows a whole board. Older assets keep their old files until they are rebuilt.
+
+For the next shift:
+- `rag()` in `ardennes.py` builds a wall of real thickness with any ragged top and any holes, inside and out. `slates()` lays a roof in cells, so a hole has a broken edge. Both suit any ruin.
+- Stand To tints one shared sheet of 16 surfaces and lays snow by shader, so its colours differ from the shelf's. `shelve()` picks the nearest shelf surface.
+- `soot()` blackens round given points. The hit shape is now as detailed as the headset one for these.
+- Weak spots: the tank's turret is plainer than a real one, and the two rifles are for lying in snow, not for holding.
+- Not tried on a real headset.

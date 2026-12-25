@@ -1,0 +1,25 @@
+{
+ "id": "asset/ww2-chair",
+ "level": "asset",
+ "name": "Fallen chair",
+ "aka": [],
+ "says": "wooden kitchen chair on its back",
+ "tags": [
+  "1944",
+  "ww2",
+  "refugee"
+ ],
+ "files": "things/ww2-chair/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/ardennes.py",
+ "seed": 1,
+ "options": {
+  "what": "chair"
+ }
+}

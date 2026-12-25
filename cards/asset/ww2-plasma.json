@@ -1,0 +1,27 @@
+{
+ "id": "asset/ww2-plasma",
+ "level": "asset",
+ "name": "Plasma bottle",
+ "aka": [],
+ "says": "plasma bottle hung on a stick",
+ "tags": [
+  "1944",
+  "ww2",
+  "army",
+  "medic"
+ ],
+ "files": "things/ww2-plasma/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/wool",
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "plasma"
+ }
+}

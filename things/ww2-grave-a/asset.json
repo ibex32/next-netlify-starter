@@ -1,0 +1,54 @@
+{
+ "id": "ww2-grave-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "grave"
+ },
+ "size": [
+  0.98,
+  1.44,
+  2.45
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 736,
+   "pieces": 6,
+   "mb": 0.05
+  },
+  "headset": {
+   "triangles": 656,
+   "pieces": 6,
+   "mb": 0.05
+  },
+  "far": {
+   "triangles": 252,
+   "pieces": 5,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 656,
+   "pieces": 6,
+   "mb": 0.05
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.6,
+  "most": 10.3,
+  "worst": 41.2,
+  "false_most": 10.1
+ },
+ "matter": [
+  "cloth/sack",
+  "glass/dark",
+  "iron/olive",
+  "iron/steel",
+  "mud/churned",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,55 @@
+{
+ "id": "ww2-barn",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "ardennes",
+ "seed": 3,
+ "options": {
+  "what": "barn"
+ },
+ "size": [
+  13.26,
+  7.81,
+  10.44
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 12084,
+   "pieces": 7,
+   "mb": 0.6
+  },
+  "headset": {
+   "triangles": 7344,
+   "pieces": 7,
+   "mb": 0.43
+  },
+  "far": {
+   "triangles": 1306,
+   "pieces": 4,
+   "mb": 0.08
+  },
+  "hit": {
+   "triangles": 7344,
+   "pieces": 7,
+   "mb": 0.43
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.1,
+  "most": 20.3,
+  "worst": 640.7,
+  "false_most": 25.7
+ },
+ "matter": [
+  "ground/ash",
+  "roof/slate",
+  "roof/thatch",
+  "stone/hewn",
+  "stone/slates",
+  "timber/charred",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,27 @@
+{
+ "id": "asset/ww2-gate-hanging",
+ "level": "asset",
+ "name": "Hanging gate",
+ "aka": [],
+ "says": "field gate hanging off its post",
+ "tags": [
+  "1944",
+  "ww2",
+  "farm",
+  "fence"
+ ],
+ "files": "things/ww2-gate-hanging/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/ardennes.py",
+ "seed": 3,
+ "options": {
+  "what": "gate",
+  "hang": 1
+ }
+}

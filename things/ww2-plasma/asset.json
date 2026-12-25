@@ -1,0 +1,51 @@
+{
+ "id": "ww2-plasma",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "plasma"
+ },
+ "size": [
+  0.31,
+  1.45,
+  0.29
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 148,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 116,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 84,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 116,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.8,
+  "most": 4.7,
+  "worst": 6.6,
+  "false_most": 4.7
+ },
+ "matter": [
+  "cloth/wool",
+  "glass/lit",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,49 @@
+{
+ "id": "ww2-churn",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "ardennes",
+ "seed": 1,
+ "options": {
+  "what": "churn"
+ },
+ "size": [
+  0.39,
+  0.75,
+  0.34
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 384,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 384,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 192,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 384,
+   "pieces": 1,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.0,
+  "worst": 0.0,
+  "false_most": 0.0
+ },
+ "matter": [
+  "iron/steel"
+ ],
+ "lit": [],
+ "smoke": []
+}

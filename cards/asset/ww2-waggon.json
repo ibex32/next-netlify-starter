@@ -1,0 +1,27 @@
+{
+ "id": "asset/ww2-waggon",
+ "level": "asset",
+ "name": "Hay waggon",
+ "aka": [],
+ "says": "four wheeled hay waggon with ladder sides, one wheel off",
+ "tags": [
+  "1944",
+  "ww2",
+  "farm",
+  "cart"
+ ],
+ "files": "things/ww2-waggon/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/ardennes.py",
+ "seed": 4,
+ "options": {
+  "what": "waggon"
+ }
+}

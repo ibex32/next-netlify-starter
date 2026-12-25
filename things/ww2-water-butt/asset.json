@@ -1,0 +1,50 @@
+{
+ "id": "ww2-water-butt",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "ardennes",
+ "seed": 1,
+ "options": {
+  "what": "butt"
+ },
+ "size": [
+  0.68,
+  0.88,
+  0.66
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 336,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 336,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 144,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 336,
+   "pieces": 2,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.0,
+  "worst": 0.0,
+  "false_most": 0.0
+ },
+ "matter": [
+  "iron/rust",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

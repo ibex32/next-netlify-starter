@@ -1,0 +1,51 @@
+{
+ "id": "ww2-shelter",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 2,
+ "options": {
+  "what": "halfshelter"
+ },
+ "size": [
+  3.21,
+  1.34,
+  2.47
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 800,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 224,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 224,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 224,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.8,
+  "most": 6.4,
+  "worst": 12.9,
+  "false_most": 6.7
+ },
+ "matter": [
+  "cloth/sack",
+  "cloth/tilt",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

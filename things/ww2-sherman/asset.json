@@ -1,0 +1,55 @@
+{
+ "id": "ww2-sherman",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "sherman"
+ },
+ "size": [
+  3.25,
+  3.05,
+  7.69
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 11262,
+   "pieces": 7,
+   "mb": 0.69
+  },
+  "headset": {
+   "triangles": 7806,
+   "pieces": 7,
+   "mb": 0.48
+  },
+  "far": {
+   "triangles": 3566,
+   "pieces": 5,
+   "mb": 0.22
+  },
+  "hit": {
+   "triangles": 7806,
+   "pieces": 7,
+   "mb": 0.48
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 11.9,
+  "worst": 35.2,
+  "false_most": 12.7
+ },
+ "matter": [
+  "cloth/tilt",
+  "glass/dark",
+  "iron/forged",
+  "iron/olive",
+  "iron/rust",
+  "paint/signs",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

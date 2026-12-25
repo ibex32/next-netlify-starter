@@ -1,0 +1,52 @@
+{
+ "id": "ww2-heap",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "ardennes",
+ "seed": 2,
+ "options": {
+  "what": "heap"
+ },
+ "size": [
+  4.42,
+  2.03,
+  3.43
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 832,
+   "pieces": 4,
+   "mb": 0.06
+  },
+  "headset": {
+   "triangles": 824,
+   "pieces": 4,
+   "mb": 0.06
+  },
+  "far": {
+   "triangles": 236,
+   "pieces": 4,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 824,
+   "pieces": 4,
+   "mb": 0.06
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.3,
+  "most": 8.6,
+  "worst": 28.2,
+  "false_most": 8.6
+ },
+ "matter": [
+  "iron/rust",
+  "mud/peat",
+  "roof/thatch",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

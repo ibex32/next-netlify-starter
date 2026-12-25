@@ -1,0 +1,29 @@
+{
+ "id": "asset/ww2-grave-b",
+ "level": "asset",
+ "name": "Field grave B",
+ "aka": [],
+ "says": "earth mound with rough cross and helmet",
+ "tags": [
+  "1944",
+  "ww2",
+  "grave"
+ ],
+ "files": "things/ww2-grave-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/sack",
+  "matter/iron/olive",
+  "matter/iron/steel",
+  "matter/mud/churned",
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 7,
+ "options": {
+  "what": "grave"
+ }
+}

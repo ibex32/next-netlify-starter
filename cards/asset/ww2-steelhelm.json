@@ -1,0 +1,25 @@
+{
+ "id": "asset/ww2-steelhelm",
+ "level": "asset",
+ "name": "German helmet",
+ "aka": [],
+ "says": "German steel helmet",
+ "tags": [
+  "1944",
+  "ww2",
+  "army"
+ ],
+ "files": "things/ww2-steelhelm/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "steelhelm"
+ }
+}

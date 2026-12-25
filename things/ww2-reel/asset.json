@@ -1,0 +1,50 @@
+{
+ "id": "ww2-reel",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "reel"
+ },
+ "size": [
+  0.38,
+  0.41,
+  1.49
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 256,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 208,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 108,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 208,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 1.9,
+  "worst": 5.7,
+  "false_most": 1.8
+ },
+ "matter": [
+  "glass/dark",
+  "iron/olive"
+ ],
+ "lit": [],
+ "smoke": []
+}

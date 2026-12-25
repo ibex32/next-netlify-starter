@@ -1,0 +1,27 @@
+{
+ "id": "asset/ww2-letters",
+ "level": "asset",
+ "name": "Letters",
+ "aka": [],
+ "says": "a few letters, a pencil and a small book",
+ "tags": [
+  "1944",
+  "ww2",
+  "paper"
+ ],
+ "files": "things/ww2-letters/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/sail",
+  "matter/timber/shutter",
+  "matter/timber/walnut"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "letters"
+ }
+}

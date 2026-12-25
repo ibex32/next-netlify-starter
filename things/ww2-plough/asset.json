@@ -1,0 +1,50 @@
+{
+ "id": "ww2-plough",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "ardennes",
+ "seed": 1,
+ "options": {
+  "what": "plough"
+ },
+ "size": [
+  0.7,
+  1.03,
+  3.12
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 620,
+   "pieces": 2,
+   "mb": 0.04
+  },
+  "headset": {
+   "triangles": 396,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 396,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "hit": {
+   "triangles": 396,
+   "pieces": 2,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 5.3,
+  "worst": 10.8,
+  "false_most": 7.9
+ },
+ "matter": [
+  "iron/rust",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

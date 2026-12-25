@@ -80,9 +80,8 @@ class S(Form):
         k=len(P[0]); V=[];F=[];U=[]
         per=[0]; 
         for i in range(k): per.append(per[-1]+(P[0][(i+1)%k]-P[0][i]).length)
-        side=lambda p:v0+(v1-v0)*(abs((p*2.0/max(w,h))%2-1))
         for i in range(n):
-            for q in range(k): e=(q+1)%k; i0=len(V); V+=[P[i][q],P[i][e],P[i+1][e],P[i+1][q]]; F.append((i0,i0+1,i0+2,i0+3)); A=o+L*i/n/sz; B=o+L*(i+1)/n/sz; U+=[(A,side(per[q])),(A,side(per[q+1])),(B,side(per[q+1])),(B,side(per[q]))]
+            for q in range(k): e=(q+1)%k; i0=len(V); V+=[P[i][q],P[i][e],P[i+1][e],P[i+1][q]]; F.append((i0,i0+1,i0+2,i0+3)); A=o+L*i/n/sz; B=o+L*(i+1)/n/sz; ka=(q%2)*.12*(v1-v0); kb=ka+(v1-v0-ka)*min(1,(per[q+1]-per[q])/max(w,h)); U+=[(A,v0+ka),(A,v0+kb),(B,v0+kb),(B,v0+ka)]      # the whole width of a board across each face: one line of it, stretched, looked like combed hair
         if ends:
             for R,fl in((P[0],1),(P[-1],0)): i0=len(V); V+=R; f=tuple(i0+i for i in range(k)); F.append(f[::-1] if fl else f); U+=[(o+.02*math.cos(i),v0+(v1-v0)*(.5+.4*math.sin(i*6.28/k))) for i in range(k)]
         s.add(m,V,F,U,moss=moss,damp=damp)

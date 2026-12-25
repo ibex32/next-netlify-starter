@@ -1,0 +1,51 @@
+{
+ "id": "ww2-letters",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "letters"
+ },
+ "size": [
+  0.23,
+  0.02,
+  0.23
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 68,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 60,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 60,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 60,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 1.2,
+  "worst": 3.8,
+  "false_most": 2.5
+ },
+ "matter": [
+  "cloth/sail",
+  "timber/shutter",
+  "timber/walnut"
+ ],
+ "lit": [],
+ "smoke": []
+}

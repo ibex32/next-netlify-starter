@@ -1,0 +1,51 @@
+{
+ "id": "ww2-pigsty",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "ardennes",
+ "seed": 2,
+ "options": {
+  "what": "pigsty"
+ },
+ "size": [
+  5.0,
+  2.92,
+  4.86
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1974,
+   "pieces": 3,
+   "mb": 0.11
+  },
+  "headset": {
+   "triangles": 1686,
+   "pieces": 3,
+   "mb": 0.1
+  },
+  "far": {
+   "triangles": 442,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "hit": {
+   "triangles": 1686,
+   "pieces": 3,
+   "mb": 0.1
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.9,
+  "most": 8.2,
+  "worst": 26.4,
+  "false_most": 8.5
+ },
+ "matter": [
+  "roof/slate",
+  "stone/slates",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,50 @@
+{
+ "id": "ww2-rifle-garand",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "garand"
+ },
+ "size": [
+  0.04,
+  0.18,
+  1.11
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 164,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 84,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 76,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 84,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 4.6,
+  "worst": 6.0,
+  "false_most": 7.0
+ },
+ "matter": [
+  "iron/forged",
+  "timber/walnut"
+ ],
+ "lit": [],
+ "smoke": []
+}

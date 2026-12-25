@@ -1,0 +1,51 @@
+{
+ "id": "ww2-pack",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "pack"
+ },
+ "size": [
+  0.32,
+  0.43,
+  0.22
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 240,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 60,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 60,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 60,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.5,
+  "most": 14.4,
+  "worst": 20.8,
+  "false_most": 16.2
+ },
+ "matter": [
+  "cloth/sack",
+  "cloth/tilt",
+  "cloth/wool"
+ ],
+ "lit": [],
+ "smoke": []
+}

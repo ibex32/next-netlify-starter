@@ -1,0 +1,52 @@
+{
+ "id": "ww2-sign-bastogne",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "enamel",
+  "cell": 0
+ },
+ "size": [
+  0.9,
+  2.65,
+  0.1
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 58,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 26,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 26,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 26,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.6,
+  "most": 4.4,
+  "worst": 9.4,
+  "false_most": 8.1
+ },
+ "matter": [
+  "iron/steel",
+  "paint/signs",
+  "timber/weathered"
+ ],
+ "lit": [],
+ "smoke": []
+}

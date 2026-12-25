@@ -1,0 +1,25 @@
+{
+ "id": "asset/ww2-cards",
+ "level": "asset",
+ "name": "Playing cards",
+ "aka": [],
+ "says": "playing cards dealt out and a pack",
+ "tags": [
+  "1944",
+  "ww2",
+  "paper"
+ ],
+ "files": "things/ww2-cards/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/sail"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "cards"
+ }
+}

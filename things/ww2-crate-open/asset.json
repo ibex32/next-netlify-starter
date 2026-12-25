@@ -1,0 +1,51 @@
+{
+ "id": "ww2-crate-open",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 3,
+ "options": {
+  "what": "crate",
+  "open": 1
+ },
+ "size": [
+  0.62,
+  0.2,
+  0.55
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 404,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 228,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 228,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 228,
+   "pieces": 2,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 6.8,
+  "worst": 7.0,
+  "false_most": 7.0
+ },
+ "matter": [
+  "cloth/sack",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

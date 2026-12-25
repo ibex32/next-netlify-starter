@@ -1,0 +1,52 @@
+{
+ "id": "ww2-board-achtung",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 3,
+ "options": {
+  "what": "board",
+  "c": 0,
+  "r": 2
+ },
+ "size": [
+  0.92,
+  1.6,
+  0.09
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 102,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 62,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 62,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 62,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.5,
+  "most": 3.4,
+  "worst": 6.0,
+  "false_most": 3.4
+ },
+ "matter": [
+  "paint/signs",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

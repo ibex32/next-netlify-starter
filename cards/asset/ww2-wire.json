@@ -1,0 +1,27 @@
+{
+ "id": "asset/ww2-wire",
+ "level": "asset",
+ "name": "Barbed wire coil",
+ "aka": [],
+ "says": "stretched coil of barbed wire on two stakes",
+ "tags": [
+  "1944",
+  "ww2",
+  "army",
+  "fence"
+ ],
+ "files": "things/ww2-wire/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/rust",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 2,
+ "options": {
+  "what": "wire"
+ }
+}

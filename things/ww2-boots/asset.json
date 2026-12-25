@@ -1,0 +1,50 @@
+{
+ "id": "ww2-boots",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "boots"
+ },
+ "size": [
+  0.29,
+  0.26,
+  0.34
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 632,
+   "pieces": 2,
+   "mb": 0.04
+  },
+  "headset": {
+   "triangles": 560,
+   "pieces": 2,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 560,
+   "pieces": 2,
+   "mb": 0.04
+  },
+  "hit": {
+   "triangles": 560,
+   "pieces": 2,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.6,
+  "worst": 2.8,
+  "false_most": 0.6
+ },
+ "matter": [
+  "glass/dark",
+  "timber/walnut"
+ ],
+ "lit": [],
+ "smoke": []
+}

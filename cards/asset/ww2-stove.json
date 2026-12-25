@@ -1,0 +1,27 @@
+{
+ "id": "asset/ww2-stove",
+ "level": "asset",
+ "name": "Tin stove",
+ "aka": [],
+ "says": "small stove made from a can, with a mug on it",
+ "tags": [
+  "1944",
+  "ww2",
+  "army",
+  "fire"
+ ],
+ "files": "things/ww2-stove/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/rust",
+  "matter/iron/steel"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 1,
+ "options": {
+  "what": "stove"
+ }
+}

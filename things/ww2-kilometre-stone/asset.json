@@ -1,0 +1,49 @@
+{
+ "id": "ww2-kilometre-stone",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "ardennes",
+ "seed": 1,
+ "options": {
+  "what": "kmstone"
+ },
+ "size": [
+  0.42,
+  1.05,
+  0.23
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 376,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 376,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 376,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 376,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.0,
+  "worst": 2.7,
+  "false_most": 0.0
+ },
+ "matter": [
+  "stone/hewn"
+ ],
+ "lit": [],
+ "smoke": []
+}

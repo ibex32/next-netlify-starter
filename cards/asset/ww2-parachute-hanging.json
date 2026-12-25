@@ -1,0 +1,27 @@
+{
+ "id": "asset/ww2-parachute-hanging",
+ "level": "asset",
+ "name": "Hanging parachute",
+ "aka": [],
+ "says": "parachute caught in a tree, hangs below its origin",
+ "tags": [
+  "1944",
+  "ww2",
+  "army"
+ ],
+ "files": "things/ww2-parachute-hanging/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/sack",
+  "matter/cloth/sail"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 3,
+ "options": {
+  "what": "chute",
+  "lie": 0
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "ww2-rifle-marker",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "marker"
+ },
+ "size": [
+  0.52,
+  1.28,
+  0.52
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 616,
+   "pieces": 6,
+   "mb": 0.04
+  },
+  "headset": {
+   "triangles": 528,
+   "pieces": 6,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 292,
+   "pieces": 5,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 520,
+   "pieces": 6,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 2.8,
+  "worst": 6.5,
+  "false_most": 4.9
+ },
+ "matter": [
+  "cloth/sack",
+  "glass/dark",
+  "iron/forged",
+  "iron/olive",
+  "mud/churned",
+  "timber/walnut"
+ ],
+ "lit": [],
+ "smoke": []
+}

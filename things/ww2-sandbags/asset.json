@@ -1,0 +1,49 @@
+{
+ "id": "ww2-sandbags",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 2,
+ "options": {
+  "what": "sandbags"
+ },
+ "size": [
+  1.45,
+  0.3,
+  0.34
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 700,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 700,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 700,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 700,
+   "pieces": 1,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.2,
+  "most": 1.2,
+  "worst": 4.0,
+  "false_most": 1.2
+ },
+ "matter": [
+  "cloth/sack"
+ ],
+ "lit": [],
+ "smoke": []
+}

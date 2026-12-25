@@ -1,0 +1,29 @@
+{
+ "id": "asset/ww2-sign-houffalize",
+ "level": "asset",
+ "name": "Enamel road sign",
+ "aka": [],
+ "says": "blue Belgian road sign, Houffalize",
+ "tags": [
+  "1944",
+  "ww2",
+  "road",
+  "sign"
+ ],
+ "files": "things/ww2-sign-houffalize/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/steel",
+  "matter/paint/signs",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/war44.py",
+ "seed": 2,
+ "options": {
+  "what": "enamel",
+  "cell": 1
+ }
+}

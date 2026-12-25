@@ -1,0 +1,49 @@
+{
+ "id": "ww2-cards",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "cards"
+ },
+ "size": [
+  0.29,
+  0.02,
+  0.39
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 132,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 84,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 84,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 84,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.0,
+  "most": 3.4,
+  "worst": 6.7,
+  "false_most": 3.8
+ },
+ "matter": [
+  "cloth/sail"
+ ],
+ "lit": [],
+ "smoke": []
+}

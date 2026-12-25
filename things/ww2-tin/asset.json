@@ -1,0 +1,49 @@
+{
+ "id": "ww2-tin",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "tin"
+ },
+ "size": [
+  0.09,
+  0.21,
+  0.27
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 80,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 36,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "far": {
+   "triangles": 36,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 36,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.9,
+  "most": 8.8,
+  "worst": 12.4,
+  "false_most": 11.9
+ },
+ "matter": [
+  "iron/olive"
+ ],
+ "lit": [],
+ "smoke": []
+}

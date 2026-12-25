@@ -1,0 +1,50 @@
+{
+ "id": "ww2-wicker",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "war44",
+ "seed": 1,
+ "options": {
+  "what": "wicker"
+ },
+ "size": [
+  0.53,
+  0.17,
+  0.74
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 288,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 288,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 144,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 288,
+   "pieces": 2,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.0,
+  "worst": 0.0,
+  "false_most": 0.0
+ },
+ "matter": [
+  "roof/thatch",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

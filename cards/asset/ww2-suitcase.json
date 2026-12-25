@@ -1,0 +1,27 @@
+{
+ "id": "asset/ww2-suitcase",
+ "level": "asset",
+ "name": "Open suitcase",
+ "aka": [],
+ "says": "suitcase spilled open with clothes",
+ "tags": [
+  "1944",
+  "ww2",
+  "refugee"
+ ],
+ "files": "things/ww2-suitcase/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/sail",
+  "matter/cloth/waxed",
+  "matter/cloth/wool"
+ ],
+ "recipe": "forge/assets/ardennes.py",
+ "seed": 1,
+ "options": {
+  "what": "case"
+ }
+}

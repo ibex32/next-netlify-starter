@@ -129,6 +129,14 @@
      ],
      "from": "made",
      "relief": 0.01
+    },
+    "shutter": {
+     "name": "Green paint",
+     "size": [
+      2.0,
+      2.0
+     ],
+     "from": "made"
     }
    }
   },
@@ -272,6 +280,22 @@
       0.6
      ],
      "from": "Stand To"
+    },
+    "olive": {
+     "name": "Olive paint",
+     "size": [
+      0.9,
+      0.9
+     ],
+     "from": "made"
+    },
+    "rust": {
+     "name": "Heavy rust",
+     "size": [
+      0.6,
+      0.6
+     ],
+     "from": "made"
     }
    }
   },
@@ -793,6 +817,20 @@
      ],
      "from": "made",
      "relief": 0.012
+    }
+   }
+  },
+  "paint": {
+   "name": "Paint",
+   "sounds": "timber",
+   "looks": {
+    "signs": {
+     "name": "Painted signs, 1944",
+     "size": [
+      1,
+      1
+     ],
+     "from": "Stand To"
     }
    }
   }
