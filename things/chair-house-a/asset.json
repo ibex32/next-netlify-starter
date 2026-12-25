@@ -1,0 +1,65 @@
+{
+ "id": "chair-house-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 355,
+ "options": {
+  "what": "chair",
+  "wood": "timber/worn",
+  "wonk": 0.75,
+  "W": 0.493,
+  "H": 0.965,
+  "kind": "ladder"
+ },
+ "size": [
+  0.53,
+  0.97,
+  0.54
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 542,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 270,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 270,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 270,
+   "pieces": 2,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 1.3,
+  "worst": 3.0,
+  "false_most": 2.0
+ },
+ "matter": [
+  "straw/loose",
+  "timber/worn"
+ ],
+ "tops": [
+  [
+   -0.186,
+   0.186,
+   -0.15,
+   0.17,
+   0.43,
+   "seat"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

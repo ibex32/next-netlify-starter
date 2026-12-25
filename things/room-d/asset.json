@@ -1,0 +1,165 @@
+{
+ "id": "room-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "room",
+ "seed": 475,
+ "options": {
+  "kind": "workshop",
+  "W": 4.87,
+  "D": 5.78,
+  "H": 2.58,
+  "floor": "earth",
+  "wall1": "ochre",
+  "low": "boards",
+  "wood": "timber/worn",
+  "frame": "tall",
+  "joist": 0.82,
+  "hearth": "left",
+  "hw": 1.47,
+  "hh": 1.05,
+  "hood": "hood",
+  "win": 2.0,
+  "sag": 0.04,
+  "lit": 1.0
+ },
+ "size": [
+  5.08,
+  2.69,
+  6.02
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 11112,
+   "pieces": 12,
+   "mb": 0.52
+  },
+  "headset": {
+   "triangles": 3084,
+   "pieces": 12,
+   "mb": 0.2
+  },
+  "far": {
+   "triangles": 944,
+   "pieces": 11,
+   "mb": 0.07
+  },
+  "hit": {
+   "triangles": 1168,
+   "pieces": 11,
+   "mb": 0.08
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.8,
+  "most": 13.6,
+  "worst": 279.9,
+  "false_most": 13.2
+ },
+ "matter": [
+  "glass/dark",
+  "ground/ash",
+  "iron/forged",
+  "mud/trench",
+  "plaster/ochre",
+  "stone/flags",
+  "stone/slates",
+  "stone/sooted",
+  "timber/brown",
+  "timber/charred",
+  "timber/weathered",
+  "timber/worn"
+ ],
+ "tops": [
+  [
+   -2.015,
+   -1.875,
+   -0.464,
+   1.486,
+   1.312,
+   "mantel"
+  ]
+ ],
+ "flames": [
+  [
+   -2.195,
+   0.16,
+   0.511,
+   0.34
+  ]
+ ],
+ "room": {
+  "W": 4.87,
+  "D": 5.78,
+  "H": 2.58,
+  "kind": "workshop",
+  "floor": "earth",
+  "beams": [
+   2.48,
+   1.65,
+   0.83,
+   -0.0,
+   -0.83,
+   -1.65,
+   -2.48
+  ],
+  "beamY": 2.45,
+  "big": true,
+  "door": {
+   "p": [
+    1.301,
+    0.0,
+    2.89
+   ],
+   "w": 0.95,
+   "wall": "front"
+  },
+  "windows": [
+   {
+    "wall": "right",
+    "p": [
+     2.435,
+     0.92,
+     -0.25
+    ],
+    "w": 0.6508533505539922
+   },
+   {
+    "wall": "back",
+    "p": [
+     -0.559,
+     0.92,
+     -2.89
+    ],
+    "w": 0.6711236654153176
+   }
+  ],
+  "hearth": {
+   "wall": "left",
+   "p": [
+    -2.435,
+    0.0,
+    0.511
+   ],
+   "w": 1.95,
+   "deep": 0.9,
+   "fire": [
+    -2.195,
+    0.16,
+    0.511
+   ],
+   "mantel": 1.312,
+   "inside": 1.05
+  }
+ },
+ "lit": [],
+ "smoke": [],
+ "hooks": [
+  [
+   -2.16,
+   1.21,
+   0.51
+  ]
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "bench-plank-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 366,
+ "options": {
+  "what": "bench",
+  "wood": "timber/weathered",
+  "wonk": 0.88,
+  "W": 0.97,
+  "D": 0.336,
+  "H": 0.462,
+  "kind": "legs"
+ },
+ "size": [
+  0.99,
+  0.47,
+  0.37
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 168,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 72,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 60,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 60,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.5,
+  "most": 8.4,
+  "worst": 22.5,
+  "false_most": 2.4
+ },
+ "matter": [
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "tops": [
+  [
+   -0.435,
+   0.435,
+   -0.128,
+   0.128,
+   0.462,
+   "seat"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

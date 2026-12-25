@@ -1,0 +1,34 @@
+{
+ "id": "asset/sack-c",
+ "level": "asset",
+ "name": "Sack C",
+ "aka": [
+  "bag",
+  "grain"
+ ],
+ "says": "hessian sack of grain, slumped, some open",
+ "tags": [
+  "house",
+  "inside",
+  "store"
+ ],
+ "files": "things/sack-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/hessian",
+  "matter/rope/hemp"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 451,
+ "options": {
+  "what": "sack",
+  "wood": "timber/brown",
+  "wonk": 0.258,
+  "size": 0.33,
+  "slump": 0.161,
+  "open": 0.0
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "asset/crock",
+ "level": "asset",
+ "name": "Lidded crock",
+ "aka": [
+  "pot"
+ ],
+ "says": "glazed stoneware crock with lid",
+ "tags": [
+  "house",
+  "inside",
+  "kitchen",
+  "small"
+ ],
+ "files": "things/crock/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/ceramic_pot"
+}

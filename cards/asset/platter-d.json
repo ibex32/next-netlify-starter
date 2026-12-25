@@ -1,0 +1,34 @@
+{
+ "id": "asset/platter-d",
+ "level": "asset",
+ "name": "Platter D",
+ "aka": [
+  "plate",
+  "dish"
+ ],
+ "says": "clay or turned wooden plate or shallow bowl",
+ "tags": [
+  "house",
+  "inside",
+  "kitchen",
+  "small"
+ ],
+ "files": "things/platter-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/clay/earthen"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 438,
+ "options": {
+  "what": "platter",
+  "wood": "timber/weathered",
+  "wonk": 0.971,
+  "size": 0.164,
+  "deep": 0.069,
+  "glaze": "clay/earthen"
+ }
+}

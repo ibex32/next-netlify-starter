@@ -1,0 +1,69 @@
+{
+ "id": "cupboard-plain-d",
+ "kind": "structure",
+ "state": "needs a look",
+ "faults": [
+  "hit shape strays",
+  "hit shape has extra bulk"
+ ],
+ "recipe": "furniture",
+ "seed": 393,
+ "options": {
+  "what": "cupboard",
+  "wood": "timber/brown",
+  "wonk": 0.272,
+  "W": 1.16,
+  "H": 0.837,
+  "D": 0.479,
+  "ajar": 1.0
+ },
+ "size": [
+  1.23,
+  0.84,
+  0.98
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 468,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 228,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 144,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 144,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.1,
+  "most": 88.8,
+  "worst": 180.8,
+  "false_most": 85.0
+ },
+ "matter": [
+  "iron/forged",
+  "timber/brown"
+ ],
+ "tops": [
+  [
+   -0.54,
+   0.54,
+   0.04,
+   0.439,
+   0.837,
+   "high"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

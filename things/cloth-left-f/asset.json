@@ -1,0 +1,55 @@
+{
+ "id": "cloth-left-f",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 478,
+ "options": {
+  "what": "cloth",
+  "wood": "timber/walnut",
+  "wonk": 0.929,
+  "W": 0.449,
+  "D": 0.208,
+  "dye": "cloth/wool",
+  "kind": "crumple"
+ },
+ "size": [
+  0.37,
+  0.08,
+  0.21
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 576,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "far": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.4,
+  "most": 12.2,
+  "worst": 29.8,
+  "false_most": 9.0
+ },
+ "matter": [
+  "cloth/wool"
+ ],
+ "lit": [],
+ "smoke": []
+}

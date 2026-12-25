@@ -1,0 +1,53 @@
+{
+ "id": "asset/room-e",
+ "level": "asset",
+ "name": "Room E",
+ "aka": [
+  "interior",
+  "chamber"
+ ],
+ "says": "inside of a house: timbered walls, beams, hearth, window and door",
+ "tags": [
+  "house",
+  "inside",
+  "building"
+ ],
+ "files": "things/room-e/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/ground/ash",
+  "matter/iron/forged",
+  "matter/plaster/soot",
+  "matter/stone/flags",
+  "matter/stone/slates",
+  "matter/stone/sooted",
+  "matter/timber/brown",
+  "matter/timber/charred",
+  "matter/timber/weathered",
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/room.py",
+ "seed": 482,
+ "options": {
+  "kind": "chamber",
+  "W": 3.94,
+  "D": 3.8,
+  "H": 2.11,
+  "floor": "flags",
+  "wall1": "soot",
+  "low": "stone",
+  "wood": "timber/worn",
+  "frame": "few",
+  "joist": 0.85,
+  "hearth": "left",
+  "hw": 1.27,
+  "hh": 1.25,
+  "hood": "breast",
+  "win": 1.0,
+  "sag": 0.04,
+  "lit": 1.0
+ }
+}

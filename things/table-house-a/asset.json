@@ -1,0 +1,65 @@
+{
+ "id": "table-house-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 348,
+ "options": {
+  "what": "table",
+  "wood": "timber/worn",
+  "wonk": 0.708,
+  "kind": "plank",
+  "W": 1.923,
+  "D": 0.822,
+  "H": 0.685
+ },
+ "size": [
+  1.94,
+  0.69,
+  0.82
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 336,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 144,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 108,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 108,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.2,
+  "most": 10.1,
+  "worst": 22.4,
+  "false_most": 2.0
+ },
+ "matter": [
+  "timber/worn"
+ ],
+ "tops": [
+  [
+   -0.922,
+   0.922,
+   -0.371,
+   0.371,
+   0.685,
+   "table"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

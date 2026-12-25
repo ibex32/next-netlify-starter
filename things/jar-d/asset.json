@@ -1,0 +1,56 @@
+{
+ "id": "jar-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 424,
+ "options": {
+  "what": "jar",
+  "wood": "timber/brown",
+  "wonk": 0.282,
+  "H": 0.142,
+  "fat": 0.996,
+  "glaze": "clay/glazed",
+  "lid": 0.0
+ },
+ "size": [
+  0.14,
+  0.14,
+  0.14
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1168,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 328,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 182,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 182,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.2,
+  "most": 7.0,
+  "worst": 8.7,
+  "false_most": 6.9
+ },
+ "matter": [
+  "clay/glazed",
+  "timber/charred"
+ ],
+ "lit": [],
+ "smoke": []
+}

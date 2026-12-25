@@ -44,7 +44,7 @@ def alike(prefix):
     return sorted(out)
 def family(recipe,prefix,n,fixed,seed=None):
     from importlib import import_module; import forge_boot
-    M=import_module('forge.assets.'+recipe.replace('-','_')); q=json.load(open(Q)); have=[json.load(open(f))['options'] for f in glob.glob(f'{R}things/{prefix}-*/asset.json')]; have=[h for h in have if 'kind' in h]; used={os.path.basename(os.path.dirname(f)) for f in glob.glob(f'{R}things/*/asset.json')}|{j['id'] for j in q['variants'] if j['state']=='waiting'}; seed=seed or 100+len(used); L=spread(lambda r:M.life(r,**fixed),n,have,seed); names=(f'{prefix}-{c}' for c in 'abcdefghijklmnopqrstuvwxyz'); made=[]
+    M=import_module('forge.assets.'+recipe.replace('-','_')); q=json.load(open(Q)); have=[json.load(open(f)).get('options',{}) for f in glob.glob(f'{R}things/{prefix}-*/asset.json')]; have=[h for h in have if 'kind' in h]; used={os.path.basename(os.path.dirname(f)) for f in glob.glob(f'{R}things/*/asset.json')}|{j['id'] for j in q['variants'] if j['state']=='waiting'}; seed=seed or 100+len(used); L=spread(lambda r:M.life(r,**fixed),n,have,seed); names=(f'{prefix}-{c}' for c in 'abcdefghijklmnopqrstuvwxyz'); made=[]
     for k,l in enumerate(L):
         i=next(x for x in names if x not in used); q['variants'].append(dict(do='structure',recipe=recipe,id=i,seed=seed+k*7,options=l,state='waiting',made=[],note='')); made.append(i); print(i,l.get('kind',''),{k:l[k] for k in list(l)[2:9]})
     json.dump(q,open(Q,'w'),indent=1,ensure_ascii=False); return made

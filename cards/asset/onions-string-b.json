@@ -1,0 +1,33 @@
+{
+ "id": "asset/onions-string-b",
+ "level": "asset",
+ "name": "String of onions B",
+ "aka": [
+  "onion"
+ ],
+ "says": "onions plaited on straw",
+ "tags": [
+  "house",
+  "inside",
+  "hanging",
+  "food"
+ ],
+ "files": "things/onions-string-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/food/cheese",
+  "matter/food/crust",
+  "matter/straw/loose"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 448,
+ "options": {
+  "what": "onions",
+  "wood": "timber/walnut",
+  "wonk": 0.241,
+  "n": 7.0
+ }
+}

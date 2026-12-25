@@ -1,0 +1,55 @@
+{
+ "id": "cloth-left-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 450,
+ "options": {
+  "what": "cloth",
+  "wood": "timber/weathered",
+  "wonk": 0.43,
+  "W": 0.313,
+  "D": 0.207,
+  "dye": "cloth/madder",
+  "kind": "fold"
+ },
+ "size": [
+  0.3,
+  0.06,
+  0.21
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 372,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 372,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 372,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 372,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.1,
+  "most": 1.4,
+  "worst": 4.0,
+  "false_most": 1.4
+ },
+ "matter": [
+  "cloth/madder"
+ ],
+ "lit": [],
+ "smoke": []
+}

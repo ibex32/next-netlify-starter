@@ -1,0 +1,33 @@
+{
+ "id": "asset/shelf-wall-c",
+ "level": "asset",
+ "name": "Wall shelf C",
+ "aka": [
+  "shelf"
+ ],
+ "says": "one to three plank shelves on brackets, fixed to a wall",
+ "tags": [
+  "house",
+  "inside",
+  "furniture",
+  "wall"
+ ],
+ "files": "things/shelf-wall-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 379,
+ "options": {
+  "what": "shelf",
+  "wood": "timber/brown",
+  "wonk": 0.905,
+  "W": 1.665,
+  "n": 3.0,
+  "D": 0.16
+ }
+}

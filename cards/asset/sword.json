@@ -1,0 +1,19 @@
+{
+ "id": "asset/sword",
+ "level": "asset",
+ "name": "Sword",
+ "aka": [
+  "weapon"
+ ],
+ "says": "long straight sword",
+ "tags": [
+  "house",
+  "inside",
+  "weapon"
+ ],
+ "files": "things/sword/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/antique_estoc"
+}

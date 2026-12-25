@@ -1,0 +1,53 @@
+{
+ "id": "rushes-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 400,
+ "options": {
+  "what": "rushes",
+  "wood": "timber/weathered",
+  "wonk": 0.734,
+  "W": 0.801,
+  "n": 146.0
+ },
+ "size": [
+  0.96,
+  0.01,
+  0.73
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1168,
+   "pieces": 1,
+   "mb": 0.07
+  },
+  "headset": {
+   "triangles": 384,
+   "pieces": 1,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 2,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 2,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 4.7,
+  "most": 65.5,
+  "worst": 184.1,
+  "false_most": 17.3
+ },
+ "matter": [
+  "straw/loose"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,31 @@
+{
+ "id": "asset/book-a",
+ "level": "asset",
+ "name": "Books A",
+ "aka": [
+  "ledger"
+ ],
+ "says": "one to three old bound books, stacked askew",
+ "tags": [
+  "house",
+  "inside",
+  "small"
+ ],
+ "files": "things/book-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/linen",
+  "matter/timber/walnut"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 426,
+ "options": {
+  "what": "book",
+  "wood": "timber/weathered",
+  "wonk": 0.328,
+  "n": 1.0
+ }
+}

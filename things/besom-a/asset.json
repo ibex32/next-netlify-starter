@@ -1,0 +1,54 @@
+{
+ "id": "besom-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 431,
+ "options": {
+  "what": "besom",
+  "wood": "timber/worn",
+  "wonk": 0.871,
+  "H": 1.367
+ },
+ "size": [
+  0.17,
+  1.37,
+  0.17
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 508,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 204,
+   "pieces": 3,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 116,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 116,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 5.2,
+  "most": 37.1,
+  "worst": 71.7,
+  "false_most": 13.4
+ },
+ "matter": [
+  "rope/hemp",
+  "timber/brown",
+  "timber/worn"
+ ],
+ "lit": [],
+ "smoke": []
+}

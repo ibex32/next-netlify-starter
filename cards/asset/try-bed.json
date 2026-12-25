@@ -1,0 +1,24 @@
+{
+ "id": "asset/try-bed",
+ "level": "asset",
+ "name": "Try bed",
+ "aka": [],
+ "says": "",
+ "tags": [],
+ "files": "things/try-bed/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/linen",
+  "matter/cloth/madder",
+  "matter/straw/loose",
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 7,
+ "options": {
+  "what": "bed"
+ }
+}

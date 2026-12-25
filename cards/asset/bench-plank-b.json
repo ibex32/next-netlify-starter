@@ -1,0 +1,34 @@
+{
+ "id": "asset/bench-plank-b",
+ "level": "asset",
+ "name": "Plank bench B",
+ "aka": [
+  "form",
+  "seat"
+ ],
+ "says": "rough plank bench",
+ "tags": [
+  "house",
+  "inside",
+  "furniture"
+ ],
+ "files": "things/bench-plank-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 359,
+ "options": {
+  "what": "bench",
+  "wood": "timber/worn",
+  "wonk": 0.898,
+  "W": 0.964,
+  "D": 0.247,
+  "H": 0.402,
+  "kind": "legs"
+ }
+}

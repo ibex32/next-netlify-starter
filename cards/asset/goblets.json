@@ -1,0 +1,20 @@
+{
+ "id": "asset/goblets",
+ "level": "asset",
+ "name": "Goblets",
+ "aka": [
+  "cup"
+ ],
+ "says": "three brass goblets",
+ "tags": [
+  "house",
+  "inside",
+  "rich",
+  "small"
+ ],
+ "files": "things/goblets/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/brass_goblets"
+}

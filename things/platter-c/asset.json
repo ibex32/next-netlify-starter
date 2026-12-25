@@ -1,0 +1,64 @@
+{
+ "id": "platter-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 431,
+ "options": {
+  "what": "platter",
+  "wood": "timber/worn",
+  "wonk": 0.225,
+  "size": 0.134,
+  "deep": 0.015,
+  "glaze": "timber/worn"
+ },
+ "size": [
+  0.27,
+  0.03,
+  0.27
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 672,
+   "pieces": 1,
+   "mb": 0.04
+  },
+  "headset": {
+   "triangles": 224,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.5,
+  "most": 7.6,
+  "worst": 13.4,
+  "false_most": 5.8
+ },
+ "matter": [
+  "timber/worn"
+ ],
+ "tops": [
+  [
+   -0.067,
+   0.067,
+   -0.067,
+   0.067,
+   0.01,
+   "plate"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

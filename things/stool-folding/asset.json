@@ -1,0 +1,50 @@
+{
+ "id": "stool-folding",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.53,
+  0.44,
+  0.55
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 3000,
+   "pieces": 1,
+   "mb": 0.09
+  },
+  "headset": {
+   "triangles": 600,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 750,
+   "pieces": 1,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.6,
+  "most": 2.0,
+  "worst": 5.3,
+  "false_most": 2.1
+ },
+ "source": "polyhaven/folding_wooden_stool"
+}

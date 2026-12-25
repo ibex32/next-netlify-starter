@@ -1,0 +1,50 @@
+{
+ "id": "settle-carved",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.58,
+  1.03,
+  0.6
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 8999,
+   "pieces": 1,
+   "mb": 0.24
+  },
+  "headset": {
+   "triangles": 1800,
+   "pieces": 1,
+   "mb": 0.08
+  },
+  "far": {
+   "triangles": 180,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 2249,
+   "pieces": 1,
+   "mb": 0.09
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.8,
+  "worst": 5.7,
+  "false_most": 0.7
+ },
+ "source": "polyhaven/gallinera_chair"
+}

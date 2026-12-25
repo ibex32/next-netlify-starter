@@ -1,0 +1,19 @@
+{
+ "id": "matter/cloth/madder",
+ "level": "matter",
+ "name": "Madder wool",
+ "says": "wool dyed dull red",
+ "aka": [],
+ "tags": [
+  "blanket",
+  "cloak"
+ ],
+ "size": [
+  0.8,
+  0.8
+ ],
+ "source": "matter/cloth/wool",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

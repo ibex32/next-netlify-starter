@@ -1,0 +1,54 @@
+{
+ "id": "hams-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 449,
+ "options": {
+  "what": "hams",
+  "wood": "timber/walnut",
+  "wonk": 0.335,
+  "n": 3.0
+ },
+ "size": [
+  0.69,
+  0.5,
+  0.15
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1044,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 324,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 324,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 324,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.8,
+  "most": 7.2,
+  "worst": 11.9,
+  "false_most": 7.0
+ },
+ "matter": [
+  "clay/earthen",
+  "food/crust",
+  "rope/hemp"
+ ],
+ "lit": [],
+ "smoke": []
+}

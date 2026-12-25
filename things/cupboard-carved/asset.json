@@ -1,0 +1,50 @@
+{
+ "id": "cupboard-carved",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  1.72,
+  2.36,
+  1.12
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 8998,
+   "pieces": 1,
+   "mb": 0.3
+  },
+  "headset": {
+   "triangles": 1797,
+   "pieces": 1,
+   "mb": 0.08
+  },
+  "far": {
+   "triangles": 173,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 2249,
+   "pieces": 1,
+   "mb": 0.09
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 1.5,
+  "worst": 26.1,
+  "false_most": 0.1
+ },
+ "source": "polyhaven/GothicCabinet_01"
+}

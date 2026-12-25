@@ -1,0 +1,20 @@
+{
+ "id": "asset/onion",
+ "level": "asset",
+ "name": "Onion",
+ "aka": [
+  "vegetable"
+ ],
+ "says": "brown onion",
+ "tags": [
+  "house",
+  "inside",
+  "food",
+  "small"
+ ],
+ "files": "things/onion/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/yellow_onion"
+}

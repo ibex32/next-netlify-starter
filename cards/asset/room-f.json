@@ -1,0 +1,52 @@
+{
+ "id": "asset/room-f",
+ "level": "asset",
+ "name": "Room F",
+ "aka": [
+  "interior",
+  "chamber"
+ ],
+ "says": "inside of a house: timbered walls, beams, hearth, window and door",
+ "tags": [
+  "house",
+  "inside",
+  "building"
+ ],
+ "files": "things/room-f/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/ground/ash",
+  "matter/iron/forged",
+  "matter/plaster/soot",
+  "matter/stone/flags",
+  "matter/stone/hewn",
+  "matter/stone/sooted",
+  "matter/timber/brown",
+  "matter/timber/charred",
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/room.py",
+ "seed": 489,
+ "options": {
+  "kind": "hall",
+  "W": 5.52,
+  "D": 6.03,
+  "H": 2.77,
+  "floor": "boards",
+  "wall1": "soot",
+  "low": "none",
+  "wood": "timber/brown",
+  "frame": "tall",
+  "joist": 0.55,
+  "hearth": "right",
+  "hw": 1.87,
+  "hh": 1.11,
+  "hood": "hood",
+  "win": 2.0,
+  "sag": 0.06,
+  "lit": 1.0
+ }
+}

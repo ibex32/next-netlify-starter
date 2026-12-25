@@ -1,0 +1,54 @@
+{
+ "id": "firewood-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 402,
+ "options": {
+  "what": "firewood",
+  "wood": "timber/weathered",
+  "wonk": 0.207,
+  "W": 0.457,
+  "H": 0.251
+ },
+ "size": [
+  0.5,
+  0.29,
+  0.43
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 448,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 240,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 240,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 240,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 8.5,
+  "most": 26.3,
+  "worst": 49.9,
+  "false_most": 33.5
+ },
+ "matter": [
+  "bark/oak",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

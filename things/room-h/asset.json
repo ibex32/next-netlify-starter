@@ -1,0 +1,162 @@
+{
+ "id": "room-h",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "room",
+ "seed": 503,
+ "options": {
+  "kind": "chamber",
+  "W": 3.74,
+  "D": 4.2,
+  "H": 2.12,
+  "floor": "flags",
+  "wall1": "limewash",
+  "low": "none",
+  "wood": "timber/brown",
+  "frame": "tall",
+  "joist": 0.56,
+  "hearth": "back",
+  "hw": 1.91,
+  "hh": 1.07,
+  "hood": "hood",
+  "win": 2.0,
+  "sag": 0.05,
+  "lit": 1.0
+ },
+ "size": [
+  3.95,
+  2.24,
+  4.43
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 6574,
+   "pieces": 9,
+   "mb": 0.26
+  },
+  "headset": {
+   "triangles": 1520,
+   "pieces": 9,
+   "mb": 0.09
+  },
+  "far": {
+   "triangles": 716,
+   "pieces": 8,
+   "mb": 0.05
+  },
+  "hit": {
+   "triangles": 1000,
+   "pieces": 8,
+   "mb": 0.07
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.0,
+  "most": 13.6,
+  "worst": 272.7,
+  "false_most": 12.6
+ },
+ "matter": [
+  "glass/dark",
+  "ground/ash",
+  "iron/forged",
+  "plaster/limewash",
+  "stone/flags",
+  "stone/slates",
+  "stone/sooted",
+  "timber/brown",
+  "timber/charred"
+ ],
+ "tops": [
+  [
+   -1.295,
+   1.095,
+   -1.68,
+   -1.54,
+   1.332,
+   "mantel"
+  ]
+ ],
+ "flames": [
+  [
+   -0.1,
+   0.16,
+   -1.86,
+   0.34
+  ]
+ ],
+ "room": {
+  "W": 3.74,
+  "D": 4.2,
+  "H": 2.12,
+  "kind": "chamber",
+  "floor": "flags",
+  "beams": [
+   1.8,
+   1.2,
+   0.6,
+   -0.0,
+   -0.6,
+   -1.2,
+   -1.8
+  ],
+  "beamY": 1.99,
+  "big": false,
+  "door": {
+   "p": [
+    -0.341,
+    0.0,
+    2.1
+   ],
+   "w": 0.95,
+   "wall": "front"
+  },
+  "windows": [
+   {
+    "wall": "left",
+    "p": [
+     -1.87,
+     0.92,
+     -0.27
+    ],
+    "w": 0.7815746727183887
+   },
+   {
+    "wall": "right",
+    "p": [
+     1.87,
+     0.92,
+     0.415
+    ],
+    "w": 0.9207441033216087
+   }
+  ],
+  "hearth": {
+   "wall": "back",
+   "p": [
+    -0.1,
+    0.0,
+    -2.1
+   ],
+   "w": 2.39,
+   "deep": 0.9,
+   "fire": [
+    -0.1,
+    0.16,
+    -1.86
+   ],
+   "mantel": 1.332,
+   "inside": 1.07
+  }
+ },
+ "lit": [],
+ "smoke": [],
+ "hooks": [
+  [
+   -0.1,
+   1.23,
+   -1.83
+  ]
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "asset/room-c",
+ "level": "asset",
+ "name": "Room C",
+ "aka": [
+  "interior",
+  "chamber"
+ ],
+ "says": "inside of a house: timbered walls, beams, hearth, window and door",
+ "tags": [
+  "house",
+  "inside",
+  "building"
+ ],
+ "files": "things/room-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/ground/ash",
+  "matter/iron/forged",
+  "matter/plaster/ochre",
+  "matter/stone/flags",
+  "matter/stone/slates",
+  "matter/stone/sooted",
+  "matter/timber/brown",
+  "matter/timber/charred"
+ ],
+ "recipe": "forge/assets/room.py",
+ "seed": 468,
+ "options": {
+  "kind": "cottage",
+  "W": 4.69,
+  "D": 4.62,
+  "H": 2.07,
+  "floor": "flags",
+  "wall1": "ochre",
+  "low": "none",
+  "wood": "timber/brown",
+  "frame": "square",
+  "joist": 0.54,
+  "hearth": "right",
+  "hw": 2.03,
+  "hh": 1.12,
+  "hood": "breast",
+  "win": 1.0,
+  "sag": 0.02,
+  "lit": 1.0
+ }
+}

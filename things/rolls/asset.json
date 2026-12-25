@@ -1,0 +1,50 @@
+{
+ "id": "rolls",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "cloth",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.4,
+  0.06,
+  0.11
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2497,
+   "pieces": 1,
+   "mb": 0.05
+  },
+  "headset": {
+   "triangles": 498,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 57,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 624,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.3,
+  "most": 1.0,
+  "worst": 2.0,
+  "false_most": 1.0
+ },
+ "source": "polyhaven/hamburger_buns"
+}

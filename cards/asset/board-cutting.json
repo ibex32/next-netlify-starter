@@ -1,0 +1,20 @@
+{
+ "id": "asset/board-cutting",
+ "level": "asset",
+ "name": "Cutting board",
+ "aka": [
+  "chopping board"
+ ],
+ "says": "thick wooden cutting board",
+ "tags": [
+  "house",
+  "inside",
+  "kitchen",
+  "small"
+ ],
+ "files": "things/board-cutting/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wooden_cutting_board"
+}

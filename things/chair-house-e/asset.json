@@ -1,0 +1,65 @@
+{
+ "id": "chair-house-e",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 383,
+ "options": {
+  "what": "chair",
+  "wood": "timber/weathered",
+  "wonk": 0.221,
+  "W": 0.504,
+  "H": 0.913,
+  "kind": "arm"
+ },
+ "size": [
+  0.54,
+  0.92,
+  0.54
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 598,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 294,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 294,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 294,
+   "pieces": 2,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 1.4,
+  "worst": 3.2,
+  "false_most": 2.0
+ },
+ "matter": [
+  "straw/loose",
+  "timber/weathered"
+ ],
+ "tops": [
+  [
+   -0.192,
+   0.192,
+   -0.15,
+   0.17,
+   0.43,
+   "seat"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

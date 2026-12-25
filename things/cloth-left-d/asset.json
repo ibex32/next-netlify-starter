@@ -1,0 +1,55 @@
+{
+ "id": "cloth-left-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 464,
+ "options": {
+  "what": "cloth",
+  "wood": "timber/brown",
+  "wonk": 0.654,
+  "W": 0.304,
+  "D": 0.447,
+  "dye": "cloth/hessian",
+  "kind": "drape"
+ },
+ "size": [
+  0.32,
+  0.43,
+  0.22
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 420,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 90,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "far": {
+   "triangles": 90,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 90,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.2,
+  "most": 12.3,
+  "worst": 22.6,
+  "false_most": 27.6
+ },
+ "matter": [
+  "cloth/hessian"
+ ],
+ "lit": [],
+ "smoke": []
+}

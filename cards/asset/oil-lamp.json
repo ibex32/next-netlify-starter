@@ -1,0 +1,21 @@
+{
+ "id": "asset/oil-lamp",
+ "level": "asset",
+ "name": "Oil lamp",
+ "aka": [
+  "light"
+ ],
+ "says": "standing brass oil lamp",
+ "tags": [
+  "house",
+  "inside",
+  "light",
+  "rich",
+  "small"
+ ],
+ "files": "things/oil-lamp/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/brass_diya_lantern"
+}

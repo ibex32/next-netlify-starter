@@ -1,0 +1,50 @@
+{
+ "id": "basket-tall",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "rope",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.35,
+  0.2,
+  0.25
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 8998,
+   "pieces": 1,
+   "mb": 0.19
+  },
+  "headset": {
+   "triangles": 1799,
+   "pieces": 1,
+   "mb": 0.05
+  },
+  "far": {
+   "triangles": 179,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 2249,
+   "pieces": 1,
+   "mb": 0.06
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.2,
+  "most": 0.8,
+  "worst": 2.2,
+  "false_most": 0.8
+ },
+ "source": "polyhaven/wicker_basket_02"
+}

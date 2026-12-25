@@ -1,0 +1,50 @@
+{
+ "id": "knife",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "iron",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.03,
+  0.22,
+  0.02
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1998,
+   "pieces": 1,
+   "mb": 0.06
+  },
+  "headset": {
+   "triangles": 399,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 59,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 499,
+   "pieces": 1,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.3,
+  "worst": 0.9,
+  "false_most": 0.3
+ },
+ "source": "polyhaven/fish_knife"
+}

@@ -1,0 +1,20 @@
+{
+ "id": "asset/hammer",
+ "level": "asset",
+ "name": "Hammer",
+ "aka": [
+  "tool"
+ ],
+ "says": "cross-pein hammer",
+ "tags": [
+  "house",
+  "inside",
+  "tool",
+  "small"
+ ],
+ "files": "things/hammer/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/cross_pein_hammer"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "asset/basket-tall",
+ "level": "asset",
+ "name": "Tall basket",
+ "aka": [
+  "hamper"
+ ],
+ "says": "tall lidded wicker basket",
+ "tags": [
+  "house",
+  "inside",
+  "store"
+ ],
+ "files": "things/basket-tall/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wicker_basket_02"
+}

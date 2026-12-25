@@ -1,0 +1,19 @@
+{
+ "id": "matter/clay/glazed",
+ "level": "matter",
+ "name": "Brown glaze",
+ "says": "dark brown salt glaze on clay",
+ "aka": [],
+ "tags": [
+  "pot",
+  "kitchen"
+ ],
+ "size": [
+  0.6,
+  0.6
+ ],
+ "source": "matter/plaster/limewash",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

@@ -1,0 +1,50 @@
+{
+ "id": "jug-copper",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "iron",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.08,
+  0.17,
+  0.06
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2760,
+   "pieces": 1,
+   "mb": 0.06
+  },
+  "headset": {
+   "triangles": 1000,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 100,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 1250,
+   "pieces": 1,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.1,
+  "most": 0.2,
+  "worst": 0.4,
+  "false_most": 0.2
+ },
+ "source": "polyhaven/brass_vase_04"
+}

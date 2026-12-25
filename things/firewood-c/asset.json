@@ -1,0 +1,54 @@
+{
+ "id": "firewood-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 409,
+ "options": {
+  "what": "firewood",
+  "wood": "timber/brown",
+  "wonk": 0.919,
+  "W": 0.611,
+  "H": 0.562
+ },
+ "size": [
+  0.66,
+  0.63,
+  0.43
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1248,
+   "pieces": 2,
+   "mb": 0.05
+  },
+  "headset": {
+   "triangles": 624,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 624,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "hit": {
+   "triangles": 624,
+   "pieces": 2,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 7.4,
+  "most": 29.8,
+  "worst": 112.5,
+  "false_most": 28.9
+ },
+ "matter": [
+  "bark/oak",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

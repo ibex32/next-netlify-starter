@@ -1,0 +1,20 @@
+{
+ "id": "asset/cupboard-carved",
+ "level": "asset",
+ "name": "Carved cupboard",
+ "aka": [
+  "cabinet"
+ ],
+ "says": "tall carved oak cupboard",
+ "tags": [
+  "house",
+  "inside",
+  "furniture",
+  "rich"
+ ],
+ "files": "things/cupboard-carved/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/GothicCabinet_01"
+}

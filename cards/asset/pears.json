@@ -1,0 +1,20 @@
+{
+ "id": "asset/pears",
+ "level": "asset",
+ "name": "Pears",
+ "aka": [
+  "fruit"
+ ],
+ "says": "a few yellow pears",
+ "tags": [
+  "house",
+  "inside",
+  "food",
+  "small"
+ ],
+ "files": "things/pears/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/food_pears_asian_01"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "asset/try-cauldron",
+ "level": "asset",
+ "name": "Try cauldron",
+ "aka": [],
+ "says": "",
+ "tags": [],
+ "files": "things/try-cauldron/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/mud/trench"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 7,
+ "options": {
+  "what": "cauldron"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "id": "goblets",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "iron",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  },
+  "m1": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  },
+  "m2": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.45,
+  0.27,
+  0.3
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 6000,
+   "pieces": 3,
+   "mb": 0.14
+  },
+  "headset": {
+   "triangles": 1198,
+   "pieces": 3,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 118,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1499,
+   "pieces": 3,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.7,
+  "most": 2.1,
+  "worst": 3.4,
+  "false_most": 2.1
+ },
+ "source": "polyhaven/brass_goblets"
+}

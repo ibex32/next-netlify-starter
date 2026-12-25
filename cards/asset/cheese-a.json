@@ -1,0 +1,32 @@
+{
+ "id": "asset/cheese-a",
+ "level": "asset",
+ "name": "Cheese A",
+ "aka": [
+  "food"
+ ],
+ "says": "wheel of cheese, some cut",
+ "tags": [
+  "house",
+  "inside",
+  "food",
+  "small"
+ ],
+ "files": "things/cheese-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/food/cheese"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 424,
+ "options": {
+  "what": "cheese",
+  "wood": "timber/weathered",
+  "wonk": 0.403,
+  "size": 0.099,
+  "cut": 0.0
+ }
+}

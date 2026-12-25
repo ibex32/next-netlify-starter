@@ -1,0 +1,54 @@
+{
+ "id": "asset/room-d",
+ "level": "asset",
+ "name": "Room D",
+ "aka": [
+  "interior",
+  "chamber"
+ ],
+ "says": "inside of a house: timbered walls, beams, hearth, window and door",
+ "tags": [
+  "house",
+  "inside",
+  "building"
+ ],
+ "files": "things/room-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/ground/ash",
+  "matter/iron/forged",
+  "matter/mud/trench",
+  "matter/plaster/ochre",
+  "matter/stone/flags",
+  "matter/stone/slates",
+  "matter/stone/sooted",
+  "matter/timber/brown",
+  "matter/timber/charred",
+  "matter/timber/weathered",
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/room.py",
+ "seed": 475,
+ "options": {
+  "kind": "workshop",
+  "W": 4.87,
+  "D": 5.78,
+  "H": 2.58,
+  "floor": "earth",
+  "wall1": "ochre",
+  "low": "boards",
+  "wood": "timber/worn",
+  "frame": "tall",
+  "joist": 0.82,
+  "hearth": "left",
+  "hw": 1.47,
+  "hh": 1.05,
+  "hood": "hood",
+  "win": 2.0,
+  "sag": 0.04,
+  "lit": 1.0
+ }
+}

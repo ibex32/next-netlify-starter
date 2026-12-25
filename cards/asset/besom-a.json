@@ -1,0 +1,32 @@
+{
+ "id": "asset/besom-a",
+ "level": "asset",
+ "name": "Besom A",
+ "aka": [
+  "broom"
+ ],
+ "says": "birch broom",
+ "tags": [
+  "house",
+  "inside",
+  "tool"
+ ],
+ "files": "things/besom-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/rope/hemp",
+  "matter/timber/brown",
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 431,
+ "options": {
+  "what": "besom",
+  "wood": "timber/worn",
+  "wonk": 0.871,
+  "H": 1.367
+ }
+}

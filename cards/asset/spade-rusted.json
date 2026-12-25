@@ -1,0 +1,19 @@
+{
+ "id": "asset/spade-rusted",
+ "level": "asset",
+ "name": "Rusted spade",
+ "aka": [
+  "tool"
+ ],
+ "says": "old rusted spade",
+ "tags": [
+  "house",
+  "inside",
+  "tool"
+ ],
+ "files": "things/spade-rusted/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/rusted_spade_01"
+}

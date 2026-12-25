@@ -1,0 +1,34 @@
+{
+ "id": "asset/spindle-a",
+ "level": "asset",
+ "name": "Spindle and wool A",
+ "aka": [
+  "spinning"
+ ],
+ "says": "drop spindle with yarn and a heap of fleece",
+ "tags": [
+  "house",
+  "inside",
+  "craft",
+  "small"
+ ],
+ "files": "things/spindle-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/clay/earthen",
+  "matter/cloth/hessian",
+  "matter/cloth/linen",
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 451,
+ "options": {
+  "what": "spindle",
+  "wood": "timber/brown",
+  "wonk": 0.353,
+  "dye": "cloth/hessian"
+ }
+}

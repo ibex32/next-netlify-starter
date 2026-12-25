@@ -1,0 +1,158 @@
+{
+ "id": "room-g",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "room",
+ "seed": 496,
+ "options": {
+  "kind": "workshop",
+  "W": 5.18,
+  "D": 5.45,
+  "H": 2.46,
+  "floor": "boards",
+  "wall1": "limewash",
+  "low": "boards",
+  "wood": "timber/weathered",
+  "frame": "few",
+  "joist": 0.53,
+  "hearth": "right",
+  "hw": 1.71,
+  "hh": 1.32,
+  "hood": "breast",
+  "win": 1.0,
+  "sag": 0.02,
+  "lit": 1.0
+ },
+ "size": [
+  5.4,
+  2.6,
+  5.68
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 10160,
+   "pieces": 11,
+   "mb": 0.49
+  },
+  "headset": {
+   "triangles": 3050,
+   "pieces": 11,
+   "mb": 0.2
+  },
+  "far": {
+   "triangles": 790,
+   "pieces": 10,
+   "mb": 0.06
+  },
+  "hit": {
+   "triangles": 1062,
+   "pieces": 10,
+   "mb": 0.07
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.0,
+  "most": 13.8,
+  "worst": 252.1,
+  "false_most": 12.1
+ },
+ "matter": [
+  "glass/dark",
+  "ground/ash",
+  "iron/forged",
+  "plaster/limewash",
+  "stone/flags",
+  "stone/slates",
+  "stone/sooted",
+  "timber/brown",
+  "timber/charred",
+  "timber/weathered",
+  "timber/worn"
+ ],
+ "tops": [
+  [
+   2.03,
+   2.17,
+   -1.494,
+   0.696,
+   1.582,
+   "mantel"
+  ]
+ ],
+ "flames": [
+  [
+   2.35,
+   0.16,
+   -0.399,
+   0.34
+  ]
+ ],
+ "room": {
+  "W": 5.18,
+  "D": 5.45,
+  "H": 2.46,
+  "kind": "workshop",
+  "floor": "boards",
+  "beams": [
+   2.45,
+   1.91,
+   1.36,
+   0.82,
+   0.27,
+   -0.27,
+   -0.82,
+   -1.36,
+   -1.91,
+   -2.45
+  ],
+  "beamY": 2.33,
+  "big": true,
+  "door": {
+   "p": [
+    -1.261,
+    0.0,
+    2.725
+   ],
+   "w": 0.95,
+   "wall": "front"
+  },
+  "windows": [
+   {
+    "wall": "left",
+    "p": [
+     -2.59,
+     0.92,
+     -0.479
+    ],
+    "w": 0.6311071074645105
+   }
+  ],
+  "hearth": {
+   "wall": "right",
+   "p": [
+    2.59,
+    0.0,
+    -0.399
+   ],
+   "w": 2.19,
+   "deep": 0.9,
+   "fire": [
+    2.35,
+    0.16,
+    -0.399
+   ],
+   "mantel": 1.582,
+   "inside": 1.32
+  }
+ },
+ "lit": [],
+ "smoke": [],
+ "hooks": [
+  [
+   2.32,
+   1.48,
+   -0.4
+  ]
+ ]
+}

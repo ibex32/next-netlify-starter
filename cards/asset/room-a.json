@@ -1,0 +1,53 @@
+{
+ "id": "asset/room-a",
+ "level": "asset",
+ "name": "Room A",
+ "aka": [
+  "interior",
+  "chamber"
+ ],
+ "says": "inside of a house: timbered walls, beams, hearth, window and door",
+ "tags": [
+  "house",
+  "inside",
+  "building"
+ ],
+ "files": "things/room-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/ground/ash",
+  "matter/iron/forged",
+  "matter/plaster/rough",
+  "matter/stone/flags",
+  "matter/stone/slates",
+  "matter/stone/sooted",
+  "matter/timber/brown",
+  "matter/timber/charred",
+  "matter/timber/weathered",
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/room.py",
+ "seed": 454,
+ "options": {
+  "kind": "hut",
+  "W": 3.55,
+  "D": 3.82,
+  "H": 1.97,
+  "floor": "boards",
+  "wall1": "daub",
+  "low": "boards",
+  "wood": "timber/weathered",
+  "frame": "few",
+  "joist": 0.61,
+  "hearth": "back",
+  "hw": 1.39,
+  "hh": 1.2,
+  "hood": "hood",
+  "win": 2.0,
+  "sag": 0.02,
+  "lit": 1.0
+ }
+}

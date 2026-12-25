@@ -1,0 +1,55 @@
+{
+ "id": "spindle-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 451,
+ "options": {
+  "what": "spindle",
+  "wood": "timber/brown",
+  "wonk": 0.353,
+  "dye": "cloth/hessian"
+ },
+ "size": [
+  0.43,
+  0.08,
+  0.16
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 460,
+   "pieces": 4,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 200,
+   "pieces": 4,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 150,
+   "pieces": 4,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 150,
+   "pieces": 4,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.1,
+  "most": 12.9,
+  "worst": 24.6,
+  "false_most": 10.1
+ },
+ "matter": [
+  "clay/earthen",
+  "cloth/hessian",
+  "cloth/linen",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,70 @@
+{
+ "id": "bed-house-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 374,
+ "options": {
+  "what": "bed",
+  "wood": "timber/weathered",
+  "wonk": 0.765,
+  "W": 0.873,
+  "D": 1.988,
+  "kind": "posts",
+  "dye": "cloth/hessian",
+  "made": 1.0
+ },
+ "size": [
+  0.95,
+  1.75,
+  2.06
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1828,
+   "pieces": 5,
+   "mb": 0.06
+  },
+  "headset": {
+   "triangles": 578,
+   "pieces": 5,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 508,
+   "pieces": 4,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 508,
+   "pieces": 4,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.9,
+  "most": 20.7,
+  "worst": 98.9,
+  "false_most": 26.0
+ },
+ "matter": [
+  "cloth/hessian",
+  "cloth/linen",
+  "straw/loose",
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "tops": [
+  [
+   -0.317,
+   0.317,
+   -0.099,
+   0.844,
+   0.51,
+   "bed"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

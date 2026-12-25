@@ -1,0 +1,80 @@
+{
+ "id": "shelf-wall-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 386,
+ "options": {
+  "what": "shelf",
+  "wood": "timber/worn",
+  "wonk": 0.239,
+  "W": 0.652,
+  "n": 3.0,
+  "D": 0.243
+ },
+ "size": [
+  0.66,
+  0.91,
+  0.25
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 420,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 180,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 180,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 180,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.4,
+  "most": 2.0,
+  "worst": 6.1,
+  "false_most": 2.4
+ },
+ "matter": [
+  "timber/worn"
+ ],
+ "tops": [
+  [
+   -0.296,
+   0.296,
+   0.02,
+   0.223,
+   0.028,
+   "shelf"
+  ],
+  [
+   -0.296,
+   0.296,
+   0.02,
+   0.223,
+   0.368,
+   "shelf"
+  ],
+  [
+   -0.296,
+   0.296,
+   0.02,
+   0.223,
+   0.708,
+   "shelf"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

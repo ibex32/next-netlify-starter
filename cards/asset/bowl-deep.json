@@ -1,0 +1,20 @@
+{
+ "id": "asset/bowl-deep",
+ "level": "asset",
+ "name": "Deep bowl",
+ "aka": [
+  "bowl"
+ ],
+ "says": "deep carved wooden bowl",
+ "tags": [
+  "house",
+  "inside",
+  "kitchen",
+  "small"
+ ],
+ "files": "things/bowl-deep/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wooden_bowl_02"
+}

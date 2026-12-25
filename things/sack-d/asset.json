@@ -1,0 +1,55 @@
+{
+ "id": "sack-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 458,
+ "options": {
+  "what": "sack",
+  "wood": "timber/weathered",
+  "wonk": 0.66,
+  "size": 0.498,
+  "slump": 0.593,
+  "open": 1.0
+ },
+ "size": [
+  0.54,
+  0.57,
+  0.46
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 776,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 232,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 168,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 168,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 9.9,
+  "most": 22.3,
+  "worst": 35.1,
+  "false_most": 22.5
+ },
+ "matter": [
+  "cloth/hessian",
+  "straw/loose"
+ ],
+ "lit": [],
+ "smoke": []
+}

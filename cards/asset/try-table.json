@@ -1,0 +1,21 @@
+{
+ "id": "asset/try-table",
+ "level": "asset",
+ "name": "Try table",
+ "aka": [],
+ "says": "",
+ "tags": [],
+ "files": "things/try-table/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 7,
+ "options": {
+  "what": "table"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "id": "asset/bench-plank-c",
+ "level": "asset",
+ "name": "Plank bench C",
+ "aka": [
+  "form",
+  "seat"
+ ],
+ "says": "rough plank bench",
+ "tags": [
+  "house",
+  "inside",
+  "furniture"
+ ],
+ "files": "things/bench-plank-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/brown",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 366,
+ "options": {
+  "what": "bench",
+  "wood": "timber/weathered",
+  "wonk": 0.88,
+  "W": 0.97,
+  "D": 0.336,
+  "H": 0.462,
+  "kind": "legs"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "asset/room-b",
+ "level": "asset",
+ "name": "Room B",
+ "aka": [
+  "interior",
+  "chamber"
+ ],
+ "says": "inside of a house: timbered walls, beams, hearth, window and door",
+ "tags": [
+  "house",
+  "inside",
+  "building"
+ ],
+ "files": "things/room-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/ground/ash",
+  "matter/iron/forged",
+  "matter/plaster/limewash",
+  "matter/stone/flags",
+  "matter/stone/slates",
+  "matter/stone/sooted",
+  "matter/timber/brown",
+  "matter/timber/charred",
+  "matter/timber/weathered",
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/room.py",
+ "seed": 461,
+ "options": {
+  "kind": "hall",
+  "W": 5.9,
+  "D": 7.07,
+  "H": 2.81,
+  "floor": "flags",
+  "wall1": "limewash",
+  "low": "stone",
+  "wood": "timber/worn",
+  "frame": "cross",
+  "joist": 0.72,
+  "hearth": "back",
+  "hw": 1.73,
+  "hh": 1.09,
+  "hood": "breast",
+  "win": 1.0,
+  "sag": 0.05,
+  "lit": 1.0
+ }
+}

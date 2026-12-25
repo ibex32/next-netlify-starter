@@ -1,0 +1,19 @@
+{
+ "id": "asset/stool-folding",
+ "level": "asset",
+ "name": "Folding stool",
+ "aka": [
+  "seat"
+ ],
+ "says": "small crossed-leg stool",
+ "tags": [
+  "house",
+  "inside",
+  "furniture"
+ ],
+ "files": "things/stool-folding/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/folding_wooden_stool"
+}

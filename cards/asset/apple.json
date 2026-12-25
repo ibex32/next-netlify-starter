@@ -1,0 +1,20 @@
+{
+ "id": "asset/apple",
+ "level": "asset",
+ "name": "Apple",
+ "aka": [
+  "fruit"
+ ],
+ "says": "red apple",
+ "tags": [
+  "house",
+  "inside",
+  "food",
+  "small"
+ ],
+ "files": "things/apple/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/food_apple_01"
+}

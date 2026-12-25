@@ -1,0 +1,20 @@
+{
+ "id": "asset/spinning-wheel",
+ "level": "asset",
+ "name": "Spinning wheel",
+ "aka": [
+  "spinning"
+ ],
+ "says": "wooden spinning wheel",
+ "tags": [
+  "house",
+  "inside",
+  "craft",
+  "furniture"
+ ],
+ "files": "things/spinning-wheel/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/spinning_wheel_01"
+}

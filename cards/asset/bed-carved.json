@@ -1,0 +1,21 @@
+{
+ "id": "asset/bed-carved",
+ "level": "asset",
+ "name": "Carved bed",
+ "aka": [
+  "bedstead"
+ ],
+ "says": "carved oak bed",
+ "tags": [
+  "house",
+  "inside",
+  "furniture",
+  "rich",
+  "sleep"
+ ],
+ "files": "things/bed-carved/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/GothicBed_01"
+}

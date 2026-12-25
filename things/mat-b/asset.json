@@ -1,0 +1,54 @@
+{
+ "id": "mat-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 395,
+ "options": {
+  "what": "mat",
+  "wood": "timber/brown",
+  "wonk": 0.235,
+  "W": 0.898,
+  "D": 1.161,
+  "kind": "rush"
+ },
+ "size": [
+  1.04,
+  0.03,
+  1.17
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 496,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 40,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "far": {
+   "triangles": 40,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 40,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.6,
+  "most": 9.2,
+  "worst": 71.9,
+  "false_most": 2.4
+ },
+ "matter": [
+  "straw/loose"
+ ],
+ "lit": [],
+ "smoke": []
+}

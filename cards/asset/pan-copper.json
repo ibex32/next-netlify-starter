@@ -1,0 +1,20 @@
+{
+ "id": "asset/pan-copper",
+ "level": "asset",
+ "name": "Copper pan",
+ "aka": [
+  "pan"
+ ],
+ "says": "round copper pan with a long handle",
+ "tags": [
+  "house",
+  "inside",
+  "kitchen",
+  "small"
+ ],
+ "files": "things/pan-copper/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/brass_pan_01"
+}

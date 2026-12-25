@@ -1,0 +1,65 @@
+{
+ "id": "chair-house-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 369,
+ "options": {
+  "what": "chair",
+  "wood": "timber/weathered",
+  "wonk": 0.769,
+  "W": 0.442,
+  "H": 0.842,
+  "kind": "plank"
+ },
+ "size": [
+  0.48,
+  0.85,
+  0.54
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 396,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 156,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 144,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 144,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.2,
+  "most": 2.0,
+  "worst": 14.9,
+  "false_most": 2.3
+ },
+ "matter": [
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "tops": [
+  [
+   -0.161,
+   0.161,
+   -0.15,
+   0.17,
+   0.43,
+   "seat"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

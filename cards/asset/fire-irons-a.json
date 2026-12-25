@@ -1,0 +1,31 @@
+{
+ "id": "asset/fire-irons-a",
+ "level": "asset",
+ "name": "Fire irons A",
+ "aka": [
+  "poker"
+ ],
+ "says": "poker, slice and ladle on hooks",
+ "tags": [
+  "house",
+  "inside",
+  "hearth",
+  "iron"
+ ],
+ "files": "things/fire-irons-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 432,
+ "options": {
+  "what": "irons",
+  "wood": "timber/weathered",
+  "wonk": 0.672,
+  "n": 2.0
+ }
+}

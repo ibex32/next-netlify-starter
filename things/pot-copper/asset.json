@@ -1,0 +1,50 @@
+{
+ "id": "pot-copper",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "iron",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.37,
+  0.11,
+  0.3
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 3344,
+   "pieces": 1,
+   "mb": 0.07
+  },
+  "headset": {
+   "triangles": 800,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 80,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 1000,
+   "pieces": 1,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.1,
+  "most": 0.7,
+  "worst": 1.6,
+  "false_most": 0.7
+ },
+ "source": "polyhaven/brass_pot_02"
+}

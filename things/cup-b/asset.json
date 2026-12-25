@@ -1,0 +1,53 @@
+{
+ "id": "cup-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 420,
+ "options": {
+  "what": "cup",
+  "wood": "timber/weathered",
+  "wonk": 0.982,
+  "H": 0.118,
+  "glaze": "clay/glazed"
+ },
+ "size": [
+  0.13,
+  0.12,
+  0.1
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 872,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 204,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 172,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 172,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.9,
+  "most": 5.0,
+  "worst": 7.4,
+  "false_most": 5.1
+ },
+ "matter": [
+  "clay/glazed"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,65 @@
+{
+ "id": "bench-plank-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 352,
+ "options": {
+  "what": "bench",
+  "wood": "timber/brown",
+  "wonk": 0.656,
+  "W": 1.912,
+  "D": 0.306,
+  "H": 0.466,
+  "kind": "slab"
+ },
+ "size": [
+  1.93,
+  0.47,
+  0.3
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 140,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 48,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 48,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.4,
+  "most": 7.8,
+  "worst": 22.5,
+  "false_most": 2.1
+ },
+ "matter": [
+  "timber/brown"
+ ],
+ "tops": [
+  [
+   -0.906,
+   0.906,
+   -0.113,
+   0.113,
+   0.466,
+   "seat"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,32 @@
+{
+ "id": "asset/boots-b",
+ "level": "asset",
+ "name": "Boots B",
+ "aka": [
+  "shoes"
+ ],
+ "says": "pair of tall worn boots, some fallen over",
+ "tags": [
+  "house",
+  "inside",
+  "floor",
+  "small"
+ ],
+ "files": "things/boots-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/walnut"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 436,
+ "options": {
+  "what": "boots",
+  "wood": "timber/walnut",
+  "wonk": 0.944,
+  "size": 0.902,
+  "fallen": 1.0
+ }
+}

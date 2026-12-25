@@ -1,0 +1,63 @@
+{
+ "id": "candle-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 398,
+ "options": {
+  "what": "candle",
+  "wood": "timber/walnut",
+  "wonk": 0.571,
+  "H": 0.085,
+  "kind": "dish"
+ },
+ "size": [
+  0.12,
+  0.1,
+  0.11
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 668,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 262,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 222,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 222,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.4,
+  "most": 3.0,
+  "worst": 5.4,
+  "false_most": 2.1
+ },
+ "matter": [
+  "iron/forged",
+  "timber/charred",
+  "wax/tallow"
+ ],
+ "flames": [
+  [
+   0.002,
+   0.102,
+   -0.0,
+   0.032
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

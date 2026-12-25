@@ -1,0 +1,19 @@
+{
+ "id": "matter/straw/loose",
+ "level": "matter",
+ "name": "Straw",
+ "says": "loose straw and rushes",
+ "aka": [],
+ "tags": [
+  "floor",
+  "bed"
+ ],
+ "size": [
+  1.2,
+  1.2
+ ],
+ "source": "matter/roof/thatch",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

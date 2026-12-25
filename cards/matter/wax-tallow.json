@@ -1,0 +1,18 @@
+{
+ "id": "matter/wax/tallow",
+ "level": "matter",
+ "name": "Tallow",
+ "says": "yellow-white tallow candle wax",
+ "aka": [],
+ "tags": [
+  "candle"
+ ],
+ "size": [
+  0.3,
+  0.3
+ ],
+ "source": "matter/plaster/limewash",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

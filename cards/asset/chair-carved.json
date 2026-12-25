@@ -1,0 +1,20 @@
+{
+ "id": "asset/chair-carved",
+ "level": "asset",
+ "name": "Carved chair",
+ "aka": [
+  "seat"
+ ],
+ "says": "tall carved wooden chair",
+ "tags": [
+  "house",
+  "inside",
+  "furniture",
+  "rich"
+ ],
+ "files": "things/chair-carved/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/WoodenChair_01"
+}

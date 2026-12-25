@@ -1,0 +1,33 @@
+{
+ "id": "asset/table-house-b",
+ "level": "asset",
+ "name": "Table B",
+ "aka": [
+  "trestle table"
+ ],
+ "says": "plain timber table: trestles, plank legs or a stretcher",
+ "tags": [
+  "house",
+  "inside",
+  "furniture"
+ ],
+ "files": "things/table-house-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/walnut"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 355,
+ "options": {
+  "what": "table",
+  "wood": "timber/walnut",
+  "wonk": 0.794,
+  "kind": "board",
+  "W": 1.114,
+  "D": 0.62,
+  "H": 0.753
+ }
+}

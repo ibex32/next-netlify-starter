@@ -1,0 +1,19 @@
+{
+ "id": "matter/clay/earthen",
+ "level": "matter",
+ "name": "Earthenware",
+ "says": "rough red-brown fired clay",
+ "aka": [],
+ "tags": [
+  "pot",
+  "kitchen"
+ ],
+ "size": [
+  0.6,
+  0.6
+ ],
+ "source": "matter/plaster/rough",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "asset/cup-d",
+ "level": "asset",
+ "name": "Cup D",
+ "aka": [
+  "mug",
+  "tankard"
+ ],
+ "says": "clay or wooden cup with a handle",
+ "tags": [
+  "house",
+  "inside",
+  "kitchen",
+  "small"
+ ],
+ "files": "things/cup-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/clay/glazed"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 434,
+ "options": {
+  "what": "cup",
+  "wood": "timber/brown",
+  "wonk": 0.228,
+  "H": 0.087,
+  "glaze": "clay/glazed"
+ }
+}

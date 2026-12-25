@@ -1,0 +1,65 @@
+{
+ "id": "bench-plank-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 359,
+ "options": {
+  "what": "bench",
+  "wood": "timber/worn",
+  "wonk": 0.898,
+  "W": 0.964,
+  "D": 0.247,
+  "H": 0.402,
+  "kind": "legs"
+ },
+ "size": [
+  0.98,
+  0.41,
+  0.28
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 140,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.3,
+  "most": 2.0,
+  "worst": 7.6,
+  "false_most": 2.4
+ },
+ "matter": [
+  "timber/worn"
+ ],
+ "tops": [
+  [
+   -0.432,
+   0.432,
+   -0.083,
+   0.083,
+   0.402,
+   "seat"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

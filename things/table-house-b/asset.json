@@ -1,0 +1,65 @@
+{
+ "id": "table-house-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 355,
+ "options": {
+  "what": "table",
+  "wood": "timber/walnut",
+  "wonk": 0.794,
+  "kind": "board",
+  "W": 1.114,
+  "D": 0.62,
+  "H": 0.753
+ },
+ "size": [
+  1.12,
+  0.76,
+  0.62
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 392,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 168,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 144,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 144,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 4.0,
+  "worst": 22.4,
+  "false_most": 2.0
+ },
+ "matter": [
+  "timber/walnut"
+ ],
+ "tops": [
+  [
+   -0.517,
+   0.517,
+   -0.27,
+   0.27,
+   0.753,
+   "table"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

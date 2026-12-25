@@ -1,0 +1,51 @@
+{
+ "id": "asset/room-h",
+ "level": "asset",
+ "name": "Room H",
+ "aka": [
+  "interior",
+  "chamber"
+ ],
+ "says": "inside of a house: timbered walls, beams, hearth, window and door",
+ "tags": [
+  "house",
+  "inside",
+  "building"
+ ],
+ "files": "things/room-h/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/ground/ash",
+  "matter/iron/forged",
+  "matter/plaster/limewash",
+  "matter/stone/flags",
+  "matter/stone/slates",
+  "matter/stone/sooted",
+  "matter/timber/brown",
+  "matter/timber/charred"
+ ],
+ "recipe": "forge/assets/room.py",
+ "seed": 503,
+ "options": {
+  "kind": "chamber",
+  "W": 3.74,
+  "D": 4.2,
+  "H": 2.12,
+  "floor": "flags",
+  "wall1": "limewash",
+  "low": "none",
+  "wood": "timber/brown",
+  "frame": "tall",
+  "joist": 0.56,
+  "hearth": "back",
+  "hw": 1.91,
+  "hh": 1.07,
+  "hood": "hood",
+  "win": 2.0,
+  "sag": 0.05,
+  "lit": 1.0
+ }
+}

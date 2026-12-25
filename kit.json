@@ -136,6 +136,14 @@
       1.6
      ],
      "from": "Poly Haven"
+    },
+    "flags": {
+     "name": "Worn flags",
+     "size": [
+      2.6,
+      2.6
+     ],
+     "from": "ambientCG"
     }
    }
   },
@@ -208,6 +216,30 @@
      "size": [
       1.2,
       1.2
+     ],
+     "from": "made"
+    },
+    "madder": {
+     "name": "Madder wool",
+     "size": [
+      0.8,
+      0.8
+     ],
+     "from": "made"
+    },
+    "woad": {
+     "name": "Woad wool",
+     "size": [
+      0.8,
+      0.8
+     ],
+     "from": "made"
+    },
+    "linen": {
+     "name": "Linen",
+     "size": [
+      0.5,
+      0.5
      ],
      "from": "made"
     }
@@ -553,6 +585,78 @@
      "size": [
       1.6,
       1.6
+     ],
+     "from": "made"
+    }
+   }
+  },
+  "clay": {
+   "name": "Clay",
+   "sounds": "stone",
+   "looks": {
+    "earthen": {
+     "name": "Earthenware",
+     "size": [
+      0.6,
+      0.6
+     ],
+     "from": "made"
+    },
+    "glazed": {
+     "name": "Brown glaze",
+     "size": [
+      0.6,
+      0.6
+     ],
+     "from": "made"
+    }
+   }
+  },
+  "wax": {
+   "name": "Wax",
+   "sounds": "cloth",
+   "looks": {
+    "tallow": {
+     "name": "Tallow",
+     "size": [
+      0.3,
+      0.3
+     ],
+     "from": "made"
+    }
+   }
+  },
+  "food": {
+   "name": "Food",
+   "sounds": "cloth",
+   "looks": {
+    "crust": {
+     "name": "Bread crust",
+     "size": [
+      0.35,
+      0.35
+     ],
+     "from": "made"
+    },
+    "cheese": {
+     "name": "Cheese rind",
+     "size": [
+      0.4,
+      0.4
+     ],
+     "from": "made"
+    }
+   }
+  },
+  "straw": {
+   "name": "Straw",
+   "sounds": "cloth",
+   "looks": {
+    "loose": {
+     "name": "Straw",
+     "size": [
+      1.2,
+      1.2
      ],
      "from": "made"
     }

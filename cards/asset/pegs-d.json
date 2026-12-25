@@ -1,0 +1,36 @@
+{
+ "id": "asset/pegs-d",
+ "level": "asset",
+ "name": "Peg rail D",
+ "aka": [
+  "coat hooks",
+  "cloak"
+ ],
+ "says": "wall pegs with cloaks hanging",
+ "tags": [
+  "house",
+  "inside",
+  "wall",
+  "cloth"
+ ],
+ "files": "things/pegs-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/hessian",
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 405,
+ "options": {
+  "what": "pegs",
+  "wood": "timber/worn",
+  "wonk": 0.579,
+  "W": 0.826,
+  "n": 4.0,
+  "dye": "cloth/hessian",
+  "dye2": "cloth/madder"
+ }
+}

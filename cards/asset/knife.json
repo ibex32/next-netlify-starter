@@ -1,0 +1,21 @@
+{
+ "id": "asset/knife",
+ "level": "asset",
+ "name": "Knife",
+ "aka": [
+  "blade"
+ ],
+ "says": "broad knife with a wooden handle",
+ "tags": [
+  "house",
+  "inside",
+  "kitchen",
+  "tool",
+  "small"
+ ],
+ "files": "things/knife/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/fish_knife"
+}

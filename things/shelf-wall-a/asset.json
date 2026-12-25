@@ -1,0 +1,64 @@
+{
+ "id": "shelf-wall-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 365,
+ "options": {
+  "what": "shelf",
+  "wood": "timber/walnut",
+  "wonk": 0.813,
+  "W": 1.292,
+  "n": 1.0,
+  "D": 0.227
+ },
+ "size": [
+  1.31,
+  0.23,
+  0.23
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 140,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.3,
+  "most": 2.0,
+  "worst": 9.2,
+  "false_most": 2.3
+ },
+ "matter": [
+  "timber/walnut"
+ ],
+ "tops": [
+  [
+   -0.616,
+   0.616,
+   0.02,
+   0.207,
+   0.028,
+   "shelf"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

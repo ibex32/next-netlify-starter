@@ -1,0 +1,50 @@
+{
+ "id": "table-plain",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  1.13,
+  0.8,
+  0.71
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 196,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 196,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 196,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.0,
+  "worst": 0.3,
+  "false_most": 0.0
+ },
+ "source": "polyhaven/wooden_table_02"
+}

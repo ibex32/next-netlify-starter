@@ -1,0 +1,39 @@
+{
+ "id": "asset/bed-house-c",
+ "level": "asset",
+ "name": "Bed C",
+ "aka": [
+  "bedstead"
+ ],
+ "says": "timber bed with straw mattress, linen pillow and dyed blanket, made or thrown back",
+ "tags": [
+  "house",
+  "inside",
+  "furniture",
+  "sleep"
+ ],
+ "files": "things/bed-house-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/hessian",
+  "matter/cloth/linen",
+  "matter/straw/loose",
+  "matter/timber/brown",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 374,
+ "options": {
+  "what": "bed",
+  "wood": "timber/weathered",
+  "wonk": 0.765,
+  "W": 0.873,
+  "D": 1.988,
+  "kind": "posts",
+  "dye": "cloth/hessian",
+  "made": 1.0
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "id": "asset/mat-c",
+ "level": "asset",
+ "name": "Floor mat C",
+ "aka": [
+  "rug",
+  "sheepskin"
+ ],
+ "says": "rush mat, wool rug or hide",
+ "tags": [
+  "house",
+  "inside",
+  "floor"
+ ],
+ "files": "things/mat-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/wool"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 402,
+ "options": {
+  "what": "mat",
+  "wood": "timber/weathered",
+  "wonk": 0.417,
+  "W": 0.838,
+  "D": 0.678,
+  "kind": "hide"
+ }
+}

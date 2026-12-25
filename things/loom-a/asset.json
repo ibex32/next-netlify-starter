@@ -1,0 +1,60 @@
+{
+ "id": "loom-a",
+ "kind": "structure",
+ "state": "needs a look",
+ "faults": [
+  "hit shape strays"
+ ],
+ "recipe": "furniture",
+ "seed": 377,
+ "options": {
+  "what": "loom",
+  "wood": "timber/brown",
+  "wonk": 0.491,
+  "W": 1.214,
+  "H": 1.753,
+  "done": 0.309,
+  "dye": "cloth/wool"
+ },
+ "size": [
+  1.41,
+  1.77,
+  0.39
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1448,
+   "pieces": 4,
+   "mb": 0.06
+  },
+  "headset": {
+   "triangles": 1000,
+   "pieces": 4,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 496,
+   "pieces": 4,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 496,
+   "pieces": 4,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 150.4,
+  "worst": 280.0,
+  "false_most": 4.9
+ },
+ "matter": [
+  "clay/earthen",
+  "cloth/linen",
+  "cloth/wool",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

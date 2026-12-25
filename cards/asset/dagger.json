@@ -1,0 +1,21 @@
+{
+ "id": "asset/dagger",
+ "level": "asset",
+ "name": "Dagger",
+ "aka": [
+  "knife",
+  "weapon"
+ ],
+ "says": "ornate dagger and sheath",
+ "tags": [
+  "house",
+  "inside",
+  "weapon",
+  "small"
+ ],
+ "files": "things/dagger/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/ornate_medieval_dagger"
+}

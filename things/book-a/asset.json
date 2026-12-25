@@ -1,0 +1,53 @@
+{
+ "id": "book-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 426,
+ "options": {
+  "what": "book",
+  "wood": "timber/weathered",
+  "wonk": 0.328,
+  "n": 1.0
+ },
+ "size": [
+  0.21,
+  0.03,
+  0.22
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 96,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 48,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 48,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 48,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.0,
+  "worst": 0.9,
+  "false_most": 0.0
+ },
+ "matter": [
+  "cloth/linen",
+  "timber/walnut"
+ ],
+ "lit": [],
+ "smoke": []
+}

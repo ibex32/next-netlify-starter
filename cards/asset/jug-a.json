@@ -1,0 +1,34 @@
+{
+ "id": "asset/jug-a",
+ "level": "asset",
+ "name": "Clay jug A",
+ "aka": [
+  "pitcher"
+ ],
+ "says": "glazed or plain clay jug with a handle",
+ "tags": [
+  "house",
+  "inside",
+  "kitchen",
+  "small"
+ ],
+ "files": "things/jug-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/clay/earthen",
+  "matter/timber/charred"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 409,
+ "options": {
+  "what": "jug",
+  "wood": "timber/brown",
+  "wonk": 0.484,
+  "H": 0.161,
+  "fat": 0.862,
+  "glaze": "clay/earthen"
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "loaf-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 428,
+ "options": {
+  "what": "loaf",
+  "wood": "timber/walnut",
+  "wonk": 0.997,
+  "size": 0.157,
+  "cut": 1.0
+ },
+ "size": [
+  0.43,
+  0.1,
+  0.31
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1032,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 276,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 192,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 192,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.4,
+  "most": 13.0,
+  "worst": 24.3,
+  "false_most": 11.8
+ },
+ "matter": [
+  "cloth/linen",
+  "food/crust"
+ ],
+ "lit": [],
+ "smoke": []
+}

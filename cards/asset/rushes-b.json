@@ -1,0 +1,31 @@
+{
+ "id": "asset/rushes-b",
+ "level": "asset",
+ "name": "Strewn rushes B",
+ "aka": [
+  "straw"
+ ],
+ "says": "loose straw scattered on a floor",
+ "tags": [
+  "house",
+  "inside",
+  "floor"
+ ],
+ "files": "things/rushes-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/straw/loose"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 400,
+ "options": {
+  "what": "rushes",
+  "wood": "timber/weathered",
+  "wonk": 0.734,
+  "W": 0.801,
+  "n": 146.0
+ }
+}

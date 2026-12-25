@@ -1,0 +1,54 @@
+{
+ "id": "herbs-hanging-e",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 407,
+ "options": {
+  "what": "herbs",
+  "wood": "timber/brown",
+  "wonk": 0.988,
+  "kind": "sedge",
+  "n": 1.0
+ },
+ "size": [
+  0.25,
+  0.49,
+  0.27
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 188,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 116,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 86,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 86,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.3,
+  "most": 1.4,
+  "worst": 2.2,
+  "false_most": 1.3
+ },
+ "matter": [
+  "leaf/sedge",
+  "rope/hemp"
+ ],
+ "lit": [],
+ "smoke": []
+}

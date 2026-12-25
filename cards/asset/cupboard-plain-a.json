@@ -1,0 +1,36 @@
+{
+ "id": "asset/cupboard-plain-a",
+ "level": "asset",
+ "name": "Cupboard A",
+ "aka": [
+  "press",
+  "cabinet"
+ ],
+ "says": "plank cupboard with iron straps, some with a door ajar",
+ "tags": [
+  "house",
+  "inside",
+  "furniture"
+ ],
+ "files": "things/cupboard-plain-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/timber/brown",
+  "matter/timber/weathered"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 372,
+ "options": {
+  "what": "cupboard",
+  "wood": "timber/weathered",
+  "wonk": 0.717,
+  "W": 0.796,
+  "H": 0.849,
+  "D": 0.494,
+  "ajar": 0.0
+ }
+}

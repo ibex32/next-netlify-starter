@@ -1,0 +1,35 @@
+{
+ "id": "asset/shelf-standing-b",
+ "level": "asset",
+ "name": "Standing shelves B",
+ "aka": [
+  "dresser",
+  "rack"
+ ],
+ "says": "open standing shelves for pots and stores",
+ "tags": [
+  "house",
+  "inside",
+  "furniture"
+ ],
+ "files": "things/shelf-standing-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 376,
+ "options": {
+  "what": "rack",
+  "wood": "timber/weathered",
+  "wonk": 0.387,
+  "W": 1.473,
+  "H": 1.892,
+  "n": 4.0,
+  "D": 0.287,
+  "back": 0.0
+ }
+}

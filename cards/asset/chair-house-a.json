@@ -1,0 +1,33 @@
+{
+ "id": "asset/chair-house-a",
+ "level": "asset",
+ "name": "Chair A",
+ "aka": [
+  "seat"
+ ],
+ "says": "ladder-back, plank or armed chair, some with a sagging rush seat",
+ "tags": [
+  "house",
+  "inside",
+  "furniture"
+ ],
+ "files": "things/chair-house-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/straw/loose",
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 355,
+ "options": {
+  "what": "chair",
+  "wood": "timber/worn",
+  "wonk": 0.75,
+  "W": 0.493,
+  "H": 0.965,
+  "kind": "ladder"
+ }
+}

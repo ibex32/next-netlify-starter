@@ -1,0 +1,19 @@
+{
+ "id": "asset/table-plain",
+ "level": "asset",
+ "name": "Plain table",
+ "aka": [
+  "desk"
+ ],
+ "says": "square-legged wooden table",
+ "tags": [
+  "house",
+  "inside",
+  "furniture"
+ ],
+ "files": "things/table-plain/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wooden_table_02"
+}

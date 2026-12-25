@@ -1,0 +1,80 @@
+{
+ "id": "pegs-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 384,
+ "options": {
+  "what": "pegs",
+  "wood": "timber/brown",
+  "wonk": 0.97,
+  "W": 1.147,
+  "n": 4.0,
+  "dye": "cloth/wool",
+  "dye2": "cloth/woad"
+ },
+ "size": [
+  1.22,
+  1.31,
+  0.14
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2660,
+   "pieces": 4,
+   "mb": 0.07
+  },
+  "headset": {
+   "triangles": 540,
+   "pieces": 4,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 540,
+   "pieces": 4,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 540,
+   "pieces": 4,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.4,
+  "most": 11.9,
+  "worst": 23.4,
+  "false_most": 20.5
+ },
+ "matter": [
+  "cloth/hessian",
+  "cloth/woad",
+  "cloth/wool",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": [],
+ "hooks": [
+  [
+   -0.43,
+   -0.01,
+   0.09
+  ],
+  [
+   -0.14,
+   -0.01,
+   0.09
+  ],
+  [
+   0.14,
+   -0.01,
+   0.09
+  ],
+  [
+   0.43,
+   -0.01,
+   0.09
+  ]
+ ]
+}

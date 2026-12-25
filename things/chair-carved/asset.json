@@ -1,0 +1,50 @@
+{
+ "id": "chair-carved",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.69,
+  2.27,
+  0.66
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 7999,
+   "pieces": 1,
+   "mb": 0.21
+  },
+  "headset": {
+   "triangles": 1600,
+   "pieces": 1,
+   "mb": 0.06
+  },
+  "far": {
+   "triangles": 160,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 2000,
+   "pieces": 1,
+   "mb": 0.07
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.3,
+  "most": 4.9,
+  "worst": 16.1,
+  "false_most": 4.9
+ },
+ "source": "polyhaven/WoodenChair_01"
+}

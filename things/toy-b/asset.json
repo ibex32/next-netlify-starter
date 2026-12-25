@@ -1,0 +1,53 @@
+{
+ "id": "toy-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 459,
+ "options": {
+  "what": "toy",
+  "wood": "timber/brown",
+  "wonk": 0.991,
+  "kind": "horse"
+ },
+ "size": [
+  0.19,
+  0.14,
+  0.03
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 208,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 96,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 96,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 96,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 2.8,
+  "worst": 5.0,
+  "false_most": 4.5
+ },
+ "matter": [
+  "rope/hemp",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

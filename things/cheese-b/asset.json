@@ -1,0 +1,54 @@
+{
+ "id": "cheese-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 431,
+ "options": {
+  "what": "cheese",
+  "wood": "timber/brown",
+  "wonk": 0.909,
+  "size": 0.149,
+  "cut": 1.0
+ },
+ "size": [
+  0.3,
+  0.1,
+  0.3
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 284,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 144,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 104,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 104,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 6.2,
+  "worst": 6.9,
+  "false_most": 6.2
+ },
+ "matter": [
+  "food/cheese",
+  "wax/tallow"
+ ],
+ "lit": [],
+ "smoke": []
+}

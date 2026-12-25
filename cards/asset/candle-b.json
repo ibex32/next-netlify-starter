@@ -1,0 +1,33 @@
+{
+ "id": "asset/candle-b",
+ "level": "asset",
+ "name": "Candle B",
+ "aka": [
+  "light"
+ ],
+ "says": "lit tallow candle, a stub, a pair or on an iron dish",
+ "tags": [
+  "house",
+  "inside",
+  "light",
+  "small"
+ ],
+ "files": "things/candle-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/charred",
+  "matter/wax/tallow"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 405,
+ "options": {
+  "what": "candle",
+  "wood": "timber/weathered",
+  "wonk": 0.989,
+  "H": 0.145,
+  "kind": "pair"
+ }
+}

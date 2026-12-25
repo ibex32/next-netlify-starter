@@ -1,0 +1,20 @@
+{
+ "id": "asset/pot-copper",
+ "level": "asset",
+ "name": "Copper pot",
+ "aka": [
+  "pot"
+ ],
+ "says": "deep copper pot",
+ "tags": [
+  "house",
+  "inside",
+  "kitchen",
+  "small"
+ ],
+ "files": "things/pot-copper/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/brass_pot_02"
+}

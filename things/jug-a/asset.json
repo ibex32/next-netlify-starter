@@ -1,0 +1,55 @@
+{
+ "id": "jug-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 409,
+ "options": {
+  "what": "jug",
+  "wood": "timber/brown",
+  "wonk": 0.484,
+  "H": 0.161,
+  "fat": 0.862,
+  "glaze": "clay/earthen"
+ },
+ "size": [
+  0.17,
+  0.16,
+  0.14
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1300,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 364,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 242,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 242,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.0,
+  "most": 6.9,
+  "worst": 8.2,
+  "false_most": 6.8
+ },
+ "matter": [
+  "clay/earthen",
+  "timber/charred"
+ ],
+ "lit": [],
+ "smoke": []
+}

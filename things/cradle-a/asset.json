@@ -1,0 +1,54 @@
+{
+ "id": "cradle-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 376,
+ "options": {
+  "what": "cradle",
+  "wood": "timber/brown",
+  "wonk": 0.741,
+  "dye": "cloth/madder"
+ },
+ "size": [
+  0.54,
+  0.51,
+  0.82
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 732,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 438,
+   "pieces": 3,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 416,
+   "pieces": 3,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 416,
+   "pieces": 3,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 15.0,
+  "worst": 34.5,
+  "false_most": 11.8
+ },
+ "matter": [
+  "cloth/linen",
+  "cloth/madder",
+  "timber/brown"
+ ],
+ "lit": [],
+ "smoke": []
+}

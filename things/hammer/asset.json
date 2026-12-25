@@ -1,0 +1,50 @@
+{
+ "id": "hammer",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "iron",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.1,
+  0.3,
+  0.02
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2124,
+   "pieces": 1,
+   "mb": 0.05
+  },
+  "headset": {
+   "triangles": 500,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 60,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 625,
+   "pieces": 1,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.1,
+  "most": 0.3,
+  "worst": 0.6,
+  "false_most": 0.3
+ },
+ "source": "polyhaven/cross_pein_hammer"
+}

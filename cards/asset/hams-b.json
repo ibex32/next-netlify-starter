@@ -1,0 +1,32 @@
+{
+ "id": "asset/hams-b",
+ "level": "asset",
+ "name": "Hanging hams B",
+ "aka": [
+  "meat"
+ ],
+ "says": "smoked hams on cords",
+ "tags": [
+  "house",
+  "inside",
+  "hanging",
+  "food"
+ ],
+ "files": "things/hams-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/food/crust",
+  "matter/rope/hemp"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 456,
+ "options": {
+  "what": "hams",
+  "wood": "timber/brown",
+  "wonk": 1.0,
+  "n": 1.0
+ }
+}

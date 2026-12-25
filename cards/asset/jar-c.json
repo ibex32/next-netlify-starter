@@ -1,0 +1,36 @@
+{
+ "id": "asset/jar-c",
+ "level": "asset",
+ "name": "Clay jar C",
+ "aka": [
+  "pot",
+  "crock"
+ ],
+ "says": "earthenware storage jar, some with a wooden lid",
+ "tags": [
+  "house",
+  "inside",
+  "kitchen",
+  "small"
+ ],
+ "files": "things/jar-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/clay/earthen",
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 417,
+ "options": {
+  "what": "jar",
+  "wood": "timber/weathered",
+  "wonk": 0.998,
+  "H": 0.412,
+  "fat": 0.559,
+  "glaze": "clay/earthen",
+  "lid": 1.0
+ }
+}

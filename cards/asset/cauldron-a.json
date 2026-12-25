@@ -1,0 +1,34 @@
+{
+ "id": "asset/cauldron-a",
+ "level": "asset",
+ "name": "Cauldron A",
+ "aka": [
+  "cooking pot"
+ ],
+ "says": "iron pot of broth on a chain",
+ "tags": [
+  "house",
+  "inside",
+  "hearth",
+  "iron",
+  "kitchen"
+ ],
+ "files": "things/cauldron-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/mud/trench"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 434,
+ "options": {
+  "what": "cauldron",
+  "wood": "timber/worn",
+  "wonk": 0.736,
+  "size": 0.142,
+  "chain": 0.542
+ }
+}

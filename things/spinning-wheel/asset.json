@@ -1,0 +1,50 @@
+{
+ "id": "spinning-wheel",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.49,
+  0.97,
+  1.02
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 14000,
+   "pieces": 1,
+   "mb": 0.39
+  },
+  "headset": {
+   "triangles": 2800,
+   "pieces": 1,
+   "mb": 0.11
+  },
+  "far": {
+   "triangles": 280,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 3500,
+   "pieces": 1,
+   "mb": 0.13
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.6,
+  "most": 3.1,
+  "worst": 82.0,
+  "false_most": 2.9
+ },
+ "source": "polyhaven/spinning_wheel_01"
+}

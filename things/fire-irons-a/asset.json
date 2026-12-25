@@ -1,0 +1,52 @@
+{
+ "id": "fire-irons-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 432,
+ "options": {
+  "what": "irons",
+  "wood": "timber/weathered",
+  "wonk": 0.672,
+  "n": 2.0
+ },
+ "size": [
+  0.16,
+  0.83,
+  0.05
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 168,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 72,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 72,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 72,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 0.9,
+  "worst": 2.0,
+  "false_most": 1.3
+ },
+ "matter": [
+  "iron/forged"
+ ],
+ "lit": [],
+ "smoke": []
+}

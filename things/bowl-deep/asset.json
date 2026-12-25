@@ -1,0 +1,50 @@
+{
+ "id": "bowl-deep",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.13,
+  0.07,
+  0.12
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2999,
+   "pieces": 1,
+   "mb": 0.06
+  },
+  "headset": {
+   "triangles": 600,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 59,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 749,
+   "pieces": 1,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.2,
+  "most": 0.7,
+  "worst": 1.4,
+  "false_most": 0.7
+ },
+ "source": "polyhaven/wooden_bowl_02"
+}

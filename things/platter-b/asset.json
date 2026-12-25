@@ -1,0 +1,64 @@
+{
+ "id": "platter-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 424,
+ "options": {
+  "what": "platter",
+  "wood": "timber/brown",
+  "wonk": 0.948,
+  "size": 0.11,
+  "deep": 0.067,
+  "glaze": "clay/earthen"
+ },
+ "size": [
+  0.22,
+  0.08,
+  0.22
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 672,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 224,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.2,
+  "most": 7.3,
+  "worst": 10.9,
+  "false_most": 8.1
+ },
+ "matter": [
+  "clay/earthen"
+ ],
+ "tops": [
+  [
+   -0.055,
+   0.055,
+   -0.055,
+   0.055,
+   0.01,
+   "plate"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

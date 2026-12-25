@@ -7,15 +7,15 @@ py=lambda f,*a:sp.call([sys.executable,'forge/'+f,*a])
 def plan(*a): p=T+'/needs.json'; json.dump(list(a),open(p,'w')); return py('find.py','--plan',p)
 def make(*a): return py('structure.py',*a) or py('picture.py',a[1])
 def check(*a):
-    py('cards.py'); py('find.py','--build','ours'); bad=0
-    for t in('solid','sound','mechanics'): bad|=sp.call(['node',f'test/{t}.test.mjs'])
+    py('cards.py'); py('props.py'); py('small.py'); py('find.py','--build','ours'); bad=0
+    for t in('solid','sound','mechanics','dress'): bad|=sp.call(['node',f'test/{t}.test.mjs'])
     return bad
 def save(*a):
     g=lambda *x,**k:sp.run(['git',*x],text=True,capture_output=True,**k)
     if g('branch','--show-current').stdout.strip()!='kit': print('not on the kit branch: nothing pushed'); return 1
     who=[] if g('config','user.email').stdout.strip() else ['-c','user.name='+g('log','-1','--format=%an').stdout.strip(),'-c','user.email='+g('log','-1','--format=%ae').stdout.strip()]
     g('add','-A'); g(*who,'commit','-qm',a[0] if a else 'Forge work'); r=g(*who,'pull','--rebase','origin','kit')
-    GEN=('assets.json','index/')      # made by check, so never worth arguing over: take theirs and make them again
+    GEN=('assets.json','props.json','index/')      # made by check, so never worth arguing over: take theirs and make them again
     while r.returncode:
         U=g('diff','--name-only','--diff-filter=U').stdout.split()
         if not U or not all(u.startswith(GEN) for u in U): break

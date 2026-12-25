@@ -1,0 +1,33 @@
+{
+ "id": "asset/shelf-wall-d",
+ "level": "asset",
+ "name": "Wall shelf D",
+ "aka": [
+  "shelf"
+ ],
+ "says": "one to three plank shelves on brackets, fixed to a wall",
+ "tags": [
+  "house",
+  "inside",
+  "furniture",
+  "wall"
+ ],
+ "files": "things/shelf-wall-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 386,
+ "options": {
+  "what": "shelf",
+  "wood": "timber/worn",
+  "wonk": 0.239,
+  "W": 0.652,
+  "n": 3.0,
+  "D": 0.243
+ }
+}

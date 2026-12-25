@@ -1,0 +1,55 @@
+{
+ "id": "cloth-left-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 443,
+ "options": {
+  "what": "cloth",
+  "wood": "timber/worn",
+  "wonk": 0.553,
+  "W": 0.574,
+  "D": 0.404,
+  "dye": "cloth/woad",
+  "kind": "crumple"
+ },
+ "size": [
+  0.48,
+  0.08,
+  0.41
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 576,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "headset": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "far": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.5,
+  "most": 13.1,
+  "worst": 29.0,
+  "false_most": 10.1
+ },
+ "matter": [
+  "cloth/woad"
+ ],
+ "lit": [],
+ "smoke": []
+}

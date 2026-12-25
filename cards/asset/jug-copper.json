@@ -1,0 +1,20 @@
+{
+ "id": "asset/jug-copper",
+ "level": "asset",
+ "name": "Copper jug",
+ "aka": [
+  "pitcher"
+ ],
+ "says": "tall copper jug",
+ "tags": [
+  "house",
+  "inside",
+  "kitchen",
+  "small"
+ ],
+ "files": "things/jug-copper/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/brass_vase_04"
+}

@@ -1,0 +1,50 @@
+{
+ "id": "press-carved",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.83,
+  0.49,
+  0.52
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 5528,
+   "pieces": 1,
+   "mb": 0.15
+  },
+  "headset": {
+   "triangles": 1596,
+   "pieces": 1,
+   "mb": 0.07
+  },
+  "far": {
+   "triangles": 157,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1999,
+   "pieces": 1,
+   "mb": 0.08
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.0,
+  "most": 1.1,
+  "worst": 2.9,
+  "false_most": 1.1
+ },
+ "source": "polyhaven/gallinera_table"
+}

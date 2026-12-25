@@ -1,0 +1,53 @@
+{
+ "id": "asset/room-g",
+ "level": "asset",
+ "name": "Room G",
+ "aka": [
+  "interior",
+  "chamber"
+ ],
+ "says": "inside of a house: timbered walls, beams, hearth, window and door",
+ "tags": [
+  "house",
+  "inside",
+  "building"
+ ],
+ "files": "things/room-g/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/ground/ash",
+  "matter/iron/forged",
+  "matter/plaster/limewash",
+  "matter/stone/flags",
+  "matter/stone/slates",
+  "matter/stone/sooted",
+  "matter/timber/brown",
+  "matter/timber/charred",
+  "matter/timber/weathered",
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/room.py",
+ "seed": 496,
+ "options": {
+  "kind": "workshop",
+  "W": 5.18,
+  "D": 5.45,
+  "H": 2.46,
+  "floor": "boards",
+  "wall1": "limewash",
+  "low": "boards",
+  "wood": "timber/weathered",
+  "frame": "few",
+  "joist": 0.53,
+  "hearth": "right",
+  "hw": 1.71,
+  "hh": 1.32,
+  "hood": "breast",
+  "win": 1.0,
+  "sag": 0.02,
+  "lit": 1.0
+ }
+}

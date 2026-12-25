@@ -245,18 +245,57 @@
    "id": "bed",
    "what": "rope-strung bed with a straw mattress and wool blanket",
    "why": "Inside of a house",
-   "state": "waiting"
+   "state": "done",
+   "made": "furniture.py, room.py"
   },
   {
    "id": "hearth",
    "what": "stone hearth with an iron crane and pot",
    "why": "Inside of a house",
-   "state": "waiting"
+   "state": "done",
+   "made": "furniture.py, room.py"
   },
   {
    "id": "loom",
    "what": "upright loom with cloth begun",
    "why": "Inside of a house",
+   "state": "done",
+   "made": "furniture.py, room.py"
+  },
+  {
+   "id": "ladder-loft",
+   "what": "steep loft ladder and a trap door",
+   "why": "Inside of a house: rooms need a way up",
+   "state": "waiting"
+  },
+  {
+   "id": "table-things",
+   "what": "salt pig, wooden trencher, ladle, funnel, candle snuffer, mortar and pestle, sieve",
+   "why": "Comprehensive kitchen set for the set designer",
+   "state": "waiting"
+  },
+  {
+   "id": "fisher-things",
+   "what": "net draped to dry, floats, fish trap, oars, eel spear",
+   "why": "The fisherman’s house has little of his trade yet",
+   "state": "waiting"
+  },
+  {
+   "id": "smith-things",
+   "what": "anvil block, tongs, bellows, quench tub, horseshoes",
+   "why": "A workshop needs work in it",
+   "state": "waiting"
+  },
+  {
+   "id": "chapel-things",
+   "what": "ash bowls, bench, plain altar, bell",
+   "why": "Ash chapel interior",
+   "state": "waiting"
+  },
+  {
+   "id": "washing-things",
+   "what": "wash tub, scrubbing board, drying rack",
+   "why": "Inside and yard",
    "state": "waiting"
   }
  ],
@@ -704,6 +743,331 @@
     "pier-e",
     "pier-f",
     "pier-g"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "ceramic_pot",
+   "id": "crock",
+   "state": "done",
+   "pc": 6000,
+   "matter": "stone",
+   "made": [
+    "crock"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "brass_pan_01",
+   "id": "pan-copper",
+   "state": "done",
+   "pc": 4000,
+   "matter": "iron",
+   "made": [
+    "pan-copper"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "brass_pot_02",
+   "id": "pot-copper",
+   "state": "done",
+   "pc": 4000,
+   "matter": "iron",
+   "made": [
+    "pot-copper"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "brass_vase_04",
+   "id": "jug-copper",
+   "state": "done",
+   "pc": 5000,
+   "matter": "iron",
+   "made": [
+    "jug-copper"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "food_apple_01",
+   "id": "apple",
+   "state": "done",
+   "pc": 1500,
+   "matter": "timber",
+   "made": [
+    "apple"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "yellow_onion",
+   "id": "onion",
+   "state": "done",
+   "pc": 1800,
+   "matter": "timber",
+   "made": [
+    "onion"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_cutting_board",
+   "id": "board-cutting",
+   "state": "done",
+   "pc": 1200,
+   "matter": "timber",
+   "made": [
+    "board-cutting"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_bowl_02",
+   "id": "bowl-deep",
+   "state": "done",
+   "pc": 3000,
+   "matter": "timber",
+   "made": [
+    "bowl-deep"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_bucket_02",
+   "id": "bucket-stave",
+   "state": "done",
+   "pc": 5000,
+   "matter": "timber",
+   "made": [
+    "bucket-stave"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "wicker_basket_02",
+   "id": "basket-tall",
+   "state": "done",
+   "pc": 9000,
+   "matter": "rope",
+   "made": [
+    "basket-tall"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "spinning_wheel_01",
+   "id": "spinning-wheel",
+   "state": "done",
+   "pc": 14000,
+   "matter": "timber",
+   "made": [
+    "spinning-wheel"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "folding_wooden_stool",
+   "id": "stool-folding",
+   "state": "done",
+   "pc": 3000,
+   "matter": "timber",
+   "made": [
+    "stool-folding"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "cross_pein_hammer",
+   "id": "hammer",
+   "state": "done",
+   "pc": 2500,
+   "matter": "iron",
+   "made": [
+    "hammer"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "ornate_medieval_dagger",
+   "id": "dagger",
+   "state": "done",
+   "pc": 4000,
+   "matter": "iron",
+   "made": [
+    "dagger"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "fish_knife",
+   "id": "knife",
+   "state": "done",
+   "pc": 2000,
+   "matter": "iron",
+   "made": [
+    "knife"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "gallinera_chair",
+   "id": "settle-carved",
+   "state": "done",
+   "pc": 9000,
+   "matter": "timber",
+   "made": [
+    "settle-carved"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "GothicCabinet_01",
+   "id": "cupboard-carved",
+   "state": "done",
+   "pc": 9000,
+   "matter": "timber",
+   "made": [
+    "cupboard-carved"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "gallinera_table",
+   "id": "press-carved",
+   "state": "done",
+   "pc": 8000,
+   "matter": "timber",
+   "made": [
+    "press-carved"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "GothicBed_01",
+   "id": "bed-carved",
+   "state": "done",
+   "pc": 14000,
+   "matter": "timber",
+   "made": [
+    "bed-carved"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "brass_goblets",
+   "id": "goblets",
+   "state": "done",
+   "pc": 6000,
+   "matter": "iron",
+   "made": [
+    "goblets"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "brass_diya_lantern",
+   "id": "oil-lamp",
+   "state": "done",
+   "pc": 4000,
+   "matter": "iron",
+   "made": [
+    "oil-lamp"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "hamburger_buns",
+   "id": "rolls",
+   "state": "done",
+   "pc": 2500,
+   "matter": "cloth",
+   "made": [
+    "rolls"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "antique_estoc",
+   "id": "sword",
+   "state": "done",
+   "pc": 5000,
+   "matter": "iron",
+   "made": [
+    "sword"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "rusted_spade_01",
+   "id": "spade-rusted",
+   "state": "done",
+   "pc": 3000,
+   "matter": "iron",
+   "made": [
+    "spade-rusted"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "wooden_table_02",
+   "id": "table-plain",
+   "state": "done",
+   "pc": 2500,
+   "matter": "timber",
+   "made": [
+    "table-plain"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "WoodenChair_01",
+   "id": "chair-carved",
+   "state": "done",
+   "pc": 8000,
+   "matter": "timber",
+   "made": [
+    "chair-carved"
+   ],
+   "note": ""
+  },
+  {
+   "do": "bring",
+   "asset": "food_pears_asian_01",
+   "id": "pears",
+   "state": "done",
+   "pc": 2500,
+   "matter": "timber",
+   "made": [
+    "pears",
+    "try-table"
    ],
    "note": ""
   }
@@ -3351,6 +3715,2248 @@
    "state": "done",
    "made": [
     "bank-steps-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "table-house-a",
+   "seed": 348,
+   "options": {
+    "what": "table",
+    "wood": "timber/worn",
+    "wonk": 0.708,
+    "kind": "plank",
+    "W": 1.923,
+    "D": 0.822,
+    "H": 0.685
+   },
+   "state": "done",
+   "made": [
+    "table-house-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "table-house-b",
+   "seed": 355,
+   "options": {
+    "what": "table",
+    "wood": "timber/walnut",
+    "wonk": 0.794,
+    "kind": "board",
+    "W": 1.114,
+    "D": 0.62,
+    "H": 0.753
+   },
+   "state": "done",
+   "made": [
+    "table-house-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "table-house-c",
+   "seed": 362,
+   "options": {
+    "what": "table",
+    "wood": "timber/walnut",
+    "wonk": 0.489,
+    "kind": "trestle",
+    "W": 2.364,
+    "D": 0.61,
+    "H": 0.741
+   },
+   "state": "done",
+   "made": [
+    "table-house-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "table-house-d",
+   "seed": 369,
+   "options": {
+    "what": "table",
+    "wood": "timber/brown",
+    "wonk": 0.304,
+    "kind": "board",
+    "W": 1.134,
+    "D": 0.897,
+    "H": 0.718
+   },
+   "state": "done",
+   "made": [
+    "table-house-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "bench-plank-a",
+   "seed": 352,
+   "options": {
+    "what": "bench",
+    "wood": "timber/brown",
+    "wonk": 0.656,
+    "W": 1.912,
+    "D": 0.306,
+    "H": 0.466,
+    "kind": "slab"
+   },
+   "state": "done",
+   "made": [
+    "bench-plank-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "bench-plank-b",
+   "seed": 359,
+   "options": {
+    "what": "bench",
+    "wood": "timber/worn",
+    "wonk": 0.898,
+    "W": 0.964,
+    "D": 0.247,
+    "H": 0.402,
+    "kind": "legs"
+   },
+   "state": "done",
+   "made": [
+    "bench-plank-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "bench-plank-c",
+   "seed": 366,
+   "options": {
+    "what": "bench",
+    "wood": "timber/weathered",
+    "wonk": 0.88,
+    "W": 0.97,
+    "D": 0.336,
+    "H": 0.462,
+    "kind": "legs"
+   },
+   "state": "done",
+   "made": [
+    "bench-plank-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "chair-house-a",
+   "seed": 355,
+   "options": {
+    "what": "chair",
+    "wood": "timber/worn",
+    "wonk": 0.75,
+    "W": 0.493,
+    "H": 0.965,
+    "kind": "ladder"
+   },
+   "state": "done",
+   "made": [
+    "chair-house-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "chair-house-b",
+   "seed": 362,
+   "options": {
+    "what": "chair",
+    "wood": "timber/walnut",
+    "wonk": 0.205,
+    "W": 0.42,
+    "H": 1.081,
+    "kind": "arm"
+   },
+   "state": "done",
+   "made": [
+    "chair-house-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "chair-house-c",
+   "seed": 369,
+   "options": {
+    "what": "chair",
+    "wood": "timber/weathered",
+    "wonk": 0.769,
+    "W": 0.442,
+    "H": 0.842,
+    "kind": "plank"
+   },
+   "state": "done",
+   "made": [
+    "chair-house-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "chair-house-d",
+   "seed": 376,
+   "options": {
+    "what": "chair",
+    "wood": "timber/walnut",
+    "wonk": 0.301,
+    "W": 0.519,
+    "H": 1.079,
+    "kind": "plank"
+   },
+   "state": "done",
+   "made": [
+    "chair-house-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "chair-house-e",
+   "seed": 383,
+   "options": {
+    "what": "chair",
+    "wood": "timber/weathered",
+    "wonk": 0.221,
+    "W": 0.504,
+    "H": 0.913,
+    "kind": "arm"
+   },
+   "state": "done",
+   "made": [
+    "chair-house-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "bed-house-a",
+   "seed": 360,
+   "options": {
+    "what": "bed",
+    "wood": "timber/walnut",
+    "wonk": 0.907,
+    "W": 1.343,
+    "D": 1.908,
+    "kind": "box",
+    "dye": "cloth/woad",
+    "made": 1
+   },
+   "state": "done",
+   "made": [
+    "bed-house-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "bed-house-b",
+   "seed": 367,
+   "options": {
+    "what": "bed",
+    "wood": "timber/worn",
+    "wonk": 0.93,
+    "W": 0.868,
+    "D": 1.754,
+    "kind": "low",
+    "dye": "cloth/wool",
+    "made": 0
+   },
+   "state": "done",
+   "made": [
+    "bed-house-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "bed-house-c",
+   "seed": 374,
+   "options": {
+    "what": "bed",
+    "wood": "timber/weathered",
+    "wonk": 0.765,
+    "W": 0.873,
+    "D": 1.988,
+    "kind": "posts",
+    "dye": "cloth/hessian",
+    "made": 1
+   },
+   "state": "done",
+   "made": [
+    "bed-house-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "bed-house-d",
+   "seed": 381,
+   "options": {
+    "what": "bed",
+    "wood": "timber/brown",
+    "wonk": 0.334,
+    "W": 1.37,
+    "D": 1.761,
+    "kind": "posts",
+    "dye": "cloth/madder",
+    "made": 0
+   },
+   "state": "done",
+   "made": [
+    "bed-house-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "bed-house-e",
+   "seed": 388,
+   "options": {
+    "what": "bed",
+    "wood": "timber/worn",
+    "wonk": 0.331,
+    "W": 1.127,
+    "D": 1.982,
+    "kind": "low",
+    "dye": "cloth/wool",
+    "made": 0
+   },
+   "state": "done",
+   "made": [
+    "bed-house-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "shelf-wall-a",
+   "seed": 365,
+   "options": {
+    "what": "shelf",
+    "wood": "timber/walnut",
+    "wonk": 0.813,
+    "W": 1.292,
+    "n": 1,
+    "D": 0.227
+   },
+   "state": "done",
+   "made": [
+    "shelf-wall-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "shelf-wall-b",
+   "seed": 372,
+   "options": {
+    "what": "shelf",
+    "wood": "timber/brown",
+    "wonk": 0.339,
+    "W": 0.605,
+    "n": 3,
+    "D": 0.164
+   },
+   "state": "done",
+   "made": [
+    "shelf-wall-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "shelf-wall-c",
+   "seed": 379,
+   "options": {
+    "what": "shelf",
+    "wood": "timber/brown",
+    "wonk": 0.905,
+    "W": 1.665,
+    "n": 3,
+    "D": 0.16
+   },
+   "state": "done",
+   "made": [
+    "shelf-wall-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "shelf-wall-d",
+   "seed": 386,
+   "options": {
+    "what": "shelf",
+    "wood": "timber/worn",
+    "wonk": 0.239,
+    "W": 0.652,
+    "n": 3,
+    "D": 0.243
+   },
+   "state": "done",
+   "made": [
+    "shelf-wall-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "shelf-standing-a",
+   "seed": 369,
+   "options": {
+    "what": "rack",
+    "wood": "timber/walnut",
+    "wonk": 0.503,
+    "W": 1.023,
+    "H": 1.525,
+    "n": 3,
+    "D": 0.338,
+    "back": 1
+   },
+   "state": "done",
+   "made": [
+    "shelf-standing-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "shelf-standing-b",
+   "seed": 376,
+   "options": {
+    "what": "rack",
+    "wood": "timber/weathered",
+    "wonk": 0.387,
+    "W": 1.473,
+    "H": 1.892,
+    "n": 4,
+    "D": 0.287,
+    "back": 0
+   },
+   "state": "done",
+   "made": [
+    "shelf-standing-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "shelf-standing-c",
+   "seed": 383,
+   "options": {
+    "what": "rack",
+    "wood": "timber/worn",
+    "wonk": 0.942,
+    "W": 1.291,
+    "H": 1.892,
+    "n": 4,
+    "D": 0.418,
+    "back": 0
+   },
+   "state": "done",
+   "made": [
+    "shelf-standing-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cupboard-plain-a",
+   "seed": 372,
+   "options": {
+    "what": "cupboard",
+    "wood": "timber/weathered",
+    "wonk": 0.717,
+    "W": 0.796,
+    "H": 0.849,
+    "D": 0.494,
+    "ajar": 0
+   },
+   "state": "done",
+   "made": [
+    "cupboard-plain-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cupboard-plain-b",
+   "seed": 379,
+   "options": {
+    "what": "cupboard",
+    "wood": "timber/walnut",
+    "wonk": 0.385,
+    "W": 1.173,
+    "H": 1.727,
+    "D": 0.364,
+    "ajar": 1
+   },
+   "state": "done",
+   "made": [
+    "cupboard-plain-b"
+   ],
+   "note": "cupboard-plain-b: ['hit shape strays', 'hit shape has extra bulk']"
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cupboard-plain-c",
+   "seed": 386,
+   "options": {
+    "what": "cupboard",
+    "wood": "timber/brown",
+    "wonk": 0.753,
+    "W": 0.72,
+    "H": 0.923,
+    "D": 0.36,
+    "ajar": 0
+   },
+   "state": "done",
+   "made": [
+    "cupboard-plain-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cupboard-plain-d",
+   "seed": 393,
+   "options": {
+    "what": "cupboard",
+    "wood": "timber/brown",
+    "wonk": 0.272,
+    "W": 1.16,
+    "H": 0.837,
+    "D": 0.479,
+    "ajar": 1
+   },
+   "state": "done",
+   "made": [
+    "cupboard-plain-d"
+   ],
+   "note": "cupboard-plain-d: ['hit shape strays', 'hit shape has extra bulk']"
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cradle-a",
+   "seed": 376,
+   "options": {
+    "what": "cradle",
+    "wood": "timber/brown",
+    "wonk": 0.741,
+    "dye": "cloth/madder"
+   },
+   "state": "done",
+   "made": [
+    "cradle-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "loom-a",
+   "seed": 377,
+   "options": {
+    "what": "loom",
+    "wood": "timber/brown",
+    "wonk": 0.491,
+    "W": 1.214,
+    "H": 1.753,
+    "done": 0.309,
+    "dye": "cloth/wool"
+   },
+   "state": "done",
+   "made": [
+    "loom-a"
+   ],
+   "note": "loom-a: ['hit shape strays']"
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "loom-b",
+   "seed": 384,
+   "options": {
+    "what": "loom",
+    "wood": "timber/weathered",
+    "wonk": 0.698,
+    "W": 1.587,
+    "H": 1.947,
+    "done": 0.689,
+    "dye": "cloth/madder"
+   },
+   "state": "done",
+   "made": [
+    "loom-b"
+   ],
+   "note": "loom-b: ['hit shape strays']"
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "herbs-hanging-a",
+   "seed": 379,
+   "options": {
+    "what": "herbs",
+    "wood": "timber/weathered",
+    "wonk": 0.659,
+    "kind": "oak-brown",
+    "n": 2
+   },
+   "state": "done",
+   "made": [
+    "herbs-hanging-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "herbs-hanging-b",
+   "seed": 386,
+   "options": {
+    "what": "herbs",
+    "wood": "timber/walnut",
+    "wonk": 0.2,
+    "kind": "sedge",
+    "n": 3
+   },
+   "state": "done",
+   "made": [
+    "herbs-hanging-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "herbs-hanging-c",
+   "seed": 393,
+   "options": {
+    "what": "herbs",
+    "wood": "timber/brown",
+    "wonk": 0.207,
+    "kind": "reedmace-dry",
+    "n": 1
+   },
+   "state": "done",
+   "made": [
+    "herbs-hanging-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "herbs-hanging-d",
+   "seed": 400,
+   "options": {
+    "what": "herbs",
+    "wood": "timber/worn",
+    "wonk": 0.99,
+    "kind": "sedge-dry",
+    "n": 3
+   },
+   "state": "done",
+   "made": [
+    "herbs-hanging-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "herbs-hanging-e",
+   "seed": 407,
+   "options": {
+    "what": "herbs",
+    "wood": "timber/brown",
+    "wonk": 0.988,
+    "kind": "sedge",
+    "n": 1
+   },
+   "state": "done",
+   "made": [
+    "herbs-hanging-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "pegs-a",
+   "seed": 384,
+   "options": {
+    "what": "pegs",
+    "wood": "timber/brown",
+    "wonk": 0.97,
+    "W": 1.147,
+    "n": 4,
+    "dye": "cloth/wool",
+    "dye2": "cloth/woad"
+   },
+   "state": "done",
+   "made": [
+    "pegs-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "pegs-b",
+   "seed": 391,
+   "options": {
+    "what": "pegs",
+    "wood": "timber/weathered",
+    "wonk": 0.279,
+    "W": 0.705,
+    "n": 2,
+    "dye": "cloth/woad",
+    "dye2": "cloth/hessian"
+   },
+   "state": "done",
+   "made": [
+    "pegs-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "pegs-c",
+   "seed": 398,
+   "options": {
+    "what": "pegs",
+    "wood": "timber/weathered",
+    "wonk": 0.288,
+    "W": 1.386,
+    "n": 2,
+    "dye": "cloth/hessian",
+    "dye2": "cloth/hessian"
+   },
+   "state": "done",
+   "made": [
+    "pegs-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "pegs-d",
+   "seed": 405,
+   "options": {
+    "what": "pegs",
+    "wood": "timber/worn",
+    "wonk": 0.579,
+    "W": 0.826,
+    "n": 4,
+    "dye": "cloth/hessian",
+    "dye2": "cloth/madder"
+   },
+   "state": "done",
+   "made": [
+    "pegs-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "mat-a",
+   "seed": 388,
+   "options": {
+    "what": "mat",
+    "wood": "timber/worn",
+    "wonk": 0.886,
+    "W": 1.513,
+    "D": 0.723,
+    "kind": "wool"
+   },
+   "state": "done",
+   "made": [
+    "mat-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "mat-b",
+   "seed": 395,
+   "options": {
+    "what": "mat",
+    "wood": "timber/brown",
+    "wonk": 0.235,
+    "W": 0.898,
+    "D": 1.161,
+    "kind": "rush"
+   },
+   "state": "done",
+   "made": [
+    "mat-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "mat-c",
+   "seed": 402,
+   "options": {
+    "what": "mat",
+    "wood": "timber/weathered",
+    "wonk": 0.417,
+    "W": 0.838,
+    "D": 0.678,
+    "kind": "hide"
+   },
+   "state": "done",
+   "made": [
+    "mat-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "mat-d",
+   "seed": 409,
+   "options": {
+    "what": "mat",
+    "wood": "timber/worn",
+    "wonk": 0.307,
+    "W": 1.646,
+    "D": 1.173,
+    "kind": "hide"
+   },
+   "state": "done",
+   "made": [
+    "mat-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "mat-e",
+   "seed": 416,
+   "options": {
+    "what": "mat",
+    "wood": "timber/brown",
+    "wonk": 0.974,
+    "W": 1.689,
+    "D": 1.003,
+    "kind": "rush"
+   },
+   "state": "done",
+   "made": [
+    "mat-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "rushes-a",
+   "seed": 393,
+   "options": {
+    "what": "rushes",
+    "wood": "timber/brown",
+    "wonk": 0.427,
+    "W": 1.612,
+    "n": 70
+   },
+   "state": "done",
+   "made": [
+    "rushes-a"
+   ],
+   "note": "rushes-a: ['hit shape strays', 'hit shape has extra bulk']"
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "rushes-b",
+   "seed": 400,
+   "options": {
+    "what": "rushes",
+    "wood": "timber/weathered",
+    "wonk": 0.734,
+    "W": 0.801,
+    "n": 146
+   },
+   "state": "done",
+   "made": [
+    "rushes-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "firewood-a",
+   "seed": 395,
+   "options": {
+    "what": "firewood",
+    "wood": "timber/worn",
+    "wonk": 0.716,
+    "W": 0.94,
+    "H": 0.414
+   },
+   "state": "done",
+   "made": [
+    "firewood-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "firewood-b",
+   "seed": 402,
+   "options": {
+    "what": "firewood",
+    "wood": "timber/weathered",
+    "wonk": 0.207,
+    "W": 0.457,
+    "H": 0.251
+   },
+   "state": "done",
+   "made": [
+    "firewood-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "firewood-c",
+   "seed": 409,
+   "options": {
+    "what": "firewood",
+    "wood": "timber/brown",
+    "wonk": 0.919,
+    "W": 0.611,
+    "H": 0.562
+   },
+   "state": "done",
+   "made": [
+    "firewood-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "candle-a",
+   "seed": 398,
+   "options": {
+    "what": "candle",
+    "wood": "timber/walnut",
+    "wonk": 0.571,
+    "H": 0.085,
+    "kind": "dish"
+   },
+   "state": "done",
+   "made": [
+    "candle-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "candle-b",
+   "seed": 405,
+   "options": {
+    "what": "candle",
+    "wood": "timber/weathered",
+    "wonk": 0.989,
+    "H": 0.145,
+    "kind": "pair"
+   },
+   "state": "done",
+   "made": [
+    "candle-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "candle-c",
+   "seed": 412,
+   "options": {
+    "what": "candle",
+    "wood": "timber/brown",
+    "wonk": 0.952,
+    "H": 0.03,
+    "kind": "stub"
+   },
+   "state": "done",
+   "made": [
+    "candle-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "candle-d",
+   "seed": 419,
+   "options": {
+    "what": "candle",
+    "wood": "timber/walnut",
+    "wonk": 0.216,
+    "H": 0.031,
+    "kind": "pair"
+   },
+   "state": "done",
+   "made": [
+    "candle-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "candle-e",
+   "seed": 426,
+   "options": {
+    "what": "candle",
+    "wood": "timber/walnut",
+    "wonk": 0.237,
+    "H": 0.145,
+    "kind": "stub"
+   },
+   "state": "done",
+   "made": [
+    "candle-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "jar-a",
+   "seed": 403,
+   "options": {
+    "what": "jar",
+    "wood": "timber/worn",
+    "wonk": 0.95,
+    "H": 0.218,
+    "fat": 0.997,
+    "glaze": "clay/glazed",
+    "lid": 1
+   },
+   "state": "done",
+   "made": [
+    "jar-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "jar-b",
+   "seed": 410,
+   "options": {
+    "what": "jar",
+    "wood": "timber/walnut",
+    "wonk": 0.217,
+    "H": 0.321,
+    "fat": 0.594,
+    "glaze": "clay/earthen",
+    "lid": 0
+   },
+   "state": "done",
+   "made": [
+    "jar-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "jar-c",
+   "seed": 417,
+   "options": {
+    "what": "jar",
+    "wood": "timber/weathered",
+    "wonk": 0.998,
+    "H": 0.412,
+    "fat": 0.559,
+    "glaze": "clay/earthen",
+    "lid": 1
+   },
+   "state": "done",
+   "made": [
+    "jar-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "jar-d",
+   "seed": 424,
+   "options": {
+    "what": "jar",
+    "wood": "timber/brown",
+    "wonk": 0.282,
+    "H": 0.142,
+    "fat": 0.996,
+    "glaze": "clay/glazed",
+    "lid": 0
+   },
+   "state": "done",
+   "made": [
+    "jar-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "jar-e",
+   "seed": 431,
+   "options": {
+    "what": "jar",
+    "wood": "timber/brown",
+    "wonk": 0.949,
+    "H": 0.403,
+    "fat": 0.973,
+    "glaze": "clay/earthen",
+    "lid": 0
+   },
+   "state": "done",
+   "made": [
+    "jar-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "jar-f",
+   "seed": 438,
+   "options": {
+    "what": "jar",
+    "wood": "timber/brown",
+    "wonk": 0.441,
+    "H": 0.142,
+    "fat": 0.576,
+    "glaze": "clay/earthen",
+    "lid": 1
+   },
+   "state": "done",
+   "made": [
+    "jar-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "jug-a",
+   "seed": 409,
+   "options": {
+    "what": "jug",
+    "wood": "timber/brown",
+    "wonk": 0.484,
+    "H": 0.161,
+    "fat": 0.862,
+    "glaze": "clay/earthen"
+   },
+   "state": "done",
+   "made": [
+    "jug-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "jug-b",
+   "seed": 416,
+   "options": {
+    "what": "jug",
+    "wood": "timber/worn",
+    "wonk": 0.964,
+    "H": 0.296,
+    "fat": 0.693,
+    "glaze": "clay/glazed"
+   },
+   "state": "done",
+   "made": [
+    "jug-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "jug-c",
+   "seed": 423,
+   "options": {
+    "what": "jug",
+    "wood": "timber/walnut",
+    "wonk": 0.391,
+    "H": 0.16,
+    "fat": 0.606,
+    "glaze": "clay/glazed"
+   },
+   "state": "done",
+   "made": [
+    "jug-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "jug-d",
+   "seed": 430,
+   "options": {
+    "what": "jug",
+    "wood": "timber/weathered",
+    "wonk": 0.44,
+    "H": 0.283,
+    "fat": 0.618,
+    "glaze": "clay/earthen"
+   },
+   "state": "done",
+   "made": [
+    "jug-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cup-a",
+   "seed": 413,
+   "options": {
+    "what": "cup",
+    "wood": "timber/worn",
+    "wonk": 0.589,
+    "H": 0.072,
+    "glaze": "clay/earthen"
+   },
+   "state": "done",
+   "made": [
+    "cup-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cup-b",
+   "seed": 420,
+   "options": {
+    "what": "cup",
+    "wood": "timber/weathered",
+    "wonk": 0.982,
+    "H": 0.118,
+    "glaze": "clay/glazed"
+   },
+   "state": "done",
+   "made": [
+    "cup-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cup-c",
+   "seed": 427,
+   "options": {
+    "what": "cup",
+    "wood": "timber/walnut",
+    "wonk": 0.237,
+    "H": 0.117,
+    "glaze": "timber/worn"
+   },
+   "state": "done",
+   "made": [
+    "cup-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cup-d",
+   "seed": 434,
+   "options": {
+    "what": "cup",
+    "wood": "timber/brown",
+    "wonk": 0.228,
+    "H": 0.087,
+    "glaze": "clay/glazed"
+   },
+   "state": "done",
+   "made": [
+    "cup-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "platter-a",
+   "seed": 417,
+   "options": {
+    "what": "platter",
+    "wood": "timber/walnut",
+    "wonk": 0.545,
+    "size": 0.183,
+    "deep": 0.037,
+    "glaze": "clay/glazed"
+   },
+   "state": "done",
+   "made": [
+    "platter-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "platter-b",
+   "seed": 424,
+   "options": {
+    "what": "platter",
+    "wood": "timber/brown",
+    "wonk": 0.948,
+    "size": 0.11,
+    "deep": 0.067,
+    "glaze": "clay/earthen"
+   },
+   "state": "done",
+   "made": [
+    "platter-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "platter-c",
+   "seed": 431,
+   "options": {
+    "what": "platter",
+    "wood": "timber/worn",
+    "wonk": 0.225,
+    "size": 0.134,
+    "deep": 0.015,
+    "glaze": "timber/worn"
+   },
+   "state": "done",
+   "made": [
+    "platter-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "platter-d",
+   "seed": 438,
+   "options": {
+    "what": "platter",
+    "wood": "timber/weathered",
+    "wonk": 0.971,
+    "size": 0.164,
+    "deep": 0.069,
+    "glaze": "clay/earthen"
+   },
+   "state": "done",
+   "made": [
+    "platter-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "loaf-a",
+   "seed": 421,
+   "options": {
+    "what": "loaf",
+    "wood": "timber/worn",
+    "wonk": 0.363,
+    "size": 0.116,
+    "cut": 0
+   },
+   "state": "done",
+   "made": [
+    "loaf-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "loaf-b",
+   "seed": 428,
+   "options": {
+    "what": "loaf",
+    "wood": "timber/walnut",
+    "wonk": 0.997,
+    "size": 0.157,
+    "cut": 1
+   },
+   "state": "done",
+   "made": [
+    "loaf-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "loaf-c",
+   "seed": 435,
+   "options": {
+    "what": "loaf",
+    "wood": "timber/weathered",
+    "wonk": 0.223,
+    "size": 0.153,
+    "cut": 0
+   },
+   "state": "done",
+   "made": [
+    "loaf-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cheese-a",
+   "seed": 424,
+   "options": {
+    "what": "cheese",
+    "wood": "timber/weathered",
+    "wonk": 0.403,
+    "size": 0.099,
+    "cut": 0
+   },
+   "state": "done",
+   "made": [
+    "cheese-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cheese-b",
+   "seed": 431,
+   "options": {
+    "what": "cheese",
+    "wood": "timber/brown",
+    "wonk": 0.909,
+    "size": 0.149,
+    "cut": 1
+   },
+   "state": "done",
+   "made": [
+    "cheese-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "book-a",
+   "seed": 426,
+   "options": {
+    "what": "book",
+    "wood": "timber/weathered",
+    "wonk": 0.328,
+    "n": 1
+   },
+   "state": "done",
+   "made": [
+    "book-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "book-b",
+   "seed": 433,
+   "options": {
+    "what": "book",
+    "wood": "timber/worn",
+    "wonk": 1.0,
+    "n": 3
+   },
+   "state": "done",
+   "made": [
+    "book-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "book-c",
+   "seed": 440,
+   "options": {
+    "what": "book",
+    "wood": "timber/brown",
+    "wonk": 0.203,
+    "n": 3
+   },
+   "state": "done",
+   "made": [
+    "book-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "boots-a",
+   "seed": 429,
+   "options": {
+    "what": "boots",
+    "wood": "timber/weathered",
+    "wonk": 0.235,
+    "size": 1.038,
+    "fallen": 0
+   },
+   "state": "done",
+   "made": [
+    "boots-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "boots-b",
+   "seed": 436,
+   "options": {
+    "what": "boots",
+    "wood": "timber/walnut",
+    "wonk": 0.944,
+    "size": 0.902,
+    "fallen": 1
+   },
+   "state": "done",
+   "made": [
+    "boots-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "besom-a",
+   "seed": 431,
+   "options": {
+    "what": "besom",
+    "wood": "timber/worn",
+    "wonk": 0.871,
+    "H": 1.367
+   },
+   "state": "done",
+   "made": [
+    "besom-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "fire-irons-a",
+   "seed": 432,
+   "options": {
+    "what": "irons",
+    "wood": "timber/weathered",
+    "wonk": 0.672,
+    "n": 2
+   },
+   "state": "done",
+   "made": [
+    "fire-irons-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "fire-irons-b",
+   "seed": 439,
+   "options": {
+    "what": "irons",
+    "wood": "timber/walnut",
+    "wonk": 0.206,
+    "n": 3
+   },
+   "state": "done",
+   "made": [
+    "fire-irons-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cauldron-a",
+   "seed": 434,
+   "options": {
+    "what": "cauldron",
+    "wood": "timber/worn",
+    "wonk": 0.736,
+    "size": 0.142,
+    "chain": 0.542
+   },
+   "state": "done",
+   "made": [
+    "cauldron-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cauldron-b",
+   "seed": 441,
+   "options": {
+    "what": "cauldron",
+    "wood": "timber/brown",
+    "wonk": 0.945,
+    "size": 0.24,
+    "chain": 0.77
+   },
+   "state": "done",
+   "made": [
+    "cauldron-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cauldron-c",
+   "seed": 448,
+   "options": {
+    "what": "cauldron",
+    "wood": "timber/walnut",
+    "wonk": 0.22,
+    "size": 0.199,
+    "chain": 0.408
+   },
+   "state": "done",
+   "made": [
+    "cauldron-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "sack-a",
+   "seed": 437,
+   "options": {
+    "what": "sack",
+    "wood": "timber/worn",
+    "wonk": 0.831,
+    "size": 0.393,
+    "slump": 0.562,
+    "open": 1
+   },
+   "state": "done",
+   "made": [
+    "sack-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "sack-b",
+   "seed": 444,
+   "options": {
+    "what": "sack",
+    "wood": "timber/brown",
+    "wonk": 0.245,
+    "size": 0.496,
+    "slump": 0.128,
+    "open": 0
+   },
+   "state": "done",
+   "made": [
+    "sack-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "sack-c",
+   "seed": 451,
+   "options": {
+    "what": "sack",
+    "wood": "timber/brown",
+    "wonk": 0.258,
+    "size": 0.33,
+    "slump": 0.161,
+    "open": 0
+   },
+   "state": "done",
+   "made": [
+    "sack-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "sack-d",
+   "seed": 458,
+   "options": {
+    "what": "sack",
+    "wood": "timber/weathered",
+    "wonk": 0.66,
+    "size": 0.498,
+    "slump": 0.593,
+    "open": 1
+   },
+   "state": "done",
+   "made": [
+    "sack-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "onions-string-a",
+   "seed": 441,
+   "options": {
+    "what": "onions",
+    "wood": "timber/worn",
+    "wonk": 0.639,
+    "n": 12
+   },
+   "state": "done",
+   "made": [
+    "onions-string-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "onions-string-b",
+   "seed": 448,
+   "options": {
+    "what": "onions",
+    "wood": "timber/walnut",
+    "wonk": 0.241,
+    "n": 7
+   },
+   "state": "done",
+   "made": [
+    "onions-string-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cloth-left-a",
+   "seed": 443,
+   "options": {
+    "what": "cloth",
+    "wood": "timber/worn",
+    "wonk": 0.553,
+    "W": 0.574,
+    "D": 0.404,
+    "dye": "cloth/woad",
+    "kind": "crumple"
+   },
+   "state": "done",
+   "made": [
+    "cloth-left-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cloth-left-b",
+   "seed": 450,
+   "options": {
+    "what": "cloth",
+    "wood": "timber/weathered",
+    "wonk": 0.43,
+    "W": 0.313,
+    "D": 0.207,
+    "dye": "cloth/madder",
+    "kind": "fold"
+   },
+   "state": "done",
+   "made": [
+    "cloth-left-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cloth-left-c",
+   "seed": 457,
+   "options": {
+    "what": "cloth",
+    "wood": "timber/walnut",
+    "wonk": 0.212,
+    "W": 0.672,
+    "D": 0.202,
+    "dye": "cloth/hessian",
+    "kind": "drape"
+   },
+   "state": "done",
+   "made": [
+    "cloth-left-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cloth-left-d",
+   "seed": 464,
+   "options": {
+    "what": "cloth",
+    "wood": "timber/brown",
+    "wonk": 0.654,
+    "W": 0.304,
+    "D": 0.447,
+    "dye": "cloth/hessian",
+    "kind": "drape"
+   },
+   "state": "done",
+   "made": [
+    "cloth-left-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cloth-left-e",
+   "seed": 471,
+   "options": {
+    "what": "cloth",
+    "wood": "timber/brown",
+    "wonk": 0.838,
+    "W": 0.678,
+    "D": 0.288,
+    "dye": "cloth/linen",
+    "kind": "fold"
+   },
+   "state": "done",
+   "made": [
+    "cloth-left-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "cloth-left-f",
+   "seed": 478,
+   "options": {
+    "what": "cloth",
+    "wood": "timber/walnut",
+    "wonk": 0.929,
+    "W": 0.449,
+    "D": 0.208,
+    "dye": "cloth/wool",
+    "kind": "crumple"
+   },
+   "state": "done",
+   "made": [
+    "cloth-left-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "hams-a",
+   "seed": 449,
+   "options": {
+    "what": "hams",
+    "wood": "timber/walnut",
+    "wonk": 0.335,
+    "n": 3
+   },
+   "state": "done",
+   "made": [
+    "hams-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "hams-b",
+   "seed": 456,
+   "options": {
+    "what": "hams",
+    "wood": "timber/brown",
+    "wonk": 1.0,
+    "n": 1
+   },
+   "state": "done",
+   "made": [
+    "hams-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "spindle-a",
+   "seed": 451,
+   "options": {
+    "what": "spindle",
+    "wood": "timber/brown",
+    "wonk": 0.353,
+    "dye": "cloth/hessian"
+   },
+   "state": "done",
+   "made": [
+    "spindle-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "toy-a",
+   "seed": 452,
+   "options": {
+    "what": "toy",
+    "wood": "timber/walnut",
+    "wonk": 0.227,
+    "kind": "blocks"
+   },
+   "state": "done",
+   "made": [
+    "toy-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "furniture",
+   "id": "toy-b",
+   "seed": 459,
+   "options": {
+    "what": "toy",
+    "wood": "timber/brown",
+    "wonk": 0.991,
+    "kind": "horse"
+   },
+   "state": "done",
+   "made": [
+    "toy-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "room",
+   "id": "room-a",
+   "seed": 454,
+   "options": {
+    "kind": "hut",
+    "W": 3.55,
+    "D": 3.82,
+    "H": 1.97,
+    "floor": "boards",
+    "wall1": "daub",
+    "low": "boards",
+    "wood": "timber/weathered",
+    "frame": "few",
+    "joist": 0.61,
+    "hearth": "back",
+    "hw": 1.39,
+    "hh": 1.2,
+    "hood": "hood",
+    "win": 2,
+    "sag": 0.02,
+    "lit": 1
+   },
+   "state": "done",
+   "made": [
+    "room-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "room",
+   "id": "room-b",
+   "seed": 461,
+   "options": {
+    "kind": "hall",
+    "W": 5.9,
+    "D": 7.07,
+    "H": 2.81,
+    "floor": "flags",
+    "wall1": "limewash",
+    "low": "stone",
+    "wood": "timber/worn",
+    "frame": "cross",
+    "joist": 0.72,
+    "hearth": "back",
+    "hw": 1.73,
+    "hh": 1.09,
+    "hood": "breast",
+    "win": 1,
+    "sag": 0.05,
+    "lit": 1
+   },
+   "state": "done",
+   "made": [
+    "room-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "room",
+   "id": "room-c",
+   "seed": 468,
+   "options": {
+    "kind": "cottage",
+    "W": 4.69,
+    "D": 4.62,
+    "H": 2.07,
+    "floor": "flags",
+    "wall1": "ochre",
+    "low": "none",
+    "wood": "timber/brown",
+    "frame": "square",
+    "joist": 0.54,
+    "hearth": "right",
+    "hw": 2.03,
+    "hh": 1.12,
+    "hood": "breast",
+    "win": 1,
+    "sag": 0.02,
+    "lit": 1
+   },
+   "state": "done",
+   "made": [
+    "room-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "room",
+   "id": "room-d",
+   "seed": 475,
+   "options": {
+    "kind": "workshop",
+    "W": 4.87,
+    "D": 5.78,
+    "H": 2.58,
+    "floor": "earth",
+    "wall1": "ochre",
+    "low": "boards",
+    "wood": "timber/worn",
+    "frame": "tall",
+    "joist": 0.82,
+    "hearth": "left",
+    "hw": 1.47,
+    "hh": 1.05,
+    "hood": "hood",
+    "win": 2,
+    "sag": 0.04,
+    "lit": 1
+   },
+   "state": "done",
+   "made": [
+    "room-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "room",
+   "id": "room-e",
+   "seed": 482,
+   "options": {
+    "kind": "chamber",
+    "W": 3.94,
+    "D": 3.8,
+    "H": 2.11,
+    "floor": "flags",
+    "wall1": "soot",
+    "low": "stone",
+    "wood": "timber/worn",
+    "frame": "few",
+    "joist": 0.85,
+    "hearth": "left",
+    "hw": 1.27,
+    "hh": 1.25,
+    "hood": "breast",
+    "win": 1,
+    "sag": 0.04,
+    "lit": 1
+   },
+   "state": "done",
+   "made": [
+    "room-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "room",
+   "id": "room-f",
+   "seed": 489,
+   "options": {
+    "kind": "hall",
+    "W": 5.52,
+    "D": 6.03,
+    "H": 2.77,
+    "floor": "boards",
+    "wall1": "soot",
+    "low": "none",
+    "wood": "timber/brown",
+    "frame": "tall",
+    "joist": 0.55,
+    "hearth": "right",
+    "hw": 1.87,
+    "hh": 1.11,
+    "hood": "hood",
+    "win": 2,
+    "sag": 0.06,
+    "lit": 1
+   },
+   "state": "done",
+   "made": [
+    "room-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "room",
+   "id": "room-g",
+   "seed": 496,
+   "options": {
+    "kind": "workshop",
+    "W": 5.18,
+    "D": 5.45,
+    "H": 2.46,
+    "floor": "boards",
+    "wall1": "limewash",
+    "low": "boards",
+    "wood": "timber/weathered",
+    "frame": "few",
+    "joist": 0.53,
+    "hearth": "right",
+    "hw": 1.71,
+    "hh": 1.32,
+    "hood": "breast",
+    "win": 1,
+    "sag": 0.02,
+    "lit": 1
+   },
+   "state": "done",
+   "made": [
+    "room-g"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "room",
+   "id": "room-h",
+   "seed": 503,
+   "options": {
+    "kind": "chamber",
+    "W": 3.74,
+    "D": 4.2,
+    "H": 2.12,
+    "floor": "flags",
+    "wall1": "limewash",
+    "low": "none",
+    "wood": "timber/brown",
+    "frame": "tall",
+    "joist": 0.56,
+    "hearth": "back",
+    "hw": 1.91,
+    "hh": 1.07,
+    "hood": "hood",
+    "win": 2,
+    "sag": 0.05,
+    "lit": 1
+   },
+   "state": "done",
+   "made": [
+    "room-h"
    ],
    "note": ""
   }

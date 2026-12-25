@@ -1,0 +1,50 @@
+{
+ "id": "bucket-stave",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  0.62,
+  0.35,
+  0.62
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 4999,
+   "pieces": 1,
+   "mb": 0.14
+  },
+  "headset": {
+   "triangles": 997,
+   "pieces": 1,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 97,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1248,
+   "pieces": 1,
+   "mb": 0.05
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.5,
+  "most": 2.4,
+  "worst": 6.2,
+  "false_most": 2.1
+ },
+ "source": "polyhaven/wooden_bucket_02"
+}

@@ -1,0 +1,64 @@
+{
+ "id": "platter-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 417,
+ "options": {
+  "what": "platter",
+  "wood": "timber/walnut",
+  "wonk": 0.545,
+  "size": 0.183,
+  "deep": 0.037,
+  "glaze": "clay/glazed"
+ },
+ "size": [
+  0.37,
+  0.05,
+  0.36
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 672,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 224,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 112,
+   "pieces": 1,
+   "mb": 0.0
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.3,
+  "most": 8.9,
+  "worst": 17.7,
+  "false_most": 8.5
+ },
+ "matter": [
+  "clay/glazed"
+ ],
+ "tops": [
+  [
+   -0.091,
+   0.091,
+   -0.091,
+   0.091,
+   0.01,
+   "plate"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

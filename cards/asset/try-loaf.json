@@ -1,0 +1,21 @@
+{
+ "id": "asset/try-loaf",
+ "level": "asset",
+ "name": "Try loaf",
+ "aka": [],
+ "says": "",
+ "tags": [],
+ "files": "things/try-loaf/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/food/crust"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 7,
+ "options": {
+  "what": "loaf"
+ }
+}

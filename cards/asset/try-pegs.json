@@ -1,0 +1,22 @@
+{
+ "id": "asset/try-pegs",
+ "level": "asset",
+ "name": "Try pegs",
+ "aka": [],
+ "says": "",
+ "tags": [],
+ "files": "things/try-pegs/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/wool",
+  "matter/timber/worn"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 7,
+ "options": {
+  "what": "pegs"
+ }
+}

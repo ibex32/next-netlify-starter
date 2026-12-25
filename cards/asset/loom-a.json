@@ -1,0 +1,37 @@
+{
+ "id": "asset/loom-a",
+ "level": "asset",
+ "name": "Loom A",
+ "aka": [
+  "weaving"
+ ],
+ "says": "upright weighted loom with cloth half woven",
+ "tags": [
+  "house",
+  "inside",
+  "furniture",
+  "craft"
+ ],
+ "files": "things/loom-a/",
+ "grade": "pc",
+ "state": "needs a look",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/clay/earthen",
+  "matter/cloth/linen",
+  "matter/cloth/wool",
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 377,
+ "options": {
+  "what": "loom",
+  "wood": "timber/brown",
+  "wonk": 0.491,
+  "W": 1.214,
+  "H": 1.753,
+  "done": 0.309,
+  "dye": "cloth/wool"
+ }
+}

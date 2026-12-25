@@ -1,0 +1,64 @@
+{
+ "id": "chair-house-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 376,
+ "options": {
+  "what": "chair",
+  "wood": "timber/walnut",
+  "wonk": 0.301,
+  "W": 0.519,
+  "H": 1.079,
+  "kind": "plank"
+ },
+ "size": [
+  0.55,
+  1.08,
+  0.54
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 396,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 156,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 144,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 144,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.1,
+  "most": 1.8,
+  "worst": 14.7,
+  "false_most": 2.0
+ },
+ "matter": [
+  "timber/walnut"
+ ],
+ "tops": [
+  [
+   -0.199,
+   0.199,
+   -0.15,
+   0.17,
+   0.43,
+   "seat"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

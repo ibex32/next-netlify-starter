@@ -1,0 +1,50 @@
+{
+ "id": "bed-carved",
+ "kind": "scan",
+ "state": "new",
+ "faults": [],
+ "matter": "timber",
+ "soft": false,
+ "pictures": "",
+ "materials": {
+  "m0": {
+   "cut": false,
+   "n": true,
+   "orm": true
+  }
+ },
+ "size": [
+  1.49,
+  1.53,
+  2.04
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 14000,
+   "pieces": 1,
+   "mb": 0.41
+  },
+  "headset": {
+   "triangles": 2799,
+   "pieces": 1,
+   "mb": 0.11
+  },
+  "far": {
+   "triangles": 326,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 3500,
+   "pieces": 1,
+   "mb": 0.13
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.0,
+  "most": 13.6,
+  "worst": 24.3,
+  "false_most": 13.7
+ },
+ "source": "polyhaven/GothicBed_01"
+}

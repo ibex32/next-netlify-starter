@@ -1,0 +1,19 @@
+{
+ "id": "matter/food/cheese",
+ "level": "matter",
+ "name": "Cheese rind",
+ "says": "yellow cheese rind",
+ "aka": [],
+ "tags": [
+  "cheese",
+  "food"
+ ],
+ "size": [
+  0.4,
+  0.4
+ ],
+ "source": "matter/plaster/limewash",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

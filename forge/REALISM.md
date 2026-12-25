@@ -20,3 +20,6 @@ Worked from the top by each shift. Add to it whenever something in a still gives
 - [ ] A bank wall stops dead at its ends. Want it to tumble away into loose stones.
 - [ ] Lamp posts are plain square planks with the board joints running across them. Want round, tarred, leaning posts with a proper bracket.
 - [ ] Far off, the shingle roofs in shadow go one flat brown.
+- [ ] Inside: windows want a deep sill with something on it, and a glimpse of the village outside.
+- [ ] Inside: cobwebs, soot above the hearth, worn paths on the floor, crumbs, drips of wax on the table.
+- [ ] Inside: walls want one or two hung things that aren't shelves: tools, a coat, a braid of straw.

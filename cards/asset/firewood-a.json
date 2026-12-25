@@ -1,0 +1,32 @@
+{
+ "id": "asset/firewood-a",
+ "level": "asset",
+ "name": "Firewood A",
+ "aka": [
+  "logs"
+ ],
+ "says": "small heap of split logs for a hearth",
+ "tags": [
+  "house",
+  "inside",
+  "hearth"
+ ],
+ "files": "things/firewood-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak",
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 395,
+ "options": {
+  "what": "firewood",
+  "wood": "timber/worn",
+  "wonk": 0.716,
+  "W": 0.94,
+  "H": 0.414
+ }
+}

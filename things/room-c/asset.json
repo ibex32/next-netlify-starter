@@ -1,0 +1,154 @@
+{
+ "id": "room-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "room",
+ "seed": 468,
+ "options": {
+  "kind": "cottage",
+  "W": 4.69,
+  "D": 4.62,
+  "H": 2.07,
+  "floor": "flags",
+  "wall1": "ochre",
+  "low": "none",
+  "wood": "timber/brown",
+  "frame": "square",
+  "joist": 0.54,
+  "hearth": "right",
+  "hw": 2.03,
+  "hh": 1.12,
+  "hood": "breast",
+  "win": 1.0,
+  "sag": 0.02,
+  "lit": 1.0
+ },
+ "size": [
+  4.9,
+  2.19,
+  4.85
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 7626,
+   "pieces": 9,
+   "mb": 0.31
+  },
+  "headset": {
+   "triangles": 1738,
+   "pieces": 9,
+   "mb": 0.1
+  },
+  "far": {
+   "triangles": 730,
+   "pieces": 8,
+   "mb": 0.05
+  },
+  "hit": {
+   "triangles": 1218,
+   "pieces": 8,
+   "mb": 0.08
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.2,
+  "most": 13.3,
+  "worst": 258.7,
+  "false_most": 12.5
+ },
+ "matter": [
+  "glass/dark",
+  "ground/ash",
+  "iron/forged",
+  "plaster/ochre",
+  "stone/flags",
+  "stone/slates",
+  "stone/sooted",
+  "timber/brown",
+  "timber/charred"
+ ],
+ "tops": [
+  [
+   1.785,
+   1.925,
+   -1.161,
+   1.349,
+   1.382,
+   "mantel"
+  ]
+ ],
+ "flames": [
+  [
+   2.105,
+   0.16,
+   0.094,
+   0.34
+  ]
+ ],
+ "room": {
+  "W": 4.69,
+  "D": 4.62,
+  "H": 2.07,
+  "kind": "cottage",
+  "floor": "flags",
+  "beams": [
+   2.02,
+   1.44,
+   0.87,
+   0.29,
+   -0.29,
+   -0.87,
+   -1.44,
+   -2.02
+  ],
+  "beamY": 1.94,
+  "big": true,
+  "door": {
+   "p": [
+    1.111,
+    0.0,
+    2.31
+   ],
+   "w": 0.95,
+   "wall": "front"
+  },
+  "windows": [
+   {
+    "wall": "left",
+    "p": [
+     -2.345,
+     0.92,
+     -0.443
+    ],
+    "w": 0.69516328740183
+   }
+  ],
+  "hearth": {
+   "wall": "right",
+   "p": [
+    2.345,
+    0.0,
+    0.094
+   ],
+   "w": 2.51,
+   "deep": 0.9,
+   "fire": [
+    2.105,
+    0.16,
+    0.094
+   ],
+   "mantel": 1.382,
+   "inside": 1.12
+  }
+ },
+ "lit": [],
+ "smoke": [],
+ "hooks": [
+  [
+   2.08,
+   1.28,
+   0.09
+  ]
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "asset/try-candle",
+ "level": "asset",
+ "name": "Try candle",
+ "aka": [],
+ "says": "",
+ "tags": [],
+ "files": "things/try-candle/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/iron/forged",
+  "matter/timber/charred",
+  "matter/wax/tallow"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 7,
+ "options": {
+  "what": "candle"
+ }
+}

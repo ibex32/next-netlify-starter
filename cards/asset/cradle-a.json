@@ -1,0 +1,33 @@
+{
+ "id": "asset/cradle-a",
+ "level": "asset",
+ "name": "Cradle A",
+ "aka": [
+  "crib"
+ ],
+ "says": "rocking cradle with a blanket",
+ "tags": [
+  "house",
+  "inside",
+  "furniture",
+  "child"
+ ],
+ "files": "things/cradle-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/linen",
+  "matter/cloth/madder",
+  "matter/timber/brown"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 376,
+ "options": {
+  "what": "cradle",
+  "wood": "timber/brown",
+  "wonk": 0.741,
+  "dye": "cloth/madder"
+ }
+}

@@ -50,3 +50,5 @@ For the next shift:
 - `night.py` can outlast a two-minute limit: give it a longer one, and do not pipe it into `head`.
 - `wall-drystone` can borrow `rubble()` from `bank.py`. Not tried on a real graphics card.
 - Next in the queue: `jetty`.
+
+**25 December, morning.** Matt asked for an anvil and a set designer. Made `anvil.html`, `inside.html`, `inside.js`, `dress.js`, `furniture.py` (32 kinds), `room.py` (8 rooms), `props.json`, `small/` for phones, fire and candle flames in `world.js`, and 27 household scans. The view from above found the designer's worst bug (bare walls): use it.

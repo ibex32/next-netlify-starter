@@ -1,0 +1,32 @@
+{
+ "id": "asset/chair-house-d",
+ "level": "asset",
+ "name": "Chair D",
+ "aka": [
+  "seat"
+ ],
+ "says": "ladder-back, plank or armed chair, some with a sagging rush seat",
+ "tags": [
+  "house",
+  "inside",
+  "furniture"
+ ],
+ "files": "things/chair-house-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/walnut"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 376,
+ "options": {
+  "what": "chair",
+  "wood": "timber/walnut",
+  "wonk": 0.301,
+  "W": 0.519,
+  "H": 1.079,
+  "kind": "plank"
+ }
+}

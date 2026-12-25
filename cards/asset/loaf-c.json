@@ -1,0 +1,32 @@
+{
+ "id": "asset/loaf-c",
+ "level": "asset",
+ "name": "Loaf C",
+ "aka": [
+  "bread"
+ ],
+ "says": "round dark loaf, some cut with slices beside",
+ "tags": [
+  "house",
+  "inside",
+  "food",
+  "small"
+ ],
+ "files": "things/loaf-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/food/crust"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 435,
+ "options": {
+  "what": "loaf",
+  "wood": "timber/weathered",
+  "wonk": 0.223,
+  "size": 0.153,
+  "cut": 0.0
+ }
+}

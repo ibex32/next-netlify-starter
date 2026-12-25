@@ -1,0 +1,54 @@
+{
+ "id": "herbs-hanging-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 379,
+ "options": {
+  "what": "herbs",
+  "wood": "timber/weathered",
+  "wonk": 0.659,
+  "kind": "oak-brown",
+  "n": 2.0
+ },
+ "size": [
+  0.44,
+  0.53,
+  0.3
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 376,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 232,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 172,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 172,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.3,
+  "most": 1.4,
+  "worst": 2.2,
+  "false_most": 1.3
+ },
+ "matter": [
+  "leaf/oak-brown",
+  "rope/hemp"
+ ],
+ "lit": [],
+ "smoke": []
+}

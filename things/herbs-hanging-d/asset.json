@@ -1,0 +1,54 @@
+{
+ "id": "herbs-hanging-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 400,
+ "options": {
+  "what": "herbs",
+  "wood": "timber/worn",
+  "wonk": 0.99,
+  "kind": "sedge-dry",
+  "n": 3.0
+ },
+ "size": [
+  0.6,
+  0.49,
+  0.26
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 564,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 348,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 258,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 258,
+   "pieces": 2,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.3,
+  "most": 1.4,
+  "worst": 2.2,
+  "false_most": 1.3
+ },
+ "matter": [
+  "leaf/sedge-dry",
+  "rope/hemp"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -1,0 +1,19 @@
+{
+ "id": "matter/food/crust",
+ "level": "matter",
+ "name": "Bread crust",
+ "says": "dark baked bread crust, floury",
+ "aka": [],
+ "tags": [
+  "bread",
+  "food"
+ ],
+ "size": [
+  0.35,
+  0.35
+ ],
+ "source": "matter/plaster/rough",
+ "licence": "ours",
+ "state": "new",
+ "from": "made"
+}

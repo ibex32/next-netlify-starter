@@ -1,0 +1,54 @@
+{
+ "id": "onions-string-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 448,
+ "options": {
+  "what": "onions",
+  "wood": "timber/walnut",
+  "wonk": 0.241,
+  "n": 7.0
+ },
+ "size": [
+  0.13,
+  0.3,
+  0.13
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 872,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "headset": {
+   "triangles": 502,
+   "pieces": 3,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 348,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 348,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.7,
+  "most": 4.9,
+  "worst": 14.4,
+  "false_most": 3.9
+ },
+ "matter": [
+  "food/cheese",
+  "food/crust",
+  "straw/loose"
+ ],
+ "lit": [],
+ "smoke": []
+}

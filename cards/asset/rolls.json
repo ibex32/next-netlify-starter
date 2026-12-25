@@ -1,0 +1,20 @@
+{
+ "id": "asset/rolls",
+ "level": "asset",
+ "name": "Bread rolls",
+ "aka": [
+  "bread"
+ ],
+ "says": "small bread rolls",
+ "tags": [
+  "house",
+  "inside",
+  "food",
+  "small"
+ ],
+ "files": "things/rolls/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/hamburger_buns"
+}

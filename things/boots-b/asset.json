@@ -1,0 +1,53 @@
+{
+ "id": "boots-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 436,
+ "options": {
+  "what": "boots",
+  "wood": "timber/walnut",
+  "wonk": 0.944,
+  "size": 0.902,
+  "fallen": 1.0
+ },
+ "size": [
+  0.43,
+  0.25,
+  0.3
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 808,
+   "pieces": 1,
+   "mb": 0.05
+  },
+  "headset": {
+   "triangles": 312,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 168,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 168,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.0,
+  "most": 8.0,
+  "worst": 14.6,
+  "false_most": 7.6
+ },
+ "matter": [
+  "timber/walnut"
+ ],
+ "lit": [],
+ "smoke": []
+}

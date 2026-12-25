@@ -8,7 +8,7 @@ class S:
     def __init__(s,t,seed):
         # p decides what gets built, and is asked the same questions in every version. r is only for decoration
         noise.seed_set(1)      # Blender seeds its noise from the clock when it starts: without this the same seed grew a different tree each time
-        s.t=t; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.smoke=[]; s.hooks=[]; s.off=float(np.random.default_rng(seed+2000).random()*90); s.M=None; s.tone=0.; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
+        s.t=t; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.smoke=[]; s.hooks=[]; s.tops=[]; s.flames=[]; s.room=None; s.off=float(np.random.default_rng(seed+2000).random()*90); s.M=None; s.tone=0.; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
     @contextmanager
     def at(s,p,turn=0):
         """with s.at((x,y,z),degrees): everything built inside is moved and turned. off shifts the noise, so no two pieces share a pattern"""
@@ -21,6 +21,30 @@ class S:
     def hook(s,p):
         """a place to hang something: a lantern, a sign. Written to asset.json as hooks"""
         q=s.world(p); s.hooks.append([round(q.x,2),round(q.z,2),round(-q.y,2)])
+    def top(s,x0,x1,y0,y1,z,kind='table'):
+        """a place where things get put down. Written to asset.json, so the set designer knows"""
+        a,b=s.world((x0,y0,z)),s.world((x1,y1,z)); s.tops.append([round(v,3) for v in(min(a.x,b.x),max(a.x,b.x),min(-a.y,-b.y),max(-a.y,-b.y),a.z)]+[kind])
+    def flame(s,p,size=.05): q=s.world(p); s.flames.append([round(q.x,3),round(q.z,3),round(-q.y,3),size])
+    def lathe(s,m,prof,c=(0,0,0),seg=20,size=.6,moss=0,damp=0,wob=.0,rnd=None):
+        """thrown on a wheel: prof is [(radius, height)...] from the bottom up, outside then back down inside"""
+        k=seg if s.pc else max(8,seg//2) if s.full else 7; c=V3(c)
+        if s.pc and len(prof)>6:      # round the profile off between its points, keeping sharp lips sharp
+            q=[]; n=len(prof)
+            for i in range(n-1):
+                p0,p1,p2,p3=prof[max(0,i-1)],prof[i],prof[i+1],prof[min(n-1,i+2)]; q.append(p1)
+                if math.dist(p1,p2)>size*.055 and p1[0]>1e-5 and p2[0]>1e-5: q+=[tuple(.5*(2*p1[d]+(p2[d]-p0[d])*t+(2*p0[d]-5*p1[d]+4*p2[d]-p3[d])*t*t+(3*p1[d]-p0[d]-3*p2[d]+p3[d])*t**3) for d in(0,1)) for t in(.33,.67)]
+            prof=q+[prof[-1]]
+        P=[V3(p) for p in[(r,0,h) for r,h in prof]]; run=[0]; sd=s.off
+        for a,b in zip(P,P[1:]): run.append(run[-1]+(b-a).length)
+        n=len(prof)-1; idx=lambda v:min(n,int(round(v*n)))
+        def fn(u,v): r,h=prof[idx(v)]; a=2*math.pi*u; r*=1+wob*math.sin(a*2+sd)+wob*.6*math.sin(a*3+sd*2); return c+V3((r*math.cos(a),r*math.sin(a),h))
+        R=max(r for r,h in prof); V=[fn(i/k,j/n) for j in range(n+1) for i in range(k+1)]; F=[];U=[]; W=k+1; o=s.r.random(2)
+        for j in range(n):
+            for i in range(k): f=(j*W+i,j*W+i+1,(j+1)*W+i+1,(j+1)*W+i); F.append(f); U+=[(o[0]+2*math.pi*R*(q%W)/k/size,o[1]+run[q//W]/size) for q in f]
+        s.add(m,V,F,U,rnd,moss,damp)
+    def tube(s,m,path,w,t,side=(0,1,0),size=.5,seg=8):
+        """a bent strap or handle in one skin: w across, t thick"""
+        P=[V3(p) for p in path]; n=len(P)-1; k=seg if s.pc else 5; sd=V3(side); f=lambda a,b:(lambda i:(lambda d:P[i]+sd*(math.cos(a*6.2832)*w/2)+d.cross(sd).normalized()*(math.sin(a*6.2832)*t/2))((P[min(n,i+1)]-P[max(0,i-1)]).normalized()))(int(round(b*n))); L=sum((b-a).length for a,b in zip(P,P[1:])); s.sheet(m,f,k,n,size,span=(2*(w+t),L))
     def warp(s,f):
         """bends the whole thing after it is built, the same way in every version, so what you touch still fits what you see"""
         for G in s.g.values(): G['V']=[tuple(f(V3(v))) for v in G['V']]
@@ -87,7 +111,7 @@ def smooth(O,ang=40):
     for m,o in O.items():
         if m.startswith('leaf'): continue
         me=o.data; b=bmesh.new(); b.from_mesh(me); L=b.verts.layers.float_color['wear']; b.to_mesh(me); b.free()
-        for p in me.polygons: p.use_smooth=m.startswith(('bark','ground','plaster','stone','cloth'))
+        for p in me.polygons: p.use_smooth=m.startswith(('clay','wax','food','straw','bark','ground','plaster','stone','cloth'))
         me.update()
 def shade(O,rays=40,far=2.6,seed=3,ground=True):
     """how much sky each point can see: it darkens the corners. Worked out by looking out in many directions"""
@@ -138,13 +162,13 @@ def run(recipe,id_,seed=1,**kw):
     soft=getattr(R,'SOFT',False); hs=None      # a soft thing bends out of the way, so it has no hit shape
     for t in('pc','headset','far') if soft else('pc','headset','far','hit'):
         fresh(); s=S(t,seed); R.build(s,**kw); O=objects(s); smooth(O)
-        if t=='pc': keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks)
+        if t=='pc': keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks,x={k:v for k,v in(('tops',s.tops),('flames',s.flames),('room',s.room)) if v})
         if t!='hit': shade(O,rays=40 if t=='pc' else 32)
         if t=='hit': s2=S('pc',seed); s2.g=keep['g']; A=objects(s2,'pc:'); hs=stray({k:v for k,v in A.items()},O)
         n=tris(O); mb=export(O,D+t+'.glb'); out[t]=dict(triangles=sum(n.values()),pieces=len(n),mb=mb); print(id_,t,sum(n.values()),n,round(time.time()-T0),'s',flush=True)
         if t=='pc': P=np.array([v for g in s.g.values() for v in g['V']]); size=[round(float(x),2) for x in np.ptp(P,axis=0)[[0,2,1]]]
     faults=[m for m,b in(('hit shape strays',hs and(hs['most']>70 or hs['worst']>900)),('hit shape has extra bulk',hs and hs['false_most']>80),('too heavy for a PC',out['pc']['triangles']>140000),('nothing there',out['pc']['triangles']<50),('stands in the wrong place',abs(size[0])>40 or size[1]>45)) if b]
     if faults: print(id_,'NEEDS A LOOK:',faults,flush=True)
-    json.dump(dict(id=id_,kind='structure',state='needs a look' if faults else 'new',faults=faults,recipe=recipe,seed=seed,options=kw,size=size,tiers=out,**(dict(soft=True) if soft else dict(hit_strays_mm=hs)),matter=sorted(keep['g']),lit=keep['lit'],smoke=keep['smoke'],**(dict(hooks=keep['hooks']) if keep['hooks'] else {})),open(D+'asset.json','w'),indent=1); print(id_,'hit strays (mm)',hs,flush=True); return out
+    json.dump(dict(id=id_,kind='structure',state='needs a look' if faults else 'new',faults=faults,recipe=recipe,seed=seed,options=kw,size=size,tiers=out,**(dict(soft=True) if soft else dict(hit_strays_mm=hs)),matter=sorted(keep['g']),**keep['x'],lit=keep['lit'],smoke=keep['smoke'],**(dict(hooks=keep['hooks']) if keep['hooks'] else {})),open(D+'asset.json','w'),indent=1); print(id_,'hit strays (mm)',hs,flush=True); return out
 if __name__=='__main__':
     a=sys.argv[1:]; run(a[0],a[1],int(a[2]) if len(a)>2 and '=' not in a[2] else 1,**{k:(float(v) if v.replace('.','',1).replace('-','',1).isdigit() else v) for k,v in(x.split('=') for x in a if '=' in x)})

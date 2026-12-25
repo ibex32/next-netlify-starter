@@ -1,0 +1,20 @@
+{
+ "id": "asset/settle-carved",
+ "level": "asset",
+ "name": "Carved settle",
+ "aka": [
+  "chair"
+ ],
+ "says": "heavy dark carved armchair settle",
+ "tags": [
+  "house",
+  "inside",
+  "furniture",
+  "rich"
+ ],
+ "files": "things/settle-carved/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/gallinera_chair"
+}

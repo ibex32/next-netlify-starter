@@ -1,0 +1,55 @@
+{
+ "id": "sack-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 451,
+ "options": {
+  "what": "sack",
+  "wood": "timber/brown",
+  "wonk": 0.258,
+  "size": 0.33,
+  "slump": 0.161,
+  "open": 0.0
+ },
+ "size": [
+  0.37,
+  0.44,
+  0.3
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 712,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 200,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 92,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 92,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 9.1,
+  "most": 29.5,
+  "worst": 70.7,
+  "false_most": 19.7
+ },
+ "matter": [
+  "cloth/hessian",
+  "rope/hemp"
+ ],
+ "lit": [],
+ "smoke": []
+}

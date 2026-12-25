@@ -1,0 +1,65 @@
+{
+ "id": "table-house-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 362,
+ "options": {
+  "what": "table",
+  "wood": "timber/walnut",
+  "wonk": 0.489,
+  "kind": "trestle",
+  "W": 2.364,
+  "D": 0.61,
+  "H": 0.741
+ },
+ "size": [
+  2.39,
+  0.75,
+  0.61
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 336,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 144,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 120,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 120,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 0.5,
+  "most": 9.5,
+  "worst": 22.5,
+  "false_most": 2.0
+ },
+ "matter": [
+  "timber/walnut"
+ ],
+ "tops": [
+  [
+   -1.142,
+   1.142,
+   -0.265,
+   0.265,
+   0.741,
+   "table"
+  ]
+ ],
+ "lit": [],
+ "smoke": []
+}

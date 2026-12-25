@@ -9,6 +9,18 @@ For any chat building a story or a game for Matt. Read this first, then use what
 
 **Any chat that makes something reusable puts it back here**: tool in `forge/`, listed in `forge/tools.json`; browser code beside `kit.js`; assets through `make` or `bring`. Then `check` and `save`.
 
+## Inside a house
+
+- `dress.js` is the set designer. `dress(props, { room, seed, who, moment })` fills an empty room and gives each piece a reason (`why`). `props` is `props.json`. `WHO` and `MOMENT` list the choices: a weaver at supper, a family that left in a hurry.
+- It works in this order: the fire, the bed away from the draught, the table near light and fire, seats left as people leave them, the work of the house, shelves and pegs where hands need them, stores in corners, then small things in odd numbers with a gap left. A room must always leave a way through.
+- `inside.js`: `openRoom(THREE, kit, world, props).show(set)` draws it. `inside.html` is the worked example, for a phone.
+- A new piece joins in by saying where things go: `s.top(...)` and `s.hook(...)` in its recipe, and a tag of `house`. Then name it in `WHO` or in the designer's lists.
+- Phones: `openKit(THREE, './', { small: true })` loads the light pictures in `small/`, which `forge.py check` makes.
+
+## The anvil
+
+`anvil.html#<name>` puts one object on its own: every version, its touch shape, its light, its sounds, a drop test with real physics, and Matt's notes. Look at anything new there before saving it.
+
 ## Natural ground and villages
 
 - `land.js`: `openLand({ seed, hills, roll, fen, lanes, flats })` gives `height`, `slope`, `path`, `wet`, `shade`. Never use flat ground: even a yard has a fall to it. Pass its functions to `world.ground(...)`; `track: land.track` cuts cart ruts, puddles and prints along the lanes.
@@ -52,7 +64,7 @@ kit.ears(camera); rig.step(seconds);                   // every frame
 
 ## Rules
 
-1. **Nothing is made until a scene needs it.** The worklist names its scene. No stocking up.
+1. **Make whole sets.** If a kit has a bed it should have the blanket, the cradle and the chamber pot, whether or not a scene needs them yet (Matt, 25 December).
 2. **Reuse, then recolour, then make.** A new look on an old matter is cheaper than a new matter.
 3. **What you make goes back in**, with its recipe in `recipes/`, a line in `kit.json`, and where it came from in `CREDITS.md`. CC0 or made here, unless Matt agrees otherwise.
 4. **Everything is in metres**, stands on y = 0, and faces +z.

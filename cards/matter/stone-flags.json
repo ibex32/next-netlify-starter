@@ -1,0 +1,19 @@
+{
+ "id": "matter/stone/flags",
+ "level": "matter",
+ "name": "Worn flags",
+ "says": "worn stone floor flags",
+ "aka": [],
+ "tags": [
+  "floor",
+  "house"
+ ],
+ "size": [
+  2.6,
+  2.6
+ ],
+ "source": "ambientcg/PavingStones069",
+ "licence": "CC0",
+ "state": "new",
+ "from": "ambientCG"
+}

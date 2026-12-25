@@ -26,3 +26,5 @@
 | Hewn stone, sooted stone | Poly Haven, rock_08, greyed and darkened | CC0 |
 | Wood ash, charred timber | Drawn here, `recipes/ash.py` | Matt's |
 | Dried turf | Drawn here, `recipes/turf.py` | Matt's |
+| Worn floor flags | ambientCG, PavingStones069 | CC0 |
+| Drop test on the anvil | Rapier physics (Apache 2.0), loaded from jsDelivr | Code only |

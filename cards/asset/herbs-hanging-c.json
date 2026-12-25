@@ -1,0 +1,33 @@
+{
+ "id": "asset/herbs-hanging-c",
+ "level": "asset",
+ "name": "Hanging herbs C",
+ "aka": [
+  "dried plants"
+ ],
+ "says": "bunches of dried leaves and rushes hung from a beam",
+ "tags": [
+  "house",
+  "inside",
+  "hanging",
+  "kitchen"
+ ],
+ "files": "things/herbs-hanging-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/leaf/reedmace-dry",
+  "matter/rope/hemp"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 393,
+ "options": {
+  "what": "herbs",
+  "wood": "timber/brown",
+  "wonk": 0.207,
+  "kind": "reedmace-dry",
+  "n": 1.0
+ }
+}

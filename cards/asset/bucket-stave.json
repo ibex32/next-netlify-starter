@@ -1,0 +1,19 @@
+{
+ "id": "asset/bucket-stave",
+ "level": "asset",
+ "name": "Stave bucket",
+ "aka": [
+  "pail"
+ ],
+ "says": "wooden bucket with iron hoops",
+ "tags": [
+  "house",
+  "inside",
+  "store"
+ ],
+ "files": "things/bucket-stave/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "CC0",
+ "from": "polyhaven/wooden_bucket_02"
+}

@@ -1,0 +1,36 @@
+{
+ "id": "asset/cloth-left-c",
+ "level": "asset",
+ "name": "Cloth C",
+ "aka": [
+  "blanket",
+  "towel",
+  "rag"
+ ],
+ "says": "folded, draped or crumpled cloth",
+ "tags": [
+  "house",
+  "inside",
+  "cloth",
+  "small"
+ ],
+ "files": "things/cloth-left-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/cloth/hessian"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 457,
+ "options": {
+  "what": "cloth",
+  "wood": "timber/walnut",
+  "wonk": 0.212,
+  "W": 0.672,
+  "D": 0.202,
+  "dye": "cloth/hessian",
+  "kind": "drape"
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "cauldron-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "furniture",
+ "seed": 434,
+ "options": {
+  "what": "cauldron",
+  "wood": "timber/worn",
+  "wonk": 0.736,
+  "size": 0.142,
+  "chain": 0.542
+ },
+ "size": [
+  0.29,
+  0.81,
+  0.29
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1300,
+   "pieces": 2,
+   "mb": 0.08
+  },
+  "headset": {
+   "triangles": 490,
+   "pieces": 2,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 248,
+   "pieces": 2,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 248,
+   "pieces": 2,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.5,
+  "most": 13.2,
+  "worst": 16.8,
+  "false_most": 11.5
+ },
+ "matter": [
+  "iron/forged",
+  "mud/trench"
+ ],
+ "lit": [],
+ "smoke": []
+}

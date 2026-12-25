@@ -1,0 +1,33 @@
+{
+ "id": "asset/mat-e",
+ "level": "asset",
+ "name": "Floor mat E",
+ "aka": [
+  "rug",
+  "sheepskin"
+ ],
+ "says": "rush mat, wool rug or hide",
+ "tags": [
+  "house",
+  "inside",
+  "floor"
+ ],
+ "files": "things/mat-e/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/straw/loose"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 416,
+ "options": {
+  "what": "mat",
+  "wood": "timber/brown",
+  "wonk": 0.974,
+  "W": 1.689,
+  "D": 1.003,
+  "kind": "rush"
+ }
+}

@@ -17,6 +17,14 @@ def take(id_,out=None,w=420,h=315,spp=20,turn=-32):
     A=json.load(open(f'{ROOT}things/{id_}/asset.json')); sc=fresh(); sc.cycles.transparent_max_bounces=64; bpy.ops.import_scene.gltf(filepath=f'{ROOT}things/{id_}/pc.glb'); O=[o for o in bpy.data.objects if o.type=='MESH']; 
     for o in O:
         o.data.uv_layers[0].name='UVMap'; m=look(o.name,A); o.data.materials.clear(); o.data.materials.append(m)
+    if A.get('room'):      # a room is looked into from the front corner, with the lid off
+        import bmesh; R=A['room']
+        for o in O:
+            b=bmesh.new(); b.from_mesh(o.data); M=o.matrix_world; cut=[f for f in b.faces if (lambda q:q.z>R['H']-.24 or q.y<-R['D']/2+.13 or q.x<-R['W']/2+.13 and not(R['hearth']['wall']=='left'))(M@f.calc_center_median())]; bmesh.ops.delete(b,geom=cut,context='FACES'); b.to_mesh(o.data); b.free()
+    zs=[(o.matrix_world@Vector(c)).z for o in O for c in o.bound_box]
+    if A['kind']=='structure' and min(zs)<-.1 and max(zs)<.12:      # it hangs, so hold it up
+        for o in O: o.location.z-=min(zs)
+        bpy.context.view_layer.update()
     P=np.array([tuple(o.matrix_world@Vector(c)) for o in O for c in o.bound_box]); lo,hi=P.min(0),P.max(0); lo[2]=max(lo[2],-.05*(hi[2]-lo[2])); c=(lo+hi)/2; r=np.linalg.norm(hi-lo)/2
     wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; T=wd.node_tree; e=T.nodes.new('ShaderNodeTexGradient'); t=T.nodes.new('ShaderNodeTexCoord'); mp=T.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,math.radians(90),0); rp=T.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].color=(.42,.46,.50,1); rp.color_ramp.elements[1].color=(.10,.11,.12,1); T.links.new(t.outputs['Generated'],mp.inputs[0]); T.links.new(mp.outputs[0],e.inputs[0]); T.links.new(e.outputs[0],rp.inputs[0]); T.links.new(rp.outputs[0],T.nodes['Background'].inputs[0]); T.nodes['Background'].inputs[1].default_value=1.1
     L=bpy.data.lights.new('s','SUN'); L.energy=3.4; L.angle=.09; s=bpy.data.objects.new('s',L); s.rotation_euler=(math.radians(52),0,math.radians(turn-38)); bpy.context.collection.objects.link(s); g=FN.G('floor'); g.done(FN.lin('#5d5f5e'),.9,0.,[],0); bpy.ops.mesh.primitive_plane_add(size=r*60,location=(c[0],c[1],max(lo[2],0 if A['kind']=='structure' else lo[2]))); bpy.context.object.data.materials.append(g.m)

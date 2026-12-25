@@ -1,0 +1,31 @@
+{
+ "id": "asset/toy-a",
+ "level": "asset",
+ "name": "Toy A",
+ "aka": [
+  "plaything"
+ ],
+ "says": "whittled wooden horse or blocks",
+ "tags": [
+  "house",
+  "inside",
+  "child",
+  "small"
+ ],
+ "files": "things/toy-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/walnut"
+ ],
+ "recipe": "forge/assets/furniture.py",
+ "seed": 452,
+ "options": {
+  "what": "toy",
+  "wood": "timber/walnut",
+  "wonk": 0.227,
+  "kind": "blocks"
+ }
+}
