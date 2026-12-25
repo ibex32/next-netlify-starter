@@ -46,7 +46,8 @@
   "part/wall-broken-top",
   "part/window-farm",
   "finish/moss",
-  "finish/damp"
+  "finish/damp",
+  "finish/grime"
  ],
  "shared": 64,
  "recipe": "forge/assets/ardennes.py",

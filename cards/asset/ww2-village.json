@@ -19,6 +19,7 @@
   "matter/iron/forged",
   "matter/plaster/limewash",
   "matter/roof/slate",
+  "matter/roof/slate-one",
   "matter/stone/face",
   "matter/stone/face-dark",
   "matter/stone/face-warm",
@@ -31,9 +32,13 @@
   "matter/timber/weathered",
   "form/beam",
   "form/slab",
-  "part/turned-metal"
+  "part/roof-slates",
+  "part/turned-metal",
+  "finish/moss",
+  "finish/damp",
+  "finish/grime"
  ],
- "shared": 20,
+ "shared": 48,
  "recipe": "forge/assets/ardennes.py",
  "seed": 4,
  "options": {

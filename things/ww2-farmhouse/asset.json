@@ -58,8 +58,6 @@
   "timber/silver",
   "timber/weathered"
  ],
- "lit": [],
- "smoke": [],
  "uses": [
   "form/beam",
   "form/slab",
@@ -76,7 +74,10 @@
   "part/wall-broken-top",
   "part/window-farm",
   "finish/moss",
-  "finish/damp"
+  "finish/damp",
+  "finish/grime"
  ],
- "shared": 64
+ "shared": 64,
+ "lit": [],
+ "smoke": []
 }

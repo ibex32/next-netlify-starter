@@ -31,7 +31,7 @@ Matt, 25 December 2026: use only the forge, and flag anything that gets in the w
 - [ ] **The shelf picture does not show dirt.** It draws the surface but not the wear painted on it, so a grimy barn still looks clean there. The anvil page does show it.
 - [ ] **The sheet for a game is still made by hand.** `games/standto/sheet.py` picks each surface and its strength one by one.
 - [ ] **Nothing says how a piece meets the ground.** The game had to add its own dark patch under each thing. Pieces should carry one.
-- [ ] **Dry stone on a slope shows snow through its lowest joint.** The headset version has wide gaps between courses, and sloping ground passes through one. The footing course wants to be one solid band.
+- [x] **Dry stone on a slope shows snow through its lowest joint.** The headset version has wide gaps between courses, and sloping ground passes through one. The footing course wants to be one solid band. Fixed: a solid footing band in `bench/stone.py`.
 - [ ] **Trimming to the limit can spoil a piece.** The pigsty's yard walls turned into stacks of blocks and every number still passed. Look at the comparison picture after any trim.
 - [ ] **The form layer mostly vanishes in the headset version.** On a PC a house has laid stones; in the headset it has a photograph of stones on a flat wall. Of 273 built things, 221 use no form at all there. Want a lighter version of each form instead of none, and a budget to go with it.
 - [ ] **Shelf pictures go stale.** On 25 December, 226 were older than the thing they show, and the shelf, the look search and the clone check all judge by picture. `again.py` should take the picture again itself.
@@ -39,3 +39,6 @@ Matt, 25 December 2026: use only the forge, and flag anything that gets in the w
 - [ ] **A gap can pass the daylight check.** `wall-field-a` has a clear line of sky under its cope stones and scores 0.11 against a limit of 0.22.
 - [ ] **Two ways of slating.** `roof()` lays its own (`roof-slates-house`). It should use `slated`, but that changes ten houses and their baked light, so do it when they are next built.
 - [ ] **Stand To still wears its own pump, plough, pram, case, chair, churn and milestone** (its `guns/yard.py`), and its own truck. They want making here.
+- [x] **Roofs seen from far off were flat sheets.** The far version dropped the slates, so under snow a roof had no rows, and through a scope it looked like card. `slated(..., big=)` lays fewer, bigger slates for distance; the barn, farmhouse, church and village houses use it.
+- [ ] **No check looks at the far version.** The comparison picture shows full and headset only. In a shooting game the far one is seen most, and through a scope.
+- [ ] **The full village is heavy for a PC.** 238,000 triangles with real slates on eleven houses. No game uses the full one yet; use `only=[...]`, or give it bigger slates.

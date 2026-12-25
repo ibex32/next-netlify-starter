@@ -3,6 +3,8 @@
  "kind": "structure",
  "state": "needs a look",
  "faults": [
+  "hit shape strays",
+  "too heavy for a PC",
   "stands in the wrong place"
  ],
  "recipe": "ardennes",
@@ -13,41 +15,42 @@
  "size": [
   92.74,
   34.81,
-  45.19
+  45.21
  ],
  "tiers": {
   "pc": {
-   "triangles": 129384,
-   "pieces": 14,
-   "mb": 3.94
+   "triangles": 237939,
+   "pieces": 15,
+   "mb": 8.52
   },
   "headset": {
-   "triangles": 16496,
-   "pieces": 12,
-   "mb": 0.85
+   "triangles": 29687,
+   "pieces": 13,
+   "mb": 1.65
   },
   "far": {
-   "triangles": 15506,
+   "triangles": 21521,
    "pieces": 12,
-   "mb": 0.82
+   "mb": 1.19
   },
   "hit": {
-   "triangles": 16496,
+   "triangles": 23134,
    "pieces": 12,
-   "mb": 0.83
+   "mb": 1.24
   }
  },
  "hit_strays_mm": {
-  "typical": 0.3,
-  "most": 15.9,
-  "worst": 148.1,
-  "false_most": 25.7
+  "typical": 1.7,
+  "most": 120.8,
+  "worst": 478.0,
+  "false_most": 32.2
  },
  "matter": [
   "glass/dark",
   "iron/forged",
   "plaster/limewash",
   "roof/slate",
+  "roof/slate-one",
   "stone/face",
   "stone/face-dark",
   "stone/face-warm",
@@ -59,12 +62,16 @@
   "timber/shutter",
   "timber/weathered"
  ],
- "lit": [],
- "smoke": [],
  "uses": [
   "form/beam",
   "form/slab",
-  "part/turned-metal"
+  "part/roof-slates",
+  "part/turned-metal",
+  "finish/moss",
+  "finish/damp",
+  "finish/grime"
  ],
- "shared": 20
+ "shared": 48,
+ "lit": [],
+ "smoke": []
 }

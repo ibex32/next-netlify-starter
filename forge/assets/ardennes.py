@@ -1,7 +1,7 @@
 """An Ardennes farm in December 1944: slate rubble, whitewash, slate roofs, and what shelling left of it. For Stand To, never for Aschehafen.
 what=barn | house | pigsty | privy | waggon | plough | churn | pump | heap | gate | butt | ladder | pram | case | chair | kmstone. Snow is not in the model: a game lays it on whatever faces the sky."""
-from forge.bench import *; from forge.bench.stone import *; from forge.bench.wall import *; from forge.bench.bent import *; from forge.bench.roof import slates; from forge.bench.wright import wheel
-from forge.bench.bent import rod as tube,lathed as turned
+from forge.bench import *; from forge.bench.stone import *; from forge.bench.wall import *; from forge.bench.bent import *; from forge.bench.roof import slates,slated; from forge.bench.wright import wheel
+from forge.bench.bent import rod as tube,lathed as turned; from forge.bench.wall import iron
 ROUND=44      # degrees: gentler than this is a curve, sharper is an edge
 ST,QU,LI,SL,TI,CH='stone/slates','stone/hewn','plaster/limewash','roof/slate','timber/weathered','timber/charred'
 def rag(s,o,dx,out,W,top,T=.55,holes=(),m=ST,inner=ST,step=.42,base=-.6,flake=None,burnt=0,ends=(True,True),tall=None,corner=(.0,.0)):
@@ -159,7 +159,17 @@ def _privy(s,**o):
     for x in(-W/2,W/2):
         for y in(-D/2,D/2): s.beam((x,y,-.3),(x,y,H+(.25 if y>0 else 0)),.09,.09,TI)
     planks(s,(-W/2,D/2,0),(W/2,D/2,0),H+.25,(0,1,0)); planks(s,(-W/2,-D/2,0),(-W/2,D/2,0),H+.08,(-1,0,0),gone=.06); planks(s,(W/2,D/2,0),(W/2,-D/2,0),H+.08,(1,0,0)); planks(s,(-W/2,-D/2,.05),(-W/2+.45,-D/2-.72,.05),H-.12,(-1,-.6,0),bat=3)
-    sf=lambda u,v:V3((-W/2-.15+u,-D/2-.2+v,H+.05+.2*v)); slates(s,sf,0,W+.3,0,D+.45,.36,.4,lambda u,v:True); s.warp(lambda v:v+V3((v.z*.07,v.z*-.03,0)))
+    sf=lambda u,v:V3((-W/2-.15+u,-D/2-.2+v,H+.05+.2*v)); slates(s,sf,0,W+.3,0,D+.45,.36,.4,lambda u,v:True); s.beam((-W/2-.2,D/2+.06,H+.47),(W/2+.2,D/2+.06,H+.45),.10,.05,TI,segs=2)
+    A,B=V3((-W/2,-D/2,.05)),V3((-W/2+.45,-D/2-.72,.05)); d=(B-A).normalized(); n=V3((-1,-.6,0)).normalized(); up=V3((0,0,1)); IR='iron/rust'
+    if s.t!='far':
+        for z in(.34,1.52): iron(s,A+n*.050+up*z,A+d*.52+n*.050+up*(z+.012),n,.045,.008); s.beam(A+n*.03+up*(z-.06),A+n*.03+up*(z+.07),.026,.026,IR,ch=.004,segs=1)      # strap hinges and their pins
+        s.beam(B-d*.10+n*.055+up*.86,B-d*.10+n*.055+up*1.04,.022,.018,IR,up=n,ch=.003,segs=1); s.beam(B-d*.16+n*.045+up*.98,B+d*.05+n*.045+up*.985,.030,.012,IR,up=n,ch=.002,segs=1)      # pull and latch
+        c=A+d*.42+n*.0165+up*1.68; k=16; hrt=[c+d*(.0042*16*math.sin(t)**3)+up*(.0042*(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))) for t in[i/k*2*math.pi for i in range(k)]]; f=[tuple(range(k))]; f=f if (hrt[k//4]-hrt[0]).cross(hrt[k//2]-hrt[0]).dot(n)>0 else [f[0][::-1]]; s.add('glass/dark',hrt,f,[(.5,.5)]*k,rnd=.5)      # the heart cut in the door
+        s.beam((-W/2-.028,-.30,.46),(-W/2-.028,.42,.62),.15,.022,'timber/shutter',up=(-1,0,0),ch=.003,segs=1); s.beam((W/2+.03,-.45,1.15),(W/2+.03,.50,1.10),.17,.024,'timber/brown',up=(1,0,0),ch=.003,segs=1)      # mended with what was lying about
+        q=s.p.random((16,5))
+        for i in range(8): x=(-W/2-.02 if i%2 else W/2+.02) if i<6 else 0; y=-D/2+.1+(i//2)*.5 if i<6 else D/2+.02; stone(s,(x+.04*(q[i,0]-.5),y,-.03),V3((1,.3*(q[i,1]-.5),0)).normalized(),V3((-.3*(q[i,1]-.5),1,0)).normalized(),up,.26+.10*q[i,2],.24+.1*q[i,3],.18,QU,rnd=q[i,4],damp=.6)      # stood on stones to keep the feet dry
+    s.beam((-W/2+.05,.30,.50),(W/2-.05,.30,.50),.52,.04,TI,up=(0,0,1),segs=1); s.beam((-W/2+.05,.05,.24),(W/2-.05,.05,.24),.46,.03,TI,up=(0,1,0),segs=1)      # the seat
+    s.warp(lambda v:v+V3((v.z*.07,v.z*-.03,0)))
 def _waggon(s,W=1.55,L=3.7,**o):
     """a four-wheeled hay waggon with ladder sides, one wheel gone and down on that corner"""
     R1,R2=.52,.66; z=.86; tilt=lambda v:v+V3((0,0,-.30*max(0,min(1,(v.x+W/2+.3)/(W+.6)))*max(0,min(1,(v.y+L/2)/L))))
@@ -236,6 +246,7 @@ def _hamlet(s,**o):
                     for j in range(nv+1):
                         for i in range(nx+1): u=i/nx*2-1; v=j/nv; k=1-hip*v; P.append(V3((u*X*k,sg*Y*(1-v),e+(h+rise-e)*v-sag*math.sin(math.pi*i/nx)*(.3+.7*v)-.05*nz(i*.7+cx,j*.8,sg)-th))); U.append((i/nx*2*X/3,v*sl/3))
                     F=[(i+j*(nx+1),i+1+j*(nx+1),i+1+(j+1)*(nx+1),i+(j+1)*(nx+1)) for j in range(nv) for i in range(nx)]; F=F if (sg<0)!=bool(fl) else [f[::-1] for f in F]; A(m if not fl else TI,P,F,U)
+                v0=lambda uu,vv,sg=sg:(lambda i,v:V3((uu-X,sg*Y*(1-v),e+(h+rise-e)*v-sag*math.sin(math.pi*max(0,min(1,i/nx)))*(.3+.7*v)-.05*nz(i*.7+cx,v*nv*.8,sg)+.015)))(uu/(2*X)*nx,vv/sl); s.full and s.t!='hit' and slated(s,v0,0,2*X,0,sl-.05,lambda uu,vv:abs(uu/X-1)<1-hip*vv/sl and nz(uu*.9+cx,vv*.9,sg)<.62,seed=int(cx*3)+sg,big=2.3 if o.get('only') else 3.4)
                 s.beam((-X,sg*Y,e-.08),(X,sg*Y,e-.08),.10,.20,TI,segs=3)
             s.beam((-X*(1-hip),0,h+rise+.04),(X*(1-hip),0,h+rise+.04),.26,.12,m,segs=4)
             if hip:
@@ -272,6 +283,10 @@ def _hamlet(s,**o):
         else:
             roof(x-math.cos(a)*w*.20,y-math.sin(a)*w*.20,w*.60,d,h,r,a,over=.3)
             with s.at((x,y,0),a): [s.beam((w*(.16+k*.085),sg*(d/2+.2),h-.1),(w*(.16+k*.085)+.2*R_(),0 if R_()<.7 else sg*d*.2,h+r-.1 if R_()<.6 else h+r*.6),.13,.17,CH,segs=1) for k in range(5) for sg in(-1,1)]
+        with s.at((x,y,0),a):      # dressed corners and a footing, so the walls are not one flat colour
+            for sx in(-1,1):
+                for sy in(-1,1): [s.block((sx*(w/2-(.22 if j%2 else .12)),sy*(d/2-(.12 if j%2 else .22)),.2+j*.46),.52 if j%2 else .32,.32 if j%2 else .52,.44,m=QU,rough=.012,k=1) for j in range(int((h-.1)/.46))]
+            for sy in(-1,1): s.block((0,sy*(d/2),-.6),w+.10,.10,2.0,m=ST,rough=.01,k=2)
         c,q=math.cos(a),math.sin(a); u=(w/2-1.0)*(1-hip*1.3); stack(x-c*u,y-q*u,h+r-.55); u=u if i%2 else -.8; (stack(x+c*u,y+q*u,h+r-.5,.65,1.0) if not hurt else 0)
         if i%3==0: wx=w/2+1.9; wall(x+c*wx,y+q*wx,3.6,d*.72,2.5,a,ST); roof(x+c*wx,y+q*wx,3.6,d*.72,2.5,1.7,a)
     # the churchyard wall

@@ -9,41 +9,46 @@
   "what": "privy"
  },
  "size": [
-  1.54,
-  2.78,
-  2.17
+  1.75,
+  2.79,
+  2.2
  ],
  "tiers": {
   "pc": {
-   "triangles": 3102,
-   "pieces": 3,
-   "mb": 0.14
+   "triangles": 4440,
+   "pieces": 8,
+   "mb": 0.22
   },
   "headset": {
-   "triangles": 740,
-   "pieces": 3,
-   "mb": 0.05
+   "triangles": 1320,
+   "pieces": 8,
+   "mb": 0.08
   },
   "far": {
-   "triangles": 168,
+   "triangles": 200,
    "pieces": 3,
-   "mb": 0.01
+   "mb": 0.02
   },
   "hit": {
-   "triangles": 740,
-   "pieces": 3,
-   "mb": 0.05
+   "triangles": 1320,
+   "pieces": 8,
+   "mb": 0.08
   }
  },
  "hit_strays_mm": {
   "typical": 1.0,
-  "most": 11.3,
-  "worst": 50.2,
-  "false_most": 7.7
+  "most": 9.1,
+  "worst": 70.8,
+  "false_most": 8.0
  },
  "matter": [
+  "glass/dark",
+  "iron/rust",
   "roof/slate-one",
+  "stone/hewn",
+  "timber/brown",
   "timber/oak",
+  "timber/shutter",
   "timber/weathered"
  ],
  "lit": [],

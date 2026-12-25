@@ -87,23 +87,25 @@ def thatch(s,surf,nrm,MOS,sd,y0,y1,L,slope,P2):
         for i in range(n):
             a,b=y0+.25+(L-.5)*i/n,y0+.25+(L-.5)*(i+1)/n; g=lambda y,t:surf(sd,t,y)+nrm(sd,t,y)*(TH+.085+.055*noise.noise(V3((y*.9+O,t*3+sd*7,O)))); q,w=(.89,.95) if i%2 else (.95,.89); s.beam(g(a,q),g(b,w),.018,.018,'timber/brown',up=nrm(sd,.92,a),ch=0,segs=1,ends=False)
 @part('roof-slates','slates on any slope','Slates','slates laid one at a time on any slope, half over the one below, a few slipped, with holes where they have gone',['slating', 'tiles'],['roof', 'slate'])
-def slated(s,surf,U0,U1,V0,V1,keep,exp=.21,w=.27,L=.40,m='roof/slate-one',seed=0,back=False):
-    """each slate its own, half over the one below, a few slipped. keep(u,v): has it stayed on. back: nothing is boarded beneath, so give each slate an underside in the lighter versions too"""
+def slated(s,surf,U0,U1,V0,V1,keep,exp=.21,w=.27,L=.40,m='roof/slate-one',seed=0,back=False,big=1.):
+    """each slate its own, half over the one below, a few slipped. keep(u,v): has it stayed on. back: nothing is boarded beneath, so give each slate an underside in the lighter versions too. big: a roof seen from far off, fewer and bigger, still in rows"""
     w,exp=(w,exp) if s.pc else (w*1.5,exp*1.27)
+    if big>1: w,exp,L=w*big,exp*big,max(L,exp*big*1.25)
     R=np.random.default_rng(s.seed*733+seed); v=V0; k=0; e=.05
     while v<V1-.04:
         u=U0-(w*.5 if k%2 else 0)
         while u<U1:
             q=R.random(9); ww=w*(.78+.44*q[0]); a,b=max(U0,u),min(U1,u+ww-.007); u+=ww; um=(a+b)/2
             if b-a<.07 or not keep(um,min(V1,v+exp*.5)): continue
-            c=surf(um,v); ax=(surf(um+e,v)-c).normalized(); up=(surf(um,v+e)-c).normalized(); n=ax.cross(up).normalized(); n=n if n.z>0 else -n; loose=q[4]>.965; sl=(q[2]-.5)*.035+(.30*(q[3]-.5) if loose else 0); dv=-.12*q[5] if loose else (q[5]-.5)*.02; t=.008+.007*q[1]; ln=min(L,V1-v+.02); up2=(up*math.cos(sl)+ax*math.sin(sl)); ax2=(ax*math.cos(sl)-up*math.sin(sl)); ch=.022*q[7]*(q[8]>.5)
-            A=lambda x,y,h:c+ax2*(x-um)+up2*(y+dv)+n*(.052+h+.030*(1-y/L)+.004*q[6]+.02*loose); p=[A(a+ch,0,0),A(b-ch*.4,.006*q[0],0),A(b,ln,0),A(a,ln,0)]; p+=[A(a+ch,0,t),A(b-ch*.4,.006*q[0],t),A(b,ln,t),A(a,ln,t)]; F=[(4,5,6,7),(0,1,5,4)]+([(1,2,6,5),(3,0,4,7),(3,2,1,0)] if s.pc else [(3,2,1,0)] if back else []); rt=(p[1]-p[0]).cross(p[3]-p[0]).dot(n)>0; F=F if rt else [f[::-1] for f in F]; o=(q[1]*3,q[2]*3); s.add(m,p,F,[(o[0]+(p[i]-p[0]).dot(ax2)/1.1,o[1]+(p[i]-p[0]).dot(up2)/1.1-(.02 if i>3 else 0)) for f in F for i in f],.10+.80*q[3],.35*max(0,nz(um*1.2,v*1.2,s.off)),.1+.3*q[6])
+            c=surf(um,v); ax=(surf(um+e,v)-c).normalized(); up=(surf(um,v+e)-c).normalized(); n=ax.cross(up).normalized(); n=n if n.z>0 else -n; loose=q[4]>.965; sl=(q[2]-.5)*.035+(.30*(q[3]-.5) if loose else 0); dv=-.12*q[5] if loose else (q[5]-.5)*.02; t=(.008+.007*q[1])*(1 if big<=1 else 2.6); ln=min(L,V1-v+.02); up2=(up*math.cos(sl)+ax*math.sin(sl)); ax2=(ax*math.cos(sl)-up*math.sin(sl)); ch=.022*q[7]*(q[8]>.5)
+            A=lambda x,y,h:c+ax2*(x-um)+up2*(y+dv)+n*(.052+h+.030*(1-y/L)+.004*q[6]+.02*loose); p=[A(a+ch,0,0),A(b-ch*.4,.006*q[0],0),A(b,ln,0),A(a,ln,0)]; p+=[A(a+ch,0,t),A(b-ch*.4,.006*q[0],t),A(b,ln,t),A(a,ln,t)]; F=[(4,5,6,7),(0,1,5,4)]+([(1,2,6,5),(3,0,4,7),(3,2,1,0)] if s.pc else [(3,2,1,0)] if back or U1-U0<3 else []); rt=(p[1]-p[0]).cross(p[3]-p[0]).dot(n)>0; F=F if rt else [f[::-1] for f in F]; o=(q[1]*3,q[2]*3); s.add(m,p,F,[(o[0]+(p[i]-p[0]).dot(ax2)/1.1,o[1]+(p[i]-p[0]).dot(up2)/1.1-(.02 if i>3 else 0)) for f in F for i in f],.10+.80*q[3],.35*max(0,nz(um*1.2,v*1.2,s.off)),.1+.3*q[6])
         v+=exp; k+=1
 @part('roof-slates-broken','slate roof with holes in it','Broken slate roof','slates on a roof that has been hit: each its own up close, cells of them further off, boards beneath, ragged holes',['ruined roof','shelled roof'],['roof','slate','ruin'])
 def slates(s,surf,U0,U1,V0,V1,cu,cv,keep,m=SL,under=True,size=5.6,lift=.05):
     """slates laid in cells, so that a hole has a ragged edge. surf(u,v): u metres along, v metres up the slope. keep(u,v): is it still there"""
     if near(s): 
         slated(s,surf,U0,U1,V0,V1,keep,seed=int(abs(surf(U0,V0).y)*100+U1*10+(surf(U0,V0).y>0)*7)); m=None
+    elif s.full and m==SL: slated(s,surf,U0,U1,V0,V1,keep,seed=int(U1*10+(surf(U0,V0).y>0)*7),big=1.45); m=None      # across a valley it still wants its rows
     k=s.lod**.8 if s.full else 2.2; nu,nv=max(2,round((U1-U0)/(cu*k))),max(2,round((V1-V0)/(cv*k))); n=(surf(U1,V0)-surf(U0,V0)).cross(surf(U0,V1)-surf(U0,V0)).normalized(); n=n if n.z>0 else -n; right=(surf(U1,V0)-surf(U0,V0)).cross(surf(U0,V1)-surf(U0,V0)).z>0
     for j in range(nv):
         for i in range(nu):

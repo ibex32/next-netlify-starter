@@ -16,8 +16,12 @@
  "licence": "ours",
  "from": "made",
  "uses": [
+  "matter/iron/rust",
   "matter/roof/slate-one",
+  "matter/stone/hewn",
+  "matter/timber/brown",
   "matter/timber/oak",
+  "matter/timber/shutter",
   "matter/timber/weathered",
   "form/beam",
   "part/boards-battened",

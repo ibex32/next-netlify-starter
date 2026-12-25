@@ -12,7 +12,7 @@
   "slate"
  ],
  "job": "slates on any slope",
- "call": "from forge.bench.roof import slated;  slated(s, surf, U0, U1, V0, V1, keep, exp=0.21, w=0.27, L=0.4, m='roof/slate-one', seed=0, back=False)",
+ "call": "from forge.bench.roof import slated;  slated(s, surf, U0, U1, V0, V1, keep, exp=0.21, w=0.27, L=0.4, m='roof/slate-one', seed=0, back=False, big=1.0)",
  "recipe": "forge/bench/roof.py",
  "state": "new",
  "licence": "ours",

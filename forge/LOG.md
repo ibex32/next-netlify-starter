@@ -112,3 +112,5 @@ For the next shift:
 - 49 old debts are in `forge/pyramid.json`. Pay one off each shift. Best first: `pyre.stone`, which clears seven pyres at once.
 - Matt has not chosen between the stoneworks. Do not restyle them or add another.
 - The check found a real fault on its first day: shared slates had no underside in the headset version. Mend faults like that in the part.
+
+**25 December, late: privy, pigsty, roofs.** The privy got hinges, a latch, the heart in the door, a seat, mending boards and stones under it. Pigsty: the headset version no longer spends stones on the dark insides, which paid for smaller ones outside. Look at a piece from where the player stands before choosing what to improve: the plan was village walls nobody can see, and the real fault was the roofs.

@@ -55,8 +55,6 @@
   "timber/oak",
   "timber/weathered"
  ],
- "lit": [],
- "smoke": [],
  "uses": [
   "form/beam",
   "form/slab",
@@ -69,7 +67,10 @@
   "part/stone-squared",
   "part/wall-broken-top",
   "finish/moss",
-  "finish/damp"
+  "finish/damp",
+  "finish/grime"
  ],
- "shared": 66
+ "shared": 66,
+ "lit": [],
+ "smoke": []
 }

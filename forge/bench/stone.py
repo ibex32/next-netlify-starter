@@ -56,6 +56,14 @@ def lay(s,W,top,T=.50,T1=.38,coarse=1.,holes=(),cope=True,z0=-.25,moss=.4,ends=(
             if max(p,q)<=lo+.01: continue
             for sg in(-1,1): s.sheet(core,lambda i,j:V3((a+(b-a)*i,sg*(th(0)/2-ins),lo+((p+(q-p)*i)-lo)*j)),1,1,1.6,flip=sg>0,rnd=.15,damp=lambda i,j:.6)
             s.sheet(core,lambda i,j:V3((a+(b-a)*i,(j*2-1)*(th(0)/2-ins),p+(q-p)*i)),1,1,1.6,rnd=.2)
+    if s.t=='headset' and z0<-.3:      # the footing is one solid band, or sloping ground shows through the lowest joints
+        t0=th(0)/2+.012; zt=.32; g=[(0.,W)]
+        for h in sorted(hol):
+            if h[2]<zt: a,b=g.pop(); g+=[(a,h[0]),(h[1],b)]
+        for a,b in g:
+            for sg in(-1,1): s.sheet(ST[2],lambda i,j:V3((a+(b-a)*i,sg*(t0+.02*nz((a+(b-a)*i)*2+sd,j,sg)),z0+(zt+.04*nz((a+(b-a)*i)*3+sd,5,sg)-z0)*j)),max(2,int((b-a)/.4)),1,1.6,flip=sg>0,rnd=.4,damp=lambda i,j:.8)
+            s.sheet(ST[2],lambda i,j:V3((a+(b-a)*i,(j*2-1)*t0,zt+.01)),max(2,int((b-a)/.4)),1,1.6,rnd=.4,damp=lambda i,j:.6)
+            for x,sg in((a,-1),(b,1)): s.sheet(ST[2],lambda i,j:V3((x,(i*2-1)*t0,z0+(zt-z0)*j)),1,1,1.6,rnd=.4,flip=sg<0,damp=lambda i,j:.8)
     for x,sg in((.12,-1),(W-.12,1)):      # and it is closed at each end
         t=top(x)-.14; t>z0+.05 and s.sheet(core,lambda i,j:V3((x,(i*2-1)*(th(0)/2-ins),z0+(t-z0)*j)),1,2,1.6,rnd=.15,flip=sg<0,damp=lambda i,j:.6)
     P=s.p; z=z0 if ends[0] or ends[1] else -.06; prev=[[],[]]; row=0
