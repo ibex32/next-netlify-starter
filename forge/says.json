@@ -925,5 +925,22 @@
 "ritual",
 "aschehafen"
 ]
+],
+"peat-stack": [
+"Peat stack",
+"cut peat drying: long stacks and round ricks laid in a herringbone under thatch, boards or sods, fresh turves stood on the ground in little huts, and a tipped heap. Hearth fuel only, for the fen and for Moorrand's cutters. Never put it beside a pyre",
+[
+"turf stack",
+"peat bricks",
+"fuel",
+"peat rick"
+],
+[
+"fen",
+"fuel",
+"village",
+"coldfen",
+"moorrand"
+]
 ]
 }

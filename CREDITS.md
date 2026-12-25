@@ -25,3 +25,4 @@
 | Wagon cloth, waxed canvas, old sacking | Made here from our own sailcloth and sacking, `recipes/tilt.py` | Matt's, or as the sacking above |
 | Hewn stone, sooted stone | Poly Haven, rock_08, greyed and darkened | CC0 |
 | Wood ash, charred timber | Drawn here, `recipes/ash.py` | Matt's |
+| Dried turf | Drawn here, `recipes/turf.py` | Matt's |

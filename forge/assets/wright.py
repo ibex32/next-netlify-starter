@@ -71,3 +71,8 @@ def bale(s,c,L=.7,W=.42,H=.34,turn=0,m='cloth/wool',seed=0.):
     def fn(u,v): f=2*math.pi*u; t=(v-.5)*math.pi; ce=p(math.cos(t),.3); x=p(math.cos(f),.35)*ce*L/2; k=pin(x); q=V3((x,p(math.sin(f),.35)*ce*W/2*k,(p(math.sin(t),.35)*k+1)*H/2)); return at(q+noise.noise_vector(q*6+off)*.018)
     s.sheet(m,fn,nu,nv,SIZE[m],span=(L+W+H,W+H))
     if s.pc: [tube(s,'rope/hemp',[at(V3((t*L,p(math.sin(f),.35)*W/2*.95,(p(-math.cos(f),.35)*.95+1)*H/2))) for f in [2*math.pi*i/20 for i in range(21)]],circle(.010,5),up=(1,0,0),loop=True) for t in(-.27,.27)]
+def rock(s,c,r,m='stone/hewn',flat=.9,moss=0,damp=.2):
+    """a loose stone: a ball with flats knocked off it"""
+    nu,nv=(16,9) if s.pc else (8,5); q=s.p.random((10,4)); sd=V3((q[0][0]*50,3,0)); N_=[(V3((g[0]-.5,g[1]-.5,g[2]-.45)).normalized(),.62+.34*g[3]) for g in q]; c=V3(c)
+    def fn(a,b): f=2*math.pi*a; g=(b-.5)*math.pi; p=V3((math.cos(f)*math.cos(g),math.sin(f)*math.cos(g),math.sin(g))); k=r*(min([1.12]+[d/max(p.dot(w),.05) for w,d in N_])+.10*noise.noise(p*2.4+sd)); return c+V3((p.x*k*1.2,p.y*k,p.z*k*flat))
+    s.sheet(m,fn,nu,nv,1.6,(lambda a,b:moss*max(0,b-.4)*1.6) if moss else None,lambda a,b:damp*(1-b),span=(5.6*r,3*r))

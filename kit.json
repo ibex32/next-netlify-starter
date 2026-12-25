@@ -261,6 +261,14 @@
       2.4
      ],
      "from": "Poly Haven"
+    },
+    "turf": {
+     "name": "Dried turf",
+     "size": [
+      1.0,
+      1.0
+     ],
+     "from": "made"
     }
    }
   },

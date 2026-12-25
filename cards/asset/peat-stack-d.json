@@ -1,0 +1,41 @@
+{
+ "id": "asset/peat-stack-d",
+ "level": "asset",
+ "name": "Peat stack D",
+ "aka": [
+  "turf stack",
+  "peat bricks",
+  "fuel",
+  "peat rick"
+ ],
+ "says": "cut peat drying: long stacks and round ricks laid in a herringbone under thatch, boards or sods, fresh turves stood on the ground in little huts, and a tipped heap. Hearth fuel only, for the fen and for Moorrand's cutters. Never put it beside a pyre",
+ "tags": [
+  "fen",
+  "fuel",
+  "village",
+  "coldfen",
+  "moorrand"
+ ],
+ "files": "things/peat-stack-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/mud/turf"
+ ],
+ "recipe": "forge/assets/peat.py",
+ "seed": 323,
+ "options": {
+  "kind": "tip",
+  "L": 2.47,
+  "W": 1.14,
+  "H": 1.39,
+  "cap": "boards",
+  "used": 0.55,
+  "lean": 0.05,
+  "loose": 0.81,
+  "tool": 1.0,
+  "moss": 0.0
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "peat-stack-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "peat",
+ "seed": 309,
+ "options": {
+  "kind": "wall",
+  "L": 2.16,
+  "W": 0.75,
+  "H": 1.03,
+  "cap": "boards",
+  "used": 0.55,
+  "lean": -0.03,
+  "loose": 0.42,
+  "tool": 1.0,
+  "moss": 0.34
+ },
+ "size": [
+  2.65,
+  1.63,
+  1.85
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 16796,
+   "pieces": 5,
+   "mb": 1.02
+  },
+  "headset": {
+   "triangles": 2342,
+   "pieces": 5,
+   "mb": 0.14
+  },
+  "far": {
+   "triangles": 630,
+   "pieces": 5,
+   "mb": 0.04
+  },
+  "hit": {
+   "triangles": 2342,
+   "pieces": 5,
+   "mb": 0.14
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.4,
+  "most": 10.0,
+  "worst": 30.9,
+  "false_most": 9.6
+ },
+ "matter": [
+  "iron/forged",
+  "mud/turf",
+  "stone/hewn",
+  "timber/brown",
+  "timber/silver"
+ ],
+ "lit": [],
+ "smoke": []
+}

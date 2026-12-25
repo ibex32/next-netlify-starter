@@ -1,0 +1,60 @@
+{
+ "id": "peat-stack-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "peat",
+ "seed": 316,
+ "options": {
+  "kind": "rick",
+  "L": 3.21,
+  "W": 0.94,
+  "H": 1.0,
+  "cap": "sods",
+  "used": 0.55,
+  "lean": 0.08,
+  "loose": 0.22,
+  "tool": 0.0,
+  "moss": 0.11
+ },
+ "size": [
+  1.89,
+  2.09,
+  2.65
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 22124,
+   "pieces": 3,
+   "mb": 1.3
+  },
+  "headset": {
+   "triangles": 2588,
+   "pieces": 3,
+   "mb": 0.16
+  },
+  "far": {
+   "triangles": 216,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 2556,
+   "pieces": 2,
+   "mb": 0.15
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.9,
+  "most": 11.9,
+  "worst": 37.1,
+  "false_most": 11.4
+ },
+ "matter": [
+  "ground/forest",
+  "leaf/sedge",
+  "mud/turf"
+ ],
+ "lit": [],
+ "smoke": []
+}

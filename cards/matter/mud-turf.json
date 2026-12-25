@@ -1,0 +1,21 @@
+{
+ "id": "matter/mud/turf",
+ "level": "matter",
+ "name": "Dried turf",
+ "says": "dry cut peat, brown and fibrous, cracked as it shrank",
+ "aka": [],
+ "tags": [
+  "peat",
+  "fuel",
+  "turf",
+  "fen"
+ ],
+ "size": [
+  1.0,
+  1.0
+ ],
+ "licence": "ours",
+ "state": "new",
+ "recipe": "recipes/ash.py",
+ "from": "made"
+}

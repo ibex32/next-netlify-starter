@@ -1,0 +1,58 @@
+{
+ "id": "peat-stack-g",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "peat",
+ "seed": 344,
+ "options": {
+  "kind": "wall",
+  "L": 2.1,
+  "W": 0.9,
+  "H": 1.2,
+  "cap": "none",
+  "used": 0.0,
+  "lean": 0.09,
+  "loose": 0.54,
+  "tool": 0.0,
+  "moss": 0.5
+ },
+ "size": [
+  2.56,
+  1.73,
+  1.78
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 28768,
+   "pieces": 1,
+   "mb": 1.78
+  },
+  "headset": {
+   "triangles": 3304,
+   "pieces": 1,
+   "mb": 0.2
+  },
+  "far": {
+   "triangles": 96,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 3304,
+   "pieces": 1,
+   "mb": 0.2
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.4,
+  "most": 9.7,
+  "worst": 50.8,
+  "false_most": 9.5
+ },
+ "matter": [
+  "mud/turf"
+ ],
+ "lit": [],
+ "smoke": []
+}
