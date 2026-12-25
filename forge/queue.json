@@ -135,7 +135,7 @@
    "id": "jetty",
    "what": "plank jetty on tarred piles, four metres, joins end to end",
    "why": "Coldfen fishes by day. Shallows are deadly at sunset",
-   "state": "waiting"
+   "state": "taken", "since": "2026-12-25T22:49Z"
   },
   {
    "id": "fish-rack",
