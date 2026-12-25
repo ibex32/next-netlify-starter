@@ -13,3 +13,17 @@ export async function settle(w, land, { bag, R, inside = () => true, skip = () =
   } } }
   for (const h of homes) h.y = (h.pad = land.terrace(h)).y; return homes;
 }
+
+/** Holds up the banks beside the lanes: dry-stone walls where people live, raw earth with a turf edge elsewhere, and a few steps. Call it after settle and before world.ground; place what it returns.
+    const held = banks(land, { R, walls: ['bank-wall-a', ...], lips: ['bank-lip-a', ...], steps: ['bank-steps-a'], homes, inside, skip, reach: 110 })   -> [{ id, x, y, z, turn, roll }] */
+export function banks(land, { R, walls, lips, steps = [], homes = [], inside = () => true, skip = () => false, reach = 110, least = .42, tall = 1.5 }) {
+  const H = land.height, boxes = homes.map(h => corners(h, .1)), put = [];
+  land.lanes.forEach((l, j) => { for (const side of [1, -1]) { let run = []; const close = () => { if (run.length > 1) { const mean = run.reduce((s, q) => s + q.top - q.low, 0) / run.length, wall = inside(run[0].x, run[0].z) && mean > .5, at = wall && steps.length && run.length > 3 ? 1 + Math.floor(R() * (run.length - 2)) : -1; let last = null; run.forEach((q, i) => { const list = i === at ? steps : wall ? walls : lips; let id; do id = list[Math.floor(R() * list.length)]; while (list.length > 1 && id === last); last = id; const end = i === 0 || i === run.length - 1; put.push({ ...q, id, steps: i === at, top: q.top - (end ? .10 : 0) }); }); } run = []; };
+    const S = l.S; let i = 0, t = 0; while (i < S.length - 1) { const [x0, z0] = S[i], [x1, z1] = S[i + 1], L = Math.hypot(x1 - x0, z1 - z0), n = [(z1 - z0) / L * side, -(x1 - x0) / L * side], x = x0 + (x1 - x0) * t / L, z = z0 + (z1 - z0) * t / L, d = l.w + .55, P = k => [x + n[0] * k, z + n[1] * k], c = P(d), turn = Math.atan2(-n[0], -n[1]);
+      const low = H(...P(d - .55)), top = Math.min(low + 1.25, H(...P(d + 1.5)) + .04), e = [Math.cos(turn), -Math.sin(turn)], q = { x: c[0], z: c[1], turn, low, top }, near = [-.9, .9].some(k => land.lanes.some((_, m) => { if (m === j) return false; const o = land.lane(c[0] + e[0] * k, c[1] + e[1] * k, 3.2, m); return o && o.d < o.w + 1.1; })), box = corners({ x: c[0], z: c[1], turn, box: [-1, 1, -1.3, .25] }, 0);
+      if (top - low > least && !near && Math.hypot(...c) < reach && !skip(...c) && !boxes.some(b => clash(b, box)) && !put.some(p => Math.hypot(p.x - c[0], p.z - c[1]) < 1.7)) run.push(q); else close();
+      t += 1.94; while (i < S.length - 1) { const M = Math.hypot(S[i + 1][0] - S[i][0], S[i + 1][1] - S[i][1]); if (t < M) break; t -= M; i++; } } close(); } });
+  for (const [i, q] of put.entries()) { const a = put[i - 1], b = put[i + 1], near = p => p && Math.hypot(p.x - q.x, p.z - q.z) < 2.6; const e = [Math.cos(q.turn), -Math.sin(q.turn)], along = p => (p.x - q.x) * e[0] + (p.z - q.z) * e[1], g = [a, b].filter(near); q.roll = g.length ? Math.max(-.16, Math.min(.16, g.reduce((s, p) => s + Math.atan2(p.top - q.top, along(p)) * (along(p) < 0 ? 0 : 1) + (along(p) < 0 ? Math.atan2(q.top - p.top, -along(p)) : 0), 0) / g.length)) : 0; q.y = q.top - tall - .02; }
+  for (const q of put) land.cut({ x: q.x, z: q.z, turn: q.turn, low: q.low, top: q.top, ...(q.steps ? { w: 1.8, ramp: 2.25, back: 3.2, rise: tall } : {}) });
+  return put;
+}

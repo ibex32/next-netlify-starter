@@ -1,0 +1,57 @@
+{
+ "id": "bank-lip-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "bank",
+ "seed": 315,
+ "options": {
+  "kind": "lip",
+  "coarse": 1.22,
+  "moss": 0.91,
+  "bulge": 0.03,
+  "roots": 0.82
+ },
+ "size": [
+  2.08,
+  1.84,
+  1.48
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 3820,
+   "pieces": 5,
+   "mb": 0.12
+  },
+  "headset": {
+   "triangles": 954,
+   "pieces": 5,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 16,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 682,
+   "pieces": 2,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.7,
+  "most": 23.3,
+  "worst": 82.0,
+  "false_most": 17.9
+ },
+ "matter": [
+  "bark/oak",
+  "ground/forest",
+  "leaf/sedge",
+  "leaf/sedge-dry",
+  "stone/hewn"
+ ],
+ "lit": [],
+ "smoke": []
+}

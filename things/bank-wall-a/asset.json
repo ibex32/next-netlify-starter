@@ -1,0 +1,58 @@
+{
+ "id": "bank-wall-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "bank",
+ "seed": 310,
+ "options": {
+  "kind": "wall",
+  "coarse": 1.06,
+  "moss": 0.97,
+  "bulge": 0.06,
+  "roots": 0.78
+ },
+ "size": [
+  2.11,
+  1.87,
+  1.41
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 6174,
+   "pieces": 6,
+   "mb": 0.2
+  },
+  "headset": {
+   "triangles": 794,
+   "pieces": 6,
+   "mb": 0.05
+  },
+  "far": {
+   "triangles": 14,
+   "pieces": 2,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 670,
+   "pieces": 3,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.9,
+  "most": 12.9,
+  "worst": 59.4,
+  "false_most": 13.7
+ },
+ "matter": [
+  "bark/oak",
+  "ground/forest",
+  "leaf/sedge",
+  "leaf/sedge-dry",
+  "stone/hewn",
+  "stone/sooted"
+ ],
+ "lit": [],
+ "smoke": []
+}

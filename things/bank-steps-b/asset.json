@@ -1,0 +1,55 @@
+{
+ "id": "bank-steps-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "bank",
+ "seed": 326,
+ "options": {
+  "kind": "steps",
+  "coarse": 1.28,
+  "moss": 0.26,
+  "bulge": 0.08,
+  "roots": 0.9
+ },
+ "size": [
+  2.71,
+  1.84,
+  2.6
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 3456,
+   "pieces": 3,
+   "mb": 0.11
+  },
+  "headset": {
+   "triangles": 456,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 48,
+   "pieces": 1,
+   "mb": 0.0
+  },
+  "hit": {
+   "triangles": 432,
+   "pieces": 2,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 4.4,
+  "most": 15.2,
+  "worst": 29.2,
+  "false_most": 15.6
+ },
+ "matter": [
+  "ground/forest",
+  "leaf/sedge",
+  "stone/hewn"
+ ],
+ "lit": [],
+ "smoke": []
+}

@@ -13,6 +13,7 @@ For any chat building a story or a game for Matt. Read this first, then use what
 
 - `land.js`: `openLand({ seed, hills, roll, fen, lanes, flats })` gives `height`, `slope`, `path`, `wet`, `shade`. Never use flat ground: even a yard has a fall to it. Pass its functions to `world.ground(...)`; `track: land.track` cuts cart ruts, puddles and prints along the lanes.
 - `settle.js`: `settle(world, land, { bag, R, inside, skip, lanes })` grows houses along the lanes and digs a terrace for each.
+- `banks(land, { R, walls, lips, steps, homes, inside })` in `settle.js`: holds up steep banks beside the lanes with dry stone, turf and steps. Call it after `settle` and before `world.ground`, then place what it returns.
 - `world.smoke([[x, y, z], ...])`: chimney smoke. Houses list their chimneys in `asset.json` as `smoke`.
 - Lit windows show a room with depth. No setting needed.
 
@@ -106,6 +107,8 @@ The library is a pyramid. Each level is built from the one below, and every item
 | hit | Exact touch. Each triangle knows its matter. The distance from the real surface is measured and stored |
 
 For a story where you sit still, light can be baked in too (`step.py --light`): the path-traced look at almost no cost. For a game with moving light, don't.
+
+**Borrow before building.** `forge/assets/wright.py` has bent and turned pieces, cartwheels, barrels, sacks, crates, bales and loose rocks. `pyre.py` has split cordwood, dressed blocks and heaps. `peat.py` has rough bricks laid any way.
 
 **Decisions and decoration use separate dice.** In a recipe, anything that changes *what is there* comes from `s.p`, asked in the same order in every version. Otherwise the hit shape's chimney ends up on the other side of the house. It did.
 

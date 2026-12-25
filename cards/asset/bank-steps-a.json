@@ -1,0 +1,34 @@
+{
+ "id": "asset/bank-steps-a",
+ "level": "asset",
+ "name": "Bank steps A",
+ "aka": [
+  "stairs",
+  "stone steps"
+ ],
+ "says": "stone slabs set as steps into a bank, with rough stones down each side",
+ "tags": [
+  "lane",
+  "village",
+  "steps"
+ ],
+ "files": "things/bank-steps-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/ground/forest",
+  "matter/leaf/sedge",
+  "matter/stone/hewn"
+ ],
+ "recipe": "forge/assets/bank.py",
+ "seed": 319,
+ "options": {
+  "kind": "steps",
+  "coarse": 0.88,
+  "moss": 0.9,
+  "bulge": 0.03,
+  "roots": 0.5
+ }
+}

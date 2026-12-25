@@ -1,0 +1,39 @@
+{
+ "id": "asset/bank-wall-a",
+ "level": "asset",
+ "name": "Bank wall A",
+ "aka": [
+  "retaining wall",
+  "terrace wall",
+  "drystone"
+ ],
+ "says": "two metres of dry-stone wall holding up a bank beside a lane, leaning back, with turf hanging over the top. land.cut and settle.js banks() fit it to the ground",
+ "tags": [
+  "wall",
+  "lane",
+  "village",
+  "moss"
+ ],
+ "files": "things/bank-wall-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak",
+  "matter/ground/forest",
+  "matter/leaf/sedge",
+  "matter/leaf/sedge-dry",
+  "matter/stone/hewn",
+  "matter/stone/sooted"
+ ],
+ "recipe": "forge/assets/bank.py",
+ "seed": 310,
+ "options": {
+  "kind": "wall",
+  "coarse": 1.06,
+  "moss": 0.97,
+  "bulge": 0.06,
+  "roots": 0.78
+ }
+}

@@ -34,3 +34,19 @@ For the next shift:
 - `variety.py alike` cannot judge soft things (no hit shape), so the reeds were compared by eye.
 - Not tried on a real graphics card: the lanes' new relief adds work for every pixel of road.
 - Next in the queue: `caravan-wagon`.
+
+**25 December 2026, second shift (three recipes, 23 assets, and 11 bank pieces for realism).** Made: caravan wagons `caravan-wagon-a` to `h` (a wreck, b and d roped loads, c and e boarded, f and g covered, h bare hoops; e and g are two-wheeled carts); pyres `pyre-a` to `g` (a, e laid; b part built; c, d, f burnt out; g swept); peat stacks `peat-stack-a` to `h`. New matter: wagon cloth, waxed canvas, old sacking, hewn and sooted stone, wood ash, charred timber, dried turf. Realism: banks beside the lanes are now held up by dry-stone walls, with steps and turf edges (`bank-wall-a` to `e`, `bank-lip-a` to `d`, `bank-steps-a`, `b`).
+
+Turned down: the first wagon family (six of eight were clones: all one length with one pole, so carts, roped loads, deep trays, pitched roofs and other poles were added); one cart, one wagon, two pyres and three peat stacks swapped for something more different. Changed after looking: hoops poking through the cloth, sailcloth stained like cowhide, torn edges like stairs, boulders striped like humbugs, ash that shone like wet lead, spikes of earth in front of the bank walls.
+
+For the next shift:
+- `variety.py alike` marks every bank piece CLONE. They were kept on purpose: they join end to end, so they must share an outline. By eye the stones all differ.
+- Wagon wheels are 1.40 m apart and sit in the ruts of `land.track`. `asset.json` has `hooks`: where to hang the `lantern`. There are no horses yet.
+- Nothing burns yet. A burnt-out pyre has a `smoke` point, but `world.js` has no flames: a lit pyre needs them.
+- Canon, checked in the second brain: Moorrand is the peat-cutting town. It refuses peat for its dead, not for its hearths or its trade, so stacks belong there. Never put one beside a pyre.
+- PROPOSED, for Matt to rule on: boarded wagons, the round pyre, and iron corner posts on pyres.
+- `village.html` has the bank walls but no wagon, pyre or peat stack.
+- `s.sheet(..., span=)` is needed for any closed lump, or its picture stretches into stripes. Cloth is now smooth-shaded: the washing lines will look better if rebuilt.
+- `night.py` can outlast a two-minute limit: give it a longer one, and do not pipe it into `head`.
+- `wall-drystone` can borrow `rubble()` from `bank.py`. Not tried on a real graphics card.
+- Next in the queue: `jetty`.

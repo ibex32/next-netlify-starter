@@ -1,0 +1,37 @@
+{
+ "id": "asset/bank-lip-a",
+ "level": "asset",
+ "name": "Bank edge A",
+ "aka": [
+  "earth bank",
+  "turf edge",
+  "sunken lane"
+ ],
+ "says": "two metres of cut earth bank with a turf edge hanging over it, stones and roots showing",
+ "tags": [
+  "lane",
+  "forest",
+  "ground"
+ ],
+ "files": "things/bank-lip-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/oak",
+  "matter/ground/forest",
+  "matter/leaf/sedge",
+  "matter/leaf/sedge-dry",
+  "matter/stone/hewn"
+ ],
+ "recipe": "forge/assets/bank.py",
+ "seed": 315,
+ "options": {
+  "kind": "lip",
+  "coarse": 1.22,
+  "moss": 0.91,
+  "bulge": 0.03,
+  "roots": 0.82
+ }
+}

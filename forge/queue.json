@@ -3155,6 +3155,204 @@
     "peat-stack-h"
    ],
    "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "bank",
+   "id": "bank-wall-a",
+   "seed": 310,
+   "options": {
+    "kind": "wall",
+    "coarse": 1.06,
+    "moss": 0.97,
+    "bulge": 0.06,
+    "roots": 0.78
+   },
+   "state": "done",
+   "made": [
+    "bank-wall-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "bank",
+   "id": "bank-wall-b",
+   "seed": 317,
+   "options": {
+    "kind": "wall",
+    "coarse": 0.77,
+    "moss": 0.27,
+    "bulge": 0.0,
+    "roots": 0.51
+   },
+   "state": "done",
+   "made": [
+    "bank-wall-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "bank",
+   "id": "bank-wall-c",
+   "seed": 324,
+   "options": {
+    "kind": "wall",
+    "coarse": 1.32,
+    "moss": 0.27,
+    "bulge": 0.09,
+    "roots": 0.4
+   },
+   "state": "done",
+   "made": [
+    "bank-wall-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "bank",
+   "id": "bank-wall-d",
+   "seed": 331,
+   "options": {
+    "kind": "wall",
+    "coarse": 1.27,
+    "moss": 0.34,
+    "bulge": 0.02,
+    "roots": 0.94
+   },
+   "state": "done",
+   "made": [
+    "bank-wall-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "bank",
+   "id": "bank-wall-e",
+   "seed": 338,
+   "options": {
+    "kind": "wall",
+    "coarse": 0.94,
+    "moss": 0.32,
+    "bulge": 0.09,
+    "roots": 0.92
+   },
+   "state": "done",
+   "made": [
+    "bank-wall-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "bank",
+   "id": "bank-lip-a",
+   "seed": 315,
+   "options": {
+    "kind": "lip",
+    "coarse": 1.22,
+    "moss": 0.91,
+    "bulge": 0.03,
+    "roots": 0.82
+   },
+   "state": "done",
+   "made": [
+    "bank-lip-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "bank",
+   "id": "bank-lip-b",
+   "seed": 322,
+   "options": {
+    "kind": "lip",
+    "coarse": 0.84,
+    "moss": 0.3,
+    "bulge": 0.08,
+    "roots": 0.36
+   },
+   "state": "done",
+   "made": [
+    "bank-lip-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "bank",
+   "id": "bank-lip-c",
+   "seed": 329,
+   "options": {
+    "kind": "lip",
+    "coarse": 0.77,
+    "moss": 0.83,
+    "bulge": 0.0,
+    "roots": 0.3
+   },
+   "state": "done",
+   "made": [
+    "bank-lip-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "bank",
+   "id": "bank-lip-d",
+   "seed": 336,
+   "options": {
+    "kind": "lip",
+    "coarse": 1.15,
+    "moss": 0.3,
+    "bulge": 0.09,
+    "roots": 0.98
+   },
+   "state": "done",
+   "made": [
+    "bank-lip-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "bank",
+   "id": "bank-steps-a",
+   "seed": 319,
+   "options": {
+    "kind": "steps",
+    "coarse": 0.88,
+    "moss": 0.9,
+    "bulge": 0.03,
+    "roots": 0.5
+   },
+   "state": "done",
+   "made": [
+    "bank-steps-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "bank",
+   "id": "bank-steps-b",
+   "seed": 326,
+   "options": {
+    "kind": "steps",
+    "coarse": 1.28,
+    "moss": 0.26,
+    "bulge": 0.08,
+    "roots": 0.9
+   },
+   "state": "done",
+   "made": [
+    "bank-steps-b"
+   ],
+   "note": ""
   }
  ]
 }

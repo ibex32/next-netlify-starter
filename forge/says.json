@@ -942,5 +942,47 @@
 "coldfen",
 "moorrand"
 ]
+],
+"bank-wall": [
+"Bank wall",
+"two metres of dry-stone wall holding up a bank beside a lane, leaning back, with turf hanging over the top. land.cut and settle.js banks() fit it to the ground",
+[
+"retaining wall",
+"terrace wall",
+"drystone"
+],
+[
+"wall",
+"lane",
+"village",
+"moss"
+]
+],
+"bank-lip": [
+"Bank edge",
+"two metres of cut earth bank with a turf edge hanging over it, stones and roots showing",
+[
+"earth bank",
+"turf edge",
+"sunken lane"
+],
+[
+"lane",
+"forest",
+"ground"
+]
+],
+"bank-steps": [
+"Bank steps",
+"stone slabs set as steps into a bank, with rough stones down each side",
+[
+"stairs",
+"stone steps"
+],
+[
+"lane",
+"village",
+"steps"
+]
 ]
 }
