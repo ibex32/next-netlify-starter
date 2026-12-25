@@ -1,4 +1,4 @@
-import sys; sys.path[:0]=['/home/claude/trench/guns']; from proplib import *
+import sys; sys.path[:0]=['/home/claude/trench/guns']; from proplib import *; import coat; MM=.003
 D=load('yard'); P,N,mi,pi,ao,ed,M=[D[k] for k in('P','N','mi','pi','ao','edge','M')]; MT=['stone','milestone','iron','wood','ice','zinc','share','rubber','coach','hide','chrome','bone','linen','wool','card','photo','rush']; I=lambda n:mi==MT.index(n); PN=('pump','kmstone','plough','pram','case','chair','churn'); W=lambda n:pi==PN.index(n); x,y,z=P[...,0],P[...,1],P[...,2]; Pn=P+pi[...,None]*3.1
 n1,n2,n3,n4=fb(Pn,2.4,5),fb(Pn,9,5),fb(Pn,42,4),fb(Pn,190,3); nx,ny,nz=N[...,0],N[...,1],N[...,2]; TAU=2*np.pi
 C=np.zeros(P.shape,np.float32); H=np.zeros(M.shape,np.float32); R_=np.full(M.shape,.85,np.float32); Me=np.zeros(M.shape,np.float32)
@@ -18,9 +18,9 @@ for t,h,yy in(('BASTOGNE',.056,.415),('3 K',.085,.300),('N 15',.070,.585)): q=f*
 b=ms&(nx*1.>.75); lay(b*0,rgb(0,0,0))
 for s in(1,-1): q=(ms&(nx*s>.75))*put(stencil('LONGCHAMPS' if s>0 else 'NOVILLE',.030),-z*s,y-.40); H-=.004*q; lay(q*.8,rgb(.02,.02,.022))
 # iron, polished share, zinc
-ir=I('iron'); lay(ir*1.,g_((.045,.036,.030),.5,.9*n2),.7,.3); lay(ir*ss(.35,.60,n2*.6+n3*.4)*.93,g_((.140,.060,.025),.5,1.0*n3),.93,.04); lay(ir*ss(.62,.74,n3)*.5,rgb(.25,.11,.042),.95,0.); H+=.0009*(n3-.5)*ir; gp=ir&W('pump')&(y>.55)&(y<1.40)&~((np.abs(x)<.13)&(np.abs(z+.12)<.13)); lay(gp*ss(.60,.42,n2*.6+n3*.4)*.75,g_((.028,.060,.045),.7,.5*n2),.6,.1)
+ir=I('iron'); coat.steel(globals(),ir,.7); gp=ir&W('pump')&(y>.55)&(y<1.40)&~((np.abs(x)<.13)&(np.abs(z+.12)<.13)); lay(gp*ss(.60,.42,n2*.6+n3*.4)*.75,g_((.028,.060,.045),.7,.5*n2),.6,.1)
 sh=I('share'); lay(sh*1.,g_((.20,.19,.18),.5,.6*n2),.42,.85); scr=fb(Pn*np.array([4,1.2,.5]),60,3); lay(sh*ss(.50,.62,n2*.7+n1*.3)*.9,g_((.150,.066,.028),.5,1.0*n3),.92,.05); H+=sh*.0006*(scr-.5)
-zn=I('zinc'); f1,f2,_=cells(Pn,42); lay(zn*1.,g_((.105,.112,.118),.55,.28*(f1*42)+.45*n2),.58,.45); lay(zn*ss(.50,.72,n2)*.5,rgb(.165,.17,.172),.88,.1); lay(zn*ss(.0,.14,(.008*(.3+1.4*n3)-ed)/.008*ss(.4,.62,n2))*.8,rgb(.125,.055,.024),.92,.05); lay(zn*ss(.60,.72,n3*.5+n2*.5)*.7,rgb(.135,.062,.028),.93,.05); q=zn&W('churn')&(nz>.35); lay(q*put(stencil('LAITERIE',.040),np.arctan2(x,z)*.17,y-.30)*ss(.3,.5,n4+.1)*.75,rgb(.030,.028,.026),.7); lay(q*put(stencil('BASTOGNE  114',.026),np.arctan2(x,z)*.17,y-.24)*ss(.3,.5,n4+.1)*.75,rgb(.030,.028,.026),.7)
+zn=I('zinc'); f1,f2,_=cells(Pn,42); zc=coat.on(globals(),coat.flat(coat.lum(coat.pic('metal_plate_02','c')),120),.6); lay(zn*1.,g_((.20,.21,.22),.55,.05*(f1*42)+.35*n2)*np.clip(1+(zc-1)*.9,.5,1.5)[...,None],np.clip(.48+.25*(n2-.5)+.2*(1-zc),.3,.8),.75); lay(zn*ss(.45,.75,n1*.6+n2*.4)*.45,rgb(.150,.155,.158),.80,.2); lay(zn*ss(.0,.14,(.008*(.3+1.4*n3)-ed)/.008*ss(.4,.62,n2))*.8,rgb(.125,.055,.024),.92,.05); lay(zn*ss(.60,.72,n3*.5+n2*.5)*.7,rgb(.135,.062,.028),.93,.05); q=zn&W('churn')&(nz>.35); lay(q*put(stencil('LAITERIE',.040),np.arctan2(x,z)*.17,y-.30)*ss(.3,.5,n4+.1)*.75,rgb(.030,.028,.026),.7); lay(q*put(stencil('BASTOGNE  114',.026),np.arctan2(x,z)*.17,y-.24)*ss(.3,.5,n4+.1)*.75,rgb(.030,.028,.026),.7)
 # timber
 wd=I('wood'); lng=np.where((W('pump')&(y<1.33))[...,None],np.array([1,.055,1]),np.where(W('pump')[...,None],np.array([.06,1,1]),np.array([1,.35,.09]))); lng=np.where(W('chair')[...,None],np.array([.30,1,.10]),lng); gr=fb(Pn*lng,85,4); g2=fb(Pn*lng,240,3); base=np.where(W('pump')[...,None],rgb(.155,.140,.118),np.where(W('chair')[...,None],rgb(.150,.090,.045),rgb(.190,.145,.092))); lay(wd*1.,base*(.38+.85*gr+.30*g2)[...,None],.9); H+=wd*(.0016*(gr-.5)+.0008*(g2-.5))*np.where(W('pump'),1.6,.6); crk=wd*W('pump')*ss(.70,.76,fb(Pn*np.array([1,.03,1]),40,3)); lay(crk*.9,rgb(.015,.012,.010)); H-=.003*crk; lay(wd*W('pump')*ss(.55,.75,n2)*ss(.5,.0,y)*.6,rgb(.055,.065,.028),.95); hdl=wd*W('plough')*ss(-1.30,-1.42,z); lay(hdl*.6,rgb(.115,.075,.040),.45)
 # ice
@@ -38,5 +38,6 @@ ru=I('rush'); ang=np.where(np.abs(x)>np.abs(y*0+z),z,x); lay(ru*1.,g_((.27,.205,
 md=np.clip(ss(.30,.0,y+(n2-.5)*.30),0,1)*(.25+.75*ss(.35,.6,n3))*(~I('ice'))*np.where(W('case')|W('pram'),.35,1); lay(md*.7,g_((.080,.058,.038),.6,.8*n3),.97,0.)
 C*=(.26+.74*ao)[...,None]
 up=ss(.45,.82,ny+(n2-.5)*.45); sn=up*ss(.34,.62,ao+(n3-.5)*.22)*ss(.70,.46,n1*.45+.26+I('ice')*.20*ss(.40,.6,n2)+(W('case')&(ln|wo))*.14); fw=ss(.56,.76,n2*.6+n3*.4)*ss(.15,.6,nx*.75+nz*.2+.12)*.30*(ao>.5)*ss(.3,.6,n4); sm=np.clip(sn+fw,0,1); lay(sm,g_((.60,.645,.715),.86,.22*n3),.86,0.); H+=.007*ss(.2,.9,sn)+.0008*sm*(n4-.5)
+soft=(ln|wo|I('rush'))*1.; coat.mask('yard',np.clip(zn+co+cd+hd*.6+wd*.5,0,1),ir+sh+cr*ss(.4,.7,n3),md*.8+st*.45,soft,np.maximum(sm,I('ice')*.7+ph*.7))
 save('yard',D,C,H,np.clip(R_,.05,1),Me)
 import json; json.dump(mesh('yard',D,15000),open('/tmp/yard.json','w'))

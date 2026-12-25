@@ -1,6 +1,6 @@
-import sys; sys.path[:0]=['/home/claude/trench/guns']; from proplib import *
+import sys; sys.path[:0]=['/home/claude/trench/guns']; from proplib import *; import coat; MM=.003
 D=load('truck'); P,N,mi,pi,ao,ed,M=[D[k] for k in('P','N','mi','pi','ao','edge','M')]; MT=['od','steel','black','glass','canvas','plank','seat','dial','rubber','lamp','crate']; I=lambda n:mi==MT.index(n); x,y,z=P[...,0],P[...,1],P[...,2]; W=pi==1; Pn=P+pi[...,None]*3.
-n1,n2,n3,n4=fb(Pn,1.6,5),fb(Pn,7,5),fb(Pn,34,4),fb(Pn,160,3); ny=N[...,1]; run=fb(Pn*np.array([1,.10,1]),26,4)
+n1,n2,n3,n4=fb(Pn,1.6,5),fb(Pn,7,5),fb(Pn,34,4),fb(Pn,160,3); ny=N[...,1]; nx=N[...,0]; nz=N[...,2]; run=fb(Pn*np.array([1,.10,1]),26,4)
 C=np.zeros(P.shape,np.float32); H=np.zeros(M.shape,np.float32); R_=np.full(M.shape,.8,np.float32); Me=np.zeros(M.shape,np.float32)
 def lay(m,c,r=None,me=None):
     global C,R_,Me
@@ -9,10 +9,8 @@ def lay(m,c,r=None,me=None):
     if me is not None: Me=Me*(1-m)+me*m
 rgb=lambda *a:np.array(a,np.float32)
 # ---- paint: olive drab gone chalky, chipped along its edges, bleeding rust
-od=I('od'); lay(od*1.,rgb(.082,.075,.041)*(.72+.55*n1+.25*n2)[...,None],.62); lay(od*ss(.45,.75,n2)*.35,rgb(.125,.118,.070),.75); lay(od*ss(.55,.8,run)*.35,rgb(.040,.036,.020))
-chip=od*ss(.0,.16,(.013*(.25+1.5*n3)-ed)/.013*ss(.35,.62,n2)); spot=od*ss(.69,.73,n3*.7+n4*.3)*ss(.45,.6,n1); ch=np.clip(chip+spot,0,1); halo=od*np.clip(ss(.030,.0,ed)*ss(.40,.65,n2)*.6+gf(spot,3)*.8,0,1)
-lay(halo*.75,rgb(.150,.062,.024)*(.6+.8*n3)[...,None],.85); lay(ch,rgb(.060,.040,.030)*(.7+.7*n4)[...,None],.62,.35); H-=.0005*ch; H+=.0004*(n4-.5)*od; streak=od*ss(.55,.78,fb(Pn*np.array([1,.06,1]),40,3))*ss(.4,.6,fb(Pn,3,3))*(np.abs(ny)<.5); lay(streak*.55,rgb(.120,.050,.020),.85)
-st=I('steel'); lay(st*1.,rgb(.030,.027,.024)*(.6+.9*n2)[...,None],.72,.3); lay(st*ss(.45,.7,n2)*.8,rgb(.110,.050,.022)*(.6+.8*n3)[...,None],.9,.05); H+=.0009*(n3-.5)*st
+od=I('od'); coat.olive(globals(),od,1.5); ch=coat.worn(globals(),od,.9); streak=od*ss(.55,.78,fb(Pn*np.array([1,.06,1]),40,3))*ss(.4,.6,fb(Pn,3,3))*(np.abs(ny)<.5); lay(streak*.55,rgb(.120,.050,.020),.85)
+st=I('steel'); coat.steel(globals(),st,.9)
 bk=I('black'); lay(bk*1.,rgb(.012,.012,.012),.55); lay(I('dial')*1.,rgb(.02,.02,.02),.25); lay(I('lamp')*1.,rgb(.16,.020,.012),.35)
 gl=I('glass'); f1,f2,_=cells(P*np.array([1,1,1]),9); g1,g2,_=cells(P,38); cr=np.maximum(ss(.035,.0,f2-f1),ss(.05,.0,g2-g1)*ss(.45,.6,n1)); lamp=gl&(z>2.4); lay(gl*1.,rgb(.045,.055,.058),.10,.0); lay((gl*cr)*(~lamp),rgb(.50,.54,.55),.5); lay((gl*ss(.4,.75,n2))*.35,rgb(.30,.31,.31),.6); lay(lamp*1.,rgb(.30,.31,.30)*(.7+.5*n3)[...,None],.15,.1)
 # ---- timber and cloth
@@ -38,8 +36,9 @@ for a in np.r_[cand[rng.choice(len(cand),34,False)],cand2[rng.choice(len(cand2),
 rr=np.hypot(y,z); an=np.arctan2(y,z); rb=W&I('rubber'); lay(rb*1.,rgb(.022,.021,.020)*(.7+.6*n2)[...,None],.86); k=an/(2*np.pi)*30+np.sign(x)*.25+np.abs(x)*5.; lug=ss(.30,.36,np.abs(k%1-.5))*ss(.012,.018,np.abs(x))*ss(.415,.425,rr); H+=rb*(.012*lug+.002*np.exp(-((rr-.385)/.004)**2)+.0015*np.exp(-((rr-.33)/.003)**2)); lay(rb*(1-lug)*ss(.42,.44,rr)*.8,rgb(.050,.035,.022),.95)
 rim=W&od; ha=np.abs(((an+np.pi/6)%(np.pi/3))-np.pi/6)*.175; hole=rim*ss(.036,.032,np.hypot(ha,(rr-.175)*1.0)); lay(hole,rgb(.004,.004,.004),1.); H-=.006*hole; lay(rim*ss(.40,.65,n2)*.45,rgb(.10,.048,.022),.9)
 # ---- mud below, snow above
-md=np.clip(ss(1.15,.45,y+(n2-.5)*.7+(n1-.5)*.5)*(~W)+W*(.30+.75*ss(.35,.65,n2)),0,1)*(.35+.65*ss(.30,.55,n3)); lay(md*(~cv)*.86,rgb(.082,.056,.034)*(.6+.8*n3)[...,None],.96,0.); H+=.0022*md*(n3-.35)*(~cv)
+md=np.clip(ss(1.15,.45,y+(n2-.5)*.7+(n1-.5)*.5)*(~W)+W*(.30+.75*ss(.35,.65,n2)),0,1)*(.35+.65*ss(.30,.55,n3)); coat.mud(globals(),md*(~cv),.9,.9)
 C*=(.30+.70*ao)[...,None]
 up=ss(.35,.80,ny+(n2-.5)*.55); sn=up*ss(.30,.62,ao+(n3-.5)*.25)*(~W)*ss(.62,.40,n1*.35+.25+(y<.9)*.12-(cv)*.1); fw=ss(.52,.75,n2*.6+n3*.4)*ss(.15,.6,N[...,0]*.8+N[...,2]*.3+.15)*.34*(ao>.5)*(~W)*ss(.3,.6,n4); sm=np.clip(sn+fw,0,1); sm=np.where(I('canvas')&(y>2.0),np.maximum(sm,ss(.45,.8,ny)*ss(.25,.5,n2)*(ao>.4)),sm); lay(sm,rgb(.74,.79,.86)*(.90+.12*n3)[...,None],.92,0.); H+=.0030*gf(sn,2.)+.0010*sn*(n3-.5)
+soft=(I('canvas')|I('seat'))*1.; coat.mask('truck',np.clip(od+.5*pl,0,1),ch+st,md*(~cv)+(W&I('rubber'))*.35,soft,sm)
 save('truck',D,C,H,np.clip(R_,.05,1),Me)
 import json; json.dump(mesh('truck',D,9000),open('/tmp/truck.json','w'))
