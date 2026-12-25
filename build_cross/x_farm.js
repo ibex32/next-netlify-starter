@@ -6,8 +6,8 @@ function farm(){ kit('hamlet',43,-108,-.18,{y:hgt(43,-108)-.2,see:260}); const o
   { const F=FARM.sty; kit('pigsty',F[0],F[1],F[4],{y:low(F)+.1}); W(F,0,0,2.2,1.75,1.25); W(F,0,2.2,2.2,.85,.2); }
   const Hs=FARM.house, Bn=FARM.barn;
   put_('waggon',Hs,-3.2,9.0,1.9); { const [x,z]=on(Hs,-3.2,9.0); addWall(x,z,1.9,1.3,.8,Hs[4]+1.9+H,{kind:'wood'}); }
-  put_('heap',Hs,8.7,4.9,.5); { const [x,z]=on(Hs,8.7,4.9); addWall(x,z,1.5,.95,1.2,0,{kind:'earth'}); SITE.heap=[x,hgt(x,z)+1,z]; }
+  put_('heap',Hs,8.7,4.9,.5,{snow:.62}); { const [x,z]=on(Hs,8.7,4.9); addWall(x,z,1.5,.95,1.2,0,{kind:'earth'}); SITE.heap=[x,hgt(x,z)+1,z]; }
   put_('pump',Hs,4.4,6.3,.3); { const [x,z]=on(Hs,4.6,7.1); addWall(x,z,.85,.5,.36,Hs[4]+.3,{kind:'stone'}); }
-  put_('privy',Hs,-9.9,-1.2,.5); put_('butt',Hs,5.2,4.5,0); put_('churn',Hs,-1.75,3.95,.4); put_('churn',Hs,-2.15,4.05,1.9); put_('churno',Hs,-2.6,4.75,.3,{rx:1.45,dy:.16}); put_('ladder',Hs,-4.9,4.62,PI,{rx:.24,dy:-.05});
-  put_('case',Hs,.6,8.0,2.3); put_('chair',Hs,2.6,7.0,.8); put_('pram',Hs,1.9,10.4,2.7); put_('plough',Hs,10.2,-1.2,2.2); put_('plough',Bn,-7.6,2.4,.7);
-  kit('gate',9.6,-53.6,-1.35); kit('gateh',30.6,-52.2,.25); kit('kmstone',5.6,-49.9,-1.5,{dy:-.02}); kit('butt',-6.4,-53.5,.4,{rz:1.5,dy:.22}); kit('waggon',-24.2,-55.5,.6,{rz:-.05}); addWall(-24.2,-55.5,1.9,1.3,.8,.6+H,{kind:'wood'}); }
+  put_('privy',Hs,-9.9,-1.2,.5); put_('butt',Hs,5.2,4.5,0); put_('churn',Hs,-1.75,3.95,.4); put_('churn',Hs,-2.15,4.05,1.9); put_('churno',Hs,-2.6,4.75,.3,{rx:1.5,dy:.17}); put_('ladder',Hs,-4.9,4.62,PI,{rx:.24,dy:-.05});
+  put_('case',Hs,1.9,8.1,2.9); put_('chair',Hs,2.6,7.0,.8); put_('pram',Hs,1.9,10.4,2.7); put_('plough',Hs,10.2,-1.2,2.2); put_('plough',Bn,-7.6,2.4,.7);
+  kit('gate',9.6,-53.6,-1.35); kit('gateh',30.6,-52.2,.25); kit('kmstone',5.6,-49.9,-.65,{dy:-.02}); kit('butt',-6.4,-53.5,.4,{rz:1.5,dy:.22}); kit('waggon',-24.2,-55.5,.6,{rz:-.05}); addWall(-24.2,-55.5,1.9,1.3,.8,.6+H,{kind:'wood'}); }

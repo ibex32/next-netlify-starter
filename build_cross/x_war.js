@@ -2,8 +2,8 @@
 const warR=seeded(1944), GRV=[];
 function war(){ const r=(a=1,b)=>b===undefined?warR()*a:a+warR()*(b-a), H=PI/2;
   // a Sherman that got as far as the ditch, and a jeep that found a mine
-  { const x=-28,z=-43.6,a=-H-.16; kit('sherman',x,z,a,{rz:0,rx:0,dy:-.2}); addWall(x,z,1.3,2.5,2.7,a,{kind:'metal'}); stain(x,z,a,1.2,2.6,.6,1.1); }
-  { const x=-6.8,z=-37.6,a=2.3; kit('jeep',x,z,a,{rz:.03,rx:.02,dy:-.11}); addWall(x,z,.75,1.0,1.55,a,{kind:'metal'}); stain(x,z,a,.6,1.4,.55,.9); }
+  { const x=-28,z=-43.6,a=-H-.16; sherman(kit('sherman',x,z,a,{dy:-.10,rz:.02})); addWall(x,z,1.33,2.5,2.95,a,{kind:'metal'}); }
+  { const [x,z,a]=levelSpot(-6.8,-37.6,2.3); jeep(kit('jeep',x,z,a,threeWheels(x,z,a))); addWall(x,z,.75,1.0,1.55,a,{kind:'metal'}); }
   // the drop that missed: canopies in the trees, canisters where they fell
   const tree=(x,z)=>TREES.reduce((b,t)=>tall(t.k)&&!t.low&&Math.hypot(t.x-x,t.z-z)<Math.hypot(b.x-x,b.z-z)?t:b,{x:999,z:999});
   for(const [x,z,tn,h] of [[-28,-16,null,10.4],[27,12,[.36,.46,.80],12.6],[-38,-30,[1,.30,.20],10.5]]){ const t=tree(x,z); if(t.x>900) continue; kit('chuteh',t.x,t.z,r(6.28),{y:t.y+h,tint:tn,k:r(.9,1.1)}).tree=t; const a=r(6.28); kit('canister',t.x+Math.cos(a)*1.6,t.z+Math.sin(a)*1.6,r(6.28),{dy:-.05,rx:r(-.1,.2)}); }
