@@ -1,5 +1,5 @@
 """Builds ../cross.html. Shared parts come out of ../index.html by line markers, so the arcade game stays the one source for guns, hands, soldiers and sound."""
-import re,sys,os
+import re,sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 I=open('../index.html',encoding='utf8').read().split('\n')
 def find(start,after=0):
@@ -19,4 +19,6 @@ if stage=='view':
 else:
     exec(R('parts.py'))
 h=R('shell.html').replace('/*CSS*/',R('page.css')).replace('<!--BODY-->',R('page.html')).replace('/*CODE*/',code)
+if stage!='view' and not os.environ.get('NOSOUND'):
+    import soundmap; h,left=soundmap.apply(h); open('/tmp/sound_names.txt','w').write(' '.join(left))
 open('../cross.html','w',encoding='utf8').write(h); print('cross.html',len(h))
