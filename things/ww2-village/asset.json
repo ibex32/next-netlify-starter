@@ -11,9 +11,9 @@
   "what": "hamlet"
  },
  "size": [
-  92.26,
+  92.74,
   34.81,
-  40.84
+  45.19
  ],
  "tiers": {
   "pc": {
@@ -39,9 +39,9 @@
  },
  "hit_strays_mm": {
   "typical": 0.3,
-  "most": 16.0,
+  "most": 15.9,
   "worst": 148.1,
-  "false_most": 26.1
+  "false_most": 25.7
  },
  "matter": [
   "glass/dark",
