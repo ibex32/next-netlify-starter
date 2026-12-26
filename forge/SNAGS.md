@@ -21,6 +21,8 @@ Matt, 25 December 2026: use only the forge, and flag anything that gets in the w
 - [x] **Nothing listed which recipes use the old ways.** `forge/pyramid.json` does, under `owed`.
 
 - [x] **Stills of the village left things out.** They were taken before the close-up pieces had arrived, so carts, stools and barrels were missing and shifts judged an emptier village than Matt sees. `stills.py` now waits. It is slower: about a minute and a half for each view.
+- [x] **Every thatched roof had a slot along its ridge.** The two sides stopped 40 cm short of each other. Mended in `bench/roof.py`. Village houses and the well are rebuilt; `home-a`, `home-f` and `home-g` are not, because their light is worked out beforehand. Rebuild them with their light.
+- [x] **`relief.py` with no names spoiled every surface a little.** It saved all 65 pictures again each time. It now does only those with no depth yet; `all` does the lot.
 - [x] **The clone check crashed on soft things** (straw, grass), which have no touch shape. It now uses the headset shape.
 
 ## Open
@@ -59,3 +61,6 @@ Matt, 25 December 2026: use only the forge, and flag anything that gets in the w
 - [ ] **The clone check cannot judge walls.** Lengths made to join have the same outline by nature, so `bank-wall` scores 0.05 and the new palisade 0.15 when they look quite different. Want it to weigh the picture more for anything made to join.
 - [ ] **`again.py` says nothing when it finds nothing.** A name spelt with `_` instead of `-` prints "0 built again. All sound."
 - [ ] **Thin closed shells were given false backs.** The step that turns faces outwards misreads anything under about 5 mm thick, and leaves dark squares. `food/fish` is let off by name in `structure.py`; the broken pots happen to pass. Want a proper test for "this is already closed".
+- [ ] **The ground is at the limit of 16 pictures.** With `yard` set, the ground uses all the 16 pictures some graphics cards allow at once. Using `yard` together with light kept in the air (`openAir`) would go over. Put two of the ground's pictures on one sheet before doing that.
+- [ ] **`forge.py save --help` saves.** It takes `--help` as the message. No harm was done, but it should print help.
+- [ ] **Upper floors of five village houses can be seen into from below** (`house-fen-a`, `-e`, `-f`, `house-forest-c`, `-m`; 0.3% to 0.9% against a limit of 0.25%), and `well-b` just over at 0.3%. Already on the owed list in `daylight.json`, but most of what was owed was the thatch, now mended. What is left in the houses is mostly the boards under the first floor.

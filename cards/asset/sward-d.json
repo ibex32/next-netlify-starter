@@ -23,8 +23,7 @@
  "from": "made",
  "uses": [
   "matter/leaf/greens",
-  "matter/leaf/sedge",
-  "matter/leaf/sedge-dry",
+  "matter/leaf/sward",
   "form/leaf-spray",
   "part/greens"
  ],

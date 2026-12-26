@@ -43,6 +43,8 @@ For any chat building a story or a game for Matt. Read this first, then use what
 - A garden or other small level place: `land.terrace({ x, z, turn, box, soft: 2, plain: true })`.
 - `wallside-a` to `-l` (planks, poles, spare stones, a wheel, a ladder, broken pots) lean against a wall: their back is z = 0. `village.html` feels for the wall at three or four places before it puts one there.
 - To lay a thing over on a slope give its spot `lean: [slope along z, slope along x]`, in radians. It works whichever way the thing is turned.
+- `yard: (x, z) => 0..1` in `world.ground` lays worn turf (`ground/turf`) instead of forest floor. Scatter `sward-a` to `-f` over it for short grass: `village.html` shows how.
+- `boat-shed-a` to `-f` stand at the top of a bank with the open end (+z) to the water. The slip drops one metre in the four metres in front, so dig it with two `land.terrace` calls, as `village.html` does: one level under the roof, one at the water. `b`, `d` and `f` take the Coldfen boat.
 - `verge` (grass and docks) goes at the foot of walls and fences. `village.html` feels for the wall with `touch.ray` first, so nothing stands inside it.
 - `world.smoke([[x, y, z], ...])`: chimney smoke. Houses list their chimneys in `asset.json` as `smoke`.
 - Lit windows show a room with depth. No setting needed.

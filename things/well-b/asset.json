@@ -16,36 +16,36 @@
  },
  "size": [
   2.6,
-  3.2,
+  3.32,
   2.03
  ],
  "tiers": {
   "pc": {
-   "triangles": 10778,
+   "triangles": 9460,
    "pieces": 7,
-   "mb": 0.34
+   "mb": 0.26
   },
   "headset": {
-   "triangles": 1860,
+   "triangles": 1336,
    "pieces": 5,
-   "mb": 0.09
+   "mb": 0.06
   },
   "far": {
-   "triangles": 906,
+   "triangles": 728,
    "pieces": 5,
-   "mb": 0.05
+   "mb": 0.04
   },
   "hit": {
-   "triangles": 2574,
+   "triangles": 1792,
    "pieces": 5,
-   "mb": 0.12
+   "mb": 0.07
   }
  },
  "hit_strays_mm": {
-  "typical": 3.4,
-  "most": 17.6,
-  "worst": 160.0,
-  "false_most": 26.3
+  "typical": 3.0,
+  "most": 18.0,
+  "worst": 160.2,
+  "false_most": 28.1
  },
  "matter": [
   "roof/thatch",
@@ -56,14 +56,15 @@
   "timber/oak-silver",
   "timber/silver"
  ],
- "lit": [],
- "smoke": [],
  "uses": [
   "form/beam",
   "form/slab",
   "part/roof",
   "part/roof-thatch",
-  "finish/damp"
+  "finish/damp",
+  "finish/grime"
  ],
- "shared": 100
+ "shared": 100,
+ "lit": [],
+ "smoke": []
 }

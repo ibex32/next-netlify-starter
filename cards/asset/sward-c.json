@@ -22,8 +22,7 @@
  "licence": "ours",
  "from": "made",
  "uses": [
-  "matter/leaf/sedge",
-  "matter/leaf/sedge-dry",
+  "matter/leaf/sward",
   "form/leaf-spray"
  ],
  "shared": null,

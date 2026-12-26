@@ -1,0 +1,95 @@
+{
+ "id": "boat-shed-f",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "boat_shed",
+ "seed": 634,
+ "options": {
+  "what": "robbed",
+  "W": 4.6,
+  "L": 10.1,
+  "H": 3.47,
+  "cover": "thatch",
+  "wood": "timber/weathered",
+  "mo": 0.36,
+  "bald": 0.64,
+  "patch": 0.0,
+  "wonk": 0.79,
+  "left": "half",
+  "right": "open",
+  "back": "boards",
+  "winch": 1.0,
+  "loft": 0.85
+ },
+ "size": [
+  5.78,
+  8.32,
+  14.29
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 36806,
+   "pieces": 13,
+   "mb": 1.17
+  },
+  "headset": {
+   "triangles": 6054,
+   "pieces": 13,
+   "mb": 0.3
+  },
+  "far": {
+   "triangles": 2076,
+   "pieces": 10,
+   "mb": 0.13
+  },
+  "hit": {
+   "triangles": 3458,
+   "pieces": 10,
+   "mb": 0.17
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.0,
+  "most": 38.5,
+  "worst": 560.2,
+  "false_most": 31.2
+ },
+ "matter": [
+  "bark/fir",
+  "bark/oak",
+  "glass/dark",
+  "iron/forged",
+  "roof/thatch",
+  "rope/hemp",
+  "timber/brown",
+  "timber/oak",
+  "timber/oak-dark",
+  "timber/oak-silver",
+  "timber/oak-worn",
+  "timber/tarred",
+  "timber/weathered"
+ ],
+ "uses": [
+  "form/beam",
+  "part/barrel",
+  "part/boards-battened",
+  "part/cord",
+  "part/gable",
+  "part/lead-strip",
+  "part/reveal",
+  "part/roof",
+  "part/roof-thatch",
+  "part/swept-rings",
+  "part/trunk-post",
+  "part/turned",
+  "part/windlass-ground",
+  "part/window",
+  "finish/moss",
+  "finish/damp",
+  "finish/grime"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": []
+}

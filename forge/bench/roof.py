@@ -10,7 +10,7 @@ def roof(s,cx,y0,y1,half,z,rise,sag=.14,over=.45,flare=.30,sides=(-1,1),spike=Tr
     slope=math.hypot(e,rise+k_)
     def nrm(sd,t,y): v=((surf(sd,min(1,t+.02),y)-surf(sd,max(0,t-.02),y)).cross(V3((0,1,0)))*(-sd)).normalized(); return v if v.z>0 else -v
     MOS=lambda t,y,sd:max(0,min(1,(noise.noise(V3((y*.5+O,t*2.1+sd*9,O*.7)))*.75+noise.noise(V3((y*2.3+O,t*9,sd)))*.55+.34*(1-t)+.10*sd-.02)*s.mo*1.35)); P2=s.p.random(4)
-    for sd in sides: dict(thatch=thatch,slate=slate,shingle=shingle)[cov](s,surf,nrm,MOS,sd,y0,y1,L,slope,P2)
+    for sd in sides: dict(thatch=thatch,slate=slate,shingle=shingle)[cov](s,surf,nrm,MOS,sd,y0,y1,L,slope,P2,**(dict(ridge=len(sides)>1) if cov=='thatch' else {}))
     b=.26 if cov=='thatch' else 0
     if cov!='thatch':
         for y in(y0-.02,y1+.02):   # barge boards
@@ -64,7 +64,7 @@ def slate(s,surf,nrm,MOS,sd,y0,y1,L,slope,P2):
     else: n=dict(headset=(8,rows//3),far=(3,3),hit=(max(8,int(L)),10))[s.t]; s.sheet('roof/slate',lambda q,v:surf(sd,v,y0+L*q,.030),*n,sz,lambda q,v:MOS(v,y0+L*q,sd),lambda q,v:.15,flip=sd<0,uvs=(O,.0015))
     s.sheet(s.wood,lambda q,v:surf(sd,v,y0+L*q,-.06),*(dict(far=(3,3),hit=(max(8,int(L)),8)).get(s.t,(6,4))),2.,flip=sd>0)
 @part('roof-thatch','thatch on a slope','Thatch','a thick thatched coat laid in layers, with a pinned cap',['reed', 'straw roof'],['roof', 'straw'])
-def thatch(s,surf,nrm,MOS,sd,y0,y1,L,slope,P2):
+def thatch(s,surf,nrm,MOS,sd,y0,y1,L,slope,P2,ridge=True):
     """a coat a foot thick with rounded edges, lumpy where it has been mended, and a thicker cap along the top"""
     TH=.26+.10*P2[0]; O=s.off; rnd=lambda d,R:math.sqrt(max(0,1-max(0,1-d/R)**2)); sz=max(5.,slope/.92); pc=s.pc
     def ease(q,n,edge,both=True):      # crowd the first few steps into the rounded edge
@@ -72,20 +72,24 @@ def thatch(s,surf,nrm,MOS,sd,y0,y1,L,slope,P2):
         if q<k: return edge*q/k
         if both and q>1-k: return 1-edge*(1-q)/k
         return edge+(q-k)/(1-(2 if both else 1)*k)*(1-(2 if both else 1)*edge)
+    two=surf(1,1,(y0+y1)/2).x-surf(-1,1,(y0+y1)/2).x; two=abs(two)<.02 and ridge      # does the other slope meet this one? Then both coats turn upright towards the top and close over it: they used to leave a slot along the ridge
+    w1=lambda t:max(0,min(1,(t-.80)/.20))**1.5 if two else 0.
+    way=lambda t,y,lim=.96:(lambda n,w:(n*(1-w)+V3((0,0,1.12))*w) if w else n)(nrm(sd,min(lim,max(.05,t)),y),w1(t))
+    bump=lambda t,y:(lambda w:noise.noise(V3((y*.9+O,t*3+sd*7,O)))*(1-w)+noise.noise(V3((y*.9+O,31.,O)))*w)(w1(t))
     nu,nv=(max(20,int(L/.13)),max(16,int(slope/.085))) if pc else dict(headset=(14,10),far=(6,5),hit=(max(16,int(L*1.6)),14))[s.t]
     def course(d,y):      # laid in coats from the eave up: each coat's cut ends stand proud of the one below
         k=(d+.10*noise.noise(V3((y*1.1+O,3.,sd)))+.05*noise.noise(V3((y*3.7+O,8.,sd))))/.42; f=k-math.floor(k); return (min(1,f/.16) if f<.16 else 1-(f-.16)/.84)-.5
     def top(q,v):
-        y=y0+L*ease(q,nu,.30/L); t=ease(v,nv,.055,False); n=nrm(sd,min(.96,max(.05,t)),y); lump=.055*noise.noise(V3((y*.9+O,t*3+sd*7,O)))+((.020*noise.noise(V3((y*5+O,t*slope*2.2,sd)))+.011*noise.noise(V3((y*13+O,t*slope*3.,sd+2)))+.034*course(t*slope,y)) if pc else 0); k=rnd(t*slope,.30)*rnd(min(y-y0,y1-y),.26); return surf(sd,t,y)+n*(TH+lump)*k
+        y=y0+L*ease(q,nu,.30/L); t=ease(v,nv,.055,False); n=way(t,y); lump=.055*bump(t,y)+(1-w1(t))*((.020*noise.noise(V3((y*5+O,t*slope*2.2,sd)))+.011*noise.noise(V3((y*13+O,t*slope*3.,sd+2)))+.034*course(t*slope,y)) if pc else 0); k=rnd(t*slope,.30)*rnd(min(y-y0,y1-y),.26); return surf(sd,t,y)+n*(TH+lump)*k
     s.sheet('roof/thatch',top,nu,nv,sz,lambda q,v:MOS(v,y0+L*q,sd),lambda q,v:.35*(v<.12)+.2*(q<.05 or q>.95),flip=sd<0,uvs=(O,.005),rnd=.45+.2*P2[1]); s.sheet('roof/thatch' if s.full else s.wood,lambda q,v:surf(sd,v,y0+L*q,-.005),*((8,5) if s.full else (3,3) if s.t=='far' else (max(8,int(L)),8)),sz,None,lambda q,v:.7,flip=sd>0,uvs=(O,.1),rnd=.12)
     T0=.84; sc=.5 if P2[2]<.6 else 0
     def cap(q,v):
-        y=y0+.10+(L-.20)*q; t=T0+(.03*abs(math.sin(math.pi*y/.55)) if sc and pc else 0); t=t+(1-t)*max(0,(v-.25)/.75); n=nrm(sd,min(.96,t),y); return surf(sd,t,y)+n*(TH+.055*noise.noise(V3((y*.9+O,t*3+sd*7,O)))+.075*min(1,v/.25))*rnd(min(y-y0,y1-y),.26)
+        y=y0+.10+(L-.20)*q; t=T0+(.03*abs(math.sin(math.pi*y/.55)) if sc and pc else 0); t=t+(1-t)*max(0,(v-.25)/.75); n=way(t,y); return surf(sd,t,y)+n*(TH+.055*bump(t,y)+.075*min(1,v/.25))*rnd(min(y-y0,y1-y),.26)
     s.sheet('roof/thatch',cap,nu if pc else max(6,nu//2),8 if pc else 4,sz,lambda q,v:MOS(.9,y0+L*q,sd)*.6,lambda q,v:.5*(v<.2),flip=sd<0,uvs=(O+.4,.3),rnd=.25)
     if pc and P2[3]<.7:      # hazel rods pinning the cap down
         n=int(L/.45)
         for i in range(n):
-            a,b=y0+.25+(L-.5)*i/n,y0+.25+(L-.5)*(i+1)/n; g=lambda y,t:surf(sd,t,y)+nrm(sd,t,y)*(TH+.085+.055*noise.noise(V3((y*.9+O,t*3+sd*7,O)))); q,w=(.89,.95) if i%2 else (.95,.89); s.beam(g(a,q),g(b,w),.018,.018,'timber/brown',up=nrm(sd,.92,a),ch=0,segs=1,ends=False)
+            a,b=y0+.25+(L-.5)*i/n,y0+.25+(L-.5)*(i+1)/n; g=lambda y,t:surf(sd,t,y)+way(t,y)*(TH+.085+.055*bump(t,y)); q,w=(.89,.95) if i%2 else (.95,.89); s.beam(g(a,q),g(b,w),.018,.018,'timber/brown',up=nrm(sd,.92,a),ch=0,segs=1,ends=False)
 @part('roof-slates','slates on any slope','Slates','slates laid one at a time on any slope, half over the one below, a few slipped, with holes where they have gone',['slating', 'tiles'],['roof', 'slate'])
 def slated(s,surf,U0,U1,V0,V1,keep,exp=.21,w=.27,L=.40,m='roof/slate-one',seed=0,back=False,big=1.):
     """each slate its own, half over the one below, a few slipped. keep(u,v): has it stayed on. back: nothing is boarded beneath, so give each slate an underside in the lighter versions too. big: a roof seen from far off, fewer and bigger, still in rows"""

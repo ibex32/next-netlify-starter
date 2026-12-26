@@ -28,7 +28,8 @@
   "form/slab",
   "part/roof",
   "part/roof-thatch",
-  "finish/damp"
+  "finish/damp",
+  "finish/grime"
  ],
  "shared": 100,
  "recipe": "forge/assets/yard.py",

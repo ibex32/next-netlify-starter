@@ -43,7 +43,8 @@
   "part/wall-timber",
   "part/window",
   "finish/moss",
-  "finish/damp"
+  "finish/damp",
+  "finish/grime"
  ],
  "shared": 99,
  "recipe": "forge/assets/house.py",

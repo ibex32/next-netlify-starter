@@ -2650,5 +2650,23 @@
    "ground",
    "winter"
   ]
+ ],
+ "boat-shed": [
+  "Boat shed",
+  "an open thatched or shingled shed on tree-trunk posts over a timber slip, where boats are hauled up out of the water and mended, with a windlass, oars laid over the ties and a tar barrel",
+  [
+   "boathouse",
+   "slipway",
+   "boat house",
+   "dock"
+  ],
+  [
+   "fen",
+   "village",
+   "water",
+   "coldfen",
+   "fishing",
+   "building"
+  ]
  ]
 }

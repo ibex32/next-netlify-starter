@@ -142,3 +142,17 @@ For the next shift:
 - `trunk-post` would do for the posts under the fen houses, which are still square.
 - Not tried on a headset or a real graphics card.
 - The village holds 1,182 MB of pictures on the graphics chip, against a budget of 1,200. The new surfaces took it to 1,467, so the depth of most surfaces is now kept at 1024 (`soft` in `openKit`). There is little left to save that way: a new surface needs one taken out.
+
+**26 December, second shift: turf, mud, boat sheds, and a slot in every thatched roof.** Realism: three lines ticked. The village yards were woodland floor, orange leaves and all; they are now thin worn turf with short grass standing off it, and earth where feet have been. Moonlit mud shone like snow because the ground kept a shine it should not have; only standing water shines now. Moss is olive. Those last two are in `world.js`, so every page with ground or moss changes. New: `boat_shed.py` (six: a lean-to, a great one, two small, two with half the roof robbed), `sward.py` (six), part `windlass-ground`, matter `ground/turf` and `leaf/sward`. Two sheds stand on the mere, each on ground dug level with its slip cut down to the water, and tubs, baskets and drowned trunks lie along the bank.
+
+Mended in the part: thatch never met at the ridge, so a slot ran the length of every thatched roof. Eight village houses and a well are rebuilt. Rocks now sit in the ground at their lowest side; one had been hovering.
+
+Rejected on the way: the first short grass, cut from the tall sedge picture, which shrank to yellow and green blobs, so it has its own picture of fewer, broader blades; turf at full brightness, which looked like baize; sleepers in fresh orange wood; one bark for every post.
+
+For the next shift:
+- The main lane, the bank and both sheds were walked by script. No page errors. The page is inside its budget: 1,187 MB of pictures against 1,200, 755 draws against 900.
+- The great shed has no boat in it. `coldfen-boat-again` is at the top of the queue for that reason.
+- `home-a`, `home-f` and `home-g` still have the slot in the thatch. They need their light worked out again when they are rebuilt.
+- The ground now uses all 16 pictures some graphics cards allow. See SNAGS before adding another.
+- No debt of parts was paid this shift. The ash chapel is next after the boat and is a big one: give it a shift of its own.
+- Not tried on a headset or a real graphics card.

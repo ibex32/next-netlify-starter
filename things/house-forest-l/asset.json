@@ -47,31 +47,31 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 96066,
+   "triangles": 97706,
    "pieces": 12,
-   "mb": 2.68
+   "mb": 2.78
   },
   "headset": {
-   "triangles": 5454,
+   "triangles": 5560,
    "pieces": 11,
    "mb": 0.3
   },
   "far": {
-   "triangles": 1952,
+   "triangles": 1980,
    "pieces": 9,
    "mb": 0.11
   },
   "hit": {
-   "triangles": 5854,
+   "triangles": 5898,
    "pieces": 11,
-   "mb": 0.26
+   "mb": 0.27
   }
  },
  "hit_strays_mm": {
-  "typical": 5.2,
-  "most": 28.3,
-  "worst": 364.3,
-  "false_most": 20.6
+  "typical": 4.3,
+  "most": 28.8,
+  "worst": 324.8,
+  "false_most": 18.6
  },
  "matter": [
   "glass/dark",
@@ -86,6 +86,32 @@
   "timber/brown",
   "timber/oak-silver",
   "timber/silver"
+ ],
+ "uses": [
+  "form/beam",
+  "form/slab",
+  "form/stonework",
+  "part/door",
+  "part/gable",
+  "part/iron-ring",
+  "part/iron-strap",
+  "part/lead-strip",
+  "part/reveal",
+  "part/roof",
+  "part/roof-thatch",
+  "part/wall-timber",
+  "part/window",
+  "finish/moss",
+  "finish/damp",
+  "finish/grime"
+ ],
+ "shared": 90,
+ "doors": [
+  [
+   0.44,
+   0.0,
+   7.85
+  ]
  ],
  "lit": [
   [
@@ -124,31 +150,6 @@
    -0.04,
    6.4,
    2.72
-  ]
- ],
- "uses": [
-  "form/beam",
-  "form/slab",
-  "form/stonework",
-  "part/door",
-  "part/gable",
-  "part/iron-ring",
-  "part/iron-strap",
-  "part/lead-strip",
-  "part/reveal",
-  "part/roof",
-  "part/roof-thatch",
-  "part/wall-timber",
-  "part/window",
-  "finish/moss",
-  "finish/damp"
- ],
- "shared": 90,
- "doors": [
-  [
-   0.44,
-   0.0,
-   7.85
   ]
  ]
 }

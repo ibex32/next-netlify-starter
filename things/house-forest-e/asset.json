@@ -47,31 +47,31 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 110308,
+   "triangles": 111820,
    "pieces": 11,
-   "mb": 3.35
+   "mb": 3.44
   },
   "headset": {
-   "triangles": 8154,
+   "triangles": 8416,
    "pieces": 12,
-   "mb": 0.42
+   "mb": 0.43
   },
   "far": {
-   "triangles": 2662,
+   "triangles": 2782,
    "pieces": 11,
-   "mb": 0.15
+   "mb": 0.16
   },
   "hit": {
-   "triangles": 8374,
+   "triangles": 8608,
    "pieces": 11,
-   "mb": 0.35
+   "mb": 0.36
   }
  },
  "hit_strays_mm": {
-  "typical": 5.8,
-  "most": 31.3,
-  "worst": 447.7,
-  "false_most": 23.9
+  "typical": 5.4,
+  "most": 32.1,
+  "worst": 381.2,
+  "false_most": 21.3
  },
  "matter": [
   "glass/dark",
@@ -85,20 +85,6 @@
   "timber/brown",
   "timber/oak",
   "timber/weathered"
- ],
- "lit": [
-  [
-   -2.66,
-   1.62,
-   1.02
-  ]
- ],
- "smoke": [
-  [
-   0.23,
-   7.38,
-   -5.82
-  ]
  ],
  "uses": [
   "form/beam",
@@ -117,7 +103,8 @@
   "part/wall-timber",
   "part/window",
   "finish/moss",
-  "finish/damp"
+  "finish/damp",
+  "finish/grime"
  ],
  "shared": 93,
  "doors": [
@@ -125,6 +112,20 @@
    -0.5,
    0.0,
    6.2
+  ]
+ ],
+ "lit": [
+  [
+   -2.66,
+   1.62,
+   1.02
+  ]
+ ],
+ "smoke": [
+  [
+   0.23,
+   7.38,
+   -5.82
   ]
  ]
 }

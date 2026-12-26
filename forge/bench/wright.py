@@ -128,4 +128,24 @@ def crock(s,c,R=.14,H=.27,m='clay/earthen',bite=.5,sherds=4,tip=0,turn=0,th=.009
             t=a*6; j=int(t)%6; h=K[j]+(K[(j+1)%6]-K[j])*(t-int(t)); x,y=math.cos(a*6.2832)*L/2*h*b,math.sin(a*6.2832)*W/2*h*b; z=(math.sqrt(max(0,R*R-x*x))-math.sqrt(R*R-(L*.5)**2*.9 if L<1.9*R else 0)); z=max(z,0) if up else (R-math.sqrt(max(0,R*R-x*x))); return o+G@V3((x,y,max(.002,z+tl*y*.5+abs(tl)*W*.25)+d))
         if s.t=='hit': s.sheet(m,lambda a,b:lie(a,b,th*.9),k,1,.45,span=(L*2,L/2)); continue
         s.sheet(m,lambda a,b:lie(a,b,th*.9),k,3 if s.pc else 2,.45,span=(L*2,L/2),rnd=.6 if up else .25); s.sheet(m,lambda a,b:lie(a,b,0),k,2 if s.pc else 1,.45,flip=True,span=(L*2,L/2),rnd=.25); s.sheet(m,lambda a,b:lie(a,1,th*.9*b),k,1,.45,span=(L*3,th),rnd=.9)
+@part('windlass-ground','a winch on the ground for hauling','Hauling windlass','a log on two forked posts with holes for hand bars and rope wound round it, for dragging boats and timber up a slope',['winch','capstan','boat winch'],['timber','rope','fishing','yard'])
+def windlass(s,c,W=1.5,R=.13,h=.72,rope=.6,to=None,m='timber/oak-silver'):
+    """c: the middle, on the ground. The log lies along x. rope 0 to 1: how much is wound on. to: where the loose end goes, or it hangs down"""
+    from forge.bench.bent import pipe
+    c=V3(c); q=s.p.random((6,5)); a,b=c+V3((-W/2-.16,0,h)),c+V3((W/2+.16,0,h+.03*(q[0,0]-.5)))
+    for e in(-1,1):      # each post forks to hold the log, with a strut behind it against the pull
+        k=1 if e>0 else 0; f=c+V3((e*W/2,0,-.7)); t=c+V3((e*W/2+.04*(q[k,1]-.5),.03*(q[k,2]-.5),h-R*.75)); trunk(s,f,t,.105,'timber/oak-dark',0,cut='timber/oak',taper=.95,damp=.7,k=10)
+        for g in(-1,1): s.beam(t+V3((0,g*(R*.98),-.10)),t+V3((0,g*(R*1.14),R*1.9)),.10,.060,'timber/oak-dark',up=(0,1,0),segs=1,ch=.012,taper=.8,damp=.2)
+        s.beam(t+V3((0,-.06,-.12)),c+V3((e*W/2,-.72-.1*q[k,3],-.12)),.085,.075,'timber/weathered',up=(0,0,1),segs=2,damp=.6)
+    trunk(s,a,b,R,m,0,cut='timber/oak',taper=1.,bow=.004,damp=.05,knots=.4,k=14); d=(b-a).normalized()
+    for i,x in enumerate((-.33,.33)):      # two bars through each end, one left in and one drawn half out
+        for j in(0,1):
+            an=q[2+i,j]*3.14+j*1.57; w=V3((0,math.cos(an),math.sin(an))); o=a.lerp(b,.5+x+j*.055); ln=.50+.12*q[4,i]; sl=(q[2+i,3]-.5)*.3
+            if q[4,2+i]<.25 and j: continue
+            low=lambda s_:max(.06,min(1,(o.z-c.z-.03)/max(1e-3,-(w*s_).z*ln))) if (w*s_).z<0 else 1
+            s.beam(o-w*ln*(1-sl)*min(1,low(-1)),o+w*ln*(1+sl)*min(1,low(1)*.86),.046,.046,'timber/oak-worn',up=(1,0,0),segs=2,ch=.014,taper=.85)
+    if rope and s.full:
+        n=max(3,int(9*rope)); rr=.013; pts=[]; k=8 if s.pc else 6; st=-n*rr*1.05
+        for i in range(n*k+1): t=6.2832*i/k; pts.append(a.lerp(b,.5)+d*(st+2.15*rr*i/k+.006*nz(i*.4,s.off,2))+V3((0,math.cos(t),math.sin(t)))*(R*1.05+rr))
+        end=pts[0]; go=[V3(to)] if to else [c+V3((st-.02,-R-.05,.30)),c+V3((st+.05,-R-.10,.015)),c+V3((st+.25,-R-.34,.014)),c+V3((st+.05,-R-.55,.014))]; pipe(s,go[::-1]+pts,rr,'rope/hemp',k=5 if s.pc else 3,n=2 if s.pc else 1)
 import forge.bench as _b; __all__=[n for n,v in list(globals().items()) if n[0]!='_' and vars(_b).get(n) is not v]      # hand out only what is made here, so the order of imports cannot swap one tool for another

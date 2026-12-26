@@ -148,8 +148,14 @@
    "id": "boat-shed",
    "what": "open boat shed over a slip, takes the Coldfen boat",
    "why": "Coldfen",
-   "state": "taken",
-   "since": "2026-12-26T02:55Z"
+   "state": "done",
+   "note": "boat-shed-a to f: lean-to, one great, two small, two with half the roof robbed. New part: windlass-ground"
+  },
+  {
+   "id": "coldfen-boat-again",
+   "what": "the Coldfen boat made again as a forge recipe (3.4 m wide, 10.8 long, same lines as recipes/boat.py), with a small punt and a skiff from the same recipe",
+   "why": "The boat sheds, the jetty and the mere have no boats. The old one is a single file that w.place cannot take",
+   "state": "waiting"
   },
   {
    "id": "ash-chapel",
@@ -318,6 +324,12 @@
    "id": "palisade-lives",
    "what": "the settlement wall again, eight different lengths: round trunks hewn with an axe, some sagging, broken or boarded over",
    "why": "The wall was two lengths over and over. Made for the realism loop",
+   "state": "done"
+  },
+  {
+   "id": "short-grass",
+   "what": "short bitten grass for yards and greens, six patches",
+   "why": "Yards were forest floor. Made for the realism loop",
    "state": "done"
   }
  ],
@@ -7048,6 +7060,174 @@
    "state": "done",
    "made": [
     "sward-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "boat_shed",
+   "id": "boat-shed-a",
+   "seed": 599,
+   "options": {
+    "what": "lean",
+    "W": 3.17,
+    "L": 6.2,
+    "H": 2.43,
+    "cover": "shingle",
+    "wood": "timber/tarred",
+    "mo": 0.69,
+    "bald": 0.56,
+    "patch": 0.43,
+    "wonk": 0.98,
+    "left": "open",
+    "right": "boards",
+    "back": "boards",
+    "winch": 1,
+    "loft": 0.99
+   },
+   "state": "done",
+   "made": [
+    "boat-shed-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "boat_shed",
+   "id": "boat-shed-b",
+   "seed": 606,
+   "options": {
+    "what": "great",
+    "W": 4.66,
+    "L": 9.4,
+    "H": 3.41,
+    "cover": "thatch",
+    "wood": "timber/tarred",
+    "mo": 0.15,
+    "bald": 0.1,
+    "patch": 0.71,
+    "wonk": 0.57,
+    "left": "half",
+    "right": "half",
+    "back": "open",
+    "winch": 0,
+    "loft": 0.26
+   },
+   "state": "done",
+   "made": [
+    "boat-shed-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "boat_shed",
+   "id": "boat-shed-c",
+   "seed": 613,
+   "options": {
+    "what": "small",
+    "W": 2.63,
+    "L": 5.65,
+    "H": 2.29,
+    "cover": "thatch",
+    "wood": "timber/silver",
+    "mo": 0.14,
+    "bald": 0.62,
+    "patch": 0.77,
+    "wonk": 0.56,
+    "left": "boards",
+    "right": "open",
+    "back": "boards",
+    "winch": 0,
+    "loft": 0.27
+   },
+   "state": "done",
+   "made": [
+    "boat-shed-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "boat_shed",
+   "id": "boat-shed-d",
+   "seed": 620,
+   "options": {
+    "what": "robbed",
+    "W": 4.63,
+    "L": 10.24,
+    "H": 3.43,
+    "cover": "shingle",
+    "wood": "timber/silver",
+    "mo": 0.86,
+    "bald": 0.62,
+    "patch": 0.73,
+    "wonk": 0.27,
+    "left": "boards",
+    "right": "half",
+    "back": "boards",
+    "winch": 1,
+    "loft": 0.4
+   },
+   "state": "done",
+   "made": [
+    "boat-shed-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "boat_shed",
+   "id": "boat-shed-e",
+   "seed": 627,
+   "options": {
+    "what": "small",
+    "W": 2.64,
+    "L": 5.96,
+    "H": 2.26,
+    "cover": "shingle",
+    "wood": "timber/silver",
+    "mo": 0.81,
+    "bald": 0.18,
+    "patch": 0.24,
+    "wonk": 0.17,
+    "left": "hurdle",
+    "right": "open",
+    "back": "open",
+    "winch": 1,
+    "loft": 0.24
+   },
+   "state": "done",
+   "made": [
+    "boat-shed-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "boat_shed",
+   "id": "boat-shed-f",
+   "seed": 634,
+   "options": {
+    "what": "robbed",
+    "W": 4.6,
+    "L": 10.1,
+    "H": 3.47,
+    "cover": "thatch",
+    "wood": "timber/weathered",
+    "mo": 0.36,
+    "bald": 0.64,
+    "patch": 0.0,
+    "wonk": 0.79,
+    "left": "half",
+    "right": "open",
+    "back": "boards",
+    "winch": 1,
+    "loft": 0.85
+   },
+   "state": "done",
+   "made": [
+    "boat-shed-f"
    ],
    "note": ""
   }

@@ -1,0 +1,23 @@
+{
+ "id": "part/windlass-ground",
+ "level": "part",
+ "name": "Hauling windlass",
+ "aka": [
+  "winch",
+  "capstan",
+  "boat winch"
+ ],
+ "says": "a log on two forked posts with holes for hand bars and rope wound round it, for dragging boats and timber up a slope",
+ "tags": [
+  "timber",
+  "rope",
+  "fishing",
+  "yard"
+ ],
+ "job": "a winch on the ground for hauling",
+ "call": "from forge.bench.wright import windlass;  windlass(s, c, W=1.5, R=0.13, h=0.72, rope=0.6, to=None, m='timber/oak-silver')",
+ "recipe": "forge/bench/wright.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}
