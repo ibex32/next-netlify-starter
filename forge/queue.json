@@ -148,7 +148,7 @@
    "id": "boat-shed",
    "what": "open boat shed over a slip, takes the Coldfen boat",
    "why": "Coldfen",
-   "state": "waiting"
+   "state": "taken", "since": "2026-12-26T02:55Z"
   },
   {
    "id": "ash-chapel",
