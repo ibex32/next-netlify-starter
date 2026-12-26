@@ -135,7 +135,7 @@
    "id": "jetty",
    "what": "plank jetty on tarred piles, four metres, joins end to end",
    "why": "Coldfen fishes by day. Shallows are deadly at sunset",
-   "state": "taken", "since": "2026-12-25T22:49Z"
+   "state": "done"
   },
   {
    "id": "fish-rack",
@@ -299,6 +299,12 @@
    "what": "wash tub, scrubbing board, drying rack",
    "why": "Inside and yard",
    "state": "waiting"
+  },
+  {
+   "id": "kitchen-bed",
+   "what": "a dug kitchen bed in winter, seven of them",
+   "why": "Yards were bare. Made for the realism loop",
+   "state": "done"
   }
  ],
  "scans": [
@@ -5959,6 +5965,384 @@
    "state": "done",
    "made": [
     "room-h"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "garden",
+   "id": "garden-bed-b",
+   "seed": 546,
+   "options": {
+    "W": 2.95,
+    "D": 1.61,
+    "edge": "boards",
+    "first": "kale",
+    "mix": 0.71,
+    "gone": 0.55,
+    "straw": 0.23,
+    "poles": 0,
+    "skew": 0.15,
+    "worn": 0.9
+   },
+   "state": "done",
+   "made": [
+    "garden-bed-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "garden",
+   "id": "garden-bed-c",
+   "seed": 553,
+   "options": {
+    "W": 1.55,
+    "D": 1.2,
+    "edge": "hurdle",
+    "first": "cabbage",
+    "mix": 0.15,
+    "gone": 0.45,
+    "straw": 0.6,
+    "poles": 1,
+    "skew": -0.14,
+    "worn": 0.68
+   },
+   "state": "done",
+   "made": [
+    "garden-bed-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "garden",
+   "id": "garden-bed-d",
+   "seed": 560,
+   "options": {
+    "W": 1.77,
+    "D": 2.05,
+    "edge": "open",
+    "first": "cabbage",
+    "mix": 0.16,
+    "gone": 0.14,
+    "straw": 0.58,
+    "poles": 0,
+    "skew": 0.09,
+    "worn": 0.17
+   },
+   "state": "done",
+   "made": [
+    "garden-bed-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "garden",
+   "id": "garden-bed-e",
+   "seed": 567,
+   "options": {
+    "W": 3.29,
+    "D": 1.16,
+    "edge": "stones",
+    "first": "kale",
+    "mix": 0.28,
+    "gone": 0.3,
+    "straw": 0.75,
+    "poles": 1,
+    "skew": -0.11,
+    "worn": 0.28
+   },
+   "state": "done",
+   "made": [
+    "garden-bed-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "garden",
+   "id": "garden-bed-f",
+   "seed": 574,
+   "options": {
+    "W": 1.76,
+    "D": 1.79,
+    "edge": "stones",
+    "first": "leek",
+    "mix": 0.95,
+    "gone": 0.34,
+    "straw": 0.04,
+    "poles": 1,
+    "skew": -0.07,
+    "worn": 0.59
+   },
+   "state": "done",
+   "made": [
+    "garden-bed-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "garden",
+   "id": "garden-bed-g",
+   "seed": 581,
+   "options": {
+    "W": 3.36,
+    "D": 2.06,
+    "edge": "hurdle",
+    "first": "cabbage",
+    "mix": 0.48,
+    "gone": 0.22,
+    "straw": 0.31,
+    "poles": 1,
+    "skew": 0.08,
+    "worn": 0.56
+   },
+   "state": "done",
+   "made": [
+    "garden-bed-g"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "strewn",
+   "id": "straw-strewn-a",
+   "seed": 552,
+   "options": {
+    "W": 1.6,
+    "D": 1.23,
+    "thick": 0.61,
+    "clumps": 3,
+    "long": 0.72
+   },
+   "state": "done",
+   "made": [
+    "straw-strewn-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "strewn",
+   "id": "straw-strewn-b",
+   "seed": 559,
+   "options": {
+    "W": 3.0,
+    "D": 2.2,
+    "thick": 0.25,
+    "clumps": 0,
+    "long": 0.91
+   },
+   "state": "done",
+   "made": [
+    "straw-strewn-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "strewn",
+   "id": "straw-strewn-c",
+   "seed": 566,
+   "options": {
+    "W": 2.95,
+    "D": 1.01,
+    "thick": 0.58,
+    "clumps": 0,
+    "long": 0.3
+   },
+   "state": "done",
+   "made": [
+    "straw-strewn-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "strewn",
+   "id": "straw-strewn-d",
+   "seed": 573,
+   "options": {
+    "W": 1.45,
+    "D": 2.18,
+    "thick": 0.78,
+    "clumps": 0,
+    "long": 0.24
+   },
+   "state": "done",
+   "made": [
+    "straw-strewn-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "verge",
+   "id": "verge-a",
+   "seed": 556,
+   "options": {
+    "W": 1.38,
+    "D": 0.2,
+    "tall": 0.36,
+    "dry": 0.47,
+    "full": 0.93,
+    "docks": 3,
+    "stalks": 0,
+    "lie": 0.36
+   },
+   "state": "done",
+   "made": [
+    "verge-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "verge",
+   "id": "verge-b",
+   "seed": 563,
+   "options": {
+    "W": 0.5,
+    "D": 0.49,
+    "tall": 0.37,
+    "dry": 0.66,
+    "full": 0.48,
+    "docks": 0,
+    "stalks": 0,
+    "lie": 0.74
+   },
+   "state": "done",
+   "made": [
+    "verge-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "verge",
+   "id": "verge-c",
+   "seed": 570,
+   "options": {
+    "W": 1.65,
+    "D": 0.47,
+    "tall": 0.7,
+    "dry": 0.54,
+    "full": 0.69,
+    "docks": 0,
+    "stalks": 1,
+    "lie": 0.77
+   },
+   "state": "done",
+   "made": [
+    "verge-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "verge",
+   "id": "verge-d",
+   "seed": 577,
+   "options": {
+    "W": 0.66,
+    "D": 0.19,
+    "tall": 0.52,
+    "dry": 0.92,
+    "full": 0.53,
+    "docks": 0,
+    "stalks": 5,
+    "lie": 0.12
+   },
+   "state": "done",
+   "made": [
+    "verge-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "verge",
+   "id": "verge-e",
+   "seed": 584,
+   "options": {
+    "W": 1.04,
+    "D": 0.47,
+    "tall": 0.58,
+    "dry": 0.91,
+    "full": 0.93,
+    "docks": 3,
+    "stalks": 3,
+    "lie": 0.15
+   },
+   "state": "done",
+   "made": [
+    "verge-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "verge",
+   "id": "verge-f",
+   "seed": 591,
+   "options": {
+    "W": 0.52,
+    "D": 0.24,
+    "tall": 0.36,
+    "dry": 0.66,
+    "full": 0.68,
+    "docks": 3,
+    "stalks": 0,
+    "lie": 0.75
+   },
+   "state": "done",
+   "made": [
+    "verge-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "verge",
+   "id": "verge-g",
+   "seed": 598,
+   "options": {
+    "W": 1.62,
+    "D": 0.31,
+    "tall": 0.35,
+    "dry": 1.0,
+    "full": 0.71,
+    "docks": 0,
+    "stalks": 1,
+    "lie": 0.24
+   },
+   "state": "done",
+   "made": [
+    "verge-g"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "verge",
+   "id": "verge-h",
+   "seed": 605,
+   "options": {
+    "W": 1.03,
+    "D": 0.34,
+    "tall": 0.64,
+    "dry": 0.58,
+    "full": 0.4,
+    "docks": 0,
+    "stalks": 1,
+    "lie": 0.49
+   },
+   "state": "done",
+   "made": [
+    "verge-h"
    ],
    "note": ""
   }

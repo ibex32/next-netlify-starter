@@ -1,0 +1,45 @@
+{
+ "id": "asset/garden-bed-d",
+ "level": "asset",
+ "name": "Kitchen bed D",
+ "aka": [
+  "vegetable patch",
+  "kitchen garden",
+  "cabbage patch"
+ ],
+ "says": "a dug bed behind a village house in winter: earth heaped in rows, cabbages, kale and leeks with gaps where some were pulled, straw against the frost, edged with a low hurdle, boards or stones, sometimes with bean poles",
+ "tags": [
+  "village",
+  "yard",
+  "food",
+  "winter"
+ ],
+ "files": "things/garden-bed-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/leaf/greens",
+  "matter/mud/peat",
+  "matter/straw/loose",
+  "part/greens",
+  "part/straw-loose",
+  "finish/damp"
+ ],
+ "shared": null,
+ "recipe": "forge/assets/garden.py",
+ "seed": 560,
+ "options": {
+  "W": 1.77,
+  "D": 2.05,
+  "edge": "open",
+  "first": "cabbage",
+  "mix": 0.16,
+  "gone": 0.14,
+  "straw": 0.58,
+  "poles": 0.0,
+  "skew": 0.09,
+  "worn": 0.17
+ }
+}

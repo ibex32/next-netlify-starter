@@ -1,0 +1,73 @@
+{
+ "id": "garden-bed-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "garden",
+ "seed": 3,
+ "options": {
+  "W": 2.8,
+  "D": 1.7,
+  "edge": "hurdle",
+  "first": "cabbage",
+  "mix": 0.7,
+  "gone": 0.25,
+  "straw": 0.4,
+  "poles": 1.0
+ },
+ "size": [
+  3.1,
+  2.55,
+  2.05
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 29082,
+   "pieces": 7,
+   "mb": 1.04
+  },
+  "headset": {
+   "triangles": 6372,
+   "pieces": 7,
+   "mb": 0.27
+  },
+  "far": {
+   "triangles": 1884,
+   "pieces": 5,
+   "mb": 0.08
+  },
+  "hit": {
+   "triangles": 1650,
+   "pieces": 5,
+   "mb": 0.08
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 6.5,
+  "most": 20.6,
+  "worst": 51.2,
+  "false_most": 19.2
+ },
+ "matter": [
+  "bark/willow",
+  "leaf/greens",
+  "mud/peat",
+  "rope/hemp",
+  "straw/loose",
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "uses": [
+  "form/beam",
+  "form/leaf-spray",
+  "part/cord",
+  "part/greens",
+  "part/hurdle",
+  "part/straw-loose",
+  "finish/damp",
+  "finish/grime"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": []
+}

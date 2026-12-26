@@ -1,0 +1,66 @@
+{
+ "id": "garden-bed-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "garden",
+ "seed": 560,
+ "options": {
+  "W": 1.77,
+  "D": 2.05,
+  "edge": "open",
+  "first": "cabbage",
+  "mix": 0.16,
+  "gone": 0.14,
+  "straw": 0.58,
+  "poles": 0.0,
+  "skew": 0.09,
+  "worn": 0.17
+ },
+ "size": [
+  2.17,
+  0.46,
+  2.48
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 19930,
+   "pieces": 3,
+   "mb": 0.62
+  },
+  "headset": {
+   "triangles": 4016,
+   "pieces": 3,
+   "mb": 0.14
+  },
+  "far": {
+   "triangles": 1304,
+   "pieces": 2,
+   "mb": 0.04
+  },
+  "hit": {
+   "triangles": 998,
+   "pieces": 2,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 5.8,
+  "most": 20.8,
+  "worst": 33.0,
+  "false_most": 22.9
+ },
+ "matter": [
+  "leaf/greens",
+  "mud/peat",
+  "straw/loose"
+ ],
+ "uses": [
+  "part/greens",
+  "part/straw-loose",
+  "finish/damp"
+ ],
+ "shared": null,
+ "lit": [],
+ "smoke": []
+}

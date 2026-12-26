@@ -20,8 +20,13 @@ Matt, 25 December 2026: use only the forge, and flag anything that gets in the w
 - [x] **The pyramid was not written down, or enforced.** The guide told it three ways, the shift page never mentioned parts, and the only parts were for a 1940s car. So every recipe made its own: five wheels, four slate roofs, six ways to lay stone. Now `PYRAMID.md`, a bench of 51 shared parts (`bench/`), a card on every asset saying what it is made of, and `forge.py pyramid`, which fails anything new that goes its own way.
 - [x] **Nothing listed which recipes use the old ways.** `forge/pyramid.json` does, under `owed`.
 
+- [x] **Stills of the village left things out.** They were taken before the close-up pieces had arrived, so carts, stools and barrels were missing and shifts judged an emptier village than Matt sees. `stills.py` now waits. It is slower: about a minute and a half for each view.
+- [x] **The clone check crashed on soft things** (straw, grass), which have no touch shape. It now uses the headset shape.
+
 ## Open
 
+- [ ] **Two woven fences.** `hurdle` is on the bench now, but `yard.py` still weaves its own (`_wattle`). Move it over when the fences are next rebuilt.
+- [ ] **Scans do not say how big the real thing is.** The nettles are 8 cm wide. The card should carry the size the plant grows to.
 - [ ] **Two versions of every surface.** A game with one shared sheet needs its own copy of each surface and its own colours (`games/standto/tint.json`), so what you approve on the shelf is not quite what ships. Want one sheet the forge makes itself, from its own materials.
 - [ ] **Versions can disagree.** A recipe that rolls its dice a different number of times in the light version puts things in different places. The rule is written down, but nothing tests it. Want a check that lays the versions over each other.
 - [ ] **Footings.** Pieces assume flat ground, so a building on a slope shows its underside. Want every building to carry half a metre of footing, or a way to ask how steep the ground is.

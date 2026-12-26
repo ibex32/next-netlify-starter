@@ -1,0 +1,76 @@
+{
+ "id": "garden-bed-e",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "garden",
+ "seed": 567,
+ "options": {
+  "W": 3.29,
+  "D": 1.16,
+  "edge": "stones",
+  "first": "kale",
+  "mix": 0.28,
+  "gone": 0.3,
+  "straw": 0.75,
+  "poles": 1.0,
+  "skew": -0.11,
+  "worn": 0.28
+ },
+ "size": [
+  3.59,
+  2.62,
+  1.63
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 25088,
+   "pieces": 8,
+   "mb": 0.93
+  },
+  "headset": {
+   "triangles": 5932,
+   "pieces": 8,
+   "mb": 0.24
+  },
+  "far": {
+   "triangles": 744,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "hit": {
+   "triangles": 2482,
+   "pieces": 6,
+   "mb": 0.1
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 4.7,
+  "most": 24.3,
+  "worst": 99.5,
+  "false_most": 20.5
+ },
+ "matter": [
+  "bark/willow",
+  "leaf/greens",
+  "mud/peat",
+  "rope/hemp",
+  "stone/field",
+  "stone/hewn",
+  "stone/mossy",
+  "straw/loose"
+ ],
+ "uses": [
+  "form/beam",
+  "part/cord",
+  "part/greens",
+  "part/stone",
+  "part/straw-loose",
+  "finish/moss",
+  "finish/damp",
+  "finish/grime"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": []
+}

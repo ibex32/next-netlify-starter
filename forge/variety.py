@@ -22,7 +22,7 @@ def spread(life,n,have=(),seed=1,pool=600):
     return out
 def outline(i,res=.10,span=26,tall=18):
     """what it covers seen from the front, the side and above, in metres, not scaled to fit"""
-    b=open(f'{R}things/{i}/hit.glb','rb').read(); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); B=b[28+n:]; rd=lambda a:(lambda A,V:np.frombuffer(B,{5126:np.float32,5123:np.uint16,5125:np.uint32}[A['componentType']],A['count']*dict(SCALAR=1,VEC3=3)[A['type']],V.get('byteOffset',0)+A.get('byteOffset',0)))(j['accessors'][a],j['bufferViews'][j['accessors'][a]['bufferView']]); M=[]; T=[]
+    h=f'{R}things/{i}/hit.glb'; b=open(h if os.path.exists(h) else h.replace('hit.glb','headset.glb'),'rb').read(); n=struct.unpack('<I',b[12:16])[0]; j=json.loads(b[20:20+n]); B=b[28+n:]; rd=lambda a:(lambda A,V:np.frombuffer(B,{5126:np.float32,5123:np.uint16,5125:np.uint32}[A['componentType']],A['count']*dict(SCALAR=1,VEC3=3)[A['type']],V.get('byteOffset',0)+A.get('byteOffset',0)))(j['accessors'][a],j['bufferViews'][j['accessors'][a]['bufferView']]); M=[]; T=[]
     for m in j['meshes']:
         for p in m['primitives']: T.append(rd(p['attributes']['POSITION']).reshape(-1,3)[rd(p['indices']).reshape(-1,3)])
     T=np.concatenate(T); h=np.zeros((int(tall/res),int(span/res)),np.uint8); out=[]

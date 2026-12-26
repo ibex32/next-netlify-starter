@@ -1,0 +1,21 @@
+{
+ "id": "part/hurdle",
+ "level": "part",
+ "name": "Woven hurdle",
+ "aka": [
+  "wattle",
+  "wicker fence"
+ ],
+ "says": "withies woven between stakes along any line, low for a bed or high for a pen, with some sprung loose",
+ "tags": [
+  "garden",
+  "pen",
+  "fence"
+ ],
+ "job": "woven hurdle",
+ "call": "from forge.bench.growth import hurdle;  hurdle(s, P, H=0.25, gap=0.34, wood='timber/brown', stake='timber/weathered', fall=0.3, z=<function <lambda> at 0x7f71011ab740>)",
+ "recipe": "forge/bench/growth.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

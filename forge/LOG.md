@@ -119,3 +119,13 @@ For the next shift:
 **25 December, late: the contract, dials and families.** Matt agreed the shape: narrator, scene smith, asset forge, character crafter and sound forge, with a material forge underneath, an engine under everything and a checker. `CONTRACT.md` is the one page. Lessons: mossy is a condition, not a child, or every kind needs making again for every state. Noise on one grid shows as blocks up close, so turn the second octave. Lichen without patches looks like polka dots. A stone narrower at the foot looks dropped there, so press the lower half flat and bury it.
 
 **25 December, near midnight: causes.** Matt loved the dials and asked whether a scene builder could use them. Now it can: a scene file lists things and what has happened, and `causes.js` sets the dials point by point, so a wall is black at the end by the fire and clean at the other. Lessons: an object has to know its age or a week-old barrel gets fifty years of moss. The clash test caught the barrel and the woodpile inside the cottage wall, which looked fine by eye. Strewn grass was half the triangles in the scene.
+**25 December, late shift: yards, wall feet, a jetty.** Realism: the first two unticked lines. Every house has a worn path to its lane, the eaves drip, seven kitchen beds, three middens, straw where it gets dropped, and rank growth against the walls and fences. The turf in the village was far too green by moonlight, so `world.js` now greys it (this changes every page that uses `world.ground`). New: `garden.py` (seven beds), `strewn.py` (four), `verge.py` (eight), `jetty.py` (five); parts `greens` and `hurdle`; matter `leaf/greens`. The jetty stands in the mere in the village's fen view.
+
+Rejected: a sixth jetty, a near copy of the fifth. The first cabbage leaf, which looked like a torn rag, and the first grass strip, which was too thin to see. Two jetties were changed because the clone check caught them.
+
+For the next shift:
+- The way up the main lane was walked by script before and after. 35 of 39 doors can be reached in a straight line from the lane.
+- Stills are slow now that they wait for everything. Ask for two views at a time.
+- The bench of parts still owes its debts: none was paid this shift.
+- The village holds 1,254 MB of pictures on the graphics chip against a budget of 1,200. It was 1,354 when the shift began. `soft` in `openKit` is the way to save more.
+- Not tried on a headset or a real graphics card.

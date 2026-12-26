@@ -1,0 +1,54 @@
+{
+ "id": "verge-e",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "verge",
+ "seed": 584,
+ "options": {
+  "W": 1.04,
+  "D": 0.47,
+  "tall": 0.58,
+  "dry": 0.91,
+  "full": 0.93,
+  "docks": 3.0,
+  "stalks": 3.0,
+  "lie": 0.15
+ },
+ "size": [
+  1.37,
+  0.96,
+  0.99
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2578,
+   "pieces": 4,
+   "mb": 0.09
+  },
+  "headset": {
+   "triangles": 400,
+   "pieces": 4,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 92,
+   "pieces": 2,
+   "mb": 0.01
+  }
+ },
+ "soft": true,
+ "matter": [
+  "bark/willow",
+  "leaf/greens",
+  "leaf/sedge",
+  "leaf/sedge-dry"
+ ],
+ "uses": [
+  "form/leaf-spray",
+  "part/greens"
+ ],
+ "shared": null,
+ "lit": [],
+ "smoke": []
+}

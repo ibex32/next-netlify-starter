@@ -1,0 +1,49 @@
+{
+ "id": "straw-strewn-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "strewn",
+ "seed": 566,
+ "options": {
+  "W": 2.95,
+  "D": 1.01,
+  "thick": 0.58,
+  "clumps": 0.0,
+  "long": 0.3
+ },
+ "size": [
+  3.21,
+  0.2,
+  1.51
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 4368,
+   "pieces": 2,
+   "mb": 0.21
+  },
+  "headset": {
+   "triangles": 932,
+   "pieces": 2,
+   "mb": 0.05
+  },
+  "far": {
+   "triangles": 192,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "soft": true,
+ "matter": [
+  "straw/loose",
+  "straw/rotten"
+ ],
+ "uses": [
+  "part/straw-loose",
+  "finish/damp"
+ ],
+ "shared": null,
+ "lit": [],
+ "smoke": []
+}

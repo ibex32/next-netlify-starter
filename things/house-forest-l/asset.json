@@ -143,5 +143,12 @@
   "finish/moss",
   "finish/damp"
  ],
- "shared": 90
+ "shared": 90,
+ "doors": [
+  [
+   0.44,
+   0.0,
+   7.85
+  ]
+ ]
 }

@@ -1,0 +1,71 @@
+{
+ "id": "garden-bed-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "garden",
+ "seed": 546,
+ "options": {
+  "W": 2.95,
+  "D": 1.61,
+  "edge": "boards",
+  "first": "kale",
+  "mix": 0.71,
+  "gone": 0.55,
+  "straw": 0.23,
+  "poles": 0.0,
+  "skew": 0.15,
+  "worn": 0.9
+ },
+ "size": [
+  3.32,
+  0.92,
+  1.93
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 16610,
+   "pieces": 6,
+   "mb": 0.5
+  },
+  "headset": {
+   "triangles": 2852,
+   "pieces": 6,
+   "mb": 0.12
+  },
+  "far": {
+   "triangles": 678,
+   "pieces": 5,
+   "mb": 0.04
+  },
+  "hit": {
+   "triangles": 898,
+   "pieces": 4,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.2,
+  "most": 22.5,
+  "worst": 91.2,
+  "false_most": 20.3
+ },
+ "matter": [
+  "bark/willow",
+  "leaf/greens",
+  "mud/peat",
+  "straw/loose",
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "uses": [
+  "form/beam",
+  "part/greens",
+  "part/straw-loose",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": []
+}

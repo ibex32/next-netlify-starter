@@ -39,6 +39,9 @@ For any chat building a story or a game for Matt. Read this first, then use what
 - `land.js`: `openLand({ seed, hills, roll, fen, lanes, flats })` gives `height`, `slope`, `path`, `wet`, `shade`. Never use flat ground: even a yard has a fall to it. Pass its functions to `world.ground(...)`; `track: land.track` cuts cart ruts, puddles and prints along the lanes.
 - `settle.js`: `settle(world, land, { bag, R, inside, skip, lanes })` grows houses along the lanes and digs a terrace for each.
 - `banks(land, { R, walls, lips, steps, homes, inside })` in `settle.js`: holds up steep banks beside the lanes with dry stone, turf and steps. Call it after `settle` and before `world.ground`, then place what it returns.
+- `await doorways(world, land, homes)` in `settle.js`: wears a path from each door to its lane. Houses list their doors in `asset.json` as `doors`. `land.tread({ pts, w })` wears any other footpath, `land.trod(x, z)` says how worn a spot is, and rain drips a wet line under the eaves by itself. Call them after `settle` and before `world.ground`.
+- A garden or other small level place: `land.terrace({ x, z, turn, box, soft: 2, plain: true })`.
+- `verge` (grass and docks) goes at the foot of walls and fences. `village.html` feels for the wall with `touch.ray` first, so nothing stands inside it.
 - `world.smoke([[x, y, z], ...])`: chimney smoke. Houses list their chimneys in `asset.json` as `smoke`.
 - Lit windows show a room with depth. No setting needed.
 
@@ -85,6 +88,7 @@ const kit = await openKit(THREE, './', { small: true, fast: true, thin: thinner(
 
 - `fast`: shapes come from `fast/`, packed to a fifth or less. `forge.py check` makes them (`forge/fast.mjs`). Exact to a third of a millimetre.
 - `thin`: colour and normal pictures are squeezed as they arrive and stay squeezed, at an eighth and a quarter of the memory. ETC2 and EAC on phones and headsets, BC1 and BC5 on PCs. Pictures with holes cut in them, and `_orm`, go up as they are.
+- `soft: /rope|iron|straw/`: keeps the depth picture of surfaces nobody studies at 1024, 17 MB saved for each. `village.html` uses it.
 - `w.place` brings a `pc` shape only when somebody comes near. `w.coming` says how many are on the way, and `await w.ready(camera)` waits for the first ones and works out every material before you show anything.
 - Moon shadows are thrown by one plain shape for each asset and redrawn when you have moved 4 m. If something that throws a shadow moves, call `w.reshade()`.
 - **A lamp with a shadow looks six ways, so it draws everything round it six times.** Never let one see the whole scene.

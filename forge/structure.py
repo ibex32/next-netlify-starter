@@ -18,7 +18,7 @@ class S(Form):
     def __init__(s,t,seed):
         # p decides what gets built, and is asked the same questions in every version. r is only for decoration
         noise.seed_set(1)      # Blender seeds its noise from the clock when it starts: without this the same seed grew a different tree each time
-        s.t=t; s.seed=seed; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.smoke=[]; s.hooks=[]; s.tops=[]; s.flames=[]; s.room=None; s.off=float(np.random.default_rng(seed+2000).random()*90); s.M=None; s.tone=0.; s.used={}; s.deep=0; s.area={}; s.lod=1.; s.wood='timber/weathered'; s.board='timber/brown'; s.mo=.3; s.bald=s.patch=0.; s.cover='shingle'; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
+        s.t=t; s.seed=seed; s.r=np.random.default_rng(seed); s.p=np.random.default_rng(seed+1000); s.g={}; s.lit=[]; s.smoke=[]; s.hooks=[]; s.doors=[]; s.tops=[]; s.flames=[]; s.room=None; s.off=float(np.random.default_rng(seed+2000).random()*90); s.M=None; s.tone=0.; s.used={}; s.deep=0; s.area={}; s.lod=1.; s.wood='timber/weathered'; s.board='timber/brown'; s.mo=.3; s.bald=s.patch=0.; s.cover='shingle'; s.pc=t in('master','pc'); s.full=t in('master','pc','headset')
     @contextmanager
     def at(s,p,turn=0):
         """with s.at((x,y,z),degrees): everything built inside is moved and turned. off shifts the noise, so no two pieces share a pattern"""
@@ -28,6 +28,9 @@ class S(Form):
     def world(s,p): return s.M@V3(p) if s.M else V3(p)
     def light(s,p): q=s.world(p); s.lit.append([round(q.x,2),round(q.z,2),round(-q.y,2)])
     def smokes(s,p): q=s.world(p); s.smoke.append([round(q.x,2),round(q.z,2),round(-q.y,2)])
+    def step(s,p):
+        """where somebody leaving by the door first puts a foot on the ground. Written to asset.json as doors, so a village knows where the path starts"""
+        q=s.world(p); s.doors.append([round(q.x,2),round(q.z,2),round(-q.y,2)])
     def hook(s,p):
         """a place to hang something: a lantern, a sign. Written to asset.json as hooks"""
         q=s.world(p); s.hooks.append([round(q.x,2),round(q.z,2),round(-q.y,2)])
@@ -58,7 +61,7 @@ class S(Form):
     def warp(s,f):
         """bends the whole thing after it is built, the same way in every version, so what you touch still fits what you see"""
         for G in s.g.values(): G['V']=[tuple(f(V3(v))) for v in G['V']]
-        for L in(s.lit,s.smoke,s.hooks):
+        for L in(s.lit,s.smoke,s.hooks,s.doors):
             for q in L: p=f(V3((q[0],-q[2],q[1]))); q[:]=[round(p.x,2),round(p.z,2),round(-p.y,2)]
     def add(s,m,V,F,U,rnd=None,moss=0,damp=0,sky=1.,N=None):
         if s.M: V=[s.M@V3(v) for v in V]; N=None if N is None else [s.M.to_3x3()@V3(n) for n in N]
@@ -258,7 +261,7 @@ def run(recipe,id_,seed=1,**kw):
     soft=getattr(R,'SOFT',False); hs=None      # a soft thing bends out of the way, so it has no hit shape
     for t in('pc','headset','far') if soft else('pc','headset','far','hit'):
         fresh(); s=S(t,seed); R.build(s,**kw); odd=nearest(s); right_way(s); O=objects(s); smooth(O); getattr(R,'ROUND',0) and t!='hit' and soften(O,R.ROUND)
-        if t=='pc': lay_=layers(s); keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks,x={k:v for k,v in(('tops',s.tops),('flames',s.flames),('room',s.room),('home',getattr(s,'home',None))) if v})
+        if t=='pc': lay_=layers(s); keep=dict(g=s.g,lit=s.lit,smoke=s.smoke,hooks=s.hooks,x={k:v for k,v in(('tops',s.tops),('flames',s.flames),('room',s.room),('home',getattr(s,'home',None)),('doors',s.doors)) if v})
         if t!='hit':
             shade(O,rays=40 if t=='pc' else 32)
             if getattr(R,'GRIME',1):

@@ -1,0 +1,46 @@
+{
+ "id": "asset/jetty-d",
+ "level": "asset",
+ "name": "Plank jetty D",
+ "aka": [
+  "pier",
+  "landing stage",
+  "dock",
+  "quay"
+ ],
+ "says": "four metres of plank jetty on tarred piles, made to join end to end, sometimes railed, sometimes the last length with a ladder and mooring post, sometimes half collapsed",
+ "tags": [
+  "fen",
+  "village",
+  "water",
+  "coldfen",
+  "fishing"
+ ],
+ "files": "things/jetty-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/timber/brown",
+  "matter/timber/oak-silver",
+  "matter/timber/silver",
+  "matter/timber/tarred",
+  "form/beam",
+  "part/swept-rings",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "recipe": "forge/assets/jetty.py",
+ "seed": 22,
+ "options": {
+  "what": "run",
+  "W": 1.22,
+  "age": 1.0,
+  "wood": "timber/silver",
+  "rail": 0.0,
+  "wonk": 1.0,
+  "lash": 0.0
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "id": "garden-bed-f",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "garden",
+ "seed": 574,
+ "options": {
+  "W": 1.76,
+  "D": 1.79,
+  "edge": "stones",
+  "first": "leek",
+  "mix": 0.95,
+  "gone": 0.34,
+  "straw": 0.04,
+  "poles": 1.0,
+  "skew": -0.07,
+  "worn": 0.59
+ },
+ "size": [
+  2.22,
+  2.27,
+  2.0
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 6838,
+   "pieces": 7,
+   "mb": 0.25
+  },
+  "headset": {
+   "triangles": 2160,
+   "pieces": 7,
+   "mb": 0.08
+  },
+  "far": {
+   "triangles": 190,
+   "pieces": 2,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 1608,
+   "pieces": 5,
+   "mb": 0.06
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 4.7,
+  "most": 18.0,
+  "worst": 43.2,
+  "false_most": 16.8
+ },
+ "matter": [
+  "bark/willow",
+  "leaf/greens",
+  "mud/peat",
+  "rope/hemp",
+  "stone/field",
+  "stone/hewn",
+  "stone/mossy"
+ ],
+ "uses": [
+  "form/beam",
+  "form/leaf-spray",
+  "part/cord",
+  "part/greens",
+  "part/stone",
+  "finish/moss",
+  "finish/damp",
+  "finish/grime"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": []
+}

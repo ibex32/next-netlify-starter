@@ -18,6 +18,7 @@ SAMPLES={
 'moss-on-limbs':lambda s:bearded(s,LIMB[1:]+[[(V3((-.3*i,0,2.4+.05*i)),.08) for i in range(6)]],KIND,5,1.),
 'turf':lambda s:turf(s,(0,0,.1),X,Y,Z),
 'straw-loose':lambda s:straws(s,lambda x,y:0.,1,1,60),
+'greens':lambda s:[greens(s,(.5*i,0,0),k) for i,k in enumerate(('cabbage','kale','leek','stump'))],'hurdle':lambda s:hurdle(s,[(0,0),(1.2,0),(1.5,.8)],.3),
 'log':lambda s:log(s,(0,0,.1),(1,0,.1),.1,0,8),
 'roof':lambda s:roof(s,0,-2,2,1.6,2.,1.6),'roof-shingles':lambda s:roof(s,0,-2,2,1.6,2.,1.6,cover='shingle'),'roof-slates-house':lambda s:roof(s,0,-2,2,1.6,2.,1.6,cover='slate'),'roof-thatch':lambda s:roof(s,0,-2,2,1.6,2.,1.6,cover='thatch'),
 'roof-slates':lambda s:slated(s,SLOPE,0,2,0,1.5,yes),'roof-slates-broken':lambda s:slates(s,SLOPE,0,2,0,1.5,.4,.4,yes),

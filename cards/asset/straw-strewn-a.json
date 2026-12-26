@@ -1,0 +1,37 @@
+{
+ "id": "asset/straw-strewn-a",
+ "level": "asset",
+ "name": "Strewn straw A",
+ "aka": [
+  "loose straw",
+  "litter",
+  "chaff"
+ ],
+ "says": "a thin ragged scatter of dropped straw for yards, doorsteps, stable doors and lanes, trodden in",
+ "tags": [
+  "village",
+  "yard",
+  "ground"
+ ],
+ "files": "things/straw-strewn-a/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/straw/loose",
+  "matter/straw/rotten",
+  "part/straw-loose",
+  "finish/damp"
+ ],
+ "shared": null,
+ "recipe": "forge/assets/strewn.py",
+ "seed": 552,
+ "options": {
+  "W": 1.6,
+  "D": 1.23,
+  "thick": 0.61,
+  "clumps": 3.0,
+  "long": 0.72
+ }
+}

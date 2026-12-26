@@ -109,4 +109,58 @@ def log(s,a,b,R,sd,k,bark='bark/oak'):
     for i in range(k): U+=[(i*R*.8+sd,sd),((i+1)*R*.8+sd,sd),((i+1)*R*.8+sd,sd+L),(i*R*.8+sd,sd+L)]
     s.add(bark,V,F,U,damp=.2,moss=.35*s.mo*max(0,s.r.random()-.3)); 
     for c,fl in((P,1),(P,0)): o=a if fl else b; f=tuple(range(k)); s.add('timber/brown',[o+p for p in c],[f[::-1] if fl else f],[((p.dot(x))/.9+sd,(p.dot(y))/.9+sd) for p in (c[::-1] if fl else c)])
+@part('greens','kitchen plant','Garden greens','a plant from a winter kitchen garden: a cabbage, a stalk of kale, a leek, the stump of one that has been cut, or a wild dock',['cabbage','kale','leek','vegetable'],['garden','food','plant'])
+def greens(s,c,kind='cabbage',size=1.,old=.3):
+    """kind: cabbage | kale | leek | stump | dock. size 1 is a good one. old: how many of its outer leaves have gone yellow. Leaves bend, so there is nothing here for the touch shape but a cabbage's heart"""
+    r=s.own(); c=V3(c); nu,nv=(4,6) if s.pc else (2,3) if s.full else (1,2); Z=V3((0,0,1)); a0=r.random()*6.283
+    def leaf(p,az,L,wide,rise,drop,cup,cell,ruf=.02,sky=.8):
+        """one leaf from p towards az: leaves the stalk at rise (radians up), turns down by drop along its length, its sides lifted by cup"""
+        o=V3((math.cos(az),math.sin(az),0)); w=V3((-o.y,o.x,0)); u0,v0=(cell%2)*.5,.5-(cell//2)*.5; q=V3(p); A=rise; V=[];U=[];N=[]; sd=r.random()*50; tw=(r.random()-.5)*.5
+        for j in range(nv+1):
+            t=j/nv; d=o*math.cos(A)+Z*math.sin(A); n=Z*math.cos(A)-o*math.sin(A); W=wide/2
+            for i in range(nu+1): e=i/nu*2-1; h=cup*W*e*e+ruf*nz(sd+e*2.2,t*3.1,1)*(.3+abs(e))*2+tw*W*e*t; V.append(q+w*(W*e*(1-.12*cup))+n*h); U.append((u0+.5*i/nu,v0+.5*t)); N.append((n*.6+Z*.5-w*e*cup*.5+o*.1).normalized())
+            q=q+d*L/nv; A-=drop/nv
+        F=[(j*(nu+1)+i,j*(nu+1)+i+1,(j+1)*(nu+1)+i+1,(j+1)*(nu+1)+i) for j in range(nv) for i in range(nu)]; s.add('leaf/greens',V,F,[U[i] for f in F for i in f],float(r.random()),sky=sky,N=N)
+    if kind=='cabbage':
+        R=.095*size; k=(9,6) if s.pc else (6,4) if s.full else (5,3)
+        if s.t=='hit': s.sheet('leaf/greens',lambda a,b:c+V3((0,0,R*.9))+V3((math.cos(a*6.283)*math.sin(b*3.1416),math.sin(a*6.283)*math.sin(b*3.1416),-math.cos(b*3.1416)))*R,6,4,.9); return
+        n=5 if s.pc else 3
+        for i in range(n):      # the heart: leaves folded round each other, each over the top of the last
+            az=a0+i*2.4; o=V3((math.cos(az),math.sin(az),0)); w=V3((-o.y,o.x,0)); u0,v0=0.,.5; rr=R*(1-.035*i); V=[];U=[];N=[]; hi=2.5-.12*i
+            for j in range(k[1]+1):
+                for i2 in range(k[0]+1): t=j/k[1]; e=i2/k[0]*2-1; b=.25+hi*t; f=e*1.25*(1-.25*t); d=(o*math.cos(f)+w*math.sin(f))*math.sin(b)-Z*math.cos(b); V.append(c+Z*R*.95+d*rr*(1+.05*nz(az*3+e*2,t*3,1))); U.append((u0+.5*(.04+.92*i2/k[0]),v0+.5*(.12+.84*t))); N.append(d)
+            m=k[0]+1; F=[(j*m+i2,j*m+i2+1,(j+1)*m+i2+1,(j+1)*m+i2) for j in range(k[1]) for i2 in range(k[0])]; s.add('leaf/greens',V,F,[U[i3] for f in F for i3 in f],.55+.4*float(r.random()),N=N)
+        for i in range(9 if s.pc else 6 if s.full else 4): y=i<9*old*.5; L=(.20+.09*r.random())*size; leaf(c+Z*.03*size,a0+i*2.399+r.normal()*.2,L*(.9 if y else 1),L*1.05,(.12 if y else .55+.45*r.random()),(.5 if y else .9)+.5*r.random(),.0 if y else .55,3 if y else 0,.022*size,.45 if y else .75)
+    elif kind=='kale':
+        H=(.16+.22*r.random())*size; tip=c+V3((r.normal()*.03,r.normal()*.03,H)); s.stick(c-Z*.03,tip,.026*size,.026*size,'bark/willow',up=(0,1,0),ch=.006,segs=2,taper=.8)
+        if s.t=='hit': return
+        for i in range(13 if s.pc else 8 if s.full else 5): q=i/12; y=r.random()<old*(1-q)*.9; L=(.30-.13*q)*size*(.85+.3*r.random()); leaf(c.lerp(tip,.45+.55*q),a0+i*2.399,L,L*.78,-.1+1.35*q+r.normal()*.12,1.5-.5*q,.35,3 if y else 1,.045*size,.45+.5*q)
+    elif kind=='dock':      # a wild one: a flat rosette, half of it rusted
+        if s.t=='hit': return
+        for i in range(8 if s.pc else 5 if s.full else 3): y=r.random()<old; L=(.13+.13*r.random())*size; leaf(c,a0+i*2.399+r.normal()*.3,L*1.25,L*.62,(.15 if y else .35+.8*r.random()),.7+.5*r.random(),.25,3 if y else 1,.03*size,.65)
+    elif kind=='leek':
+        if s.t=='hit': return
+        for i in range(3 if s.pc else 2): az=a0+i*1.047*(1 if s.pc else 1.5); L=(.40+.12*r.random())*size; s.spray('leaf/greens',c-Z*.03,(r.normal()*.08,r.normal()*.08,1),(-math.sin(az),math.cos(az),0),L,2,.95,sag=.0,fold=.10,n=3 if s.pc else 2,out=V3((0,0,.7)),sky=.8)
+    else:
+        s.stick(c-Z*.03,c+V3((r.normal()*.02,r.normal()*.02,(.07+.07*r.random())*size)),.034*size,.032*size,'bark/willow',up=(0,1,0),ch=.008,segs=1)
+        if s.t=='hit': return
+        for i in range(3): L=.15*size; leaf(c+Z*.01,a0+i*2.2,L,L*.95,.05,.3,.0,3,.015,.5)
+@part('hurdle','woven hurdle','Woven hurdle','withies woven between stakes along any line, low for a bed or high for a pen, with some sprung loose',['wattle','wicker fence'],['garden','pen','fence'])
+def hurdle(s,P,H=.25,gap=.34,wood='timber/brown',stake='timber/weathered',fall=.3,z=lambda x,y:0.):
+    """P: the line it follows. z: the ground under it. fall: how ragged it has got, 0 to 1"""
+    r=s.own(); P=[V3((p[0],p[1],0)) for p in P]; L=[(b-a).length for a,b in zip(P,P[1:])]; T=sum(L); n=max(2,round(T/gap)); Q=[]
+    for i in range(n+1):
+        t=T*i/n; k=0
+        while k<len(L)-1 and t>L[k]: t-=L[k]; k+=1
+        a=P[k].lerp(P[k+1],min(1,t/L[k])); Q.append(V3((a.x,a.y,z(a.x,a.y))))
+    q=r.random((n+1,5)); top=[H*(1+.25*fall*nz(i*.31,s.off,2)) for i in range(n+1)]
+    for i,a in enumerate(Q): s.beam(a-V3((0,0,.22)),a+V3(((q[i,0]-.5)*.10*H,(q[i,1]-.5)*.10*H,top[i]+.03+.10*q[i,2])),.030,.030,stake,up=(0,1,0),ch=.008,segs=2,damp=.5,taper=.8)
+    if s.t in('far','hit'): [s.sheet(wood,lambda a,b,i=i:Q[i].lerp(Q[i+1],a)+V3((0,0,-.03+(top[i]+(top[i+1]-top[i])*a+.03)*b)),1,1,1.) for i in range(n)]; return
+    st=.024 if s.pc else .055; k=int(H*1.2/st)
+    for j in range(k):
+        for i in range(n):
+            h=.01+st*j
+            if h>min(top[i],top[i+1])-r.random()*H*.35*fall or r.random()<.05*fall: continue
+            d=(Q[i+1]-Q[i]).normalized(); o=V3((-d.y,d.x,0))*(.020 if (i+j)%2 else -.020); w=.017+.010*r.random() if s.pc else .046; e=r.normal(size=2)*.004; f=.05 if r.random()<.12*fall+.03 else .012
+            s.beam(Q[i]+o-d*.02+V3((0,0,h+e[0])),Q[i+1]-o+d*f+V3((0,0,h+e[1])),.014,w,wood,up=(0,0,1),ch=.004 if s.pc else 0,segs=1,ends=f>.03,damp=.55*(1-j/k))
 import forge.bench as _b; __all__=[n for n,v in list(globals().items()) if n[0]!='_' and vars(_b).get(n) is not v]      # hand out only what is made here, so the order of imports cannot swap one tool for another

@@ -1,0 +1,44 @@
+{
+ "id": "asset/verge-e",
+ "level": "asset",
+ "name": "Rank growth E",
+ "aka": [
+  "weeds",
+  "long grass",
+  "tussock"
+ ],
+ "says": "a strip of dead winter grass, docks and old stalks that grows along the foot of a wall or fence where nobody treads",
+ "tags": [
+  "village",
+  "yard",
+  "plant",
+  "ground",
+  "winter"
+ ],
+ "files": "things/verge-e/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/willow",
+  "matter/leaf/greens",
+  "matter/leaf/sedge",
+  "matter/leaf/sedge-dry",
+  "form/leaf-spray",
+  "part/greens"
+ ],
+ "shared": null,
+ "recipe": "forge/assets/verge.py",
+ "seed": 584,
+ "options": {
+  "W": 1.04,
+  "D": 0.47,
+  "tall": 0.58,
+  "dry": 0.91,
+  "full": 0.93,
+  "docks": 3.0,
+  "stalks": 3.0,
+  "lie": 0.15
+ }
+}

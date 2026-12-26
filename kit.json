@@ -842,6 +842,17 @@
      "from": "made",
      "gives": 0.21,
      "pale": 1.61
+    },
+    "greens": {
+     "name": "Kitchen garden leaves",
+     "size": [
+      0.9,
+      0.9
+     ],
+     "cut": true,
+     "from": "ambientCG",
+     "gives": 0.11,
+     "pale": 1.4
     }
    }
   },

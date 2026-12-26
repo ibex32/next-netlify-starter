@@ -1,0 +1,67 @@
+{
+ "id": "jetty-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "jetty",
+ "seed": 4,
+ "options": {
+  "what": "run",
+  "W": 1.5,
+  "age": 0.5,
+  "rail": 1.0,
+  "wonk": 0.6,
+  "lash": 1.0
+ },
+ "size": [
+  4.02,
+  3.61,
+  1.91
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 6092,
+   "pieces": 5,
+   "mb": 0.27
+  },
+  "headset": {
+   "triangles": 1980,
+   "pieces": 5,
+   "mb": 0.11
+  },
+  "far": {
+   "triangles": 624,
+   "pieces": 4,
+   "mb": 0.04
+  },
+  "hit": {
+   "triangles": 624,
+   "pieces": 4,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.7,
+  "most": 23.9,
+  "worst": 407.3,
+  "false_most": 20.8
+ },
+ "matter": [
+  "rope/hemp",
+  "timber/brown",
+  "timber/oak",
+  "timber/tarred",
+  "timber/weathered"
+ ],
+ "uses": [
+  "form/beam",
+  "part/cord",
+  "part/swept-rings",
+  "finish/moss",
+  "finish/damp",
+  "finish/grime"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": []
+}

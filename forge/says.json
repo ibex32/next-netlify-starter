@@ -2536,5 +2536,67 @@
    "yard",
    "outside"
   ]
+ ],
+ "garden-bed": [
+  "Kitchen bed",
+  "a dug bed behind a village house in winter: earth heaped in rows, cabbages, kale and leeks with gaps where some were pulled, straw against the frost, edged with a low hurdle, boards or stones, sometimes with bean poles",
+  [
+   "vegetable patch",
+   "kitchen garden",
+   "cabbage patch"
+  ],
+  [
+   "village",
+   "yard",
+   "food",
+   "winter"
+  ]
+ ],
+ "straw-strewn": [
+  "Strewn straw",
+  "a thin ragged scatter of dropped straw for yards, doorsteps, stable doors and lanes, trodden in",
+  [
+   "loose straw",
+   "litter",
+   "chaff"
+  ],
+  [
+   "village",
+   "yard",
+   "ground"
+  ]
+ ],
+ "verge": [
+  "Rank growth",
+  "a strip of dead winter grass, docks and old stalks that grows along the foot of a wall or fence where nobody treads",
+  [
+   "weeds",
+   "long grass",
+   "tussock"
+  ],
+  [
+   "village",
+   "yard",
+   "plant",
+   "ground",
+   "winter"
+  ]
+ ],
+ "jetty": [
+  "Plank jetty",
+  "four metres of plank jetty on tarred piles, made to join end to end, sometimes railed, sometimes the last length with a ladder and mooring post, sometimes half collapsed",
+  [
+   "pier",
+   "landing stage",
+   "dock",
+   "quay"
+  ],
+  [
+   "fen",
+   "village",
+   "water",
+   "coldfen",
+   "fishing"
+  ]
  ]
 }

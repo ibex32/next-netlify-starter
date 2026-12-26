@@ -1,0 +1,23 @@
+{
+ "id": "part/greens",
+ "level": "part",
+ "name": "Garden greens",
+ "aka": [
+  "cabbage",
+  "kale",
+  "leek",
+  "vegetable"
+ ],
+ "says": "a plant from a winter kitchen garden: a cabbage, a stalk of kale, a leek, the stump of one that has been cut, or a wild dock",
+ "tags": [
+  "garden",
+  "food",
+  "plant"
+ ],
+ "job": "kitchen plant",
+ "call": "from forge.bench.growth import greens;  greens(s, c, kind='cabbage', size=1.0, old=0.3)",
+ "recipe": "forge/bench/growth.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

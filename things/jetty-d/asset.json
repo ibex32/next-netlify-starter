@@ -1,0 +1,65 @@
+{
+ "id": "jetty-d",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "jetty",
+ "seed": 22,
+ "options": {
+  "what": "run",
+  "W": 1.22,
+  "age": 1.0,
+  "wood": "timber/silver",
+  "rail": 0.0,
+  "wonk": 1.0,
+  "lash": 0.0
+ },
+ "size": [
+  4.03,
+  2.65,
+  1.66
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 3908,
+   "pieces": 4,
+   "mb": 0.17
+  },
+  "headset": {
+   "triangles": 1116,
+   "pieces": 4,
+   "mb": 0.07
+  },
+  "far": {
+   "triangles": 552,
+   "pieces": 4,
+   "mb": 0.04
+  },
+  "hit": {
+   "triangles": 552,
+   "pieces": 4,
+   "mb": 0.04
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 2.8,
+  "most": 20.5,
+  "worst": 415.5,
+  "false_most": 17.7
+ },
+ "matter": [
+  "timber/brown",
+  "timber/oak-silver",
+  "timber/silver",
+  "timber/tarred"
+ ],
+ "uses": [
+  "form/beam",
+  "part/swept-rings",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": []
+}

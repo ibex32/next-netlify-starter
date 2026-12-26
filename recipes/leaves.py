@@ -195,6 +195,32 @@ def sedge(name,C,dry):
     save(S,name)
 def reeds():
     for d,x in((GREEN,''),(DRY,'-dry')): k=int(bool(x)); reed('reed'+x,d,(.40,.50,.57) if k else (.21,.245,.315),k); reedmace('reedmace'+x,d,k); sedge('sedge'+x,d,k)
+def greens():
+    """kitchen garden leaves in winter: a broad cabbage leaf, a frilled kale leaf, a fan of leeks, an old leaf gone yellow. The leaves are one photograph (LeafSet005) poured into the outline of each; the leeks are drawn"""
+    c5,a5=ambient('LeafSet005'); a5=a5 if a5.ndim==2 else a5[...,0]; C,A,_=[p for p in pieces(c5,a5,3000,9) if p[1].shape[1]<500][0]; C,A=C[40:-62],A[40:-62]; h,w=A.shape; S=[]; yy,xx=np.mgrid[0:N,0:N].astype(np.float32); r=np.random.default_rng(97)
+    x=np.arange(w); on=A>.6; lo=np.array([np.argmax(m) if m.any() else w/2 for m in on]); hi=np.array([w-1-np.argmax(m[::-1]) if m.any() else w/2 for m in on]); f=lambda v:cv2.GaussianBlur(v.astype(np.float32)[None],(0,0),9)[0]; mid=np.interp(np.arange(h),[0,h-1],[(lo[2]+hi[2])/2,(lo[-3]+hi[-3])/2]); L_,R_=f(lo)+7,f(hi)-7
+    def rough(sd,k,oct_=2):
+        o=np.zeros((N,N),np.float32); g=np.random.default_rng(sd)
+        for i in range(oct_): n=int(k*2**i); o+=cv2.resize(g.normal(size=(n,n)).astype(np.float32),(N,N),interpolation=cv2.INTER_CUBIC)/2**i
+        return o
+    def leaf(wide,long,shape,frill,tone,sat,sd,spoil=0.):
+        """shape: half widths from stalk to tip. frill: how far the edge runs in and out"""
+        s=Sheet(); g=np.random.default_rng(sd); v=(N-1-yy)/(long*N); v0=v[:,:1]; x0=N/2+(g.random()-.5)*60*np.clip(v0,0,1)**2; dx=(xx-x0)/(N/2); sg=dx>0; W=np.interp(v0[:,0],np.linspace(0,1,len(shape)),shape,right=0)[:,None]*wide*np.sqrt(np.clip((1-v0)/.10,0,1)); ed=np.zeros((N,2),np.float32)
+        for k in range(2):
+            t=v0[:,0]*long; q=np.zeros(N)
+            for fr,am in((7,.5),(13,.55),(23,.45),(41,.22)): q+=am*np.sin(6.283*fr*t*(1+.3*np.sin(t*5+g.random()*6))+g.random()*6)
+            ed[:,k]=q
+        E=W*(1+frill*np.where(sg,ed[:,1:],ed[:,:1])); u=np.abs(dx)/np.maximum(E,1e-4); vv=np.clip(v+.012*rough(sd+1,9)*np.clip(u,0,1),0,1); y=((1-vv)*(h-1)).astype(np.float32); yi=y.astype(int); uu=np.clip(u,0,1); m=mid[yi]; X=np.where(sg,m+uu*(R_[yi]-m),m-uu*(m-L_[yi])).astype(np.float32)
+        c=cv2.remap(C,X,y,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); lum=c.mean(2,keepdims=True); lum=lum/np.maximum(cv2.GaussianBlur(lum,(0,0),70)[...,None],.05); puck=rough(sd+2,24)[...,None]; tone=np.array(tone,np.float32); c=tone*np.clip(lum,.3,2.)**1.25*(1+.07*puck)*(1+.10*rough(sd+5,4)[...,None])
+        rib=np.exp(-(dx/(.030*(1.15-v.clip(0,1))))**2)[...,None]; c=c*(1-rib*.75)+np.array([.36,.50,.44],np.float32)*rib*.75; edge=np.clip((uu-.86)/.14,0,1)[...,None]; c*=1+.22*edge; s.a=(np.clip((1-u)*E*N/2/1.6,0,1)*(v<1)*(v>=0)).astype(np.float32)
+        if spoil: k=np.clip(rough(sd+3,5)[...,None]*.55+uu[...,None]**2*1.1-.55,0,1)*spoil; c=c*(1-k)+np.array([.09,.17,.26],np.float32)*k*(1+.2*puck)
+        hole=rough(sd+9,30); s.a*=np.clip((hole+(2.15 if spoil else 2.75))*6,0,1); st=(np.abs(dx)<.030)&(v<.12); s.a=np.maximum(s.a,st.astype(np.float32)); s.c=np.clip(c,0,1).astype(np.float32); S.append(s)
+    leaf(.92,.96,(.04,.10,.34,.66,.88,.97,1.,.98,.90,.76,.58),.035,(.165,.270,.215),1,11); leaf(.62,.98,(.05,.07,.30,.62,.82,.92,1.,.97,.88,.70,.45),.13,(.110,.195,.148),1,23)
+    s=Sheet(); PX=N/.6; blue=np.array([.25,.37,.31]); T=np.linspace(0,1,24)
+    for i in range(9):
+        sd=1 if i%2 else -1; lv=(8-i)//2/4; l=(.36+.19*(1-lv)+.05*r.random()); an=sd*(.10+.62*lv)+r.normal()*.03; A=an+sd*(.25+.9*r.random())*np.clip(T-.35,0,1)**1.6*2.; X=np.array([N/2+sd*lv*8,N-1.-lv*.16*PX*.7])+np.concatenate([[[0,0]],np.cumsum(np.stack([np.sin(A[1:]),-np.cos(A[1:])],1)*l*PX/23,0)]); W=(.0135+.004*r.random())*PX*np.where(T<.6,1,((1-T)/.4)**.6).clip(.05); blade(s,X,W,blue*(.62+.5*r.random()),twist=.3+r.random(),vary=.22,rib=1.2)
+    L=np.array([[N/2,N-1.],[N/2,N-1-.09*PX],[N/2,N-1-.19*PX]]); blade(s,L,[.017*PX,.0155*PX,.018*PX],np.array([.52,.66,.62])*.8,rib=1,vary=.25); S.append(s)
+    leaf(.80,.88,(.04,.10,.30,.60,.84,.95,1.,.96,.86,.7,.5),.06,(.150,.300,.350),1,41,1.); save(S,'greens')
 def bark():
     for k,o,q in(('bark_diff','c',84),('bark_nor_gl','n',88),('bark_arm','orm',80)): i=cv2.resize(haven('fir_tree_01',k,'jpg'),(N,N),interpolation=cv2.INTER_AREA); cv2.imwrite(f'{R}materials/bark-fir_{o}.webp',i,[cv2.IMWRITE_WEBP_QUALITY,q])
 if __name__=='__main__':
@@ -206,3 +232,4 @@ if __name__=='__main__':
     if 'willow' in w: willow()
     if 'reeds' in w: reeds()
     if 'bark' in w: bark()
+    if 'greens' in w: greens()

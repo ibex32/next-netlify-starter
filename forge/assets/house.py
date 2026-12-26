@@ -67,7 +67,7 @@ def build(s,W=5.0,D=7.2,style='forest',kind='townhouse',H1=2.35,H2=2.05,jet=.30,
         o['own']=own; s.home=dict(room=room,floor=round(z+e,3))
     if fen: piles(s,W,D,z,-1 if q[2]<.5 else 1)
     else: foot(s,W,D,z)
-    b=body(s,W,D,z,H1,H2,storeys,jet,rise,sag,o); xd=b['door']
+    b=body(s,W,D,z,H1,H2,storeys,jet,rise,sag,o); xd=b['door']; s.step((xd,-D/2-.80,0) if not fen else ((-W/2+.80 if q[2]<.5 else W/2-.80),-D/2-1.62-.24*(5+int((z-1)/.2)),0))
     if not fen: s.block((xd,-D/2-.36,.02+z*.18),1.35,.60,.30+z*.3,rough=.02,moss=.3*moss,damp=.7); s.block((xd,-D/2-.16,z*.55),1.2,.36,z*.5+.1,rough=.02,moss=.2*moss,damp=.6)
     if wing:
         Ww=W*(.72+.2*q[3]); Lw=2.6+2.2*q[4]; yw=(q[5]-.5)*(D-Ww)*.9; r2=min(rise*.93,rise*Ww/W*1.05); D2=Lw+.8
