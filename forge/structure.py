@@ -118,7 +118,7 @@ class S(Form):
                 s.sheet(m,fn,n,n,size,(lambda u,v:moss) if moss else None,(lambda u,v:damp) if damp else None)
 for k_,u_ in dict(beam='form/beam',masonry='form/stonework',slab='form/slab',flags='form/flagstones',cloth='form/cloth',lathe='form/turned',tube='form/strap',spray='form/leaf-spray').items(): setattr(S,k_,mark(u_,getattr(S,k_)))
 def split(L,step): n=max(1,round(L/step)); return [i/n*L for i in range(n+1)]
-TWO=('leaf','glass','bark/twig','straw/loose')
+TWO=('leaf','glass','bark/twig','straw/loose','food/fish')
 def right_way(s):
     """turns every face to look outwards, and gives a back to any thin sheet that can be seen from both sides. Backs are not drawn, so without this you look straight through. Works by asking each face which of its sides can see out"""
     import trimesh; from trimesh.ray.ray_pyembree import RayMeshIntersector

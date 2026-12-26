@@ -1,0 +1,51 @@
+{
+ "id": "asset/palisade-c",
+ "level": "asset",
+ "name": "Settlement wall C",
+ "aka": [
+  "stockade",
+  "rampart",
+  "fence"
+ ],
+ "says": "defensive wall that keeps the dead out: four metres of sharpened tarred trunks with a guard walk behind",
+ "tags": [
+  "wall",
+  "defence",
+  "settlement",
+  "aschehafen"
+ ],
+ "files": "things/palisade-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/fir",
+  "matter/bark/oak",
+  "matter/timber/brown",
+  "matter/timber/oak",
+  "matter/timber/oak-brown",
+  "matter/timber/oak-dark",
+  "matter/timber/oak-silver",
+  "matter/timber/silver",
+  "form/beam",
+  "part/trunk-post",
+  "finish/moss",
+  "finish/damp",
+  "finish/grime"
+ ],
+ "shared": 100,
+ "recipe": "forge/assets/palisade.py",
+ "seed": 593,
+ "options": {
+  "what": "sagging",
+  "H": 4.75,
+  "thick": 0.28,
+  "rag": 0.35,
+  "bark": 0.59,
+  "moss": 0.75,
+  "wonk": 0.4,
+  "wood": "timber/oak-silver",
+  "mend": 0.0
+ }
+}

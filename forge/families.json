@@ -23,7 +23,10 @@
   "rock/gritstone/edge": {"name": "Edge", "says": "a piece of a crag", "shape": {"size": 2.2, "flat": 0.05, "sharp": 0.7, "layers": 0.4, "split": 0.5}},
   "rock/gritstone/tumbled": {"name": "Tumbled", "says": "fallen long ago and rounding off", "shape": {"size": 0.9, "sharp": 0.35}},
   "rock/ironstone": {"name": "Ironstone", "says": "heavy and rust brown", "matter": "stone/ironstone", "shape": {"sharp": 0.55, "lumps": 0.55, "split": 0.35}},
-  "rock/ironstone/nodule": {"name": "Nodule", "says": "a knuckle of a stone", "shape": {"size": 0.55, "sharp": 0.12, "lumps": 0.7, "flat": 0.2}}
+  "rock/ironstone/nodule": {"name": "Nodule", "says": "a knuckle of a stone", "shape": {"size": 0.55, "sharp": 0.12, "lumps": 0.7, "flat": 0.2}},
+  "wallside": {"name": "Left against a wall", "says": "planks, poles, stones and broken things leaned there and forgotten"},
+  "palisade": {"name": "Settlement wall", "says": "four metres of pointed trunks with a walk behind"},
+  "fish-rack": {"name": "Fish rack", "says": "poles for drying fish in the wind"}
  },
  "conditions": {
   "fresh": {"name": "Freshly broken", "dials": {"chips": 0.7}, "shape": {"sharp": "+0.25"}},

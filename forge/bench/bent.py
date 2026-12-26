@@ -101,4 +101,13 @@ def tyre(s,c,R,w,ax=(1,0,0),m='rubber/tyre',hub=OL,k=16):
             for i in range(k): a=2*math.pi*i/k; V+=[c+M_@V3((math.cos(a)*r0,math.sin(a)*r0,z0)),c+M_@V3((math.cos(a)*r1,math.sin(a)*r1,z1))]
             for i in range(k): j=(i+1)%k; f=(2*i,2*j,2*j+1,2*i+1); F.append(f[::-1] if fl else f); u=[(i*R*.4,z0),((i+1)*R*.4,z0),((i+1)*R*.4,z1+abs(r1-r0)),(i*R*.4,z1+abs(r1-r0))]; U+=u[::-1] if fl else u
             s.add(mt,V,F,U,rnd=.4)
+@part('lashing','lashing','Lashing','a few turns of rope binding two poles where they cross, with a loose end hanging',['binding','rope tie'],['rope','timber'])
+def lash(s,c,A,B,R,r=.009,turns=4,m='rope/hemp',tail=.16):
+    """c: where the poles cross. A and B: the way each runs. R: how far out the rope stands from c"""
+    if s.t in('far','hit'): return
+    c,A,B=V3(c),V3(A).normalized(),V3(B).normalized(); N=A.cross(B); N=N.normalized() if N.length>1e-3 else A.orthogonal().normalized(); q=s.own()
+    for e in(-1,1):      # one lot goes over each diagonal, so together they make the cross you see on a real one
+        D=(A+B*e).normalized(); K=D.cross(N).normalized(); w=r*1.9; n=int(turns*(10 if s.pc else 4)); P=[c+(N*math.cos(t)+K*math.sin(t))*R*(1.0+.06*nz(t*.5,s.off,e))+D*(w*(t/6.2832-turns/2)) for t in[6.2832*turns*i/n for i in range(n+1)]]
+        if e==1 and tail: a=P[-1]; P+=[a+N*.02+V3((0,0,-tail*.4)),a+N*.03+V3((q.normal()*.02,q.normal()*.02,-tail))]
+        pipe(s,P,r,m,k=5 if s.pc else 3,n=1)
 import forge.bench as _b; __all__=[n for n,v in list(globals().items()) if n[0]!='_' and vars(_b).get(n) is not v]      # hand out only what is made here, so the order of imports cannot swap one tool for another

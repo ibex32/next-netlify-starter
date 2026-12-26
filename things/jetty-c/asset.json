@@ -20,31 +20,31 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 5682,
+   "triangles": 6508,
    "pieces": 5,
-   "mb": 0.25
+   "mb": 0.22
   },
   "headset": {
-   "triangles": 1884,
+   "triangles": 1848,
    "pieces": 5,
-   "mb": 0.1
+   "mb": 0.08
   },
   "far": {
-   "triangles": 516,
+   "triangles": 384,
    "pieces": 4,
-   "mb": 0.04
+   "mb": 0.03
   },
   "hit": {
-   "triangles": 516,
+   "triangles": 384,
    "pieces": 4,
-   "mb": 0.04
+   "mb": 0.03
   }
  },
  "hit_strays_mm": {
-  "typical": 3.0,
-  "most": 25.7,
-  "worst": 456.2,
-  "false_most": 20.6
+  "typical": 3.6,
+  "most": 27.9,
+  "worst": 406.2,
+  "false_most": 22.2
  },
  "matter": [
   "rope/hemp",
@@ -56,7 +56,7 @@
  "uses": [
   "form/beam",
   "part/cord",
-  "part/swept-rings",
+  "part/trunk-post",
   "finish/moss",
   "finish/damp",
   "finish/grime"

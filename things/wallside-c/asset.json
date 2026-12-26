@@ -1,0 +1,63 @@
+{
+ "id": "wallside-c",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "wallside",
+ "seed": 590,
+ "options": {
+  "what": "pots",
+  "wood": "timber/silver",
+  "lean": 0.15,
+  "moss": 0.17,
+  "old": 0.9,
+  "spare": 0.0,
+  "pot": 0.0,
+  "n": 2.0,
+  "H": 0.29
+ },
+ "size": [
+  1.0,
+  0.33,
+  0.41
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 4250,
+   "pieces": 1,
+   "mb": 0.11
+  },
+  "headset": {
+   "triangles": 1008,
+   "pieces": 1,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 200,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 264,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 4.9,
+  "most": 15.0,
+  "worst": 44.5,
+  "false_most": 7.7
+ },
+ "matter": [
+  "clay/earthen"
+ ],
+ "uses": [
+  "part/crock-broken",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": [],
+ "family": "wallside"
+}

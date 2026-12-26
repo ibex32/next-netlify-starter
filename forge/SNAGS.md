@@ -54,3 +54,8 @@ Matt, 25 December 2026: use only the forge, and flag anything that gets in the w
 - [ ] **A scan in one piece is one material.** The dials turn a barrel's iron hoops silver along with its oak, and cracks run across them. Want a mask of materials on each scan, or the everyday ones built in the forge.
 - [ ] **No asset has a family yet** except the new stones. `forge.py contract` counts them.
 - [ ] **Moss, mud and snow stand up from grown stones only.** On everything else they are colour and grain, because the shapes come apart at the seams if pushed.
+- [x] **A stone could fold in on itself at the corners.** `part/stone` cut some corners deeper than the edges round them, which left a small dark ear. Every dry wall had them. Mended in `bench/stone.py` and the walls built again.
+- [x] **Things laid on a slope stood level.** `village.html` worked out the slope for straw, middens and rank grass and `world.js` never read it. `w.place` and `w.clear` now take `lean: [slope along z, slope along x]`.
+- [ ] **The clone check cannot judge walls.** Lengths made to join have the same outline by nature, so `bank-wall` scores 0.05 and the new palisade 0.15 when they look quite different. Want it to weigh the picture more for anything made to join.
+- [ ] **`again.py` says nothing when it finds nothing.** A name spelt with `_` instead of `-` prints "0 built again. All sound."
+- [ ] **Thin closed shells were given false backs.** The step that turns faces outwards misreads anything under about 5 mm thick, and leaves dark squares. `food/fish` is let off by name in `structure.py`; the broken pots happen to pass. Want a proper test for "this is already closed".

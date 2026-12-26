@@ -1,0 +1,69 @@
+{
+ "id": "fish-rack-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "fish-rack",
+ "seed": 587,
+ "options": {
+  "what": "rail",
+  "W": 2.62,
+  "H": 2.15,
+  "wonk": 0.47,
+  "full": 0.98,
+  "catch": "round",
+  "rails": 2.0,
+  "bark": 0.87
+ },
+ "size": [
+  3.29,
+  2.82,
+  1.45
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 35972,
+   "pieces": 4,
+   "mb": 0.9
+  },
+  "headset": {
+   "triangles": 9780,
+   "pieces": 4,
+   "mb": 0.33
+  },
+  "far": {
+   "triangles": 1606,
+   "pieces": 3,
+   "mb": 0.05
+  },
+  "hit": {
+   "triangles": 1606,
+   "pieces": 3,
+   "mb": 0.05
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 10.0,
+  "most": 40.9,
+  "worst": 110.7,
+  "false_most": 26.1
+ },
+ "matter": [
+  "bark/fir",
+  "food/fish",
+  "rope/hemp",
+  "timber/oak"
+ ],
+ "uses": [
+  "form/strap",
+  "part/cord",
+  "part/fish-dried",
+  "part/lashing",
+  "part/trunk-post",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": [],
+ "family": "fish-rack"
+}

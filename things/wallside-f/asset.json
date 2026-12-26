@@ -1,0 +1,67 @@
+{
+ "id": "wallside-f",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "wallside",
+ "seed": 611,
+ "options": {
+  "what": "planks",
+  "wood": "timber/weathered",
+  "lean": 0.16,
+  "moss": 0.25,
+  "old": 0.17,
+  "spare": 3.0,
+  "pot": 0.0,
+  "n": 3.0,
+  "H": 1.74
+ },
+ "size": [
+  2.29,
+  1.2,
+  0.7
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 500,
+   "pieces": 3,
+   "mb": 0.02
+  },
+  "headset": {
+   "triangles": 192,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "far": {
+   "triangles": 84,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 192,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.5,
+  "most": 5.7,
+  "worst": 14.9,
+  "false_most": 6.3
+ },
+ "matter": [
+  "stone/face-dark",
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "uses": [
+  "form/beam",
+  "part/stone",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": [],
+ "family": "wallside"
+}

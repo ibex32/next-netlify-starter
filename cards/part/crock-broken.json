@@ -1,0 +1,22 @@
+{
+ "id": "part/crock-broken",
+ "level": "part",
+ "name": "Broken crock",
+ "aka": [
+  "sherds",
+  "broken jar",
+  "potsherd"
+ ],
+ "says": "a thrown pot with a bite gone out of its side, standing or lying, and the sherds that came off it",
+ "tags": [
+  "clay",
+  "yard",
+  "rubbish"
+ ],
+ "job": "broken pot",
+ "call": "from forge.bench.wright import crock;  crock(s, c, R=0.14, H=0.27, m='clay/earthen', bite=0.5, sherds=4, tip=0, turn=0, th=0.009)",
+ "recipe": "forge/bench/wright.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

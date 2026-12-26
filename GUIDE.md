@@ -41,6 +41,8 @@ For any chat building a story or a game for Matt. Read this first, then use what
 - `banks(land, { R, walls, lips, steps, homes, inside })` in `settle.js`: holds up steep banks beside the lanes with dry stone, turf and steps. Call it after `settle` and before `world.ground`, then place what it returns.
 - `await doorways(world, land, homes)` in `settle.js`: wears a path from each door to its lane. Houses list their doors in `asset.json` as `doors`. `land.tread({ pts, w })` wears any other footpath, `land.trod(x, z)` says how worn a spot is, and rain drips a wet line under the eaves by itself. Call them after `settle` and before `world.ground`.
 - A garden or other small level place: `land.terrace({ x, z, turn, box, soft: 2, plain: true })`.
+- `wallside-a` to `-l` (planks, poles, spare stones, a wheel, a ladder, broken pots) lean against a wall: their back is z = 0. `village.html` feels for the wall at three or four places before it puts one there.
+- To lay a thing over on a slope give its spot `lean: [slope along z, slope along x]`, in radians. It works whichever way the thing is turned.
 - `verge` (grass and docks) goes at the foot of walls and fences. `village.html` feels for the wall with `touch.ray` first, so nothing stands inside it.
 - `world.smoke([[x, y, z], ...])`: chimney smoke. Houses list their chimneys in `asset.json` as `smoke`.
 - Lit windows show a room with depth. No setting needed.

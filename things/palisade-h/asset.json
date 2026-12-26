@@ -1,0 +1,74 @@
+{
+ "id": "palisade-h",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "palisade",
+ "seed": 628,
+ "options": {
+  "what": "sagging",
+  "H": 5.15,
+  "thick": 0.32,
+  "rag": 0.83,
+  "bark": 0.57,
+  "moss": 0.69,
+  "wonk": 0.27,
+  "wood": "timber/oak-dark",
+  "mend": 2.0
+ },
+ "size": [
+  4.03,
+  6.86,
+  3.36
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 8160,
+   "pieces": 9,
+   "mb": 0.24
+  },
+  "headset": {
+   "triangles": 1286,
+   "pieces": 9,
+   "mb": 0.07
+  },
+  "far": {
+   "triangles": 364,
+   "pieces": 8,
+   "mb": 0.03
+  },
+  "hit": {
+   "triangles": 388,
+   "pieces": 8,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 22.2,
+  "most": 56.9,
+  "worst": 156.2,
+  "false_most": 53.8
+ },
+ "matter": [
+  "bark/fir",
+  "bark/oak",
+  "timber/brown",
+  "timber/oak",
+  "timber/oak-brown",
+  "timber/oak-dark",
+  "timber/oak-silver",
+  "timber/oak-worn",
+  "timber/silver"
+ ],
+ "uses": [
+  "form/beam",
+  "part/trunk-post",
+  "finish/moss",
+  "finish/damp",
+  "finish/grime"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": [],
+ "family": "palisade"
+}

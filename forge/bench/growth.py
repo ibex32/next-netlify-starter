@@ -163,4 +163,24 @@ def hurdle(s,P,H=.25,gap=.34,wood='timber/brown',stake='timber/weathered',fall=.
             if h>min(top[i],top[i+1])-r.random()*H*.35*fall or r.random()<.05*fall: continue
             d=(Q[i+1]-Q[i]).normalized(); o=V3((-d.y,d.x,0))*(.020 if (i+j)%2 else -.020); w=.017+.010*r.random() if s.pc else .046; e=r.normal(size=2)*.004; f=.05 if r.random()<.12*fall+.03 else .012
             s.beam(Q[i]+o-d*.02+V3((0,0,h+e[0])),Q[i+1]-o+d*f+V3((0,0,h+e[1])),.014,w,wood,up=(0,0,1),ch=.004 if s.pc else 0,segs=1,ends=f>.03,damp=.55*(1-j/k))
+@part('fish-dried','dried fish','Dried fish','a fish cut for drying and hung up: gutted and headless, split open flat on two twigs, or a whole eel',['stockfish','kipper','eel','split fish'],['food','fen','fishing'])
+def fish(s,c,L=.5,kind='round',face=(0,-1,0),lean=(0,0,0),m='food/fish'):
+    """hangs down from c, which is its tail (an eel's head). kind: round | split | eel. face: the way its open side looks. lean: how far its lower end has swung"""
+    r=s.own(); c=V3(c); Y=V3(face).normalized(); D=(V3((0,0,-1))+V3(lean)).normalized(); X=Y.cross(D).normalized(); Y=D.cross(X); sd=float(r.random()*50); tw=(r.random()-.5)*.9; tone=.15+.7*r.random(); nu=14 if s.pc else 7 if s.full else 4; nv=16 if s.pc else 6 if s.full else 3; bend=(r.random()-.5)*.10*L
+    def at(t,x,y): a=tw*t*(kind!='split'); y+=bend*math.sin(t*2.6); return c+D*(L*t)+X*(x*math.cos(a)-y*math.sin(a))+Y*(x*math.sin(a)+y*math.cos(a))
+    if kind=='eel':
+        R=L*.028+.004; w1,w2=r.random()*6,.02+.03*r.random(); W=lambda t:R*min(1,.55+t*6)*(1 if t<.6 else max(.08,1-((t-.6)/.4)**1.6)); s.sheet(m,lambda a,b:at(b,math.cos(a*6.2832)*W(b)+w2*math.sin(b*5+w1)*b,math.sin(a*6.2832)*W(b)*(1 if b<.6 else .75)+w2*math.cos(b*4+w1)*b),max(3,nu//2+1),nv,.5,rnd=.1+.4*r.random(),span=(.25,.5),uvs=(.5,0),damp=lambda a,b:.35); return
+    wide=.135 if kind=='round' else .21; deep_=.42 if kind=='round' else .10
+    def W(t):      # half width from the tail down: the fin, the narrow root of it, then the body out to where the head was
+        if t<.12: return L*(.075-.052*(t/.12))
+        k=(t-.12)/.88; return L*(.023+(wide-.023)*math.sin(min(1,k/.72)*1.5708)**1.25-(.25*wide*((k-.72)/.28)**2 if k>.72 else 0))
+    def skin(a,b):
+        f=a*6.2832; t=b+max(0,1-b/.12)*.05*(1-abs(math.cos(f))); w=W(t)*(1+.10*nz(t*7+sd,math.cos(f),2)); d=w*deep_ if t>.12 else .003+.004*t/.12; x=math.cos(f)*w; y=math.sin(f)*d; k=max(0,min(1,(t-.22)/.2))
+        if kind=='round': y-=max(0,math.sin(f))**3*d*1.25*k      # the belly was slit from end to end, and dried open
+        else: y+=k*(-.10*abs(x)+.004*math.cos(x/w*3.1)+.10*w*nz(t*13+sd,x*40,4))+(.35*x*x/max(w,.01))*k
+        if b>=.999: x*=.25; y*=.25; t=.955
+        return at(t,x+.012*L*nz(t*5,sd,a*3),y+.05*w*nz(t*9+sd,a*4,1))
+    s.sheet(m,skin,nu,nv,.5,rnd=tone,span=(.5,.5),uvs=(0,0))      # food/fish is a whole fish laid out: flesh on the open side, skin on the back
+    if kind=='split' and s.full:
+        for t in(.45,.80): w=W(t)*1.18; s.stick(at(t,-w,.022),at(t+.03,w,.022),.007,.007,'bark/willow',up=tuple(Y),ch=0,segs=1,ends=False)
 import forge.bench as _b; __all__=[n for n,v in list(globals().items()) if n[0]!='_' and vars(_b).get(n) is not v]      # hand out only what is made here, so the order of imports cannot swap one tool for another

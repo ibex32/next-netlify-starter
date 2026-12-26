@@ -1,0 +1,20 @@
+{
+ "id": "matter/food/fish",
+ "level": "matter",
+ "name": "Dried fish",
+ "says": "split fish dried hard in the wind: amber flesh with the ribs showing on one side, dull scaled skin on the other",
+ "aka": [],
+ "tags": [
+  "fish",
+  "food",
+  "fen"
+ ],
+ "size": [
+  0.5,
+  0.5
+ ],
+ "source": "polyhaven/leather_white",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

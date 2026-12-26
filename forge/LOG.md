@@ -129,3 +129,16 @@ For the next shift:
 - The bench of parts still owes its debts: none was paid this shift.
 - The village holds 1,254 MB of pictures on the graphics chip against a budget of 1,200. It was 1,354 when the shift began. `soft` in `openKit` is the way to save more.
 - Not tried on a headset or a real graphics card.
+
+**26 December, first shift: the foot of the walls, the palisade, and fish racks.** Realism: two lines ticked. 47 things now lean against the houses, each felt for with the wall itself and kept off doors, lanes and glass. The settlement wall is no longer two lengths repeated but eight, in round trunks with axe-cut points. New: `wallside.py` (twelve), `palisade.py` rewritten (eight), `fish_rack.py` (six: five on the bank by the jetty, one in a yard). Parts: `trunk-post` (any standing trunk, pointed, sawn or snapped), `crock-broken`, `fish-dried`, `lashing`. Matter: `food/fish`, painted by `forge/fishskin.py` over a leather scan, with flesh on one half and skin on the other. The jetty's piles now use `trunk-post`.
+
+Rejected on the way: square palisade posts with pencil points; the first fish, which looked like cardboard labels until they had their own skin; pots lying on their broken side, which seemed to float; a heap of stones that ran through a pot; moss up the whole height of the wall, which looked like carpet.
+
+For the next shift:
+- The main lane was walked by script from the gate to the square, and 38 of 39 doors were reached from the nearest bit of lane. `house-fen-b` is the one that was not.
+- `forge.py stills` can now stand anywhere: `forge.py stills village.html "@-9.5,-62,1.5:-15,-55,1"` (x, z, height, then what to look at).
+- The clone check calls seven of the eight palisade lengths clones. They were judged by eye instead: see SNAGS.
+- Small strewn stones and pots are in the hit shape, so people step over them and do not walk through.
+- `trunk-post` would do for the posts under the fen houses, which are still square.
+- Not tried on a headset or a real graphics card.
+- The village holds 1,182 MB of pictures on the graphics chip, against a budget of 1,200. The new surfaces took it to 1,467, so the depth of most surfaces is now kept at 1024 (`soft` in `openKit`). There is little left to save that way: a new surface needs one taken out.

@@ -141,8 +141,8 @@
    "id": "fish-rack",
    "what": "drying rack for fish, poles and lines",
    "why": "Coldfen",
-   "state": "taken",
-   "since": "2026-12-26T00:55Z"
+   "state": "done",
+   "note": "fish-rack-a to f: rail, frame, small and half fallen, hung with split fish, whole fish and eels"
   },
   {
    "id": "boat-shed",
@@ -305,6 +305,18 @@
    "id": "kitchen-bed",
    "what": "a dug kitchen bed in winter, seven of them",
    "why": "Yards were bare. Made for the realism loop",
+   "state": "done"
+  },
+  {
+   "id": "wallside",
+   "what": "what gets leaned against a wall and forgotten, twelve of them",
+   "why": "Wall feet were bare. Made for the realism loop",
+   "state": "done"
+  },
+  {
+   "id": "palisade-lives",
+   "what": "the settlement wall again, eight different lengths: round trunks hewn with an axe, some sagging, broken or boarded over",
+   "why": "The wall was two lengths over and over. Made for the realism loop",
    "state": "done"
   }
  ],
@@ -6344,6 +6356,571 @@
    "state": "done",
    "made": [
     "verge-h"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wallside",
+   "id": "wallside-a",
+   "seed": 576,
+   "options": {
+    "what": "hurdle",
+    "wood": "timber/brown",
+    "lean": 0.38,
+    "moss": 0.15,
+    "old": 0.46,
+    "spare": 2,
+    "pot": 1,
+    "H": 1.01,
+    "n": 1
+   },
+   "state": "done",
+   "made": [
+    "wallside-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wallside",
+   "id": "wallside-b",
+   "seed": 583,
+   "options": {
+    "what": "poles",
+    "wood": "timber/weathered",
+    "lean": 0.25,
+    "moss": 0.88,
+    "old": 0.53,
+    "spare": 0,
+    "pot": 0,
+    "n": 10,
+    "H": 1.91
+   },
+   "state": "done",
+   "made": [
+    "wallside-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wallside",
+   "id": "wallside-c",
+   "seed": 590,
+   "options": {
+    "what": "pots",
+    "wood": "timber/silver",
+    "lean": 0.15,
+    "moss": 0.17,
+    "old": 0.9,
+    "spare": 0,
+    "pot": 0,
+    "n": 2,
+    "H": 0.29
+   },
+   "state": "done",
+   "made": [
+    "wallside-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wallside",
+   "id": "wallside-d",
+   "seed": 597,
+   "options": {
+    "what": "ladder",
+    "wood": "timber/silver",
+    "lean": 0.15,
+    "moss": 0.77,
+    "old": 0.5,
+    "spare": 0,
+    "pot": 1,
+    "H": 2.45
+   },
+   "state": "done",
+   "made": [
+    "wallside-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wallside",
+   "id": "wallside-e",
+   "seed": 604,
+   "options": {
+    "what": "wheel",
+    "wood": "timber/silver",
+    "lean": 0.38,
+    "moss": 0.88,
+    "old": 0.25,
+    "spare": 2,
+    "pot": 0,
+    "H": 1.03
+   },
+   "state": "done",
+   "made": [
+    "wallside-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wallside",
+   "id": "wallside-f",
+   "seed": 611,
+   "options": {
+    "what": "planks",
+    "wood": "timber/weathered",
+    "lean": 0.16,
+    "moss": 0.25,
+    "old": 0.17,
+    "spare": 3,
+    "pot": 0,
+    "n": 3,
+    "H": 1.74
+   },
+   "state": "done",
+   "made": [
+    "wallside-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wallside",
+   "id": "wallside-g",
+   "seed": 618,
+   "options": {
+    "what": "stones",
+    "wood": "timber/weathered",
+    "lean": 0.25,
+    "moss": 0.85,
+    "old": 0.96,
+    "spare": 2,
+    "pot": 1,
+    "n": 4,
+    "H": 0.54
+   },
+   "state": "done",
+   "made": [
+    "wallside-g"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wallside",
+   "id": "wallside-h",
+   "seed": 625,
+   "options": {
+    "what": "stones",
+    "wood": "timber/silver",
+    "lean": 0.15,
+    "moss": 0.15,
+    "old": 0.11,
+    "spare": 1,
+    "pot": 1,
+    "n": 8,
+    "H": 0.59
+   },
+   "state": "done",
+   "made": [
+    "wallside-h"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wallside",
+   "id": "wallside-i",
+   "seed": 632,
+   "options": {
+    "what": "stones",
+    "wood": "timber/brown",
+    "lean": 0.39,
+    "moss": 0.24,
+    "old": 0.26,
+    "spare": 3,
+    "pot": 0,
+    "n": 9,
+    "H": 0.49
+   },
+   "state": "done",
+   "made": [
+    "wallside-i"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wallside",
+   "id": "wallside-j",
+   "seed": 639,
+   "options": {
+    "what": "ladder",
+    "wood": "timber/brown",
+    "lean": 0.36,
+    "moss": 0.4,
+    "old": 0.13,
+    "spare": 0,
+    "pot": 0,
+    "H": 1.9
+   },
+   "state": "done",
+   "made": [
+    "wallside-j"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wallside",
+   "id": "wallside-k",
+   "seed": 646,
+   "options": {
+    "what": "wheel",
+    "wood": "timber/weathered",
+    "lean": 0.24,
+    "moss": 0.31,
+    "old": 0.15,
+    "spare": 0,
+    "pot": 1,
+    "H": 0.88
+   },
+   "state": "done",
+   "made": [
+    "wallside-k"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "wallside",
+   "id": "wallside-l",
+   "seed": 653,
+   "options": {
+    "what": "stones",
+    "wood": "timber/brown",
+    "lean": 0.39,
+    "moss": 0.17,
+    "old": 0.97,
+    "spare": 0,
+    "pot": 1,
+    "n": 9,
+    "H": 0.5
+   },
+   "state": "done",
+   "made": [
+    "wallside-l"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "palisade",
+   "id": "palisade-a",
+   "seed": 579,
+   "options": {
+    "what": "sound",
+    "H": 5.47,
+    "thick": 0.29,
+    "rag": 0.58,
+    "bark": 0.18,
+    "moss": 0.5,
+    "wonk": 0.74,
+    "wood": "timber/oak-brown",
+    "mend": 2
+   },
+   "state": "done",
+   "made": [
+    "palisade-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "palisade",
+   "id": "palisade-b",
+   "seed": 586,
+   "options": {
+    "what": "patched",
+    "H": 5.0,
+    "thick": 0.41,
+    "rag": 0.89,
+    "bark": 0.53,
+    "moss": 0.06,
+    "wonk": 0.48,
+    "wood": "timber/oak-dark",
+    "mend": 0
+   },
+   "state": "done",
+   "made": [
+    "palisade-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "palisade",
+   "id": "palisade-c",
+   "seed": 593,
+   "options": {
+    "what": "sagging",
+    "H": 5.02,
+    "thick": 0.28,
+    "rag": 0.35,
+    "bark": 0.59,
+    "moss": 0.75,
+    "wonk": 0.4,
+    "wood": "timber/oak-silver",
+    "mend": 0
+   },
+   "state": "done",
+   "made": [
+    "palisade-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "palisade",
+   "id": "palisade-d",
+   "seed": 600,
+   "options": {
+    "what": "sagging",
+    "H": 4.92,
+    "thick": 0.37,
+    "rag": 0.9,
+    "bark": 0.01,
+    "moss": 0.05,
+    "wonk": 0.4,
+    "wood": "timber/oak-silver",
+    "mend": 2
+   },
+   "state": "done",
+   "made": [
+    "palisade-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "palisade",
+   "id": "palisade-e",
+   "seed": 607,
+   "options": {
+    "what": "broken",
+    "H": 5.4,
+    "thick": 0.36,
+    "rag": 0.36,
+    "bark": 0.05,
+    "moss": 0.61,
+    "wonk": 0.46,
+    "wood": "timber/oak-dark",
+    "mend": 0
+   },
+   "state": "done",
+   "made": [
+    "palisade-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "palisade",
+   "id": "palisade-f",
+   "seed": 614,
+   "options": {
+    "what": "broken",
+    "H": 5.22,
+    "thick": 0.4,
+    "rag": 0.7,
+    "bark": 0.45,
+    "moss": 0.86,
+    "wonk": 0.96,
+    "wood": "timber/oak-silver",
+    "mend": 2
+   },
+   "state": "done",
+   "made": [
+    "palisade-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "palisade",
+   "id": "palisade-g",
+   "seed": 621,
+   "options": {
+    "what": "sound",
+    "H": 5.03,
+    "thick": 0.3,
+    "rag": 0.86,
+    "bark": 0.18,
+    "moss": 0.14,
+    "wonk": 0.94,
+    "wood": "timber/oak-silver",
+    "mend": 0
+   },
+   "state": "done",
+   "made": [
+    "palisade-g"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "palisade",
+   "id": "palisade-h",
+   "seed": 628,
+   "options": {
+    "what": "sound",
+    "H": 4.94,
+    "thick": 0.32,
+    "rag": 0.83,
+    "bark": 0.57,
+    "moss": 0.69,
+    "wonk": 0.27,
+    "wood": "timber/oak-dark",
+    "mend": 2
+   },
+   "state": "done",
+   "made": [
+    "palisade-h"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "fish-rack",
+   "id": "fish-rack-a",
+   "seed": 587,
+   "options": {
+    "what": "rail",
+    "W": 2.62,
+    "H": 2.15,
+    "wonk": 0.47,
+    "full": 0.98,
+    "catch": "round",
+    "rails": 2,
+    "bark": 0.87
+   },
+   "state": "done",
+   "made": [
+    "fish-rack-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "fish-rack",
+   "id": "fish-rack-b",
+   "seed": 594,
+   "options": {
+    "what": "frame",
+    "W": 3.14,
+    "H": 1.77,
+    "wonk": 0.27,
+    "full": 0.3,
+    "catch": "mixed",
+    "rails": 3,
+    "bark": 0.32,
+    "D": 1.67
+   },
+   "state": "done",
+   "made": [
+    "fish-rack-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "fish-rack",
+   "id": "fish-rack-c",
+   "seed": 601,
+   "options": {
+    "what": "fallen",
+    "W": 4.49,
+    "H": 1.98,
+    "wonk": 0.79,
+    "full": 0.45,
+    "catch": "mixed",
+    "rails": 1,
+    "bark": 0.36
+   },
+   "state": "done",
+   "made": [
+    "fish-rack-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "fish-rack",
+   "id": "fish-rack-d",
+   "seed": 608,
+   "options": {
+    "what": "small",
+    "W": 1.34,
+    "H": 1.48,
+    "wonk": 0.52,
+    "full": 0.29,
+    "catch": "split",
+    "rails": 2,
+    "bark": 0.07
+   },
+   "state": "done",
+   "made": [
+    "fish-rack-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "fish-rack",
+   "id": "fish-rack-e",
+   "seed": 615,
+   "options": {
+    "what": "frame",
+    "W": 3.11,
+    "H": 1.83,
+    "wonk": 0.95,
+    "full": 0.53,
+    "catch": "mixed",
+    "rails": 5,
+    "bark": 0.07,
+    "D": 1.08
+   },
+   "state": "done",
+   "made": [
+    "fish-rack-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "fish-rack",
+   "id": "fish-rack-f",
+   "seed": 622,
+   "options": {
+    "what": "frame",
+    "W": 2.49,
+    "H": 1.78,
+    "wonk": 0.43,
+    "full": 0.93,
+    "catch": "eel",
+    "rails": 4,
+    "bark": 0.89,
+    "D": 1.38
+   },
+   "state": "done",
+   "made": [
+    "fish-rack-f"
    ],
    "note": ""
   }

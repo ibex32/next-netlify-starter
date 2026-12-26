@@ -1,0 +1,48 @@
+{
+ "id": "asset/wallside-b",
+ "level": "asset",
+ "name": "Left against a wall B",
+ "aka": [
+  "leaning planks",
+  "spare wood",
+  "broken crock",
+  "sherds",
+  "ladder",
+  "old wheel",
+  "pile of stones"
+ ],
+ "says": "what gets leaned against a house wall and forgotten: planks, poles, spare stones, an old cartwheel, a ladder, a wattle hurdle, broken pots",
+ "tags": [
+  "yard",
+  "village",
+  "outside",
+  "clutter"
+ ],
+ "files": "things/wallside-b/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/fir",
+  "matter/timber/oak-silver",
+  "matter/timber/oak-worn",
+  "part/trunk-post",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "recipe": "forge/assets/wallside.py",
+ "seed": 583,
+ "options": {
+  "what": "poles",
+  "wood": "timber/weathered",
+  "lean": 0.25,
+  "moss": 0.88,
+  "old": 0.53,
+  "spare": 0.0,
+  "pot": 0.0,
+  "n": 10.0,
+  "H": 1.91
+ }
+}

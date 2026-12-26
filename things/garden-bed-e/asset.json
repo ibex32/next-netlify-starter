@@ -24,12 +24,12 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 25088,
+   "triangles": 24978,
    "pieces": 8,
-   "mb": 0.93
+   "mb": 0.87
   },
   "headset": {
-   "triangles": 5932,
+   "triangles": 5928,
    "pieces": 8,
    "mb": 0.24
   },
@@ -39,16 +39,16 @@
    "mb": 0.03
   },
   "hit": {
-   "triangles": 2482,
+   "triangles": 2478,
    "pieces": 6,
    "mb": 0.1
   }
  },
  "hit_strays_mm": {
-  "typical": 4.7,
-  "most": 24.3,
-  "worst": 99.5,
-  "false_most": 20.5
+  "typical": 4.4,
+  "most": 23.9,
+  "worst": 106.6,
+  "false_most": 20.7
  },
  "matter": [
   "bark/willow",

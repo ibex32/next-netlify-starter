@@ -11,13 +11,13 @@ Worked from the top by each shift. Add to it whenever something in a still gives
 - [x] Banks. Dry-stone retaining walls, turf hanging over the edge, roots, and steps cut in (`bank.py`, `land.cut`, `banks()` in `settle.js`). Only banks steeper than about 0.4 m get one: the long gentle slope by the first street view is still plain.
 - [x] Yards are thin. Paths worn from door to lane (`doorways()` and `land.tread`), kitchen beds, middens, dropped straw, a wet drip line under the eaves. Done 25 December. Middens are still few, because the village is steep and tight.
 - [x] House walls meet the ground on a clean line. Rank grass, docks and dead stalks now stand against every wall and fence that nobody walks along (`verge`). Splash marks come from `grime`. Done 25 December.
-- [ ] Still wanted at the foot of walls: a leaning stone or two, a spare plank, a broken pot.
+- [x] The foot of walls: planks, poles, spare stones, old wheels, ladders, hurdles and broken pots, felt for so they rest on the wall (`wallside`). Done 26 December.
 - [ ] Yard ground is the forest floor: whole branches lie about where children would have burned them. Wants its own trodden turf.
 - [ ] Nettles, weeds and grass tufts from the shelf are 6 to 29 cm tall, so scattering them at size 1 shows nothing at walking height. Use `verge`, or nettles at size 4 to 5.
 - [ ] Some doors come out by a porch post or a steep bank. The lane is clear, but four of 39 doors cannot be reached in a straight line.
 - [ ] Fen: reeds, tussocks and willows are planted, and a jetty runs out over the mere. Still wanted: dead wood in the water, scum at the edge, mist lying in bands.
 - [ ] Far hills need a tree line that breaks up, and one or two distant lights.
-- [ ] The palisade is too regular. Different lengths, repairs, a sag, moss on the north side.
+- [x] The palisade is too regular. Now eight different lengths of round, axe-pointed trunks, some sagging, snapped or boarded over, mossy on the north side. The legs of the wall walk used to stop in the air where the ground fell away; they go deep now. Done 26 December.
 - [ ] Forest floor: needle litter under firs, leaf drifts in hollows, saplings, trees that have fallen on each other.
 - [ ] Thatch and slate at arm's length.
 - [ ] Nobody lives here. No people, animals or undead yet: needs Matt's say on how they look.
@@ -31,3 +31,7 @@ Worked from the top by each shift. Add to it whenever something in a still gives
 - [ ] Hearth hoods are one flat side sheet. Want thickness and a hand-smoothed edge.
 - [ ] Washing lines, wagon covers and the loom still have drawn folds. Give them `soft.py`.
 - [ ] Put `homes.js` into `village.html`, so village houses open too.
+- [ ] From the top of the wall walk the ends of each four metres still show as a step in the boards. Want a short ladder and a turn of rail at some of them.
+- [ ] Somebody walking the exact middle of three side lanes is stopped by a house corner near where the lane starts. The main lane and the way to the jetty are clear.
+- [ ] Washing hangs so low in two yards that it nearly touches the ground.
+- [ ] The bank by the jetty is forest floor and ferns right up to the fish racks. It wants trodden mud, fish scales, a bench for gutting and a few baskets.

@@ -4,51 +4,70 @@
  "state": "new",
  "faults": [],
  "recipe": "palisade",
- "seed": 4,
- "options": {},
+ "seed": 579,
+ "options": {
+  "what": "sagging",
+  "H": 5.3,
+  "thick": 0.29,
+  "rag": 0.58,
+  "bark": 0.18,
+  "moss": 0.5,
+  "wonk": 0.74,
+  "wood": "timber/oak-brown",
+  "mend": 2.0
+ },
  "size": [
-  4.11,
-  5.98,
-  2.88
+  4.02,
+  6.98,
+  3.48
  ],
  "tiers": {
   "pc": {
-   "triangles": 10944,
-   "pieces": 2,
-   "mb": 0.31
+   "triangles": 8742,
+   "pieces": 8,
+   "mb": 0.25
   },
   "headset": {
-   "triangles": 552,
-   "pieces": 2,
-   "mb": 0.04
+   "triangles": 1438,
+   "pieces": 8,
+   "mb": 0.08
   },
   "far": {
-   "triangles": 252,
-   "pieces": 2,
-   "mb": 0.02
+   "triangles": 396,
+   "pieces": 7,
+   "mb": 0.03
   },
   "hit": {
-   "triangles": 372,
-   "pieces": 2,
+   "triangles": 420,
+   "pieces": 7,
    "mb": 0.03
   }
  },
  "hit_strays_mm": {
-  "typical": 4.7,
-  "most": 21.2,
-  "worst": 41.2,
-  "false_most": 19.7
+  "typical": 17.1,
+  "most": 48.1,
+  "worst": 152.9,
+  "false_most": 45.8
  },
  "matter": [
+  "bark/fir",
   "timber/brown",
-  "timber/oak"
+  "timber/oak",
+  "timber/oak-brown",
+  "timber/oak-dark",
+  "timber/oak-silver",
+  "timber/oak-worn",
+  "timber/silver"
  ],
- "lit": [],
- "smoke": [],
  "uses": [
   "form/beam",
+  "part/trunk-post",
   "finish/moss",
-  "finish/damp"
+  "finish/damp",
+  "finish/grime"
  ],
- "shared": 100
+ "shared": 100,
+ "lit": [],
+ "smoke": [],
+ "family": "palisade"
 }

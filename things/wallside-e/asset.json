@@ -1,0 +1,69 @@
+{
+ "id": "wallside-e",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "wallside",
+ "seed": 604,
+ "options": {
+  "what": "wheel",
+  "wood": "timber/silver",
+  "lean": 0.38,
+  "moss": 0.88,
+  "old": 0.25,
+  "spare": 2.0,
+  "pot": 0.0,
+  "H": 1.03
+ },
+ "size": [
+  1.8,
+  1.02,
+  0.57
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1796,
+   "pieces": 3,
+   "mb": 0.09
+  },
+  "headset": {
+   "triangles": 710,
+   "pieces": 3,
+   "mb": 0.04
+  },
+  "far": {
+   "triangles": 346,
+   "pieces": 3,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 466,
+   "pieces": 3,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.5,
+  "most": 12.4,
+  "worst": 29.7,
+  "false_most": 11.4
+ },
+ "matter": [
+  "iron/forged",
+  "stone/face",
+  "timber/silver"
+ ],
+ "uses": [
+  "part/bent-length",
+  "part/stone",
+  "part/swept-rings",
+  "part/turned",
+  "part/wheel-spoked",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": [],
+ "family": "wallside"
+}

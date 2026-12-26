@@ -1,0 +1,68 @@
+{
+ "id": "wallside-k",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "wallside",
+ "seed": 646,
+ "options": {
+  "what": "wheel",
+  "wood": "timber/weathered",
+  "lean": 0.24,
+  "moss": 0.31,
+  "old": 0.15,
+  "spare": 0.0,
+  "pot": 1.0,
+  "H": 0.88
+ },
+ "size": [
+  1.28,
+  0.89,
+  0.7
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 3996,
+   "pieces": 3,
+   "mb": 0.15
+  },
+  "headset": {
+   "triangles": 1222,
+   "pieces": 3,
+   "mb": 0.06
+  },
+  "far": {
+   "triangles": 422,
+   "pieces": 3,
+   "mb": 0.03
+  },
+  "hit": {
+   "triangles": 524,
+   "pieces": 3,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 1.5,
+  "most": 11.8,
+  "worst": 33.4,
+  "false_most": 8.9
+ },
+ "matter": [
+  "clay/glazed",
+  "iron/forged",
+  "timber/weathered"
+ ],
+ "uses": [
+  "part/bent-length",
+  "part/crock-broken",
+  "part/swept-rings",
+  "part/turned",
+  "part/wheel-spoked",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": [],
+ "family": "wallside"
+}

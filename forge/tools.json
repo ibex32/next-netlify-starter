@@ -73,7 +73,7 @@
  },
  {
   "id": "stills",
-  "use": "stills village.html street,roofs",
+  "use": "stills village.html street,roofs   (or \"@x,z,h:x,z,h\" to stand anywhere)",
   "does": "photographs a 3D page without a screen",
   "when": "checking any scene or game"
  },

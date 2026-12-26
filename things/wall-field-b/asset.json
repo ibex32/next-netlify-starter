@@ -23,12 +23,12 @@
  ],
  "tiers": {
   "pc": {
-   "triangles": 13534,
+   "triangles": 13374,
    "pieces": 4,
-   "mb": 0.7
+   "mb": 0.59
   },
   "headset": {
-   "triangles": 4224,
+   "triangles": 4232,
    "pieces": 4,
    "mb": 0.17
   },
@@ -44,9 +44,9 @@
   }
  },
  "hit_strays_mm": {
-  "typical": 16.8,
-  "most": 111.2,
-  "worst": 198.5,
+  "typical": 17.0,
+  "most": 106.7,
+  "worst": 200.8,
   "false_most": 116.2
  },
  "matter": [
@@ -55,13 +55,13 @@
   "stone/hewn",
   "stone/sooted"
  ],
- "lit": [],
- "smoke": [],
  "uses": [
   "part/stone",
   "part/stone-wall-dry",
   "finish/moss",
   "finish/damp"
  ],
- "shared": 100
+ "shared": 100,
+ "lit": [],
+ "smoke": []
 }

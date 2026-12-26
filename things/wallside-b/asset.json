@@ -1,0 +1,66 @@
+{
+ "id": "wallside-b",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "wallside",
+ "seed": 583,
+ "options": {
+  "what": "poles",
+  "wood": "timber/weathered",
+  "lean": 0.25,
+  "moss": 0.88,
+  "old": 0.53,
+  "spare": 0.0,
+  "pot": 0.0,
+  "n": 10.0,
+  "H": 1.91
+ },
+ "size": [
+  1.19,
+  2.15,
+  0.79
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1560,
+   "pieces": 3,
+   "mb": 0.04
+  },
+  "headset": {
+   "triangles": 440,
+   "pieces": 3,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 100,
+   "pieces": 3,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 100,
+   "pieces": 3,
+   "mb": 0.01
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 7.0,
+  "most": 25.6,
+  "worst": 40.2,
+  "false_most": 20.0
+ },
+ "matter": [
+  "bark/fir",
+  "timber/oak-silver",
+  "timber/oak-worn"
+ ],
+ "uses": [
+  "part/trunk-post",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": [],
+ "family": "wallside"
+}

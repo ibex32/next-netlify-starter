@@ -1,0 +1,64 @@
+{
+ "id": "wallside-i",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "wallside",
+ "seed": 632,
+ "options": {
+  "what": "stones",
+  "wood": "timber/brown",
+  "lean": 0.39,
+  "moss": 0.24,
+  "old": 0.26,
+  "spare": 3.0,
+  "pot": 0.0,
+  "n": 9.0,
+  "H": 0.49
+ },
+ "size": [
+  2.77,
+  0.52,
+  0.55
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 1404,
+   "pieces": 1,
+   "mb": 0.05
+  },
+  "headset": {
+   "triangles": 624,
+   "pieces": 1,
+   "mb": 0.02
+  },
+  "far": {
+   "triangles": 156,
+   "pieces": 1,
+   "mb": 0.01
+  },
+  "hit": {
+   "triangles": 624,
+   "pieces": 1,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 3.8,
+  "most": 10.0,
+  "worst": 19.0,
+  "false_most": 10.8
+ },
+ "matter": [
+  "stone/face-warm"
+ ],
+ "uses": [
+  "part/stone",
+  "finish/moss",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": [],
+ "family": "wallside"
+}

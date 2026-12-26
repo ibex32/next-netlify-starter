@@ -1,0 +1,22 @@
+{
+ "id": "part/trunk-post",
+ "level": "part",
+ "name": "Standing trunk",
+ "aka": [
+  "pile",
+  "stake",
+  "palisade trunk",
+  "round post"
+ ],
+ "says": "a whole trunk set upright in the ground: round, bowed and knotty, with its bark on or off, and a point hewn with an axe if asked",
+ "tags": [
+  "timber",
+  "wall"
+ ],
+ "job": "standing trunk",
+ "call": "from forge.bench.wright import trunk;  trunk(s, a, b, R, m='timber/oak-dark', point=0.0, cut='timber/oak', bow=0.03, taper=0.86, knots=0.5, damp=0.5, moss=0.0, k=12, snap=False, eat=None)",
+ "recipe": "forge/bench/wright.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

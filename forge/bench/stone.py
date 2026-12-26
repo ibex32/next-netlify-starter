@@ -10,7 +10,7 @@ def stone(s,c,X,Y,Z,l,w,h,m,skip=(),rnd=None,moss=0,damp=0,rough=1.):
     R=s.own(); sd=V3((R.random()*80,R.random()*9,0)); c=V3(c); n=3 if s.pc else 2; g=[-1,-.62,.62,1] if s.pc else [-1,0,1]; cut=R.random((8,3)); D=(l,w,h); key={};V=[];F=[];U=[]; o=R.random(2); sz=SZ.get(m,1.5); skew=(R.random(3)-.5)
     def pt(p):
         k=int(p[0]>0)*4+int(p[1]>0)*2+int(p[2]>0); e=[abs(a)>.99 for a in p]; ne=sum(e); q=[p[i]*D[i]/2 for i in range(3)]; b=min(l,w,h)
-        for i in range(3): q[i]-=math.copysign(b*((.10+.30*cut[k,i]) if ne==3 else .10 if ne==2 else 0)*(1 if s.pc else .42)*(1 if e[i] else 0),p[i])*rough
+        for i in range(3): q[i]-=math.copysign((min(b*(.10+.30*cut[k,i]),.067*b+.060*D[i]) if ne==3 else b*.10 if ne==2 else 0)*(1 if s.pc else .42)*(1 if e[i] else 0),p[i])*rough      # a corner never goes in past the edges round it: it did, and left a little folded ear
         q[0]+=skew[0]*.22*l*p[2]*.5; q[2]+=skew[1]*.16*h*p[0]; q[1]+=skew[2]*.14*w*p[0]
         v=V3(q); v+=noise.noise_vector(v*8+sd)*b*.13*rough+(noise.noise_vector(v*23+sd)*b*.05*rough if s.pc else V3()); return c+X*v.x+Y*v.y+Z*v.z
     for ax in range(3):

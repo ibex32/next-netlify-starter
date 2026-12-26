@@ -1,0 +1,70 @@
+{
+ "id": "palisade-g",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "palisade",
+ "seed": 621,
+ "options": {
+  "what": "sound",
+  "H": 5.8,
+  "thick": 0.3,
+  "rag": 0.86,
+  "bark": 0.18,
+  "moss": 0.14,
+  "wonk": 0.94,
+  "wood": "timber/oak-silver",
+  "mend": 0.0
+ },
+ "size": [
+  4.03,
+  7.48,
+  3.37
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 8446,
+   "pieces": 5,
+   "mb": 0.24
+  },
+  "headset": {
+   "triangles": 1336,
+   "pieces": 5,
+   "mb": 0.07
+  },
+  "far": {
+   "triangles": 380,
+   "pieces": 4,
+   "mb": 0.03
+  },
+  "hit": {
+   "triangles": 404,
+   "pieces": 4,
+   "mb": 0.03
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 20.3,
+  "most": 50.6,
+  "worst": 140.0,
+  "false_most": 48.1
+ },
+ "matter": [
+  "timber/brown",
+  "timber/oak",
+  "timber/oak-dark",
+  "timber/oak-silver",
+  "timber/silver"
+ ],
+ "uses": [
+  "form/beam",
+  "part/trunk-post",
+  "finish/moss",
+  "finish/damp",
+  "finish/grime"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": [],
+ "family": "palisade"
+}

@@ -16,36 +16,36 @@
  },
  "size": [
   4.03,
-  4.28,
+  4.29,
   2.05
  ],
  "tiers": {
   "pc": {
-   "triangles": 6558,
+   "triangles": 7396,
    "pieces": 6,
-   "mb": 0.28
+   "mb": 0.25
   },
   "headset": {
-   "triangles": 1980,
+   "triangles": 1944,
    "pieces": 6,
-   "mb": 0.11
+   "mb": 0.09
   },
   "far": {
-   "triangles": 612,
+   "triangles": 480,
    "pieces": 5,
    "mb": 0.04
   },
   "hit": {
-   "triangles": 612,
+   "triangles": 480,
    "pieces": 5,
    "mb": 0.04
   }
  },
  "hit_strays_mm": {
-  "typical": 2.5,
-  "most": 22.2,
-  "worst": 443.5,
-  "false_most": 14.2
+  "typical": 2.6,
+  "most": 22.8,
+  "worst": 432.2,
+  "false_most": 14.1
  },
  "matter": [
   "bark/willow",
@@ -58,7 +58,7 @@
  "uses": [
   "form/beam",
   "part/cord",
-  "part/swept-rings",
+  "part/trunk-post",
   "finish/moss",
   "finish/damp",
   "finish/grime"

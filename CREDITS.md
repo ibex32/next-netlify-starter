@@ -92,4 +92,5 @@
 | Measured ears (`soundforge/ears_sadie_d1.npz`) | SADIE II database, subject D1, AudioLab, University of York; one direction in fifteen kept | Apache 2.0 |
 | Olive paint, heavy rust, the close-up layer, the tank's and jeep's paint | Poly Haven: green_metal_rust, rusty_painted_metal, rusty_metal_04, rust_coarse_01, snow_02. ambientCG: PaintedMetal006, Metal022 | CC0 |
 | Raw granite, sandstone, raw slate, limestone, gritstone, ironstone | Poly Haven (rock_3, rock_2, dark_rock_02, rock_boulder_dry, rock_08, rock_face), recoloured where the card says so | CC0 |
+| Dried fish | Poly Haven, leather_white, for the grain. The fish is drawn over it by `forge/fishskin.py` | CC0 |
 | Kitchen garden leaves (cabbage, kale, old leaf, dock) | ambientCG LeafSet005, reshaped and recoloured. The leeks are drawn here | CC0 |

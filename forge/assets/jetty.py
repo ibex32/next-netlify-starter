@@ -1,15 +1,10 @@
 """A plank jetty on tarred piles, four metres of it along x, so lengths join end to end: the deck is always 0.62 m above the page's ground, which is the water or the bank. what=run (goes on) | end (the last length: a mooring post and a ladder) | broken (boards gone, one side down). Piles go 1.9 m below, so it can stand in the mere"""
-from forge.bench import *; from forge.bench.wright import sweep; from forge.bench.bent import pipe
+from forge.bench import *; from forge.bench.wright import trunk; from forge.bench.bent import pipe
 DECK=.62; L=4.; TAR='timber/tarred'
 def life(r,**k): return dict(what=pick(r,['run','run','end','broken']),W=u(r,1.25,1.75),age=u(r,.15,1),wood=pick(r,['timber/weathered','timber/silver']),rail=int(r.random()<.4),wonk=u(r,.2,1),lash=int(r.random()<.6),frame=int(r.random()<.25))
 def pile(s,x,y,top,R,q,wonk,m=TAR):
     """a round trunk driven in by hand: leans, thins where water has eaten it, split on top from the mallet"""
-    n=14 if s.pc else 8 if s.full else 6; hs=[-1.9,-.5,-.12,.05,.25,DECK*.8,top-.03,top] if s.full else [-1.9,0,top]; lx,ly=(q[0]-.5)*.12*wonk,(q[1]-.5)*.12*wonk; R_=[]; sd=q[2]*40
-    for h in hs:
-        eat=1-.16*math.exp(-((h-.02)/.16)**2); r=R*eat*(1.06-.05*h)*(.86 if h==top else 1); ring=[]
-        for i in range(n): a=6.2832*i/n; k=1+(.07*nz(math.cos(a)*1.4+sd,math.sin(a)*1.4,h*.8) if s.full else 0); ring.append(V3((x+lx*h+math.cos(a)*r*k,y+ly*h+math.sin(a)*r*k,h+(.025*nz(math.cos(a)*2+sd,math.sin(a)*2,5) if h>=top-.031 else 0))))
-        R_.append(ring)
-    sweep(s,m,R_,damp=.75,moss=.12); return lambda h:V3((x+lx*h,y+ly*h,h))
+    lx,ly=(q[0]-.5)*.12*wonk,(q[1]-.5)*.12*wonk; trunk(s,(x-1.9*lx,y-1.9*ly,-1.9),(x+lx*top,y+ly*top,top),R*1.10,m,cut=m,bow=.0,taper=.90,damp=.9,eat=.02,k=14); return lambda h:V3((x+lx*h,y+ly*h,h))
 def build(s,what='run',W=1.5,age=.5,wood='timber/weathered',rail=0,wonk=.5,lash=1,frame=0):
     """frame: two tall poles and a bar down one side, for drying nets"""
     s.wood=wood; s.mo=.5*age; hw=W/2; q=s.p.random((12,6)); xs=(-1.35,.05,1.4); P={}

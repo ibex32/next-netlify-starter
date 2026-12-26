@@ -1,0 +1,50 @@
+{
+ "id": "asset/fish-rack-d",
+ "level": "asset",
+ "name": "Fish rack D",
+ "aka": [
+  "stockfish rack",
+  "drying poles",
+  "fish drying frame"
+ ],
+ "says": "poles tied together for drying split fish in the wind, each different: a long rail between crossed poles, a frame with several rails, a small one by the door, or an old one half down",
+ "tags": [
+  "fen",
+  "village",
+  "coldfen",
+  "fishing",
+  "food"
+ ],
+ "files": "things/fish-rack-d/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/bark/fir",
+  "matter/bark/willow",
+  "matter/food/fish",
+  "matter/rope/hemp",
+  "matter/timber/oak",
+  "matter/timber/oak-dark",
+  "matter/timber/oak-silver",
+  "part/cord",
+  "part/fish-dried",
+  "part/lashing",
+  "part/trunk-post",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "recipe": "forge/assets/fish-rack.py",
+ "seed": 608,
+ "options": {
+  "what": "small",
+  "W": 1.34,
+  "H": 1.48,
+  "wonk": 0.52,
+  "full": 0.29,
+  "catch": "split",
+  "rails": 2.0,
+  "bark": 0.07
+ }
+}

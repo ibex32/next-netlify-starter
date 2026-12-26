@@ -20,14 +20,32 @@
  "licence": "ours",
  "from": "made",
  "uses": [
+  "matter/bark/fir",
   "matter/timber/brown",
   "matter/timber/oak",
+  "matter/timber/oak-brown",
+  "matter/timber/oak-dark",
+  "matter/timber/oak-silver",
+  "matter/timber/oak-worn",
+  "matter/timber/silver",
   "form/beam",
+  "part/trunk-post",
   "finish/moss",
-  "finish/damp"
+  "finish/damp",
+  "finish/grime"
  ],
  "shared": 100,
  "recipe": "forge/assets/palisade.py",
- "seed": 4,
- "options": {}
+ "seed": 579,
+ "options": {
+  "what": "sagging",
+  "H": 5.3,
+  "thick": 0.29,
+  "rag": 0.58,
+  "bark": 0.18,
+  "moss": 0.5,
+  "wonk": 0.74,
+  "wood": "timber/oak-brown",
+  "mend": 2.0
+ }
 }

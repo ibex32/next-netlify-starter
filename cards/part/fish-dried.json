@@ -1,0 +1,23 @@
+{
+ "id": "part/fish-dried",
+ "level": "part",
+ "name": "Dried fish",
+ "aka": [
+  "stockfish",
+  "kipper",
+  "eel",
+  "split fish"
+ ],
+ "says": "a fish cut for drying and hung up: gutted and headless, split open flat on two twigs, or a whole eel",
+ "tags": [
+  "food",
+  "fen",
+  "fishing"
+ ],
+ "job": "dried fish",
+ "call": "from forge.bench.growth import fish;  fish(s, c, L=0.5, kind='round', face=(0, -1, 0), lean=(0, 0, 0), m='food/fish')",
+ "recipe": "forge/bench/growth.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}

@@ -2,6 +2,8 @@
  "about": "The pyramid's limits and debts. shared_least: how much of what somebody made in an asset (stone, timber, roof, iron, plaster, clay, rope and cloth, by area) must come from forms and parts, in per cent. Never lower it. not_parts: names that look like a copy of a part and are not, with the reason. owed: old work that breaks the rules. Pay it off, never add to it. Set on 25 December 2026 from a trace of all 328 built assets.",
  "shared_least": 70,
  "not_parts": {
+  "jetty.pile": "drives in a trunk-post at this jetty's own lean, and says where it is at any height",
+  "house.piles": "sets out the posts, bearers, landing and steps under a fen house, all of them s.beam",
   "bank.turfs": "lays turf(), which is on the bench, along the lip of a bank",
   "furniture.planks": "lays s.beam boards into a table top or shelf. A battened door or gate is a different thing",
   "furniture.handle": "a jug handle, made with the form s.tube",

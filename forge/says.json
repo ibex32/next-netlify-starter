@@ -2598,5 +2598,40 @@
    "coldfen",
    "fishing"
   ]
+ ],
+ "wallside": [
+  "Left against a wall",
+  "what gets leaned against a house wall and forgotten: planks, poles, spare stones, an old cartwheel, a ladder, a wattle hurdle, broken pots",
+  [
+   "leaning planks",
+   "spare wood",
+   "broken crock",
+   "sherds",
+   "ladder",
+   "old wheel",
+   "pile of stones"
+  ],
+  [
+   "yard",
+   "village",
+   "outside",
+   "clutter"
+  ]
+ ],
+ "fish-rack": [
+  "Fish rack",
+  "poles tied together for drying split fish in the wind, each different: a long rail between crossed poles, a frame with several rails, a small one by the door, or an old one half down",
+  [
+   "stockfish rack",
+   "drying poles",
+   "fish drying frame"
+  ],
+  [
+   "fen",
+   "village",
+   "coldfen",
+   "fishing",
+   "food"
+  ]
  ]
 }

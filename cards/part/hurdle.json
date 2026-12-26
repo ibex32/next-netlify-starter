@@ -13,7 +13,7 @@
   "fence"
  ],
  "job": "woven hurdle",
- "call": "from forge.bench.growth import hurdle;  hurdle(s, P, H=0.25, gap=0.34, wood='timber/brown', stake='timber/weathered', fall=0.3, z=<function <lambda> at 0x7f342ffaf6a0>)",
+ "call": "from forge.bench.growth import hurdle;  hurdle(s, P, H=0.25, gap=0.34, wood='timber/brown', stake='timber/weathered', fall=0.3, z=<function <lambda> at 0x7f64e87cfe20>)",
  "recipe": "forge/bench/growth.py",
  "state": "new",
  "licence": "ours",

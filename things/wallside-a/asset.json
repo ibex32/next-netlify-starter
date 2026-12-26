@@ -1,0 +1,69 @@
+{
+ "id": "wallside-a",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "wallside",
+ "seed": 576,
+ "options": {
+  "what": "hurdle",
+  "wood": "timber/brown",
+  "lean": 0.38,
+  "moss": 0.15,
+  "old": 0.46,
+  "spare": 2.0,
+  "pot": 1.0,
+  "H": 1.01,
+  "n": 1.0
+ },
+ "size": [
+  2.47,
+  1.19,
+  0.65
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 7076,
+   "pieces": 4,
+   "mb": 0.34
+  },
+  "headset": {
+   "triangles": 1686,
+   "pieces": 4,
+   "mb": 0.09
+  },
+  "far": {
+   "triangles": 238,
+   "pieces": 4,
+   "mb": 0.02
+  },
+  "hit": {
+   "triangles": 382,
+   "pieces": 4,
+   "mb": 0.02
+  }
+ },
+ "hit_strays_mm": {
+  "typical": 5.8,
+  "most": 18.1,
+  "worst": 28.4,
+  "false_most": 15.0
+ },
+ "matter": [
+  "clay/earthen",
+  "stone/face-warm",
+  "timber/brown",
+  "timber/weathered"
+ ],
+ "uses": [
+  "form/beam",
+  "part/crock-broken",
+  "part/hurdle",
+  "part/stone",
+  "finish/damp"
+ ],
+ "shared": 100,
+ "lit": [],
+ "smoke": [],
+ "family": "wallside"
+}

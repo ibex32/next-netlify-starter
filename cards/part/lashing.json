@@ -1,0 +1,20 @@
+{
+ "id": "part/lashing",
+ "level": "part",
+ "name": "Lashing",
+ "aka": [
+  "binding",
+  "rope tie"
+ ],
+ "says": "a few turns of rope binding two poles where they cross, with a loose end hanging",
+ "tags": [
+  "rope",
+  "timber"
+ ],
+ "job": "lashing",
+ "call": "from forge.bench.bent import lash;  lash(s, c, A, B, R, r=0.009, turns=4, m='rope/hemp', tail=0.16)",
+ "recipe": "forge/bench/bent.py",
+ "state": "new",
+ "licence": "ours",
+ "from": "made"
+}
