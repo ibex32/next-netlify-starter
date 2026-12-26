@@ -141,7 +141,8 @@
    "id": "fish-rack",
    "what": "drying rack for fish, poles and lines",
    "why": "Coldfen",
-   "state": "waiting"
+   "state": "taken",
+   "since": "2026-12-26T00:55Z"
   },
   {
    "id": "boat-shed",
