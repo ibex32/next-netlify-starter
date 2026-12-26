@@ -166,7 +166,8 @@
      ],
      "from": "made",
      "gives": 0.09,
-     "pale": 2.4
+     "pale": 2.4,
+     "relief": 0.006
     }
    }
   },
@@ -853,6 +854,17 @@
      "from": "ambientCG",
      "gives": 0.11,
      "pale": 1.4
+    },
+    "sward": {
+     "name": "Short grass",
+     "size": [
+      0.2,
+      0.2
+     ],
+     "cut": true,
+     "from": "made",
+     "gives": 0.1,
+     "pale": 1.9
     }
    }
   },
@@ -1007,6 +1019,17 @@
      "relief": 0.02,
      "gives": 0.25,
      "pale": 1.64
+    },
+    "turf": {
+     "name": "Trodden turf",
+     "size": [
+      2.5,
+      2.5
+     ],
+     "from": "Poly Haven",
+     "relief": 0.02,
+     "gives": 0.14,
+     "pale": 1.25
     }
    }
   },

@@ -1,0 +1,23 @@
+{
+ "id": "matter/leaf/sward",
+ "level": "matter",
+ "name": "Short grass",
+ "says": "four tufts of short broad grass blades for lawns, greens and yards, two still green and two dead, some bitten off, cut round",
+ "aka": [
+  "lawn grass",
+  "turf blades"
+ ],
+ "tags": [
+  "village",
+  "yard",
+  "plant",
+  "cutout"
+ ],
+ "size": [
+  0.2,
+  0.2
+ ],
+ "files": "materials/leaf-sward_*.webp",
+ "licence": "ours",
+ "from": "made"
+}

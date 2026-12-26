@@ -221,6 +221,16 @@ def greens():
         sd=1 if i%2 else -1; lv=(8-i)//2/4; l=(.36+.19*(1-lv)+.05*r.random()); an=sd*(.10+.62*lv)+r.normal()*.03; A=an+sd*(.25+.9*r.random())*np.clip(T-.35,0,1)**1.6*2.; X=np.array([N/2+sd*lv*8,N-1.-lv*.16*PX*.7])+np.concatenate([[[0,0]],np.cumsum(np.stack([np.sin(A[1:]),-np.cos(A[1:])],1)*l*PX/23,0)]); W=(.0135+.004*r.random())*PX*np.where(T<.6,1,((1-T)/.4)**.6).clip(.05); blade(s,X,W,blue*(.62+.5*r.random()),twist=.3+r.random(),vary=.22,rib=1.2)
     L=np.array([[N/2,N-1.],[N/2,N-1-.09*PX],[N/2,N-1-.19*PX]]); blade(s,L,[.017*PX,.0155*PX,.018*PX],np.array([.52,.66,.62])*.8,rib=1,vary=.25); S.append(s)
     leaf(.80,.88,(.04,.10,.30,.60,.84,.95,1.,.96,.86,.7,.5),.06,(.150,.300,.350),1,41,1.); save(S,'greens')
+def sward():
+    """short bitten grass, seen from a standing height: a few broad blades to a tuft, or it blurs to a blob. Two tufts still green, two dead. Half have been cropped square by geese and goats"""
+    r=np.random.default_rng(131); S=[]; live=np.array([.115,.225,.185]); dead=np.array([.215,.325,.385])
+    for q,(n,spread,old) in enumerate([(24,.62,.22),(19,.95,.35),(23,.75,.85),(16,1.1,.95)]):
+        s=Sheet()
+        for i in range(n):
+            x=(r.random()-.5)*.66; gone=r.random()<old; l=N*(.38+.52*r.random())*(1-.55*abs(x)); m=14; T=np.linspace(0,1,m); u=x*1.7*spread+r.normal()*.22; A=u+np.sign(u)*(.25+.9*r.random())*T**1.7*(1. if gone else .6); P=np.array([N*(.5+x*.62),N-1.])+np.concatenate([[[0,0]],np.cumsum(np.stack([np.sin(A[1:]),-np.cos(A[1:])],1)*l/(m-1),0)]); bit=r.random()<.45; W=N*(.0125+.0075*r.random())*np.where(T<.45,1,((1-T)/.55)**(.35 if bit else .8)); W=np.maximum(W,3. if bit else 1.5); c=dead if gone else live
+            blade(s,P,W,c*(.55+.65*r.random())*np.array([.9+.2*r.random(),1,.92+.16*r.random()]),twist=r.random(),vary=.18,shade=.18,rib=1.12)
+        S.append(s)
+    save(S,'sward'); f=f'{R}materials/leaf-sward_c.webp'; i=cv2.imread(f,-1); cv2.imwrite(f,cv2.resize(i,(1024,1024),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_WEBP_QUALITY,90])
 def bark():
     for k,o,q in(('bark_diff','c',84),('bark_nor_gl','n',88),('bark_arm','orm',80)): i=cv2.resize(haven('fir_tree_01',k,'jpg'),(N,N),interpolation=cv2.INTER_AREA); cv2.imwrite(f'{R}materials/bark-fir_{o}.webp',i,[cv2.IMWRITE_WEBP_QUALITY,q])
 if __name__=='__main__':
@@ -233,3 +243,4 @@ if __name__=='__main__':
     if 'reeds' in w: reeds()
     if 'bark' in w: bark()
     if 'greens' in w: greens()
+    if 'sward' in w: sward()

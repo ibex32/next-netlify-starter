@@ -1,6 +1,7 @@
 """Gives every surface real depth. Works the height of each point back out of the scan's bump picture and keeps it in the blue of the _orm picture
 (white is the top). kit.json says how deep each look goes, in metres: relief. The page uses it to make the surface shift and shade like a real one,
-and the builder uses it to push shapes in and out. python3 forge/relief.py [look ...]"""
+and the builder uses it to push shapes in and out. python3 forge/relief.py            only surfaces that have no depth yet
+python3 forge/relief.py ground/turf   that one again.   all: every one again (each time costs a little sharpness, so rarely)"""
 import os,sys,json,glob,numpy as np,cv2
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
 DEEP={'timber':.006,'timber/oak':.016,'timber/oak-brown':.016,'timber/oak-silver':.016,'timber/oak-dark':.012,'timber/oak-worn':.010,'timber/charred':.010,'stone':.012,'stone/slates':.035,'stone/field':.035,'stone/mossy':.03,'stone/cobble':.03,'stone/flags':.012,'stone/face':.022,'stone/face-dark':.022,'stone/face-warm':.022,'stone/mortar':.010,'plaster':.007,'mud':.022,'bark':.014,'roof/shingle':.016,'roof/thatch':.03,'roof/slate':.014,'roof/slate-one':.004,'ground':.02,'moss':.02,'straw':.012,'cloth/hessian':.002,'cloth/burlap':.0015,'cloth/homespun':.003,'cloth/fleece':.016,'cloth/flax':.001,'cloth/sack':.002,'food/crust':.004,'clay':.0015,'snow':.012,'sand':.012}
@@ -13,7 +14,7 @@ def main(only):
     for m,v in K['matter'].items():
         for l,L in v['looks'].items():
             i=f'{m}/{l}'; deep=DEEP.get(i,DEEP.get(m))
-            if m in('iron','leaf') or not deep or (only and i not in only): continue
+            if m in('iron','leaf') or not deep or (i not in only if only and 'all' not in only else 'all' not in only and 'relief' in L): continue
             p=f'{R}materials/{m}-{l}_'; o=cv2.imread(p+'orm.webp'); n=cv2.imread(p+'n.webp')
             if o is None or n is None: continue
             h=height(cv2.resize(n,(1024,1024) if n.shape[0]>1024 else n.shape[1::-1],interpolation=cv2.INTER_AREA),FINE.get(i,2.2))

@@ -2633,5 +2633,22 @@
    "fishing",
    "food"
   ]
+ ],
+ "sward": [
+  "Trodden sward",
+  "a ragged patch of short bitten winter grass for yards and greens, thick in places and worn through in others, sometimes with a flat dock or a longer tuft the goat left",
+  [
+   "short grass",
+   "lawn",
+   "green",
+   "pasture"
+  ],
+  [
+   "village",
+   "yard",
+   "plant",
+   "ground",
+   "winter"
+  ]
  ]
 }

@@ -1,0 +1,21 @@
+{
+ "id": "matter/ground/turf",
+ "level": "matter",
+ "name": "Trodden turf",
+ "says": "thin winter turf worn by feet and hens, brown earth showing through, for yards and greens",
+ "aka": [],
+ "tags": [
+  "ground",
+  "yard",
+  "village",
+  "grass"
+ ],
+ "size": [
+  2.5,
+  2.5
+ ],
+ "source": "polyhaven/grass_ground",
+ "licence": "CC0",
+ "state": "new",
+ "from": "Poly Haven"
+}

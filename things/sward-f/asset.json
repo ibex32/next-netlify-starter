@@ -1,0 +1,50 @@
+{
+ "id": "sward-f",
+ "kind": "structure",
+ "state": "new",
+ "faults": [],
+ "recipe": "sward",
+ "seed": 628,
+ "options": {
+  "W": 1.85,
+  "D": 1.56,
+  "tall": 0.06,
+  "dry": 0.48,
+  "full": 0.44,
+  "docks": 0.0,
+  "lie": 0.58,
+  "rank": 2.0
+ },
+ "size": [
+  1.6,
+  0.25,
+  1.32
+ ],
+ "tiers": {
+  "pc": {
+   "triangles": 2060,
+   "pieces": 1,
+   "mb": 0.1
+  },
+  "headset": {
+   "triangles": 410,
+   "pieces": 1,
+   "mb": 0.03
+  },
+  "far": {
+   "triangles": 134,
+   "pieces": 1,
+   "mb": 0.01
+  }
+ },
+ "soft": true,
+ "matter": [
+  "leaf/sward"
+ ],
+ "uses": [
+  "form/leaf-spray"
+ ],
+ "shared": null,
+ "lit": [],
+ "smoke": []
+}

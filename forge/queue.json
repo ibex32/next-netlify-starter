@@ -148,7 +148,8 @@
    "id": "boat-shed",
    "what": "open boat shed over a slip, takes the Coldfen boat",
    "why": "Coldfen",
-   "state": "taken", "since": "2026-12-26T02:55Z"
+   "state": "taken",
+   "since": "2026-12-26T02:55Z"
   },
   {
    "id": "ash-chapel",
@@ -6921,6 +6922,132 @@
    "state": "done",
    "made": [
     "fish-rack-f"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "sward",
+   "id": "sward-a",
+   "seed": 593,
+   "options": {
+    "W": 2.11,
+    "D": 1.88,
+    "tall": 0.13,
+    "dry": 0.5,
+    "full": 0.7,
+    "docks": 0,
+    "lie": 1.11,
+    "rank": 0
+   },
+   "state": "done",
+   "made": [
+    "sward-a"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "sward",
+   "id": "sward-b",
+   "seed": 600,
+   "options": {
+    "W": 1.31,
+    "D": 1.13,
+    "tall": 0.09,
+    "dry": 0.68,
+    "full": 0.59,
+    "docks": 0,
+    "lie": 1.27,
+    "rank": 2
+   },
+   "state": "done",
+   "made": [
+    "sward-b"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "sward",
+   "id": "sward-c",
+   "seed": 607,
+   "options": {
+    "W": 2.49,
+    "D": 1.2,
+    "tall": 0.08,
+    "dry": 0.88,
+    "full": 0.97,
+    "docks": 0,
+    "lie": 0.54,
+    "rank": 2
+   },
+   "state": "done",
+   "made": [
+    "sward-c"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "sward",
+   "id": "sward-d",
+   "seed": 614,
+   "options": {
+    "W": 1.31,
+    "D": 1.92,
+    "tall": 0.1,
+    "dry": 0.83,
+    "full": 0.94,
+    "docks": 2,
+    "lie": 1.17,
+    "rank": 2
+   },
+   "state": "done",
+   "made": [
+    "sward-d"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "sward",
+   "id": "sward-e",
+   "seed": 621,
+   "options": {
+    "W": 2.03,
+    "D": 1.16,
+    "tall": 0.08,
+    "dry": 0.36,
+    "full": 0.73,
+    "docks": 3,
+    "lie": 1.24,
+    "rank": 0
+   },
+   "state": "done",
+   "made": [
+    "sward-e"
+   ],
+   "note": ""
+  },
+  {
+   "do": "structure",
+   "recipe": "sward",
+   "id": "sward-f",
+   "seed": 628,
+   "options": {
+    "W": 1.85,
+    "D": 1.56,
+    "tall": 0.06,
+    "dry": 0.48,
+    "full": 0.44,
+    "docks": 0,
+    "lie": 0.58,
+    "rank": 2
+   },
+   "state": "done",
+   "made": [
+    "sward-f"
    ],
    "note": ""
   }

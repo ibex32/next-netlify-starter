@@ -1,0 +1,42 @@
+{
+ "id": "asset/sward-c",
+ "level": "asset",
+ "name": "Trodden sward C",
+ "aka": [
+  "short grass",
+  "lawn",
+  "green",
+  "pasture"
+ ],
+ "says": "a ragged patch of short bitten winter grass for yards and greens, thick in places and worn through in others, sometimes with a flat dock or a longer tuft the goat left",
+ "tags": [
+  "village",
+  "yard",
+  "plant",
+  "ground",
+  "winter"
+ ],
+ "files": "things/sward-c/",
+ "grade": "pc",
+ "state": "new",
+ "licence": "ours",
+ "from": "made",
+ "uses": [
+  "matter/leaf/sedge",
+  "matter/leaf/sedge-dry",
+  "form/leaf-spray"
+ ],
+ "shared": null,
+ "recipe": "forge/assets/sward.py",
+ "seed": 607,
+ "options": {
+  "W": 2.49,
+  "D": 1.2,
+  "tall": 0.08,
+  "dry": 0.88,
+  "full": 0.97,
+  "docks": 0.0,
+  "lie": 0.54,
+  "rank": 2.0
+ }
+}
